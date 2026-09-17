@@ -84,6 +84,9 @@ export function SiteHeader() {
           <Link href="/login" onClick={() => setOpen(false)}>
             Continue with Google
           </Link>
+          <Link href="/signup" onClick={() => setOpen(false)}>
+            Start your free period
+          </Link>
         </nav>
       </div>
     </header>
