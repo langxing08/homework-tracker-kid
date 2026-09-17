@@ -39,3 +39,30 @@ test('task rows expose non color status text', async ({ page }) => {
   await page.goto('/app/tasks');
   await expect(page.getByText('Not completed').first()).toBeVisible();
 });
+
+test('parent navigation stays reachable on small screens', async ({ page }) => {
+  const small = (page.viewportSize()?.width ?? 1280) <= 800;
+  for (const route of ['/app', '/app/tasks', '/app/progress', '/app/points', '/app/subscription', '/app/settings']) {
+    await page.goto(route);
+    const nav = page.getByRole('navigation', { name: 'Parent navigation' });
+    // At least one parent navigation landmark must be visible at every size.
+    await expect(nav.filter({ visible: true }).first(), `${route} parent navigation visible`).toBeVisible();
+    if (small) {
+      const tabbar = page.locator('.app-tabbar');
+      await expect(tabbar).toBeVisible();
+      // Every bottom-nav target must satisfy the 44px minimum touch size.
+      const heights = await tabbar.locator('a').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+      expect(heights.length, `${route} tabbar targets`).toBeGreaterThanOrEqual(6);
+      expect(Math.min(...heights), `${route} min tabbar touch height`).toBeGreaterThanOrEqual(44);
+    }
+  }
+});
+
+test("parent bottom nav navigates between sections", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 1280) > 800, 'bottom nav is a small-screen affordance');
+  await page.goto('/app');
+  const tabbar = page.locator('.app-tabbar');
+  await tabbar.getByRole('link', { name: 'Tasks' }).click();
+  await expect(page).toHaveURL(/\/app\/tasks$/);
+  await expect(tabbar.getByRole('link', { name: 'Tasks' })).toHaveAttribute('aria-current', 'page');
+});

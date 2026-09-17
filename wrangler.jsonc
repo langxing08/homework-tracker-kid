@@ -11,6 +11,8 @@
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
 	},
+	"workers_dev": true,
+	"preview_urls": true,
 	"services": [
 		{
 			// Self-reference service binding, the service name must match the worker name
