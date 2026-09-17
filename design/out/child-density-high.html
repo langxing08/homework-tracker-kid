@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework Tracker — Child Space</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FFFDF9',
+              100: '#F8F6FC',
+              200: '#F5EFE4',
+              300: '#EBDDC9',
+            },
+            ink: {
+              900: '#302D3C',
+              700: '#3A4B66',
+              500: '#716D7C',
+              400: '#7E8B9E',
+              200: '#D5DCE5',
+            },
+            brand: {
+              terracotta: '#8064B5',
+              terracottaDark: '#60458D',
+              teal: '#34729E',
+              amber: '#A45526',
+              amberLight: '#FBECDD',
+              amberBorder: '#FDE68A',
+            },
+            typeBadge: {
+              hwBg: '#E8F3FF',
+              hwText: '#1E5894',
+              classBg: '#F1EBFF',
+              classText: '#6338A8',
+              ppBg: '#FFF0E6',
+              ppText: '#60458D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for local task list */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #D9CEBE;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #C4B5A0;
+    }
+  </style>
+</head>
+<body class="bg-cream-100 text-ink-900 font-sans antialiased h-screen w-screen overflow-hidden select-none flex flex-col justify-between">
+
+  <!-- TOP HEADER (CHILD ONLY) -->
+  <header class="h-16 shrink-0 bg-cream-50/95 border-b border-cream-300/80 px-8 flex items-center justify-between z-20">
+    <!-- Left brand & mode -->
+    <div class="flex items-center gap-3">
+      <span class="font-serif text-2xl font-semibold text-ink-900 tracking-tight">Elena</span>
+      <div class="flex items-center gap-1.5 px-2.5 py-1 bg-cream-200/80 rounded-full text-xs font-medium text-ink-700 border border-cream-300/60">
+        <svg class="w-3.5 h-3.5 text-ink-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Child space</span>
+      </div>
+    </div>
+
+    <!-- Center Navigation (Work Selected Only) -->
+    <nav aria-label="Main Navigation">
+      <div class="inline-flex p-1 bg-cream-200/90 rounded-xl border border-cream-300/70 shadow-inner">
+        <button type="button" class="px-7 py-2 text-sm font-semibold rounded-lg bg-white text-ink-900 shadow-sm transition-all duration-150 flex items-center gap-2" aria-current="page">
+          <svg class="w-4 h-4 text-brand-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+          <span>Work</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Right Exit Action -->
+    <div>
+      <button type="button" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-ink-700 hover:text-ink-900 hover:bg-cream-200/60 rounded-xl transition-colors border border-transparent hover:border-cream-300/70 focus:outline-none focus:ring-2 focus:ring-brand-terracotta focus:ring-offset-1">
+        <span>Leave child space</span>
+        <svg class="w-4 h-4 text-ink-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT (FIXED APP SHELL, NO WINDOW OVERFLOW) -->
+  <main class="flex-1 flex overflow-hidden px-8 py-5 gap-7 max-w-[1400px] w-full mx-auto">
+    
+    <!-- LEFT & CENTER: WORK SECTION & SCROLLABLE TASK FEED -->
+    <div class="flex-1 flex flex-col min-w-0 h-full">
+      
+      <!-- SUBHEADER BAR: SEGMENTED CONTROLS & DATE/TASK SUMMARY -->
+      <div class="shrink-0 pb-3 flex items-center justify-between border-b border-cream-300/70">
+        <div class="flex items-center gap-4">
+          <!-- Segmented Control (Today vs This Week) -->
+          <div class="inline-flex p-1 bg-cream-200 rounded-xl border border-cream-300/90 shadow-sm" role="tablist">
+            <button role="tab" aria-selected="true" class="px-5 py-2 text-sm font-semibold rounded-lg bg-white text-ink-900 shadow-sm ring-2 ring-brand-terracotta/90 ring-offset-1 transition-all">
+              Today
+            </button>
+            <button role="tab" aria-selected="false" class="px-5 py-2 text-sm font-medium text-ink-700 hover:text-ink-900 hover:bg-white/60 rounded-lg transition-all">
+              This week
+            </button>
+          </div>
+
+          <!-- Child-readable status caption -->
+          <div class="flex items-center gap-2 text-sm text-ink-700 font-medium">
+            <span class="inline-block w-2 h-2 rounded-full bg-brand-terracotta"></span>
+            <span>Today · Thursday, Oct 24 · 11 tasks</span>
+          </div>
+        </div>
+
+        <!-- Weekly Context summary badge (click affordance) -->
+        <div class="hidden lg:flex items-center gap-2 text-xs font-medium text-ink-700">
+          <span class="text-ink-500 font-normal">Week total:</span>
+          <span class="font-semibold text-ink-900">15 tasks (Mon: 1 · Tue: 1 · Wed: 3 · Today: 6 · Fri: 4)</span>
+        </div>
+      </div>
+
+      <!-- LOCAL SCROLLING TASK CONTAINER WITH VISIBLE BOTTOM FADE AFFORDANCE -->
+      <div class="relative flex-1 min-h-0 pt-3">
+        
+        <!-- The scrollable list -->
+        <div class="h-full overflow-y-auto pr-3.5 space-y-6 custom-scroll pb-16">
+
+          <!-- ================= SECTION 1: NEEDS ATTENTION (5 TASKS) ================= -->
+          <section aria-labelledby="needs-attention-heading">
+            <div class="flex items-center gap-2.5 mb-1 py-1">
+              <div class="flex items-center justify-center w-6 h-6 text-amber-800">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <h2 id="needs-attention-heading" class="font-serif text-xl font-semibold text-ink-900 tracking-tight">Needs attention</h2>
+              <span class="px-2.5 py-0.5 text-sm font-bold text-amber-800">5</span>
+              <span class="text-xs text-ink-500 font-normal ml-1">Unfinished work from earlier this week</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <!-- Item 1.1: Math Fractions -->
+              <div class="py-3 flex items-center justify-between gap-4 border-b border-amber-300">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <!-- Checkbox target -->
+                  <button type="button" class="w-7 h-7 shrink-0 rounded-md border-2 border-amber-300 bg-transparent hover:bg-amber-50 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brand-terracotta" aria-label="Mark Fractions worksheet complete">
+                    <span class="sr-only">Check off</span>
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-typeBadge-hwText uppercase tracking-wider">Homework</span>
+                      <span class="text-xs font-medium text-ink-500">Math</span>
+                      <span class="text-xs font-semibold text-amber-800">Due Monday</span>
+                    </div>
+                    <div class="text-[17px] font-semibold text-ink-900 truncate leading-snug">Fractions worksheet</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-800">
+                    <svg class="w-3.5 h-3.5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/></svg>
+                    Not completed
+                  </span>
+                  <span class="text-sm font-bold text-ink-900">+15 pts</span>
+                </div>
+              </div>
+
+              <!-- Item 1.2: ELA Read Chapter 4 -->
+              <div class="py-3 flex items-center justify-between gap-4 border-b border-amber-300">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <button type="button" class="w-7 h-7 shrink-0 rounded-md border-2 border-amber-300 bg-transparent hover:bg-amber-50 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brand-terracotta" aria-label="Mark Read Chapter 4 complete">
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-typeBadge-hwText uppercase tracking-wider">Homework</span>
+                      <span class="text-xs font-medium text-ink-500">ELA / Reading</span>
+                      <span class="text-xs font-semibold text-amber-800">Due Tuesday</span>
+                    </div>
+                    <div class="text-[17px] font-semibold text-ink-900 truncate leading-snug">Read Chapter 4</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-800">
+                    <svg class="w-3.5 h-3.5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/></svg>
+                    Not completed
+                  </span>
+                  <span class="text-sm font-bold text-ink-900">+10 pts</span>
+                </div>
+              </div>
+
+              <!-- Item 1.3: Social Studies History timeline -->
+              <div class="py-3 flex items-center justify-between gap-4 border-b border-amber-300">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <button type="button" class="w-7 h-7 shrink-0 rounded-md border-2 border-amber-300 bg-transparent hover:bg-amber-50 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brand-terracotta" aria-label="Mark History timeline complete">
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-typeBadge-hwText uppercase tracking-wider">Homework</span>
+                      <span class="text-xs font-medium text-ink-500">Social Studies</span>
+                      <span class="text-xs font-semibold text-amber-800">Due Wednesday</span>
+                    </div>
+                    <div class="text-[17px] font-semibold text-ink-900 truncate leading-snug">History timeline</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-800">
+                    <svg class="w-3.5 h-3.5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/></svg>
+                    Not completed
+                  </span>
+                  <span class="text-sm font-bold text-ink-900">+15 pts</span>
+                </div>
+              </div>
+
+              <!-- Item 1.4: Parent practice Multiplication -->
+              <div class="py-3 flex items-center justify-between gap-4 border-b border-amber-300">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <button type="button" class="w-7 h-7 shrink-0 rounded-md border-2 border-amber-300 bg-transparent hover:bg-amber-50 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brand-terracotta" aria-label="Mark Multiplication practice complete">
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-typeBadge-ppText uppercase tracking-wider">Parent practice</span>
+                      <span class="text-xs font-medium text-ink-500">Math</span>
+                      <span class="text-xs font-semibold text-amber-800">Due Wednesday</span>
+                    </div>
+                    <div class="text-[17px] font-semibold text-ink-900 truncate leading-snug">Multiplication practice</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-800">
+                    <svg class="w-3.5 h-3.5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/></svg>
+                    Not completed
+                  </span>
+                  <span class="text-sm font-bold text-ink-900">+10 pts</span>
+                </div>
+              </div>
+
+              <!-- Item 1.5: Science Lab notes write-up -->
+              <div class="py-3 flex items-center justify-between gap-4 border-b border-amber-300">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <button type="button" class="w-7 h-7 shrink-0 rounded-md border-2 border-amber-300 bg-transparent hover:bg-amber-50 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brand-terracotta" aria-label="Mark Lab notes write-up complete">
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-typeBadge-hwText uppercase tracking-wider">Homework</span>
+                      <span class="text-xs font-medium text-ink-500">Science</span>
+                      <span class="text-xs font-semibold text-amber-800">Due Wednesday</span>
+                    </div>
+                    <div class="text-[17px] font-semibold text-ink-900 truncate leading-snug">Lab notes write-up</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-800">
+                    <svg class="w-3.5 h-3.5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/></svg>
+                    Not completed
+                  </span>
+                  <span class="text-sm font-bold text-ink-900">+20 pts</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= SECTION 2: TODAY (6 TASKS) ================= -->
+          <section aria-labelledby="today-heading">
+            <div class="flex items-center gap-2.5 mb-1 py-1">
+              <div class="flex items-center justify-center w-6 h-6 text-blue-800">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+              <h2 id="today-heading" class="font-serif text-xl font-semibold text-ink-900 tracking-tight">Today</h2>
+              <span class="px-2.5 py-0.5 text-sm font-bold text-blue-800">6</span>
+              <span class="text-xs text-ink-500 font-normal ml-1">Thursday schedule</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <!-- Item 2.1: Science Plant Cell diagram -->
+              <div class="py-3 flex items-center justify-between gap-4 border-b border-cream-300">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <button type="button" class="w-7 h-7 shrink-0 rounded-md border-2 border-ink-200 bg-transparent hover:border-brand-teal flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brand-terracotta" aria-label="Mark Science Plant Cell diagram complete">
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-typeBadge-hwText uppercase tracking-wider">Homework</span>
+                      <span class="text-xs font-medium text-ink-500">Science</span>
+                      <span class="text-xs font-medium text-ink-700">Due today at 5:00 PM</span>
+                    </div>
+                    <div class="text-[17px] font-semibold text-ink-900 truncate leading-snug">Science Plant Cell diagram</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs font-semibold text-amber-800">Not completed</span>
+                  <span class="text-sm font-bold text-ink-900">+20 pts</span>
+                </div>
+              </div>
+
+              <!-- Item 2.2: Piano lesson (Class scheduled) -->
+              <div class="py-3 flex items-center justify-between gap-4 border-b border-cream-300">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span class="text-typeBadge-classText shrink-0 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-typeBadge-classText uppercase tracking-wider">Class</span>
+                      <span class="text-xs font-medium text-ink-500">Piano</span>
+                      <span class="text-xs font-medium text-ink-700">Today, 4:30–5:30 PM</span>
+                      <span class="text-xs text-ink-500 italic hidden sm:inline">· Check in after class</span>
+                    </div>
+                    <div class="text-[17px] font-semibold text-ink-900 truncate leading-snug">Piano lesson</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs font-semibold text-ink-400 cursor-not-allowed">
+                    Available after class
+                  </span>
+                  <span class="text-sm font-bold text-ink-900">+15 pts</span>
+                </div>
+              </div>
+
+              <!-- Item 2.3: Parent practice Vocabulary review -->
+              <div class="py-3 flex items-center justify-between gap-4 border-b border-cream-300">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <button type="button" class="w-7 h-7 shrink-0 rounded-md border-2 border-ink-200 bg-transparent hover:border-brand-teal flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brand-terracotta" aria-label="Mark Vocabulary review complete">
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-typeBadge-ppText uppercase tracking-wider">Parent practice</span>
+                      <span class="text-xs font-medium text-ink-500">ELA</span>
+                      <span class="text-xs font-medium text-ink-700">Due today</span>
+                    </div>
+                    <div class="text-[17px] font-semibold text-ink-900 truncate leading-snug">Vocabulary review</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs font-semibold text-amber-800">Not completed</span>
+                  <span class="text-sm font-bold text-ink-900">+10 pts</span>
+                </div>
+              </div>
+
+              <!-- Item 2.4: Homework Sketchbook page -->
+              <div class="py-3 flex items-center justify-between gap-4 border-b border-cream-300">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <button type="button" class="w-7 h-7 shrink-0 rounded-md border-2 border-ink-200 bg-transparent hover:border-brand-teal flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brand-terracotta" aria-label="Mark Sketchbook page complete">
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-typeBadge-hwText uppercase tracking-wider">Homework</span>
+                      <span class="text-xs font-medium text-ink-500">Art</span>
+                      <span class="text-xs font-medium text-ink-700">Due today at 7:00 PM</span>
+                    </div>
+                    <div class="text-[17px] font-semibold text-ink-900 truncate leading-snug">Sketchbook page</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs font-semibold text-amber-800">Not completed</span>
+                  <span class="text-sm font-bold text-ink-900">+10 pts</span>
+                </div>
+              </div>
+
+              <!-- Item 2.5: Swim practice (Class scheduled) -->
+              <div class="py-3 flex items-center justify-between gap-4 border-b border-cream-300">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span class="text-typeBadge-classText shrink-0 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-typeBadge-classText uppercase tracking-wider">Class</span>
+                      <span class="text-xs font-medium text-ink-500">Swim</span>
+                      <span class="text-xs font-medium text-ink-700">Today, 6:00–7:00 PM</span>
+                    </div>
+                    <div class="text-[17px] font-semibold text-ink-900 truncate leading-snug">Swim practice</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs font-semibold text-ink-400 cursor-not-allowed">
+                    Available after class
+                  </span>
+                  <span class="text-sm font-bold text-ink-900">+10 pts</span>
+                </div>
+              </div>
+
+              <!-- Item 2.6: Math Word problems set 3 (cut off visually to indicate scroll affordance) -->
+              <div class="py-3 flex items-center justify-between gap-4 border-b border-cream-300 opacity-95">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <button type="button" class="w-7 h-7 shrink-0 rounded-md border-2 border-ink-200 bg-transparent hover:border-brand-teal flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brand-terracotta" aria-label="Mark Word problems set 3 complete">
+                  </button>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-typeBadge-hwText uppercase tracking-wider">Homework</span>
+                      <span class="text-xs font-medium text-ink-500">Math</span>
+                      <span class="text-xs font-medium text-ink-700">Due today at 8:30 PM</span>
+                    </div>
+                    <div class="text-[17px] font-semibold text-ink-900 truncate leading-snug">Word problems set 3</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs font-semibold text-amber-800">Not completed</span>
+                  <span class="text-sm font-bold text-ink-900">+15 pts</span>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+
+        <!-- SOFT GRADIENT SCROLL INDICATOR FADE AT BOTTOM -->
+        <div class="pointer-events-none absolute bottom-0 left-0 right-3.5 h-12 bg-gradient-to-t from-cream-100 via-cream-100/80 to-transparent flex items-end justify-center pb-1">
+          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-ink-500">
+            <svg class="w-3 h-3 text-ink-400 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+            <span>Scroll for more tasks</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: DENSE TASK PROGRESS PANEL & WEEK VIEW CONTEXT (ZERO REWARD REFERENCES) -->
+    <aside class="w-[360px] shrink-0 flex flex-col gap-4 h-full" aria-label="Task progress summary">
+      
+      <!-- WEEKLY PROGRESS CARD (NO REWARDS) -->
+      <div class="bg-transparent rounded-none p-0 border-t border-cream-300 pt-4 flex flex-col gap-4">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-ink-500">Weekly progress</span>
+            <span class="text-xs font-semibold text-amber-800">0 of 15 done</span>
+          </div>
+          <div class="text-xs font-medium text-ink-400">This week</div>
+        </div>
+
+        <!-- Big percentage display -->
+        <div class="flex items-baseline justify-between border-b border-cream-200 pb-4">
+          <div class="font-serif text-4xl font-bold text-ink-900 tracking-tight">0% completed</div>
+          <div class="text-sm font-semibold text-ink-500">0 / 15 tasks</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3 bg-cream-200 rounded-full overflow-hidden">
+          <div class="h-full bg-brand-teal rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Breakdown by task type (exact counts from visible schedule) -->
+        <div class="space-y-2 text-xs font-medium text-ink-700">
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span>0 Homework done</span>
+            </span>
+            <span class="font-semibold text-ink-500">(11 pending)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+              <span>2 Class scheduled</span>
+            </span>
+            <span class="font-semibold text-ink-500">Today</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+              <span>2 Parent practice scheduled</span>
+            </span>
+            <span class="font-semibold text-ink-500">Wed / Today</span>
+          </div>
+        </div>
+
+        <!-- Earned Points Line (Strictly earned this week, no reward goal or balance) -->
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-ink-500">Earned this week</span>
+          <span class="text-base font-bold text-brand-terracottaDark">0 pts</span>
+        </div>
+      </div>
+
+      <!-- THIS WEEK COMPACT CONTEXT BLOCK (EXPLICIT WEEKLY DENSE STATE) -->
+      <div class="bg-transparent rounded-none p-0 border-t border-cream-300 pt-4 flex-1 flex flex-col min-h-0">
+        <div class="flex items-center justify-between mb-2 shrink-0">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-ink-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <h3 class="font-serif text-base font-semibold text-ink-900">This week</h3>
+          </div>
+          <span class="text-xs font-bold text-brand-teal bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">15 tasks</span>
+        </div>
+
+        <p class="text-xs text-ink-500 mb-3 shrink-0">Monday–Friday overview</p>
+
+        <!-- Compact grouped days list (Mon–Fri) -->
+        <div class="overflow-y-auto space-y-2.5 custom-scroll pr-1 flex-1">
+          <div class="py-2 text-xs border-b border-cream-200">
+            <div class="flex items-center justify-between font-bold text-amber-950 mb-1">
+              <span>Monday</span>
+              <span class="text-amber-800 text-[11px] font-semibold">1 task</span>
+            </div>
+            <div class="text-ink-500 truncate text-[11px]">Fractions worksheet</div>
+          </div>
+
+          <div class="py-2 text-xs border-b border-cream-200">
+            <div class="flex items-center justify-between font-bold text-amber-950 mb-1">
+              <span>Tuesday</span>
+              <span class="text-amber-800 text-[11px] font-semibold">1 task</span>
+            </div>
+            <div class="text-ink-500 truncate text-[11px]">Read Chapter 4</div>
+          </div>
+
+          <!-- Wednesday Group -->
+          <div class="py-2 text-xs border-b border-cream-200">
+            <div class="flex items-center justify-between font-bold text-ink-900 mb-1">
+              <span>Wednesday</span>
+              <span class="text-amber-800 text-[11px] font-semibold">3 tasks need attention</span>
+            </div>
+            <div class="text-ink-500 truncate text-[11px]">History timeline · Multiplication practice · Lab notes</div>
+          </div>
+
+          <!-- Today Group -->
+          <div class="py-2 text-xs border-b border-cream-200">
+            <div class="flex items-center justify-between font-bold text-blue-950 mb-1">
+              <span>Today (Thursday)</span>
+              <span class="text-blue-700 text-[11px] font-semibold">6 tasks</span>
+            </div>
+            <div class="text-ink-700 truncate text-[11px]">Plant Cell · Piano · Vocab · Sketch · Swim</div>
+          </div>
+
+          <!-- Friday Group -->
+          <div class="py-2 text-xs border-b border-cream-200">
+            <div class="flex items-center justify-between font-bold text-ink-900 mb-1">
+              <span>Friday</span>
+              <span class="text-ink-500 text-[11px] font-semibold">4 tasks</span>
+            </div>
+            <div class="text-ink-500 truncate text-[11px]">State Symbols · Spelling · Math drill · Lab quiz</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+</body>
+</html>

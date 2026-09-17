@@ -1,0 +1,5 @@
+'use client';
+import Link from 'next/link';
+import { useTasks } from '@/lib/use-tasks';
+import { taskCounts } from '@/lib/tasks';
+export default function Points(){const {tasks,ready}=useTasks();const c=taskCounts(tasks);return <div className="app-shell"><header className="app-nav"><div className="container app-nav-inner"><Link className="brand" href="/app">Homework Tracker</Link><Link className="btn btn-outline" href="/app">Back to dashboard</Link></div></header><main className="app-main"><div className="container"><p className="kicker">Parent view</p><h1 className="serif" style={{fontSize:48}}>Points</h1><p className="muted">Earned task points for My Child.</p><section className="app-card" style={{maxWidth:760}}><h2>Current balance</h2><strong style={{fontSize:42}}>{ready?c.points:'—'} pts</strong><div className="task-row"><div className="task-meta"><strong>Task completion</strong><small>Mock ledger entry from completed tasks</small></div><strong>+{ready?c.points:'—'}</strong></div><div className="state">Point redemption will be connected to the server ledger. Children do not see redemption controls.</div></section></div></main></div>}

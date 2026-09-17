@@ -1,0 +1,51 @@
+{
+  "name": "Schoolday Clear",
+  "rationale": {
+    "parent": "忙碌父母需要低疲劳、高扫描效率；使用深海军蓝作为稳定骨架，白色表面承载信息，蓝色只强调主要操作。",
+    "child": "小学生需要更明亮、更有亲和力的界面；使用浅天空蓝作为环境色，阳光黄作为少量积极提示，但不做游戏化。",
+    "shared": "两端共享深海军蓝、蓝色、橙色和绿色，保持品牌统一；通过背景和主操作色区分使用场景。"
+  },
+  "tokens": {
+    "shared": {
+      "ink": "#203247",
+      "inkStrong": "#162536",
+      "muted": "#647589",
+      "line": "#D9E2EB",
+      "white": "#FFFFFF",
+      "homework": "#2671A8",
+      "homeworkSoft": "#E8F2FA",
+      "class": "#147A78",
+      "classSoft": "#E3F4F2",
+      "parentPractice": "#B85B32",
+      "parentPracticeSoft": "#FCEBE3",
+      "attention": "#9A4D12",
+      "attentionSoft": "#FFF0D8",
+      "success": "#247A58",
+      "successSoft": "#E5F3EC"
+    },
+    "parent": {
+      "canvas": "#F4F7FA",
+      "surface": "#FFFFFF",
+      "primary": "#245B8F",
+      "primaryHover": "#19466F",
+      "selected": "#E7F0F8"
+    },
+    "child": {
+      "canvas": "#F1F9FF",
+      "surface": "#FFFFFF",
+      "primary": "#167BB5",
+      "primaryHover": "#0B5F8E",
+      "selected": "#DFF2FC",
+      "sunny": "#E6AA24",
+      "sunnySoft": "#FFF4D6"
+    }
+  },
+  "rules": [
+    "家长端主操作使用深蓝，避免大面积高饱和色，减少疲劳。",
+    "孩子端使用天空蓝环境色和较大的白色任务表面，让任务边界清楚。",
+    "黄色只表达积极提示或选中状态，不表达完成，避免和警告混淆。",
+    "逾期/需要处理使用橙色并同时显示文字；完成使用绿色并同时显示文字。",
+    "Homework 用蓝色，Class 用青绿色，Parent practice 用暖橙色；三类颜色保持稳定。",
+    "不使用紫色作为核心品牌色，不使用渐变，不使用深色终端背景，不使用彩虹色。"
+  ]
+}

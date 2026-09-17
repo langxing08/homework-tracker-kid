@@ -1,0 +1,7 @@
+{
+  "projectId": "11564338292359506401",
+  "selectedScreenIds": ["e055457c999e4c9f970744476108b363"],
+  "deviceType": "DESKTOP",
+  "modelId": "GEMINI_3_8_FLASH",
+  "prompt": "Final visual polish only. Keep all current copy, routes, metadata, FAQ, compliance boundaries, and accessibility. Reduce Hero vertical height: use tighter section padding, reduce Dashboard outer and inner padding, remove the dashboard footer item '2 assignments remaining this week', and keep only 'Family points: 45 / 70 · Reward: Friday Movie Night'. Keep the Hero CTA in Hero and the Header CTA, but make the Header CTA visually quieter so the Hero CTA is primary. Reduce the gap between Hero and the immediately following Pricing section. Keep one Pricing section only and do not change order or content. Return the complete screen."
+}

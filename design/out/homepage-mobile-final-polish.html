@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="Organize weekly schoolwork, track progress, and connect completed tasks with parent-set rewards. Homework Tracker helps families keep homework clear across phones, computers, and iPad." name="description"/>
+<title>Homework Tracker for Parents | Plan Schoolwork and Track Progress</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F6F2EA',
+            terracotta: '#D97757',
+            teal: {
+              DEFAULT: '#315C5A',
+              dark: '#244543',
+              light: '#3D7370'
+            },
+            gold: '#E7B85C',
+            sand: '#EDE8DE'
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif']
+          },
+          borderRadius: {
+            'card': '8px'
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #F6F2EA;
+      color: #1c1917;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 390px;
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+    }
+    .font-newsreader {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    /* Accessible focus ring */
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid #315C5A;
+      outline-offset: 2px;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-900 min-h-screen flex flex-col relative border-x border-stone-200 pb-24"></body></html>

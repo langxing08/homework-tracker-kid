@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Homework Tracker — Thoughtful family homework &amp; schoolwork planning</title>
+<!-- Google Fonts: Newsreader (editorial serif) & DM Sans (clean functional grotesque) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400..600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            paper: "#F6F2EA",
+            "paper-surface": "#FFFFFF",
+            "paper-border": "#E6DFD5",
+            "paper-border-subtle": "#F0ECE3",
+            terracotta: {
+              DEFAULT: "#D97757",
+              dark: "#C36445",
+              light: "#FDF4F0",
+              hover: "#C96848"
+            },
+            teal: {
+              DEFAULT: "#315C5A",
+              dark: "#234543",
+              light: "#EBF1F0",
+              surface: "#F4F7F6"
+            },
+            gold: {
+              DEFAULT: "#E7B85C",
+              light: "#FCF6EB",
+              dark: "#C79738"
+            }
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            "md": "0.375rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            headline: ["Newsreader", "serif"],
+            display: ["Newsreader", "serif"],
+            body: ["DM Sans", "sans-serif"],
+            label: ["DM Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #F6F2EA;
+      color: #2b2b2b;
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .material-symbols-outlined.fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Subtle paper texture simulation with clean CSS */
+    .paper-card {
+      background: #FFFFFF;
+      border: 1px solid #E6DFD5;
+      border-radius: 8px;
+    }
+    .paper-card-subtle {
+      background: #FFFFFF;
+      border: 1px solid #F0ECE3;
+      border-radius: 8px;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-paper text-stone-800 antialiased selection:bg-terracotta/20 selection:text-teal">
+<!-- ========================================================================= -->
+<!-- SECTION 1: HEADER/NAV (TopNavBar Anchor Execution)                       -->
+<!-- ========================================================================= -->
+<header class="sticky top-0 w-full z-50 bg-[#F6F2EA]/90 backdrop-blur-md dark:bg-stone-900/90 border-b border-stone-200/60 dark:border-stone-800">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 sm:px-8 py-4">
+<!-- Brand Wordmark -->
+<a class="flex items-center gap-2 group transition-all duration-150 active:scale-[0.98]" href="#">
+<div class="w-8 h-8 rounded bg-teal flex items-center justify-center text-paper font-headline text-lg font-bold">
+          H
+        </div>
+<span class="font-headline text-2xl font-bold tracking-tight text-[#315C5A] dark:text-[#F6F2EA]">
+          Homework Tracker
+        </span>
+</a>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-8 font-body text-sm font-medium tracking-normal text-stone-700 dark:text-stone-300">
+<a class="text-stone-600 dark:text-stone-300 hover:text-[#315C5A] dark:hover:text-stone-100 transition-colors" href="#how-it-works">How It Works</a>
+<a class="text-stone-600 dark:text-stone-300 hover:text-[#315C5A] dark:hover:text-stone-100 transition-colors" href="#features">Features</a>
+<a class="text-stone-600 dark:text-stone-300 hover:text-[#315C5A] dark:hover:text-stone-100 transition-colors" href="#parent-controls">Parent Controls</a>
+<a class="text-stone-600 dark:text-stone-300 hover:text-[#315C5A] dark:hover:text-stone-100 transition-colors" href="#pricing">Pricing</a>
+<a class="text-stone-600 dark:text-stone-300 hover:text-[#315C5A] dark:hover:text-stone-100 transition-colors" href="#faq">FAQ</a>
+</nav>
+<!-- Trailing Action Cluster -->
+<div class="flex items-center gap-4">
+<a class="text-xs sm:text-sm font-body font-medium text-stone-600 hover:text-teal transition-colors" href="#pricing">
+          Continue with Google
+        </a>
+<a class="inline-flex items-center justify-center bg-terracotta hover:bg-terracotta-hover text-white text-xs sm:text-sm font-body font-semibold px-4 py-2.5 rounded shadow-sm transition-all duration-150 active:scale-[0.98]" href="#pricing">
+          Start your free period
+        </a>
+</div>
+</div>
+</header>
+<main>
+<!-- ========================================================================= -->
+<!-- SECTION 2: HERO SECTION                                                   -->
+<!-- ========================================================================= -->
+<section class="pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden border-b border-paper-border">
+<div class="max-w-7xl mx-auto px-6 sm:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Left Column: Copy & Actions -->
+<div class="lg:col-span-6 space-y-6">
+<!-- Eyebrow Pill -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-light border border-teal/20 text-teal text-xs font-semibold tracking-wide uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-teal"></span>
+              A simpler homework tracker for families
+            </div>
+<!-- Headline -->
+<h1 class="font-headline text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] text-teal font-bold tracking-tight">
+              Make the week’s schoolwork clear for everyone.
+            </h1>
+<!-- Subhead -->
+<p class="font-body text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl">
+              Parents plan weekly homework and learning tasks in one place. Kids use a simple, parent-created space to see what's next, check off completed work, and earn points toward rewards.
+            </p>
+<!-- CTA Group -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2">
+<a class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded bg-terracotta hover:bg-terracotta-hover text-white font-body text-base font-semibold transition-all duration-150 shadow-sm active:scale-[0.98]" href="#pricing">
+                Start your 7-day free period
+              </a>
+<a class="inline-flex items-center gap-2 px-4 py-3 text-teal font-body text-base font-semibold hover:text-teal-dark transition-colors group" href="#how-it-works">
+<span>See how it works</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- Supporting Note -->
+<p class="font-body text-xs sm:text-sm text-stone-500 pt-1">Built for parents on desktop and phone browsers, with a simple tablet experience for kids on iPad or Android.</p>
+<!-- Parent Trust Notice -->
+<div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded bg-paper-surface border border-paper-border text-stone-700 text-xs font-medium">
+<span class="material-symbols-outlined text-teal text-base">verified_user</span>
+<span>Parents create and control the family. Kids cannot create independent accounts.</span>
+</div>
+</div>
+<!-- Right Column: Neutral Product UI Mockup Bento -->
+<div class="lg:col-span-6 relative">
+<!-- Contextual Decorative Badge -->
+<div class="flex items-center justify-between mb-3 px-1">
+<span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-semibold text-stone-500 bg-stone-200/70 px-2.5 py-0.5 rounded">
+<span class="w-2 h-2 rounded-full bg-teal"></span>
+                Product UI — Weekly Dashboard
+              </span>
+<span class="text-xs text-stone-500 font-medium">Week of Oct 21 – Oct 27</span>
+</div>
+<!-- Master UI Canvas Container -->
+<div class="relative bg-stone-100/60 p-3 sm:p-5 rounded-xl border border-paper-border shadow-sm">
+<!-- Primary Card: Parent Weekly Planner -->
+<div class="bg-white rounded-lg border border-paper-border p-5 shadow-sm space-y-4">
+<!-- Card Header -->
+<div class="flex items-center justify-between pb-3 border-b border-paper-border-subtle">
+<div>
+<h2 class="font-headline text-lg font-bold text-teal">Elena’s School Week</h2>
+<p class="text-xs text-stone-500">Grade 5 • 3 of 5 tasks completed</p>
+</div>
+<div class="text-right">
+<span class="inline-block text-xs font-bold text-teal bg-teal-light px-2.5 py-1 rounded">
+                      65% Completed
+                    </span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-stone-100 rounded-full h-2.5 overflow-hidden">
+<div class="bg-teal h-2.5 rounded-full transition-all duration-500" style="width: 65%"></div>
+</div>
+<!-- Task List Cards -->
+<div class="space-y-2.5 pt-1">
+<!-- Task 1: Completed -->
+<div class="flex items-center justify-between p-3 rounded-md bg-stone-50/70 border border-stone-200/80">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded bg-teal text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<div>
+<div class="text-sm font-medium text-stone-800 line-through text-stone-400">Fractions worksheet</div>
+<div class="text-[11px] text-stone-500 flex items-center gap-2">
+<span class="text-teal font-semibold">Math</span>
+<span>•</span>
+<span>Due Wed</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-gold-dark bg-gold-light px-2 py-0.5 rounded border border-gold/30">+15 pts</span>
+<span class="text-[10px] font-semibold text-stone-500 uppercase bg-stone-200 px-1.5 py-0.5 rounded">Completed</span>
+</div>
+</div>
+<!-- Task 2: In Progress -->
+<div class="flex items-center justify-between p-3 rounded-md bg-white border border-stone-200">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded border-2 border-stone-300 flex items-center justify-center"></div>
+<div>
+<div class="text-sm font-medium text-stone-900">Read Chapter 4 (Bridge to Terabithia)</div>
+<div class="text-[11px] text-stone-500 flex items-center gap-2">
+<span class="text-terracotta font-semibold">ELA</span>
+<span>•</span>
+<span>Due Thursday</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-gold-dark bg-gold-light px-2 py-0.5 rounded border border-gold/30">+10 pts</span>
+<span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">In Progress</span>
+</div>
+</div>
+<!-- Task 3: Upcoming -->
+<div class="flex items-center justify-between p-3 rounded-md bg-white border border-stone-200">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded border-2 border-stone-300 flex items-center justify-center"></div>
+<div>
+<div class="text-sm font-medium text-stone-900">Science Plant Cell diagram</div>
+<div class="text-[11px] text-stone-500 flex items-center gap-2">
+<span class="text-teal font-semibold">Science</span>
+<span>•</span>
+<span>Due Friday</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-gold-dark bg-gold-light px-2 py-0.5 rounded border border-gold/30">+20 pts</span>
+<span class="text-[10px] font-semibold text-stone-600 bg-stone-100 px-1.5 py-0.5 rounded">Scheduled</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Overlapping Child iPad Browser Preview Card -->
+<div class="mt-4 sm:-mt-6 sm:ml-8 bg-paper-surface rounded-lg border-2 border-teal/20 p-4 shadow-lg relative z-10">
+<div class="flex items-center justify-between mb-3 pb-2 border-b border-paper-border-subtle">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-teal text-lg">tablet_mac</span>
+<span class="text-xs font-bold text-teal uppercase tracking-wider">Elena’s Tablet Browser View</span>
+</div>
+<div class="flex items-center gap-1 bg-gold-light border border-gold/40 px-2.5 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-gold-dark text-sm fill-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-stone-800">45 / 70 pts</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-stone-50 p-2.5 rounded border border-stone-200">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-terracotta text-lg">local_activity</span>
+<div>
+<div class="text-xs font-bold text-stone-800">Reward: Friday Movie Night</div>
+<div class="text-[11px] text-stone-500">Needs 15 more points to unlock</div>
+</div>
+</div>
+<span class="text-[11px] font-semibold text-teal bg-teal-light px-2 py-1 rounded">
+                    Almost there!
+                  </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 3: PROBLEM SECTION                                                -->
+<!-- ========================================================================= -->
+<section class="py-16 md:py-24 border-b border-paper-border bg-[#FAF7F2]">
+<div class="max-w-7xl mx-auto px-6 sm:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Column: Editorial Explanation -->
+<div class="lg:col-span-6 space-y-6">
+<span class="text-xs font-bold uppercase tracking-widest text-terracotta">The Challenge At Home</span>
+<h2 class="font-headline text-3xl sm:text-4xl text-teal font-bold leading-snug">
+              Homework is harder to manage when the plan is scattered.
+            </h2>
+<p class="font-body text-base sm:text-lg text-stone-600 leading-relaxed">
+              Assignments live in messages, notebooks, school portals, and memory. Parents end up repeating reminders, while kids are left wondering what still needs to be done.
+            </p>
+<div class="p-5 rounded-lg bg-white border border-paper-border space-y-2">
+<div class="text-xs font-bold uppercase tracking-wider text-teal">The Single Source of Truth</div>
+<p class="font-body text-base font-medium text-stone-800">
+                Homework Tracker gives the family one simple weekly view for schoolwork and parent-assigned learning tasks.
+              </p>
+</div>
+</div>
+<!-- Right Column: Abstract Calm Illustration of Scattered Notes -->
+<div class="lg:col-span-6">
+<div class="relative h-96 w-full rounded-xl bg-paper-surface border border-paper-border p-8 overflow-hidden flex items-center justify-center">
+<!-- Subtle dashed connector lines -->
+<svg class="absolute inset-0 w-full h-full text-stone-300 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<line stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" x1="20%" x2="50%" y1="25%" y2="50%"></line>
+<line stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" x1="80%" x2="50%" y1="20%" y2="50%"></line>
+<line stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" x1="25%" x2="50%" y1="80%" y2="50%"></line>
+<line stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" x1="75%" x2="50%" y1="75%" y2="50%"></line>
+</svg>
+<!-- Central Anchor Card -->
+<div class="relative z-10 bg-teal text-white p-4 rounded-lg shadow-md max-w-xs text-center border border-teal-dark">
+<span class="material-symbols-outlined text-2xl text-gold">sync</span>
+<div class="font-headline text-lg font-bold mt-1">One Weekly Plan</div>
+<div class="text-xs text-stone-200 mt-0.5">Clarity replaces daily repeat questions</div>
+</div>
+<!-- Drifting Card 1: School Portal -->
+<div class="absolute top-8 left-6 -rotate-6 bg-stone-50 border border-stone-200 p-3 rounded shadow-sm w-44">
+<div class="flex items-center gap-1.5 text-stone-400 text-xs mb-1">
+<span class="material-symbols-outlined text-sm">lock_person</span>
+<span>Portal login</span>
+</div>
+<div class="text-xs font-medium text-stone-700">Password forgotten?</div>
+</div>
+<!-- Drifting Card 2: Email Reminder -->
+<div class="absolute top-10 right-6 rotate-3 bg-stone-50 border border-stone-200 p-3 rounded shadow-sm w-48">
+<div class="flex items-center gap-1.5 text-terracotta text-xs mb-1">
+<span class="material-symbols-outlined text-sm">mail</span>
+<span>Email reminder</span>
+</div>
+<div class="text-xs font-medium text-stone-700">Buried in inbox thread</div>
+</div>
+<!-- Drifting Card 3: Crumpled paper note -->
+<div class="absolute bottom-10 left-8 rotate-3 bg-stone-50 border border-stone-200 p-3 rounded shadow-sm w-48">
+<div class="flex items-center gap-1.5 text-stone-400 text-xs mb-1">
+<span class="material-symbols-outlined text-sm">description</span>
+<span>Crumpled paper note</span>
+</div>
+<div class="text-xs font-medium text-stone-700">Left in backpack bottom</div>
+</div>
+<!-- Drifting Card 4: Missing worksheet -->
+<div class="absolute bottom-8 right-8 -rotate-3 bg-stone-50 border border-stone-200 p-3 rounded shadow-sm w-44">
+<div class="flex items-center gap-1.5 text-stone-400 text-xs mb-1">
+<span class="material-symbols-outlined text-sm">question_mark</span>
+<span>Missing worksheet</span>
+</div>
+<div class="text-xs font-medium text-stone-700">Due tomorrow morning</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 4: VALUE PROPOSITION                                              -->
+<!-- ========================================================================= -->
+<section class="py-16 md:py-24 border-b border-paper-border">
+<div class="max-w-7xl mx-auto px-6 sm:px-8">
+<div class="max-w-2xl mb-12">
+<span class="text-xs font-bold uppercase tracking-widest text-terracotta">A Calm Routine</span>
+<h2 class="font-headline text-3xl sm:text-4xl text-teal font-bold mt-1">
+            Plan the week once. See progress without chasing updates.
+          </h2>
+</div>
+<!-- Asymmetric 2x2 Grid of Benefit Blocks -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Block 1 -->
+<div class="paper-card p-8 hover:border-teal/40 transition-colors">
+<div class="w-12 h-12 rounded bg-teal-light flex items-center justify-center text-teal mb-6">
+<span class="material-symbols-outlined text-2xl">edit_calendar</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-teal mb-3">Create a clear weekly plan</h3>
+<p class="font-body text-base text-stone-600 leading-relaxed">
+              Add school homework and learning tasks with a subject, description, due date, and points. Keep all coursework organized in one shared timeline.
+            </p>
+</div>
+<!-- Block 2 -->
+<div class="paper-card p-8 hover:border-teal/40 transition-colors">
+<div class="w-12 h-12 rounded bg-teal-light flex items-center justify-center text-teal mb-6">
+<span class="material-symbols-outlined text-2xl">visibility</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-teal mb-3">Keep progress visible</h3>
+<p class="font-body text-base text-stone-600 leading-relaxed">
+              See completed, incomplete, and overdue work from the parent dashboard. No more guessing what was finished before dinner.
+            </p>
+</div>
+<!-- Block 3 -->
+<div class="paper-card p-8 hover:border-teal/40 transition-colors">
+<div class="w-12 h-12 rounded bg-teal-light flex items-center justify-center text-teal mb-6">
+<span class="material-symbols-outlined text-2xl">checklist</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-teal mb-3">Give kids a simple next step</h3>
+<p class="font-body text-base text-stone-600 leading-relaxed">Kids open their parent-created space on a family tablet — iPad or Android — view their tasks, and check off work as they finish.</p>
+</div>
+<!-- Block 4 -->
+<div class="paper-card p-8 hover:border-teal/40 transition-colors">
+<div class="w-12 h-12 rounded bg-gold-light flex items-center justify-center text-gold-dark mb-6">
+<span class="material-symbols-outlined text-2xl">military_tech</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-teal mb-3">Connect effort with rewards</h3>
+<p class="font-body text-base text-stone-600 leading-relaxed">
+              Set parent-controlled rewards and use points to make progress visible and motivating. You choose what counts and when redemptions occur.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 5: HOW IT WORKS                                                   -->
+<!-- ========================================================================= -->
+<section class="py-16 md:py-24 border-b border-paper-border bg-[#FAF7F2]" id="how-it-works">
+<div class="max-w-7xl mx-auto px-6 sm:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-xs font-bold uppercase tracking-widest text-terracotta">Step-by-Step</span>
+<h2 class="font-headline text-3xl sm:text-4xl text-teal font-bold mt-1">
+            A simple system for the school week.
+          </h2>
+</div>
+<!-- 4-step horizontal process timeline -->
+<div class="relative">
+<!-- Connecting Line (Desktop) -->
+<div class="hidden lg:block absolute top-7 left-12 right-12 h-0.5 border-t-2 border-dashed border-stone-300 z-0"></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+<!-- Step 1 -->
+<div class="bg-white p-6 rounded-lg border border-paper-border flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-full bg-paper border-2 border-teal text-teal flex items-center justify-center font-headline text-xl font-bold mb-5 mx-auto sm:mx-0 shadow-sm">
+                  01
+                </div>
+<h3 class="font-headline text-xl font-bold text-teal mb-2">Create your family</h3>
+<p class="font-body text-sm text-stone-600 leading-relaxed">
+                  Sign in with Google and set up your family and child profile. The parent remains the account holder and family controller.
+                </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-white p-6 rounded-lg border border-paper-border flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-full bg-paper border-2 border-teal text-teal flex items-center justify-center font-headline text-xl font-bold mb-5 mx-auto sm:mx-0 shadow-sm">
+                  02
+                </div>
+<h3 class="font-headline text-xl font-bold text-teal mb-2">Add the week’s work</h3>
+<p class="font-body text-sm text-stone-600 leading-relaxed">
+                  Create homework and class tasks, then add dates, subjects, notes, and points.
+                </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-white p-6 rounded-lg border border-paper-border flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-full bg-paper border-2 border-teal text-teal flex items-center justify-center font-headline text-xl font-bold mb-5 mx-auto sm:mx-0 shadow-sm">
+                  03
+                </div>
+<h3 class="font-headline text-xl font-bold text-teal mb-2">Let progress speak</h3>
+<p class="font-body text-sm text-stone-600 leading-relaxed">
+                  Kids use the limited family entry to view and complete tasks. Parents can check the week, send a star, and manage rewards.
+                </p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-white p-6 rounded-lg border border-paper-border flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-full bg-paper border-2 border-teal text-teal flex items-center justify-center font-headline text-xl font-bold mb-5 mx-auto sm:mx-0 shadow-sm">
+                  04
+                </div>
+<h3 class="font-headline text-xl font-bold text-teal mb-2">Use points for rewards</h3>
+<p class="font-body text-sm text-stone-600 leading-relaxed">
+                  Parents define available rewards and manage point redemption from the family account.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 6: FEATURES                                                       -->
+<!-- ========================================================================= -->
+<section class="py-16 md:py-24 border-b border-paper-border" id="features">
+<div class="max-w-7xl mx-auto px-6 sm:px-8">
+<div class="max-w-2xl mb-12">
+<span class="text-xs font-bold uppercase tracking-widest text-terracotta">Thoughtful Capability</span>
+<h2 class="font-headline text-3xl sm:text-4xl text-teal font-bold mt-1">
+            Everything you need for a clearer homework week.
+          </h2>
+</div>
+<!-- 6 Clean Cards in a 3x2 Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-white p-6 rounded-lg border border-paper-border hover:border-teal/30 transition-all">
+<div class="w-10 h-10 rounded bg-teal-light text-teal flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-xl">view_week</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-teal mb-2">Weekly task view</h3>
+<p class="font-body text-sm text-stone-600 leading-relaxed">
+              Organize current, past, and upcoming schoolwork in a weekly view. Copy a week forward when the next week needs a head start.
+            </p>
+</div>
+<!-- Card 2 -->
+<div class="bg-white p-6 rounded-lg border border-paper-border hover:border-teal/30 transition-all">
+<div class="w-10 h-10 rounded bg-teal-light text-teal flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-xl">dashboard_customize</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-teal mb-2">Parent dashboard</h3>
+<p class="font-body text-sm text-stone-600 leading-relaxed">
+              Check each child’s completed, incomplete, and overdue tasks from a parent-focused dashboard.
+            </p>
+</div>
+<!-- Card 3 -->
+<div class="bg-white p-6 rounded-lg border border-paper-border hover:border-teal/30 transition-all">
+<div class="w-10 h-10 rounded bg-teal-light text-teal flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-xl">school</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-teal mb-2">Schoolwork, not chores</h3>
+<p class="font-body text-sm text-stone-600 leading-relaxed">
+              Designed for homework and parent-assigned learning tasks—not brushing teeth, cleaning rooms, or general household responsibilities.
+            </p>
+</div>
+<!-- Card 4 -->
+<div class="bg-white p-6 rounded-lg border border-paper-border hover:border-teal/30 transition-all">
+<div class="w-10 h-10 rounded bg-teal-light text-teal flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-teal mb-2">Parent-controlled child space</h3>
+<p class="font-body text-sm text-stone-600 leading-relaxed">
+              Create the child entry from the family account. Kids can view and complete assigned tasks, but they cannot register independently, edit tasks, change points, or delete data.
+            </p>
+</div>
+<!-- Card 5 -->
+<div class="bg-white p-6 rounded-lg border border-paper-border hover:border-teal/30 transition-all">
+<div class="w-10 h-10 rounded bg-gold-light text-gold-dark flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-xl">stars</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-teal mb-2">Points and rewards</h3>
+<p class="font-body text-sm text-stone-600 leading-relaxed">
+              Award points through completed tasks and parent-controlled progress activities. Create rewards and manage redemptions from the parent side.
+            </p>
+</div>
+<!-- Card 6 -->
+<div class="bg-white p-6 rounded-lg border border-paper-border hover:border-teal/30 transition-all">
+<div class="w-10 h-10 rounded bg-teal-light text-teal flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-xl">devices</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-teal mb-2">Works in the browser</h3>
+<p class="font-body text-sm text-stone-600 leading-relaxed">Use the parent experience in a desktop or phone browser. Kids use the simplified experience in an iPad or Android tablet browser. No native app download is required.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 7: PARENT CONTROL & PRIVACY BOUNDARY                              -->
+<!-- ========================================================================= -->
+<section class="py-16 md:py-24 border-b border-paper-border bg-[#FAF7F2]" id="parent-controls">
+<div class="max-w-7xl mx-auto px-6 sm:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Column: Copy & Guardrails -->
+<div class="lg:col-span-6 space-y-6">
+<span class="text-xs font-bold uppercase tracking-widest text-teal">Safety &amp; Privacy By Design</span>
+<h2 class="font-headline text-3xl sm:text-4xl text-teal font-bold">
+              Designed around parent control.
+            </h2>
+<p class="font-body text-base text-stone-700 leading-relaxed">
+              Homework Tracker is built for parents and guardians. The parent creates the family, controls the tasks and rewards, manages the subscription, and can delete the family or child data.
+            </p>
+<p class="font-body text-base text-stone-700 leading-relaxed">
+              Children use only the limited space created by the parent. They cannot create independent accounts or manage billing.
+            </p>
+<!-- 4 Disclosure Chips -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+<div class="flex items-center gap-2.5 p-3 rounded bg-white border border-paper-border text-xs font-medium text-stone-800">
+<span class="material-symbols-outlined text-teal text-base">lock</span>
+<span>Parent account required</span>
+</div>
+<div class="flex items-center gap-2.5 p-3 rounded bg-white border border-paper-border text-xs font-medium text-stone-800">
+<span class="material-symbols-outlined text-teal text-base">shield_person</span>
+<span>Child access is parent-created</span>
+</div>
+<div class="flex items-center gap-2.5 p-3 rounded bg-white border border-paper-border text-xs font-medium text-stone-800">
+<span class="material-symbols-outlined text-teal text-base">mail_lock</span>
+<span>No child email account required</span>
+</div>
+<div class="flex items-center gap-2.5 p-3 rounded bg-white border border-paper-border text-xs font-medium text-stone-800">
+<span class="material-symbols-outlined text-terracotta text-base">info</span>
+<span>No sensitive child data in notes</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Containment Architecture Diagram -->
+<div class="lg:col-span-6">
+<div class="bg-white rounded-xl border-2 border-teal/20 p-6 md:p-8 relative shadow-sm">
+<!-- Outer Parent Master Shell -->
+<div class="flex items-center justify-between pb-4 border-b border-paper-border">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-teal text-xl">admin_panel_settings</span>
+<span class="font-headline text-lg font-bold text-teal">Parent Master Controller</span>
+</div>
+<span class="text-xs font-semibold px-2 py-0.5 rounded bg-teal-light text-teal">Full Authority</span>
+</div>
+<div class="mt-4 space-y-2 text-xs text-stone-600">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-teal text-sm">check_circle</span>
+<span>Google Authentication (Guardian Account)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-teal text-sm">check_circle</span>
+<span>Task creation, point values, and reward unlocks</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-teal text-sm">check_circle</span>
+<span>Billing settings &amp; data deletion controls</span>
+</div>
+</div>
+<!-- Nested Child Limited Card -->
+<div class="mt-6 bg-[#FAF7F2] rounded-lg border-2 border-dashed border-stone-300 p-5">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-terracotta text-lg">supervised_user_circle</span>
+<span class="font-headline text-base font-bold text-stone-800">Child Browser Space</span>
+</div>
+<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-stone-200 text-stone-600">Read &amp; Check-off Only</span>
+</div>
+<p class="text-xs text-stone-600 mb-3">Restricted child portal rendered in an iPad or Android tablet browser. No direct login credentials stored, no external navigation, and zero billing access.</p>
+<div class="flex flex-wrap gap-2 text-[11px] font-medium text-stone-500">
+<span class="bg-white px-2 py-1 rounded border border-stone-200">No email required</span>
+<span class="bg-white px-2 py-1 rounded border border-stone-200">No profile editing</span>
+<span class="bg-white px-2 py-1 rounded border border-stone-200">Cannot alter points</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 8: PRICING                                                        -->
+<!-- ========================================================================= -->
+<section class="py-16 md:py-24 border-b border-paper-border" id="pricing">
+<div class="max-w-7xl mx-auto px-6 sm:px-8">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="text-xs font-bold uppercase tracking-widest text-terracotta">Simple Plans</span>
+<h2 class="font-headline text-3xl sm:text-4xl text-teal font-bold mt-1">
+            Choose the plan that fits your family.
+          </h2>
+<p class="font-body text-xs sm:text-sm text-stone-600 mt-3 max-w-xl mx-auto">
+            Plans renew automatically after purchase. The checkout page shows the amount, billing period, next billing date, applicable taxes, and cancellation method before confirmation.
+          </p>
+</div>
+<!-- Two Plan Cards Side by Side -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+<!-- Basic Plan -->
+<div class="bg-white rounded-xl border border-paper-border p-8 flex flex-col justify-between shadow-sm hover:border-teal/30 transition-all">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-2xl font-bold text-teal">Basic</h3>
+<p class="text-xs text-stone-500 mt-1">For families who need a simple weekly homework system.</p>
+</div>
+</div>
+<!-- Price -->
+<div class="my-6 pb-6 border-b border-paper-border">
+<div class="flex items-baseline gap-1">
+<span class="font-headline text-4xl font-bold text-stone-900">$9.90</span>
+<span class="text-sm font-medium text-stone-500">/ month</span>
+</div>
+<div class="text-xs font-semibold text-teal mt-1">or $99 billed annually</div>
+</div>
+<!-- Includes -->
+<ul class="space-y-3 font-body text-sm text-stone-600 mb-8">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-teal text-base">check</span>
+<span>Up to 2 children</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-teal text-base">check</span>
+<span>Weekly homework and class tasks</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-teal text-base">check</span>
+<span>Parent dashboard</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-teal text-base">check</span>
+<span>Child browser space</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-teal text-base">check</span>
+<span>Points and parent-set rewards</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-teal text-base">check</span>
+<span>Current week and up to 4 weeks of history</span>
+</li>
+</ul>
+</div>
+<a class="w-full inline-flex items-center justify-center py-3 px-4 rounded border-2 border-teal text-teal hover:bg-teal hover:text-white font-body text-sm font-bold transition-colors" href="#">
+              Choose Basic
+            </a>
+</div>
+<!-- Plus Plan (Featured) -->
+<div class="bg-white rounded-xl border-2 border-terracotta p-8 flex flex-col justify-between shadow-md relative">
+<!-- Featured Badge -->
+<div class="absolute -top-3.5 right-6 bg-terracotta text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+              Most Popular for Multiple Kids
+            </div>
+<div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-2xl font-bold text-teal">Plus</h3>
+<p class="text-xs text-stone-500 mt-1">For families managing more children and a longer planning history.</p>
+</div>
+</div>
+<!-- Price -->
+<div class="my-6 pb-6 border-b border-paper-border">
+<div class="flex items-baseline gap-1">
+<span class="font-headline text-4xl font-bold text-stone-900">$19.90</span>
+<span class="text-sm font-medium text-stone-500">/ month</span>
+</div>
+<div class="text-xs font-semibold text-terracotta mt-1">or $199 billed annually</div>
+</div>
+<!-- Includes -->
+<ul class="space-y-3 font-body text-sm text-stone-600 mb-8">
+<li class="flex items-center gap-2.5 font-semibold text-stone-800">
+<span class="material-symbols-outlined text-terracotta text-base">check</span>
+<span>Up to 5 children</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-terracotta text-base">check</span>
+<span>Everything in Basic</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-terracotta text-base">check</span>
+<span>Up to 20 task templates</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-terracotta text-base">check</span>
+<span>History for the current subscription period</span>
+</li>
+<li class="flex items-center gap-2.5 text-stone-500 text-xs italic">
+<span>Priority email support for family setups</span>
+</li>
+</ul>
+</div>
+<a class="w-full inline-flex items-center justify-center py-3 px-4 rounded bg-terracotta hover:bg-terracotta-hover text-white font-body text-sm font-bold transition-all shadow-sm active:scale-[0.98]" href="#">
+              Choose Plus
+            </a>
+</div>
+</div>
+<!-- Disclosures Below Cards -->
+<div class="max-w-3xl mx-auto mt-12 space-y-2 text-center text-xs text-stone-500 leading-relaxed">
+<p>Prices exclude applicable taxes; taxes are shown at checkout.</p>
+<p>Paid plans renew automatically until canceled.</p>
+<p>Cancellation stops future renewal; access remains available through the current billing period unless the payment status changes.</p>
+<p>Refund eligibility, processing fees, timing, and exceptions are governed by the Refund Policy and PayPal rules.</p>
+<p class="font-medium text-stone-700">The 7-day free period ends without automatic charge; you must actively purchase a paid plan.</p>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 9: FAQ                                                            -->
+<!-- ========================================================================= -->
+<section class="py-16 md:py-24 border-b border-paper-border bg-[#FAF7F2]" id="faq">
+<div class="max-w-4xl mx-auto px-6 sm:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-xs font-bold uppercase tracking-widest text-terracotta">Clear Answers</span>
+<h2 class="font-headline text-3xl sm:text-4xl text-teal font-bold mt-1">
+            Questions parents ask
+          </h2>
+</div>
+<!-- Accordion List: All 10 Questions -->
+<div class="space-y-3">
+<!-- Q1 -->
+<details class="group bg-white rounded-lg border border-paper-border open:border-teal/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer font-headline text-lg font-bold text-teal list-none select-none">
+<span>Who is Homework Tracker for?</span>
+<span class="material-symbols-outlined text-stone-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 font-body text-sm text-stone-600 leading-relaxed border-t border-paper-border-subtle pt-3">
+              For parents and guardians who want a simple way to organize schoolwork, track progress, and manage parent-set rewards.
+            </div>
+</details>
+<!-- Q2 -->
+<details class="group bg-white rounded-lg border border-paper-border open:border-teal/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer font-headline text-lg font-bold text-teal list-none select-none">
+<span>Can my child create an account?</span>
+<span class="material-symbols-outlined text-stone-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 font-body text-sm text-stone-600 leading-relaxed border-t border-paper-border-subtle pt-3">
+              No. A parent or guardian creates the family and the child's limited access. Children cannot register independently or manage billing.
+            </div>
+</details>
+<!-- Q3 -->
+<details class="group bg-white rounded-lg border border-paper-border open:border-teal/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer font-headline text-lg font-bold text-teal list-none select-none">
+<span>What can parents manage?</span>
+<span class="material-symbols-outlined text-stone-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 font-body text-sm text-stone-600 leading-relaxed border-t border-paper-border-subtle pt-3">
+              Children, homework and class tasks, due dates, subjects, points, rewards, subscription settings, and family data.
+            </div>
+</details>
+<!-- Q4 -->
+<details class="group bg-white rounded-lg border border-paper-border open:border-teal/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer font-headline text-lg font-bold text-teal list-none select-none">
+<span>What can children do?</span>
+<span class="material-symbols-outlined text-stone-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 font-body text-sm text-stone-600 leading-relaxed border-t border-paper-border-subtle pt-3">
+              Enter the parent-created space, view assigned tasks, check off completed work, view progress and points, and use the limited family experience. They cannot edit tasks, change points, manage billing, or delete data.
+            </div>
+</details>
+<!-- Q5 -->
+<details class="group bg-white rounded-lg border border-paper-border open:border-teal/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer font-headline text-lg font-bold text-teal list-none select-none">
+<span>Does it work without a mobile app?</span>
+<span class="material-symbols-outlined text-stone-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 font-body text-sm text-stone-600 leading-relaxed border-t border-paper-border-subtle pt-3">Yes. Homework Tracker is browser-based. Parents use it in a desktop or phone browser, and children use the simplified experience in an iPad or Android tablet browser. No app download is required.</div>
+</details>
+<!-- Q6 -->
+<details class="group bg-white rounded-lg border border-paper-border open:border-teal/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer font-headline text-lg font-bold text-teal list-none select-none">
+<span>Does it manage chores or daily routines?</span>
+<span class="material-symbols-outlined text-stone-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 font-body text-sm text-stone-600 leading-relaxed border-t border-paper-border-subtle pt-3">
+              No. The MVP focuses on school homework and parent-assigned learning tasks. Not a chore tracker or daily habit app.
+            </div>
+</details>
+<!-- Q7 -->
+<details class="group bg-white rounded-lg border border-paper-border open:border-teal/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer font-headline text-lg font-bold text-teal list-none select-none">
+<span>Does the free period automatically charge me?</span>
+<span class="material-symbols-outlined text-stone-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 font-body text-sm text-stone-600 leading-relaxed border-t border-paper-border-subtle pt-3">
+              No. The 7-day free period does not automatically charge you. You must actively choose and purchase a paid plan.
+            </div>
+</details>
+<!-- Q8 -->
+<details class="group bg-white rounded-lg border border-paper-border open:border-teal/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer font-headline text-lg font-bold text-teal list-none select-none">
+<span>Do paid plans renew automatically?</span>
+<span class="material-symbols-outlined text-stone-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 font-body text-sm text-stone-600 leading-relaxed border-t border-paper-border-subtle pt-3">
+              Yes. After you actively purchase a paid plan, it renews automatically according to the amount, billing period, and next billing date shown at checkout. You can cancel online before the next billing date.
+            </div>
+</details>
+<!-- Q9 -->
+<details class="group bg-white rounded-lg border border-paper-border open:border-teal/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer font-headline text-lg font-bold text-teal list-none select-none">
+<span>Can I cancel my subscription?</span>
+<span class="material-symbols-outlined text-stone-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 font-body text-sm text-stone-600 leading-relaxed border-t border-paper-border-subtle pt-3">
+              Yes. Use the online cancellation flow before the next billing date. Cancellation stops future renewal; access normally remains available through the current billing period unless the payment status changes.
+            </div>
+</details>
+<!-- Q10 -->
+<details class="group bg-white rounded-lg border border-paper-border open:border-teal/30">
+<summary class="flex justify-between items-center p-5 cursor-pointer font-headline text-lg font-bold text-teal list-none select-none">
+<span>How do refunds work?</span>
+<span class="material-symbols-outlined text-stone-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 font-body text-sm text-stone-600 leading-relaxed border-t border-paper-border-subtle pt-3">
+              Refunds are handled according to PayPal's rules and our Refund Policy. Eligibility, any applicable processing fees, timing, and exceptions are described in the Refund Policy and shown or linked before purchase.
+            </div>
+</details>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 10: FINAL CTA                                                     -->
+<!-- ========================================================================= -->
+<section class="py-16 md:py-24 border-b border-paper-border">
+<div class="max-w-5xl mx-auto px-6 sm:px-8">
+<div class="bg-teal text-white rounded-2xl p-8 sm:p-14 text-center relative overflow-hidden shadow-lg border border-teal-dark">
+<!-- Contextual Background Glow -->
+<div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-teal-dark/50 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-terracotta/20 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 max-w-2xl mx-auto space-y-6">
+<span class="inline-block text-xs font-bold uppercase tracking-widest text-gold">Ready for calm school evenings?</span>
+<h2 class="font-headline text-3xl sm:text-5xl font-bold tracking-tight">
+              Give the week a clearer plan.
+            </h2>
+<p class="font-body text-base sm:text-lg text-stone-200 leading-relaxed">
+              Create a parent-controlled homework space, organize schoolwork, and make progress easier to see.
+            </p>
+<!-- Buttons -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+<a class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded bg-terracotta hover:bg-terracotta-hover text-white font-body text-base font-semibold shadow-md transition-all duration-150 active:scale-[0.98]" href="#pricing">
+                Start your 7-day free period
+              </a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded border border-stone-400/50 hover:bg-white/10 text-white font-body text-base font-semibold transition-colors" href="#pricing">
+                Continue with Google
+              </a>
+</div>
+<!-- Footnote -->
+<p class="text-xs text-stone-300 pt-2">
+              The free period does not automatically charge you. Paid plans renew automatically after you choose a plan and confirm checkout.
+            </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ========================================================================= -->
+<!-- SECTION 11: FOOTER (Shared Footer Anchor Execution)                       -->
+<!-- ========================================================================= -->
+<footer class="bg-[#F6F2EA] dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800">
+<div class="max-w-7xl mx-auto px-6 sm:px-8 py-12">
+<!-- Top Row: Brand & Links -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-paper-border">
+<div class="md:col-span-5 space-y-3">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-teal flex items-center justify-center text-paper font-headline text-sm font-bold">
+              H
+            </div>
+<span class="font-headline text-xl font-bold text-[#315C5A] dark:text-[#F6F2EA]">
+              Homework Tracker
+            </span>
+</div>
+<p class="font-body text-sm text-stone-600 dark:text-stone-400 max-w-sm">
+            Homework Tracker helps parents organize schoolwork, track progress, and manage parent-set rewards in one family workspace.
+          </p>
+</div>
+<!-- Links -->
+<div class="md:col-span-3 space-y-2 font-body text-sm">
+<div class="text-xs font-bold uppercase tracking-wider text-teal">Legal &amp; Safety</div>
+<ul class="space-y-2 pt-1 text-stone-500 dark:text-stone-400">
+<li><a class="hover:text-[#315C5A] dark:hover:text-stone-100 transition-colors duration-150" href="/privacy">Privacy Policy</a></li>
+<li><a class="hover:text-[#315C5A] dark:hover:text-stone-100 transition-colors duration-150" href="/terms">Terms of Service</a></li>
+<li><a class="hover:text-[#315C5A] dark:hover:text-stone-100 transition-colors duration-150" href="/refunds">Refund Policy</a></li>
+<li><a class="hover:text-[#315C5A] dark:hover:text-stone-100 transition-colors duration-150" href="/cookies">Cookies Notice</a></li>
+</ul>
+</div>
+<!-- Dedicated Contact Channels -->
+<div class="md:col-span-4 space-y-2 font-body text-sm">
+<div class="text-xs font-bold uppercase tracking-wider text-teal">Dedicated Contact Channels</div>
+<ul class="space-y-1.5 pt-1 text-xs text-stone-600">
+<li>
+<span class="text-stone-500">Support:</span>
+<a class="font-medium text-stone-800 hover:text-teal underline" href="mailto:support@homework-kid.online">support@homework-kid.online</a>
+</li>
+<li>
+<span class="text-stone-500">Privacy &amp; Data:</span>
+<a class="font-medium text-stone-800 hover:text-teal underline" href="mailto:privacy@homework-kid.online">privacy@homework-kid.online</a>
+</li>
+<li>
+<span class="text-stone-500">Billing &amp; Refunds:</span>
+<a class="font-medium text-stone-800 hover:text-teal underline" href="mailto:billing@homework-kid.online">billing@homework-kid.online</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Row: Copyright Statement & Compliance Badge -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-xs text-stone-500">
+<p>© 2025 Homework Tracker Inc. Thoughtful family productivity tools. All rights reserved. COPPA &amp; FERPA compliant.</p>
+<div class="flex items-center gap-4">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-teal">verified_user</span>
+<span>Parent Verified Flow</span>
+</span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-teal">lock</span>
+<span>256-bit TLS Encryption</span>
+</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

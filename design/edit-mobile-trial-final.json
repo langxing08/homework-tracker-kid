@@ -1,0 +1,7 @@
+{
+  "projectId": "11564338292359506401",
+  "selectedScreenIds": ["8aa523f51d834088b7576ec8d69f6ddc"],
+  "deviceType": "MOBILE",
+  "modelId": "GEMINI_3_8_FLASH",
+  "prompt": "Make only these final copy corrections to the existing mobile homepage; do not change layout. Replace every remaining user-facing occurrence of ‘free period’ with ‘free trial’. The sentence ‘The 7-day free period does not automatically charge you.’ must read exactly ‘The 7-day free trial does not automatically charge you.’ Ensure every trial CTA reads exactly ‘Start your 7-day free trial’. Keep the merged simplified Parent Dashboard in the Hero, full Pricing immediately after Hero, single-column 390px layout, and all existing routes and approved content unchanged. The brand logo href=# is acceptable as a home link; do not use href=# for action buttons." 
+}

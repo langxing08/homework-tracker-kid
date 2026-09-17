@@ -1,0 +1,416 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"11564338292359506401\",\"sessionId\":\"2459615228509535367\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/11564338292359506401/files/e19ff2f35d2d40588da955b2e3a9cd7d\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AEtjO1UCVfjOdqllf0C1J0ktgAguCjuHWlHMa_d5RUpJ_cNTq6a3Yd0dv-4Z33LoGrMQ6v9aZqmIzOqPkhiGcyAUlUX5A4nZStjx8QCCvcmc83Vm_SU3Qfow_TzdE5priBN-NNstsO2kZMZvpNZxVNljDAtaeZ5AIST6uHiSuCSclgpi9iByaYoUiuymdut_L3KieyVrsXxqxl7poq33dm1-3F8o1WOIYf9j_g89K9yLLc-sSchf05nINx0AC8t9\"},\"htmlCode\":{\"name\":\"projects/11564338292359506401/files/a5b3357a09cb427a91ba02b57ec90206\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzE1MTg3N2JjNDJkMzQwNTA4Y2ZhNjkwM2ZiNDliZTBlEgsSBxD4rZv-nxgYAZIBJAoKcHJvamVjdF9pZBIWQhQxMTU2NDMzODI5MjM1OTUwNjQwMQ&filename=&opi=96797242\",\"mimeType\":\"text/html\"},\"id\":\"0dc46287d6cf4dbc8f7f2d1f56a9e621\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Homework Tracker — Child Space Low Density Tablet\",\"prompt\":\"Create a high-clarity, low-density independent Child Space tablet-landscape UI for an iPad / Android tablet (1180x820 / 1280x800 px).\\n\\nABSOLUTE CRITICAL CONSTRAINT — ZERO REWARDS ANYWHERE:\\n- DO NOT show any Rewards navigation tab, reward goal, reward card, reward progress, redemption, approval note, reward balance, or reward text of any kind. No stars, no 'points toward rewards', no 'ask parent for reward'.\\n- Points appear strictly as per-task points (+15 pts, +20 pts) and 'Earned this week: 0 pts'.\\n- Header navigation contains ONLY 'Work' (selected) and 'Leave child space' on the right.\\n\\nLAYOUT & VIEWPORT:\\n- Fixed tablet landscape app shell. Fits completely within viewport height (approx 800-820px). Zero page-level scrolling, no overflow. Comfortable spacing with intentional breathing room.\\n- Warm cream #FFF9F0 canvas background.\\n- White card surfaces with subtle borders, deep navy #24324A primary text, slate #5B687A secondary text with high contrast.\\n- Large readable type: task titles 18–20px, metadata 14–15px. Touch targets at least 48px.\\n\\nHEADER (Child-only):\\n- Left: Brand/Name 'Elena', lock badge with 'Child space'.\\n- Center/Nav: Single selected item 'Work' (no Rewards tab!).\\n- Right: 'Leave child space' with exit icon.\\n- No grade, no avatar initials, no family name, no header points, no sync/debug text.\\n\\nMAIN WORK AREA (Left 2-column or 7-col layout):\\n- Segmented control directly below header with two clearly visible, clickable-looking tabs: 'Today' (selected, with clear active state) and 'This week'.\\n- Date state caption: 'Today · Thursday, Oct 24'.\\n- Section 1: 'Needs attention' heading with count badge '1'.\\n  - One card (76px-82px compact row): 'Homework' badge (blue #E8F3FF / #2563A6) · 'Math' · 'Fractions worksheet' (19px font-bold deep navy) · 'Due Wednesday' · Warning icon with text 'Not completed' in amber/coral container · '+15 pts' tag · compact child note: 'Finish this first'.\\n- Section 2: 'Today' heading with count badge '2'.\\n  - Card A: 'Homework' · 'Science' · 'Science Plant Cell diagram' · 'Due today at 5:00 PM' · Warning/status 'Not completed' · '+20 pts' badge · 'Mark complete' button (min 48px touch target).\\n  - Card B: 'Class' badge (violet #F1EBFF / #7045B5) · 'Piano' · 'Piano lesson' · 'Today, 4:30–5:30 PM' · 'Scheduled' · '+15 pts' badge · clock icon, disabled action 'Available after class' + 'Check in after class'.\\n- Quiet summary strip below cards: '3 tasks need you today · 1 from earlier this week' and 'Earned this week: 0 pts'.\\n- 'This week' context block: A compact preview panel showing what 'This week' contains: 'This week' heading, '5 tasks · Wednesday, Today, Friday', grouped compact items: 'Wednesday — Fractions worksheet, Read Chapter 4', 'Today — Science Plant Cell diagram, Piano lesson', 'Friday — Vocabulary review'.\\n\\nRIGHT COLUMN (approx 4-col width):\\n- 'Weekly progress' card (subtitle 'This week'):\\n  - '0 of 5 done' badge, '0% completed' prominent heading with compact progress bar (0% filled).\\n  - Breakdown: '0 Homework done · 1 Class scheduled · 1 Parent practice scheduled'.\\n  - 'Earned this week: 0 pts'.\\n  - ABSOLUTELY NO REWARDS, no reward goal, no parent approval copy.\\n\\nReal product UI state. Ready for a child to use. Typography: Newsreader serif for headings, DM Sans for UI.\",\"name\":\"projects/11564338292359506401/screens/0dc46287d6cf4dbc8f7f2d1f56a9e621\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"NEWSREADER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#c86545\",\"headlineFont\":\"NEWSREADER\",\"bodyFont\":\"DM_SANS\",\"labelFont\":\"DM_SANS\",\"namedColors\":{\"on_secondary_fixed\":\"#00201e\",\"tertiary_fixed\":\"#ffddb8\",\"surface_container_high\":\"#f1e7d9\",\"secondary_container\":\"#bfe8e3\",\"on_background\":\"#1f1b13\",\"inverse_surface\":\"#353027\",\"surface_tint\":\"#9c4326\",\"on_tertiary_fixed_variant\":\"#653e00\",\"surface\":\"#fff8f2\",\"on_primary\":\"#ffffff\",\"primary_fixed\":\"#ffdbd0\",\"status-scheduled\":\"#5A6578\",\"on_secondary_container\":\"#446966\",\"secondary\":\"#406562\",\"secondary_fixed_dim\":\"#a7ceca\",\"secondary_fixed\":\"#c2eae6\",\"on_secondary\":\"#ffffff\",\"on_error_container\":\"#93000a\",\"status-review\":\"#8C4E80\",\"on_tertiary_container\":\"#fffbff\",\"on_surface\":\"#1f1b13\",\"surface_container_low\":\"#fcf2e4\",\"on_tertiary_fixed\":\"#2a1700\",\"surface_variant\":\"#ebe1d4\",\"on_error\":\"#ffffff\",\"primary_fixed_dim\":\"#ffb59e\",\"inverse_on_surface\":\"#faefe2\",\"on_surface_variant\":\"#56423d\",\"surface_dim\":\"#e2d9cb\",\"surface_bright\":\"#fff8f2\",\"primary_container\":\"#b8593a\",\"surface_container\":\"#f7ecdf\",\"on_primary_container\":\"#fffbff\",\"tertiary\":\"#825100\",\"outline\":\"#89726b\",\"surface-gold-subtle\":\"#FDF4E2\",\"on_tertiary\":\"#ffffff\",\"inverse_primary\":\"#ffb59e\",\"error_container\":\"#ffdad6\",\"primary\":\"#994124\",\"surface-cream\":\"#FBF8F2\",\"on_secondary_fixed_variant\":\"#274d4a\",\"background\":\"#fff8f2\",\"error\":\"#ba1a1a\",\"outline_variant\":\"#dcc1b9\",\"tertiary_fixed_dim\":\"#ffb95f\",\"on_primary_fixed\":\"#3a0b00\",\"tertiary_container\":\"#a46700\",\"surface_container_lowest\":\"#ffffff\",\"surface_container_highest\":\"#ebe1d4\",\"surface-card\":\"#F3ECE1\",\"on_primary_fixed_variant\":\"#7d2d11\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#c86545\",\"overrideSecondaryColor\":\"#204643\",\"overrideTertiaryColor\":\"#d99026\",\"overrideNeutralColor\":\"#766f64\",\"spacingScale\":2,\"typography\":{\"title-md\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"18px\",\"fontWeight\":\"700\",\"lineHeight\":\"26px\"},\"headline-md\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"24px\",\"fontWeight\":\"500\",\"lineHeight\":\"32px\"},\"body-sm\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"20px\"},\"headline-xl-mobile\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"30px\",\"fontWeight\":\"600\",\"lineHeight\":\"38px\",\"letterSpacing\":\"-0.01em\"},\"label-sm\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"11px\",\"fontWeight\":\"700\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.05em\"},\"title-sm\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"16px\",\"fontWeight\":\"700\",\"lineHeight\":\"24px\"},\"body-lg\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"18px\",\"fontWeight\":\"400\",\"lineHeight\":\"28px\"},\"body-md\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"label-md\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"13px\",\"fontWeight\":\"600\",\"lineHeight\":\"18px\",\"letterSpacing\":\"0.03em\"},\"label-lg\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"15px\",\"fontWeight\":\"600\",\"lineHeight\":\"20px\",\"letterSpacing\":\"0.02em\"},\"headline-lg-mobile\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"26px\",\"fontWeight\":\"500\",\"lineHeight\":\"34px\"},\"headline-xl\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"40px\",\"fontWeight\":\"600\",\"lineHeight\":\"48px\",\"letterSpacing\":\"-0.02em\"},\"headline-sm\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"20px\",\"fontWeight\":\"500\",\"lineHeight\":\"28px\"},\"headline-lg\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"32px\",\"fontWeight\":\"500\",\"lineHeight\":\"40px\",\"letterSpacing\":\"-0.01em\"}},\"spacing\":{\"space-xs\":\"0.25rem\",\"space-md\":\"1rem\",\"space-lg\":\"1.5rem\",\"margin\":\"2rem\",\"space-sm\":\"0.5rem\",\"space-xl\":\"2.5rem\",\"gutter\":\"1.5rem\"},\"headlineFontFamily\":\"Newsreader\",\"bodyFontFamily\":\"DM Sans\",\"labelFontFamily\":\"DM Sans\"},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"},\"designSystem\":{\"name\":\"assets/6998329993f3445395db46eb5ae28dd3\",\"designSystem\":{\"displayName\":\"Calm Study Tablet\",\"styleGuidelines\":\"## Brand & Style\\nThe design system delivers a serene, distraction-free environment for young learners using family tablet devices. It replaces over-stimulating gamification, intrusive notifications, and cluttered scholastic portals with an editorial, library-like atmosphere. The visual aesthetic reflects modern editorial warmth—blending tangible paper surfaces with clear, structural typographic hierarchy.\\n\\nThe system emphasizes child agency, parental collaboration, and calm accomplishment. Interfaces must feel tactile and grounded, offering reassurance rather than urgency. Motion is restrained and gentle; feedback is clear without resorting to sensory-overload mechanics like particle confetti or blaring sound effects.\\n\\n## Layout & Spacing\\nThe layout uses a structured tablet-first responsive grid:\\n- **Tablet Landscape & Desktop (1024px+):** 8-column layout with 32px margins and 24px gutters. A dedicated persistent structural sidebar (`#204643` framing or cream inset) anchors daily progress and agenda.\\n- **Tablet Portrait (768px - 1023px):** 6-column layout with 24px margins and 20px gutters. Dual-pane flows collapse into an intuitive stacked master-detail structure.\\n- **Compact Handheld / Phone (\\u003c768px):** 4-column layout with 16px margins and 16px gutters for quick parental verification.\\n- **Touch Geometry:** All interactive controls maintain strict physical tap target boundaries of at least 48px × 48px, preventing accidental clicks and accommodating varied motor control.\\n\\n## Elevation & Depth\\nDepth is communicated through warm tonal layering and soft paper borders, rather than high-contrast drop shadows:\\n\\n- **Surface Levels:** \\n  - Canvas: Base Warm Cream (`#FBF8F2`).\\n  - Elevated Content (Cards, Boards): Light Card Cream (`#F3ECE1`) with a subtle 1px border (`#E4D8C5`).\\n  - Active Dialogs & Parent Approval Drawers: Pure Soft White (`#FFFEFC`) with warm, diffused ambient shadows.\\n- **Shadow Quality:** Shadows are tinted with deep neutral-sepia tones (`rgba(32, 70, 67, 0.06)`), using wide blur radii (16px to 28px) and near-zero vertical offsets to evoke stacked archival paper.\\n- **Strict Boundary Restraint:** Overlapping floating action buttons, bright badges, and neon elevation effects are strictly prohibited to maintain visual calm.\\n\\n## Components\\n\\n### Buttons\\n- **Child Primary:** Terracotta (`#C86545`) solid fill with white text. Height is fixed to a minimum of 52px on tablet interfaces with generous horizontal padding (24px). Press states scale down minimally (0.98x) with a slightly deeper terracotta tone.\\n- **Secondary / Supporting:** Deep Spruce (`#204643`) border (1.5px) on a transparent or cream background.\\n- **Parental Boundary Actions:** Subtle stone outline button with a small lock glyph, signaling safety boundaries without feeling punitive.\\n\\n### State Badges\\nPill-shaped containers (`rounded-full`, 8px vertical padding, 14px horizontal padding) using `label-md`:\\n- **Scheduled:** Soft neutral slate background, `#5A6578` text.\\n- **In-Progress:** `#FDF4E2` background, `#D99026` bold label with a subtle pulsating amber pip.\\n- **Pending Review:** Pale plum background, `#8C4E80` text, indicating waiting status for parent review.\\n- **Completed:** Gentle sage tint background, `#204643` check indicator and label.\\n\\n### Cards & Study Trackers\\n- Encased in `#F3ECE1` surfaces with 1px `#E4D8C5` outlines. \\n- Internal padding is generous (`space-lg`), separating task details, estimated time blocks, and subject tags cleanly. \\n- Tap interaction lifts card borders subtly to `#C86545` without jarring motion.\\n\\n### Selection Controls (Checkboxes & Radios)\\n- Minimum target dimension of 48px × 48px with a visible 24px indicator.\\n- Checked state fills with `#204643` Spruce Teal, displaying a crisp cream checkmark.\\n\\n### Input Fields\\n- Structured for stylus and large fingertip input. Minimum height: 52px.\\n- Background defaults to `#FFFEFC` with a 1.5px `#DDD2C1` border.\\n- Active focus smoothly highlights the perimeter with a 2px Terracotta outline and zero glow.\\n\\n### Parent Gatekeeper Modal\\n- A distraction-free overlay using a warm blur background.\\n- Contains a deliberate, oversized numerical touch keypad (64px buttons) for PIN-entry authentication before unlocking settings, scheduling adjustments, or administrative controls.\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"NEWSREADER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#c86545\",\"headlineFont\":\"NEWSREADER\",\"bodyFont\":\"DM_SANS\",\"labelFont\":\"DM_SANS\",\"namedColors\":{\"surface-cream\":\"#FBF8F2\",\"secondary\":\"#406562\",\"on_tertiary_fixed_variant\":\"#653e00\",\"background\":\"#fff8f2\",\"inverse_on_surface\":\"#faefe2\",\"on_surface_variant\":\"#56423d\",\"secondary_container\":\"#bfe8e3\",\"tertiary\":\"#825100\",\"inverse_surface\":\"#353027\",\"surface_container_high\":\"#f1e7d9\",\"primary\":\"#994124\",\"on_secondary_container\":\"#446966\",\"on_error_container\":\"#93000a\",\"on_tertiary\":\"#ffffff\",\"secondary_fixed\":\"#c2eae6\",\"on_secondary_fixed_variant\":\"#274d4a\",\"surface_container\":\"#f7ecdf\",\"on_primary_fixed\":\"#3a0b00\",\"outline\":\"#89726b\",\"surface-card\":\"#F3ECE1\",\"error\":\"#ba1a1a\",\"on_secondary_fixed\":\"#00201e\",\"surface_variant\":\"#ebe1d4\",\"secondary_fixed_dim\":\"#a7ceca\",\"surface_container_lowest\":\"#ffffff\",\"surface_bright\":\"#fff8f2\",\"surface_tint\":\"#9c4326\",\"status-review\":\"#8C4E80\",\"tertiary_container\":\"#a46700\",\"on_surface\":\"#1f1b13\",\"status-scheduled\":\"#5A6578\",\"surface-gold-subtle\":\"#FDF4E2\",\"surface_container_low\":\"#fcf2e4\",\"on_primary_fixed_variant\":\"#7d2d11\",\"on_tertiary_container\":\"#fffbff\",\"on_tertiary_fixed\":\"#2a1700\",\"primary_fixed_dim\":\"#ffb59e\",\"error_container\":\"#ffdad6\",\"primary_container\":\"#b8593a\",\"inverse_primary\":\"#ffb59e\",\"tertiary_fixed_dim\":\"#ffb95f\",\"surface_container_highest\":\"#ebe1d4\",\"surface\":\"#fff8f2\",\"on_primary_container\":\"#fffbff\",\"outline_variant\":\"#dcc1b9\",\"tertiary_fixed\":\"#ffddb8\",\"primary_fixed\":\"#ffdbd0\",\"on_error\":\"#ffffff\",\"on_primary\":\"#ffffff\",\"surface_dim\":\"#e2d9cb\",\"on_background\":\"#1f1b13\",\"on_secondary\":\"#ffffff\"},\"designMd\":\"---\\nname: Calm Study Tablet\\ncolors:\\n  surface: '#fff8f2'\\n  surface-dim: '#e2d9cb'\\n  surface-bright: '#fff8f2'\\n  surface-container-lowest: '#ffffff'\\n  surface-container-low: '#fcf2e4'\\n  surface-container: '#f7ecdf'\\n  surface-container-high: '#f1e7d9'\\n  surface-container-highest: '#ebe1d4'\\n  on-surface: '#1f1b13'\\n  on-surface-variant: '#56423d'\\n  inverse-surface: '#353027'\\n  inverse-on-surface: '#faefe2'\\n  outline: '#89726b'\\n  outline-variant: '#dcc1b9'\\n  surface-tint: '#9c4326'\\n  primary: '#994124'\\n  on-primary: '#ffffff'\\n  primary-container: '#b8593a'\\n  on-primary-container: '#fffbff'\\n  inverse-primary: '#ffb59e'\\n  secondary: '#406562'\\n  on-secondary: '#ffffff'\\n  secondary-container: '#bfe8e3'\\n  on-secondary-container: '#446966'\\n  tertiary: '#825100'\\n  on-tertiary: '#ffffff'\\n  tertiary-container: '#a46700'\\n  on-tertiary-container: '#fffbff'\\n  error: '#ba1a1a'\\n  on-error: '#ffffff'\\n  error-container: '#ffdad6'\\n  on-error-container: '#93000a'\\n  primary-fixed: '#ffdbd0'\\n  primary-fixed-dim: '#ffb59e'\\n  on-primary-fixed: '#3a0b00'\\n  on-primary-fixed-variant: '#7d2d11'\\n  secondary-fixed: '#c2eae6'\\n  secondary-fixed-dim: '#a7ceca'\\n  on-secondary-fixed: '#00201e'\\n  on-secondary-fixed-variant: '#274d4a'\\n  tertiary-fixed: '#ffddb8'\\n  tertiary-fixed-dim: '#ffb95f'\\n  on-tertiary-fixed: '#2a1700'\\n  on-tertiary-fixed-variant: '#653e00'\\n  background: '#fff8f2'\\n  on-background: '#1f1b13'\\n  surface-variant: '#ebe1d4'\\n  surface-cream: '#FBF8F2'\\n  surface-card: '#F3ECE1'\\n  surface-gold-subtle: '#FDF4E2'\\n  status-scheduled: '#5A6578'\\n  status-review: '#8C4E80'\\ntypography:\\n  headline-xl:\\n    fontFamily: Newsreader\\n    fontSize: 40px\\n    fontWeight: '600'\\n    lineHeight: 48px\\n    letterSpacing: -0.02em\\n  headline-xl-mobile:\\n    fontFamily: Newsreader\\n    fontSize: 30px\\n    fontWeight: '600'\\n    lineHeight: 38px\\n    letterSpacing: -0.01em\\n  headline-lg:\\n    fontFamily: Newsreader\\n    fontSize: 32px\\n    fontWeight: '500'\\n    lineHeight: 40px\\n    letterSpacing: -0.01em\\n  headline-lg-mobile:\\n    fontFamily: Newsreader\\n    fontSize: 26px\\n    fontWeight: '500'\\n    lineHeight: 34px\\n  headline-md:\\n    fontFamily: Newsreader\\n    fontSize: 24px\\n    fontWeight: '500'\\n    lineHeight: 32px\\n  headline-sm:\\n    fontFamily: Newsreader\\n    fontSize: 20px\\n    fontWeight: '500'\\n    lineHeight: 28px\\n  title-md:\\n    fontFamily: DM Sans\\n    fontSize: 18px\\n    fontWeight: '700'\\n    lineHeight: 26px\\n  title-sm:\\n    fontFamily: DM Sans\\n    fontSize: 16px\\n    fontWeight: '700'\\n    lineHeight: 24px\\n  body-lg:\\n    fontFamily: DM Sans\\n    fontSize: 18px\\n    fontWeight: '400'\\n    lineHeight: 28px\\n  body-md:\\n    fontFamily: DM Sans\\n    fontSize: 16px\\n    fontWeight: '400'\\n    lineHeight: 24px\\n  body-sm:\\n    fontFamily: DM Sans\\n    fontSize: 14px\\n    fontWeight: '400'\\n    lineHeight: 20px\\n  label-lg:\\n    fontFamily: DM Sans\\n    fontSize: 15px\\n    fontWeight: '600'\\n    lineHeight: 20px\\n    letterSpacing: 0.02em\\n  label-md:\\n    fontFamily: DM Sans\\n    fontSize: 13px\\n    fontWeight: '600'\\n    lineHeight: 18px\\n    letterSpacing: 0.03em\\n  label-sm:\\n    fontFamily: DM Sans\\n    fontSize: 11px\\n    fontWeight: '700'\\n    lineHeight: 16px\\n    letterSpacing: 0.05em\\nrounded:\\n  sm: 0.25rem\\n  DEFAULT: 0.5rem\\n  md: 0.75rem\\n  lg: 1rem\\n  xl: 1.5rem\\n  full: 9999px\\nspacing:\\n  gutter: 1.5rem\\n  margin: 2rem\\n  space-xs: 0.25rem\\n  space-sm: 0.5rem\\n  space-md: 1rem\\n  space-lg: 1.5rem\\n  space-xl: 2.5rem\\n---\\n\\n## Brand & Style\\nThe design system delivers a serene, distraction-free environment for young learners using family tablet devices. It replaces over-stimulating gamification, intrusive notifications, and cluttered scholastic portals with an editorial, library-like atmosphere. The visual aesthetic reflects modern editorial warmth—blending tangible paper surfaces with clear, structural typographic hierarchy.\\n\\nThe system emphasizes child agency, parental collaboration, and calm accomplishment. Interfaces must feel tactile and grounded, offering reassurance rather than urgency. Motion is restrained and gentle; feedback is clear without resorting to sensory-overload mechanics like particle confetti or blaring sound effects.\\n\\n## Colors\\nThe palette balances an inviting, warm cream foundation with grounded structural tones and purposeful accents:\\n\\n- **Primary (`#C86545` Terracotta):** Reserved for primary interactive controls directed at the child (starting a study block, marking ready, primary navigation taps).\\n- **Secondary (`#204643` Deep Spruce Teal):** Provides architectural anchors, section headers, framing, and parental oversight controls. Ensures high textual contrast against cream backgrounds.\\n- **Tertiary (`#D99026` Warm Amber / Gold):** Signifies steady progress, focus minutes completed, and mindful rewards. Paired with `surface-gold-subtle` (`#FDF4E2`) for soft highlights.\\n- **Neutral (`#766F64` Stone Olive):** Used for non-interactive supporting text, subtle dividers, and empty states.\\n- **Backgrounds:** Canvas defaults to `surface-cream` (`#FBF8F2`), while foreground sheets, cards, and distinct reading modules use `surface-card` (`#F3ECE1`).\\n- **Semantic State Badges:**\\n  - *Scheduled:* Slate Navy (`#5A6578`) on muted neutral fill.\\n  - *In-Progress:* Amber (`#D99026`) on `#FDF4E2`.\\n  - *Pending Review:* Heather Plum (`#8C4E80`) on soft mauve tint.\\n  - *Completed:* Deep Spruce Teal (`#204643`) on soft teal tint.\\n\\n## Typography\\nTypographic scale and pairings reflect an editorial publication:\\n- **Headings (Newsreader):** Brings warmth, dignity, and calm authority. Its organic serif cuts create a literary feel, encouraging thoughtful pacing for both parents and children.\\n- **Interface & Body (DM Sans):** Chosen for optical clarity, generous x-height, and open letterforms. It ensures comfortable readability on tablet screens across standard viewing distances.\\n- **Scale Considerations:** Heading tokens adapt gracefully down to mobile screens, while tablet views preserve generous sizing to support high-legibility touch interactions.\\n\\n## Layout & Spacing\\nThe layout uses a structured tablet-first responsive grid:\\n- **Tablet Landscape & Desktop (1024px+):** 8-column layout with 32px margins and 24px gutters. A dedicated persistent structural sidebar (`#204643` framing or cream inset) anchors daily progress and agenda.\\n- **Tablet Portrait (768px - 1023px):** 6-column layout with 24px margins and 20px gutters. Dual-pane flows collapse into an intuitive stacked master-detail structure.\\n- **Compact Handheld / Phone (\\u003c768px):** 4-column layout with 16px margins and 16px gutters for quick parental verification.\\n- **Touch Geometry:** All interactive controls maintain strict physical tap target boundaries of at least 48px × 48px, preventing accidental clicks and accommodating varied motor control.\\n\\n## Elevation & Depth\\nDepth is communicated through warm tonal layering and soft paper borders, rather than high-contrast drop shadows:\\n\\n- **Surface Levels:** \\n  - Canvas: Base Warm Cream (`#FBF8F2`).\\n  - Elevated Content (Cards, Boards): Light Card Cream (`#F3ECE1`) with a subtle 1px border (`#E4D8C5`).\\n  - Active Dialogs & Parent Approval Drawers: Pure Soft White (`#FFFEFC`) with warm, diffused ambient shadows.\\n- **Shadow Quality:** Shadows are tinted with deep neutral-sepia tones (`rgba(32, 70, 67, 0.06)`), using wide blur radii (16px to 28px) and near-zero vertical offsets to evoke stacked archival paper.\\n- **Strict Boundary Restraint:** Overlapping floating action buttons, bright badges, and neon elevation effects are strictly prohibited to maintain visual calm.\\n\\n## Shapes\\nA consistent medium curvature (`roundedness: 2`) softens the interface without feeling overly childish:\\n- Standard interactive elements, inputs, and state badges employ 8px (`0.5rem`) corner radii.\\n- Focus cards, task sheets, and ambient containers use 16px (`1rem`) to establish a soft, book-like presence.\\n- Modals, parent pin locks, and hero summary pods scale up to 24px (`1.5rem`).\\n- Form elements, indicators, and chips avoid sharp 90-degree corners to ensure approachable physical metaphors.\\n\\n## Components\\n\\n### Buttons\\n- **Child Primary:** Terracotta (`#C86545`) solid fill with white text. Height is fixed to a minimum of 52px on tablet interfaces with generous horizontal padding (24px). Press states scale down minimally (0.98x) with a slightly deeper terracotta tone.\\n- **Secondary / Supporting:** Deep Spruce (`#204643`) border (1.5px) on a transparent or cream background.\\n- **Parental Boundary Actions:** Subtle stone outline button with a small lock glyph, signaling safety boundaries without feeling punitive.\\n\\n### State Badges\\nPill-shaped containers (`rounded-full`, 8px vertical padding, 14px horizontal padding) using `label-md`:\\n- **Scheduled:** Soft neutral slate background, `#5A6578` text.\\n- **In-Progress:** `#FDF4E2` background, `#D99026` bold label with a subtle pulsating amber pip.\\n- **Pending Review:** Pale plum background, `#8C4E80` text, indicating waiting status for parent review.\\n- **Completed:** Gentle sage tint background, `#204643` check indicator and label.\\n\\n### Cards & Study Trackers\\n- Encased in `#F3ECE1` surfaces with 1px `#E4D8C5` outlines. \\n- Internal padding is generous (`space-lg`), separating task details, estimated time blocks, and subject tags cleanly. \\n- Tap interaction lifts card borders subtly to `#C86545` without jarring motion.\\n\\n### Selection Controls (Checkboxes & Radios)\\n- Minimum target dimension of 48px × 48px with a visible 24px indicator.\\n- Checked state fills with `#204643` Spruce Teal, displaying a crisp cream checkmark.\\n\\n### Input Fields\\n- Structured for stylus and large fingertip input. Minimum height: 52px.\\n- Background defaults to `#FFFEFC` with a 1.5px `#DDD2C1` border.\\n- Active focus smoothly highlights the perimeter with a 2px Terracotta outline and zero glow.\\n\\n### Parent Gatekeeper Modal\\n- A distraction-free overlay using a warm blur background.\\n- Contains a deliberate, oversized numerical touch keypad (64px buttons) for PIN-entry authentication before unlocking settings, scheduling adjustments, or administrative controls.\",\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#c86545\",\"overrideSecondaryColor\":\"#204643\",\"overrideTertiaryColor\":\"#d99026\",\"overrideNeutralColor\":\"#766f64\",\"spacingScale\":2,\"typography\":{\"body-md\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"title-md\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"18px\",\"fontWeight\":\"700\",\"lineHeight\":\"26px\"},\"headline-lg-mobile\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"26px\",\"fontWeight\":\"500\",\"lineHeight\":\"34px\"},\"headline-md\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"24px\",\"fontWeight\":\"500\",\"lineHeight\":\"32px\"},\"title-sm\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"16px\",\"fontWeight\":\"700\",\"lineHeight\":\"24px\"},\"label-sm\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"11px\",\"fontWeight\":\"700\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.05em\"},\"label-md\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"13px\",\"fontWeight\":\"600\",\"lineHeight\":\"18px\",\"letterSpacing\":\"0.03em\"},\"headline-lg\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"32px\",\"fontWeight\":\"500\",\"lineHeight\":\"40px\",\"letterSpacing\":\"-0.01em\"},\"headline-sm\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"20px\",\"fontWeight\":\"500\",\"lineHeight\":\"28px\"},\"headline-xl-mobile\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"30px\",\"fontWeight\":\"600\",\"lineHeight\":\"38px\",\"letterSpacing\":\"-0.01em\"},\"label-lg\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"15px\",\"fontWeight\":\"600\",\"lineHeight\":\"20px\",\"letterSpacing\":\"0.02em\"},\"headline-xl\":{\"fontFamily\":\"Newsreader\",\"fontSize\":\"40px\",\"fontWeight\":\"600\",\"lineHeight\":\"48px\",\"letterSpacing\":\"-0.02em\"},\"body-sm\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"20px\"},\"body-lg\":{\"fontFamily\":\"DM Sans\",\"fontSize\":\"18px\",\"fontWeight\":\"400\",\"lineHeight\":\"28px\"}},\"spacing\":{\"space-md\":\"1rem\",\"space-xs\":\"0.25rem\",\"space-lg\":\"1.5rem\",\"margin\":\"2rem\",\"space-sm\":\"0.5rem\",\"space-xl\":\"2.5rem\",\"gutter\":\"1.5rem\"},\"headlineFontFamily\":\"Newsreader\",\"bodyFontFamily\":\"DM Sans\",\"labelFontFamily\":\"DM Sans\"}},\"version\":\"1\"}}],\"theme\":{}}},{\"text\":\"I have created the high-clarity, low-density Child Space tablet-landscape screen (`Homework Tracker — Child Space Low Density Tablet`), designed specifically for comfortable viewing on iPad (1180×820) and Android tablets (1280×800) with strict viewport containment and zero reward references.\\n\\n### Key Design Implementation Highlights:\\n\\n1. **Zero Reward References**:\\n   - Eliminated every reward navigation item, goal card, redemption button, star icon, reward approval note, and reward progress gauge.\\n   - Header navigation contains solely the selected `Work` tab and `Leave child space` action.\\n   - Points are shown strictly as per-task point badges (`+15 pts`, `+20 pts`) and the current factual metric `Earned this week: 0 pts`.\\n\\n2. **Strict Viewport Containment & Low-Density Layout**:\\n   - Fits comfortably inside the fixed tablet landscape viewport with no page-level scrolling and generous breathing room.\\n   - Structured with large, child-friendly type (18–20px task titles, 14–15px crisp metadata) and minimum 48px tactile touch targets.\\n\\n3. **Task Hierarchy & Attention States**:\\n   - **Segmented Control**: Clearly visible, interactive tabs for `Today` (active) and `This week`, accompanied by the date caption `Today · Thursday, Oct 24`.\\n   - **Needs Attention (1)**: Features *Fractions worksheet* (Math) with an amber warning badge (`Not completed`), an explicit child-readable note (`Finish this first`), and a primary `Mark complete` action.\\n   - **Today (2)**:\\n     - *Science Plant Cell diagram* (+20 pts) with active `Mark complete` button.\\n     - *Piano lesson* (Class, violet token) with a clock icon, `Scheduled` status, `Available after class` disabled state, and `Check in after class` hint.\\n   - **Context Panel**: A compact `This week` overview panel showing upcoming schedule items across Wednesday, Today, and Friday.\\n   - **Bottom Summary Strip**: Confirms `3 tasks need you today · 1 from earlier this week` and `Earned this week: 0 pts`.\\n\\n4. **Task Progress Sidebar (No Rewards)**:\\n   - Displays `Weekly progress` with exact data: `0 of 5 done`, `0% completed`, and an empty progress bar reflecting uncompleted tasks.\\n   - Includes the breakdown: `0 Homework done · 1 Class scheduled · 1 Parent practice scheduled`, along with `Earned this week: 0 pts` and a quiet study card without adult or reward distraction.\"},{\"suggestion\":\"View the completed task state after checking off the Fractions worksheet\"},{\"suggestion\":\"Explore the 'This week' expanded schedule view\"},{\"suggestion\":\"Review dark mode or high-contrast adjustments for tablet study\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "screens": [
+              {
+                "designSystem": {
+                  "designSystem": {
+                    "displayName": "Calm Study Tablet",
+                    "styleGuidelines": "## Brand & Style\nThe design system delivers a serene, distraction-free environment for young learners using family tablet devices. It replaces over-stimulating gamification, intrusive notifications, and cluttered scholastic portals with an editorial, library-like atmosphere. The visual aesthetic reflects modern editorial warmth—blending tangible paper surfaces with clear, structural typographic hierarchy.\n\nThe system emphasizes child agency, parental collaboration, and calm accomplishment. Interfaces must feel tactile and grounded, offering reassurance rather than urgency. Motion is restrained and gentle; feedback is clear without resorting to sensory-overload mechanics like particle confetti or blaring sound effects.\n\n## Layout & Spacing\nThe layout uses a structured tablet-first responsive grid:\n- **Tablet Landscape & Desktop (1024px+):** 8-column layout with 32px margins and 24px gutters. A dedicated persistent structural sidebar (`#204643` framing or cream inset) anchors daily progress and agenda.\n- **Tablet Portrait (768px - 1023px):** 6-column layout with 24px margins and 20px gutters. Dual-pane flows collapse into an intuitive stacked master-detail structure.\n- **Compact Handheld / Phone (<768px):** 4-column layout with 16px margins and 16px gutters for quick parental verification.\n- **Touch Geometry:** All interactive controls maintain strict physical tap target boundaries of at least 48px × 48px, preventing accidental clicks and accommodating varied motor control.\n\n## Elevation & Depth\nDepth is communicated through warm tonal layering and soft paper borders, rather than high-contrast drop shadows:\n\n- **Surface Levels:** \n  - Canvas: Base Warm Cream (`#FBF8F2`).\n  - Elevated Content (Cards, Boards): Light Card Cream (`#F3ECE1`) with a subtle 1px border (`#E4D8C5`).\n  - Active Dialogs & Parent Approval Drawers: Pure Soft White (`#FFFEFC`) with warm, diffused ambient shadows.\n- **Shadow Quality:** Shadows are tinted with deep neutral-sepia tones (`rgba(32, 70, 67, 0.06)`), using wide blur radii (16px to 28px) and near-zero vertical offsets to evoke stacked archival paper.\n- **Strict Boundary Restraint:** Overlapping floating action buttons, bright badges, and neon elevation effects are strictly prohibited to maintain visual calm.\n\n## Components\n\n### Buttons\n- **Child Primary:** Terracotta (`#C86545`) solid fill with white text. Height is fixed to a minimum of 52px on tablet interfaces with generous horizontal padding (24px). Press states scale down minimally (0.98x) with a slightly deeper terracotta tone.\n- **Secondary / Supporting:** Deep Spruce (`#204643`) border (1.5px) on a transparent or cream background.\n- **Parental Boundary Actions:** Subtle stone outline button with a small lock glyph, signaling safety boundaries without feeling punitive.\n\n### State Badges\nPill-shaped containers (`rounded-full`, 8px vertical padding, 14px horizontal padding) using `label-md`:\n- **Scheduled:** Soft neutral slate background, `#5A6578` text.\n- **In-Progress:** `#FDF4E2` background, `#D99026` bold label with a subtle pulsating amber pip.\n- **Pending Review:** Pale plum background, `#8C4E80` text, indicating waiting status for parent review.\n- **Completed:** Gentle sage tint background, `#204643` check indicator and label.\n\n### Cards & Study Trackers\n- Encased in `#F3ECE1` surfaces with 1px `#E4D8C5` outlines. \n- Internal padding is generous (`space-lg`), separating task details, estimated time blocks, and subject tags cleanly. \n- Tap interaction lifts card borders subtly to `#C86545` without jarring motion.\n\n### Selection Controls (Checkboxes & Radios)\n- Minimum target dimension of 48px × 48px with a visible 24px indicator.\n- Checked state fills with `#204643` Spruce Teal, displaying a crisp cream checkmark.\n\n### Input Fields\n- Structured for stylus and large fingertip input. Minimum height: 52px.\n- Background defaults to `#FFFEFC` with a 1.5px `#DDD2C1` border.\n- Active focus smoothly highlights the perimeter with a 2px Terracotta outline and zero glow.\n\n### Parent Gatekeeper Modal\n- A distraction-free overlay using a warm blur background.\n- Contains a deliberate, oversized numerical touch keypad (64px buttons) for PIN-entry authentication before unlocking settings, scheduling adjustments, or administrative controls.",
+                    "theme": {
+                      "bodyFont": "DM_SANS",
+                      "bodyFontFamily": "DM Sans",
+                      "colorMode": "LIGHT",
+                      "colorVariant": "FIDELITY",
+                      "customColor": "#c86545",
+                      "designMd": "---\nname: Calm Study Tablet\ncolors:\n  surface: '#fff8f2'\n  surface-dim: '#e2d9cb'\n  surface-bright: '#fff8f2'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#fcf2e4'\n  surface-container: '#f7ecdf'\n  surface-container-high: '#f1e7d9'\n  surface-container-highest: '#ebe1d4'\n  on-surface: '#1f1b13'\n  on-surface-variant: '#56423d'\n  inverse-surface: '#353027'\n  inverse-on-surface: '#faefe2'\n  outline: '#89726b'\n  outline-variant: '#dcc1b9'\n  surface-tint: '#9c4326'\n  primary: '#994124'\n  on-primary: '#ffffff'\n  primary-container: '#b8593a'\n  on-primary-container: '#fffbff'\n  inverse-primary: '#ffb59e'\n  secondary: '#406562'\n  on-secondary: '#ffffff'\n  secondary-container: '#bfe8e3'\n  on-secondary-container: '#446966'\n  tertiary: '#825100'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#a46700'\n  on-tertiary-container: '#fffbff'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdbd0'\n  primary-fixed-dim: '#ffb59e'\n  on-primary-fixed: '#3a0b00'\n  on-primary-fixed-variant: '#7d2d11'\n  secondary-fixed: '#c2eae6'\n  secondary-fixed-dim: '#a7ceca'\n  on-secondary-fixed: '#00201e'\n  on-secondary-fixed-variant: '#274d4a'\n  tertiary-fixed: '#ffddb8'\n  tertiary-fixed-dim: '#ffb95f'\n  on-tertiary-fixed: '#2a1700'\n  on-tertiary-fixed-variant: '#653e00'\n  background: '#fff8f2'\n  on-background: '#1f1b13'\n  surface-variant: '#ebe1d4'\n  surface-cream: '#FBF8F2'\n  surface-card: '#F3ECE1'\n  surface-gold-subtle: '#FDF4E2'\n  status-scheduled: '#5A6578'\n  status-review: '#8C4E80'\ntypography:\n  headline-xl:\n    fontFamily: Newsreader\n    fontSize: 40px\n    fontWeight: '600'\n    lineHeight: 48px\n    letterSpacing: -0.02em\n  headline-xl-mobile:\n    fontFamily: Newsreader\n    fontSize: 30px\n    fontWeight: '600'\n    lineHeight: 38px\n    letterSpacing: -0.01em\n  headline-lg:\n    fontFamily: Newsreader\n    fontSize: 32px\n    fontWeight: '500'\n    lineHeight: 40px\n    letterSpacing: -0.01em\n  headline-lg-mobile:\n    fontFamily: Newsreader\n    fontSize: 26px\n    fontWeight: '500'\n    lineHeight: 34px\n  headline-md:\n    fontFamily: Newsreader\n    fontSize: 24px\n    fontWeight: '500'\n    lineHeight: 32px\n  headline-sm:\n    fontFamily: Newsreader\n    fontSize: 20px\n    fontWeight: '500'\n    lineHeight: 28px\n  title-md:\n    fontFamily: DM Sans\n    fontSize: 18px\n    fontWeight: '700'\n    lineHeight: 26px\n  title-sm:\n    fontFamily: DM Sans\n    fontSize: 16px\n    fontWeight: '700'\n    lineHeight: 24px\n  body-lg:\n    fontFamily: DM Sans\n    fontSize: 18px\n    fontWeight: '400'\n    lineHeight: 28px\n  body-md:\n    fontFamily: DM Sans\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-sm:\n    fontFamily: DM Sans\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-lg:\n    fontFamily: DM Sans\n    fontSize: 15px\n    fontWeight: '600'\n    lineHeight: 20px\n    letterSpacing: 0.02em\n  label-md:\n    fontFamily: DM Sans\n    fontSize: 13px\n    fontWeight: '600'\n    lineHeight: 18px\n    letterSpacing: 0.03em\n  label-sm:\n    fontFamily: DM Sans\n    fontSize: 11px\n    fontWeight: '700'\n    lineHeight: 16px\n    letterSpacing: 0.05em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  gutter: 1.5rem\n  margin: 2rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 1rem\n  space-lg: 1.5rem\n  space-xl: 2.5rem\n---\n\n## Brand & Style\nThe design system delivers a serene, distraction-free environment for young learners using family tablet devices. It replaces over-stimulating gamification, intrusive notifications, and cluttered scholastic portals with an editorial, library-like atmosphere. The visual aesthetic reflects modern editorial warmth—blending tangible paper surfaces with clear, structural typographic hierarchy.\n\nThe system emphasizes child agency, parental collaboration, and calm accomplishment. Interfaces must feel tactile and grounded, offering reassurance rather than urgency. Motion is restrained and gentle; feedback is clear without resorting to sensory-overload mechanics like particle confetti or blaring sound effects.\n\n## Colors\nThe palette balances an inviting, warm cream foundation with grounded structural tones and purposeful accents:\n\n- **Primary (`#C86545` Terracotta):** Reserved for primary interactive controls directed at the child (starting a study block, marking ready, primary navigation taps).\n- **Secondary (`#204643` Deep Spruce Teal):** Provides architectural anchors, section headers, framing, and parental oversight controls. Ensures high textual contrast against cream backgrounds.\n- **Tertiary (`#D99026` Warm Amber / Gold):** Signifies steady progress, focus minutes completed, and mindful rewards. Paired with `surface-gold-subtle` (`#FDF4E2`) for soft highlights.\n- **Neutral (`#766F64` Stone Olive):** Used for non-interactive supporting text, subtle dividers, and empty states.\n- **Backgrounds:** Canvas defaults to `surface-cream` (`#FBF8F2`), while foreground sheets, cards, and distinct reading modules use `surface-card` (`#F3ECE1`).\n- **Semantic State Badges:**\n  - *Scheduled:* Slate Navy (`#5A6578`) on muted neutral fill.\n  - *In-Progress:* Amber (`#D99026`) on `#FDF4E2`.\n  - *Pending Review:* Heather Plum (`#8C4E80`) on soft mauve tint.\n  - *Completed:* Deep Spruce Teal (`#204643`) on soft teal tint.\n\n## Typography\nTypographic scale and pairings reflect an editorial publication:\n- **Headings (Newsreader):** Brings warmth, dignity, and calm authority. Its organic serif cuts create a literary feel, encouraging thoughtful pacing for both parents and children.\n- **Interface & Body (DM Sans):** Chosen for optical clarity, generous x-height, and open letterforms. It ensures comfortable readability on tablet screens across standard viewing distances.\n- **Scale Considerations:** Heading tokens adapt gracefully down to mobile screens, while tablet views preserve generous sizing to support high-legibility touch interactions.\n\n## Layout & Spacing\nThe layout uses a structured tablet-first responsive grid:\n- **Tablet Landscape & Desktop (1024px+):** 8-column layout with 32px margins and 24px gutters. A dedicated persistent structural sidebar (`#204643` framing or cream inset) anchors daily progress and agenda.\n- **Tablet Portrait (768px - 1023px):** 6-column layout with 24px margins and 20px gutters. Dual-pane flows collapse into an intuitive stacked master-detail structure.\n- **Compact Handheld / Phone (<768px):** 4-column layout with 16px margins and 16px gutters for quick parental verification.\n- **Touch Geometry:** All interactive controls maintain strict physical tap target boundaries of at least 48px × 48px, preventing accidental clicks and accommodating varied motor control.\n\n## Elevation & Depth\nDepth is communicated through warm tonal layering and soft paper borders, rather than high-contrast drop shadows:\n\n- **Surface Levels:** \n  - Canvas: Base Warm Cream (`#FBF8F2`).\n  - Elevated Content (Cards, Boards): Light Card Cream (`#F3ECE1`) with a subtle 1px border (`#E4D8C5`).\n  - Active Dialogs & Parent Approval Drawers: Pure Soft White (`#FFFEFC`) with warm, diffused ambient shadows.\n- **Shadow Quality:** Shadows are tinted with deep neutral-sepia tones (`rgba(32, 70, 67, 0.06)`), using wide blur radii (16px to 28px) and near-zero vertical offsets to evoke stacked archival paper.\n- **Strict Boundary Restraint:** Overlapping floating action buttons, bright badges, and neon elevation effects are strictly prohibited to maintain visual calm.\n\n## Shapes\nA consistent medium curvature (`roundedness: 2`) softens the interface without feeling overly childish:\n- Standard interactive elements, inputs, and state badges employ 8px (`0.5rem`) corner radii.\n- Focus cards, task sheets, and ambient containers use 16px (`1rem`) to establish a soft, book-like presence.\n- Modals, parent pin locks, and hero summary pods scale up to 24px (`1.5rem`).\n- Form elements, indicators, and chips avoid sharp 90-degree corners to ensure approachable physical metaphors.\n\n## Components\n\n### Buttons\n- **Child Primary:** Terracotta (`#C86545`) solid fill with white text. Height is fixed to a minimum of 52px on tablet interfaces with generous horizontal padding (24px). Press states scale down minimally (0.98x) with a slightly deeper terracotta tone.\n- **Secondary / Supporting:** Deep Spruce (`#204643`) border (1.5px) on a transparent or cream background.\n- **Parental Boundary Actions:** Subtle stone outline button with a small lock glyph, signaling safety boundaries without feeling punitive.\n\n### State Badges\nPill-shaped containers (`rounded-full`, 8px vertical padding, 14px horizontal padding) using `label-md`:\n- **Scheduled:** Soft neutral slate background, `#5A6578` text.\n- **In-Progress:** `#FDF4E2` background, `#D99026` bold label with a subtle pulsating amber pip.\n- **Pending Review:** Pale plum background, `#8C4E80` text, indicating waiting status for parent review.\n- **Completed:** Gentle sage tint background, `#204643` check indicator and label.\n\n### Cards & Study Trackers\n- Encased in `#F3ECE1` surfaces with 1px `#E4D8C5` outlines. \n- Internal padding is generous (`space-lg`), separating task details, estimated time blocks, and subject tags cleanly. \n- Tap interaction lifts card borders subtly to `#C86545` without jarring motion.\n\n### Selection Controls (Checkboxes & Radios)\n- Minimum target dimension of 48px × 48px with a visible 24px indicator.\n- Checked state fills with `#204643` Spruce Teal, displaying a crisp cream checkmark.\n\n### Input Fields\n- Structured for stylus and large fingertip input. Minimum height: 52px.\n- Background defaults to `#FFFEFC` with a 1.5px `#DDD2C1` border.\n- Active focus smoothly highlights the perimeter with a 2px Terracotta outline and zero glow.\n\n### Parent Gatekeeper Modal\n- A distraction-free overlay using a warm blur background.\n- Contains a deliberate, oversized numerical touch keypad (64px buttons) for PIN-entry authentication before unlocking settings, scheduling adjustments, or administrative controls.",
+                      "font": "NEWSREADER",
+                      "headlineFont": "NEWSREADER",
+                      "headlineFontFamily": "Newsreader",
+                      "labelFont": "DM_SANS",
+                      "labelFontFamily": "DM Sans",
+                      "namedColors": {
+                        "background": "#fff8f2",
+                        "error": "#ba1a1a",
+                        "error_container": "#ffdad6",
+                        "inverse_on_surface": "#faefe2",
+                        "inverse_primary": "#ffb59e",
+                        "inverse_surface": "#353027",
+                        "on_background": "#1f1b13",
+                        "on_error": "#ffffff",
+                        "on_error_container": "#93000a",
+                        "on_primary": "#ffffff",
+                        "on_primary_container": "#fffbff",
+                        "on_primary_fixed": "#3a0b00",
+                        "on_primary_fixed_variant": "#7d2d11",
+                        "on_secondary": "#ffffff",
+                        "on_secondary_container": "#446966",
+                        "on_secondary_fixed": "#00201e",
+                        "on_secondary_fixed_variant": "#274d4a",
+                        "on_surface": "#1f1b13",
+                        "on_surface_variant": "#56423d",
+                        "on_tertiary": "#ffffff",
+                        "on_tertiary_container": "#fffbff",
+                        "on_tertiary_fixed": "#2a1700",
+                        "on_tertiary_fixed_variant": "#653e00",
+                        "outline": "#89726b",
+                        "outline_variant": "#dcc1b9",
+                        "primary": "#994124",
+                        "primary_container": "#b8593a",
+                        "primary_fixed": "#ffdbd0",
+                        "primary_fixed_dim": "#ffb59e",
+                        "secondary": "#406562",
+                        "secondary_container": "#bfe8e3",
+                        "secondary_fixed": "#c2eae6",
+                        "secondary_fixed_dim": "#a7ceca",
+                        "status-review": "#8C4E80",
+                        "status-scheduled": "#5A6578",
+                        "surface": "#fff8f2",
+                        "surface-card": "#F3ECE1",
+                        "surface-cream": "#FBF8F2",
+                        "surface-gold-subtle": "#FDF4E2",
+                        "surface_bright": "#fff8f2",
+                        "surface_container": "#f7ecdf",
+                        "surface_container_high": "#f1e7d9",
+                        "surface_container_highest": "#ebe1d4",
+                        "surface_container_low": "#fcf2e4",
+                        "surface_container_lowest": "#ffffff",
+                        "surface_dim": "#e2d9cb",
+                        "surface_tint": "#9c4326",
+                        "surface_variant": "#ebe1d4",
+                        "tertiary": "#825100",
+                        "tertiary_container": "#a46700",
+                        "tertiary_fixed": "#ffddb8",
+                        "tertiary_fixed_dim": "#ffb95f"
+                      },
+                      "overrideNeutralColor": "#766f64",
+                      "overridePrimaryColor": "#c86545",
+                      "overrideSecondaryColor": "#204643",
+                      "overrideTertiaryColor": "#d99026",
+                      "roundness": "ROUND_EIGHT",
+                      "spacing": {
+                        "gutter": "1.5rem",
+                        "margin": "2rem",
+                        "space-lg": "1.5rem",
+                        "space-md": "1rem",
+                        "space-sm": "0.5rem",
+                        "space-xl": "2.5rem",
+                        "space-xs": "0.25rem"
+                      },
+                      "spacingScale": 2,
+                      "typography": {
+                        "body-lg": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "18px",
+                          "fontWeight": "400",
+                          "lineHeight": "28px"
+                        },
+                        "body-md": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "16px",
+                          "fontWeight": "400",
+                          "lineHeight": "24px"
+                        },
+                        "body-sm": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "14px",
+                          "fontWeight": "400",
+                          "lineHeight": "20px"
+                        },
+                        "headline-lg": {
+                          "fontFamily": "Newsreader",
+                          "fontSize": "32px",
+                          "fontWeight": "500",
+                          "letterSpacing": "-0.01em",
+                          "lineHeight": "40px"
+                        },
+                        "headline-lg-mobile": {
+                          "fontFamily": "Newsreader",
+                          "fontSize": "26px",
+                          "fontWeight": "500",
+                          "lineHeight": "34px"
+                        },
+                        "headline-md": {
+                          "fontFamily": "Newsreader",
+                          "fontSize": "24px",
+                          "fontWeight": "500",
+                          "lineHeight": "32px"
+                        },
+                        "headline-sm": {
+                          "fontFamily": "Newsreader",
+                          "fontSize": "20px",
+                          "fontWeight": "500",
+                          "lineHeight": "28px"
+                        },
+                        "headline-xl": {
+                          "fontFamily": "Newsreader",
+                          "fontSize": "40px",
+                          "fontWeight": "600",
+                          "letterSpacing": "-0.02em",
+                          "lineHeight": "48px"
+                        },
+                        "headline-xl-mobile": {
+                          "fontFamily": "Newsreader",
+                          "fontSize": "30px",
+                          "fontWeight": "600",
+                          "letterSpacing": "-0.01em",
+                          "lineHeight": "38px"
+                        },
+                        "label-lg": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "15px",
+                          "fontWeight": "600",
+                          "letterSpacing": "0.02em",
+                          "lineHeight": "20px"
+                        },
+                        "label-md": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "13px",
+                          "fontWeight": "600",
+                          "letterSpacing": "0.03em",
+                          "lineHeight": "18px"
+                        },
+                        "label-sm": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "11px",
+                          "fontWeight": "700",
+                          "letterSpacing": "0.05em",
+                          "lineHeight": "16px"
+                        },
+                        "title-md": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "18px",
+                          "fontWeight": "700",
+                          "lineHeight": "26px"
+                        },
+                        "title-sm": {
+                          "fontFamily": "DM Sans",
+                          "fontSize": "16px",
+                          "fontWeight": "700",
+                          "lineHeight": "24px"
+                        }
+                      }
+                    }
+                  },
+                  "name": "assets/6998329993f3445395db46eb5ae28dd3",
+                  "version": "1"
+                },
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzE1MTg3N2JjNDJkMzQwNTA4Y2ZhNjkwM2ZiNDliZTBlEgsSBxD4rZv-nxgYAZIBJAoKcHJvamVjdF9pZBIWQhQxMTU2NDMzODI5MjM1OTUwNjQwMQ&filename=&opi=96797242",
+                  "mimeType": "text/html",
+                  "name": "projects/11564338292359506401/files/a5b3357a09cb427a91ba02b57ec90206"
+                },
+                "id": "0dc46287d6cf4dbc8f7f2d1f56a9e621",
+                "name": "projects/11564338292359506401/screens/0dc46287d6cf4dbc8f7f2d1f56a9e621",
+                "prompt": "Create a high-clarity, low-density independent Child Space tablet-landscape UI for an iPad / Android tablet (1180x820 / 1280x800 px).\n\nABSOLUTE CRITICAL CONSTRAINT — ZERO REWARDS ANYWHERE:\n- DO NOT show any Rewards navigation tab, reward goal, reward card, reward progress, redemption, approval note, reward balance, or reward text of any kind. No stars, no 'points toward rewards', no 'ask parent for reward'.\n- Points appear strictly as per-task points (+15 pts, +20 pts) and 'Earned this week: 0 pts'.\n- Header navigation contains ONLY 'Work' (selected) and 'Leave child space' on the right.\n\nLAYOUT & VIEWPORT:\n- Fixed tablet landscape app shell. Fits completely within viewport height (approx 800-820px). Zero page-level scrolling, no overflow. Comfortable spacing with intentional breathing room.\n- Warm cream #FFF9F0 canvas background.\n- White card surfaces with subtle borders, deep navy #24324A primary text, slate #5B687A secondary text with high contrast.\n- Large readable type: task titles 18–20px, metadata 14–15px. Touch targets at least 48px.\n\nHEADER (Child-only):\n- Left: Brand/Name 'Elena', lock badge with 'Child space'.\n- Center/Nav: Single selected item 'Work' (no Rewards tab!).\n- Right: 'Leave child space' with exit icon.\n- No grade, no avatar initials, no family name, no header points, no sync/debug text.\n\nMAIN WORK AREA (Left 2-column or 7-col layout):\n- Segmented control directly below header with two clearly visible, clickable-looking tabs: 'Today' (selected, with clear active state) and 'This week'.\n- Date state caption: 'Today · Thursday, Oct 24'.\n- Section 1: 'Needs attention' heading with count badge '1'.\n  - One card (76px-82px compact row): 'Homework' badge (blue #E8F3FF / #2563A6) · 'Math' · 'Fractions worksheet' (19px font-bold deep navy) · 'Due Wednesday' · Warning icon with text 'Not completed' in amber/coral container · '+15 pts' tag · compact child note: 'Finish this first'.\n- Section 2: 'Today' heading with count badge '2'.\n  - Card A: 'Homework' · 'Science' · 'Science Plant Cell diagram' · 'Due today at 5:00 PM' · Warning/status 'Not completed' · '+20 pts' badge · 'Mark complete' button (min 48px touch target).\n  - Card B: 'Class' badge (violet #F1EBFF / #7045B5) · 'Piano' · 'Piano lesson' · 'Today, 4:30–5:30 PM' · 'Scheduled' · '+15 pts' badge · clock icon, disabled action 'Available after class' + 'Check in after class'.\n- Quiet summary strip below cards: '3 tasks need you today · 1 from earlier this week' and 'Earned this week: 0 pts'.\n- 'This week' context block: A compact preview panel showing what 'This week' contains: 'This week' heading, '5 tasks · Wednesday, Today, Friday', grouped compact items: 'Wednesday — Fractions worksheet, Read Chapter 4', 'Today — Science Plant Cell diagram, Piano lesson', 'Friday — Vocabulary review'.\n\nRIGHT COLUMN (approx 4-col width):\n- 'Weekly progress' card (subtitle 'This week'):\n  - '0 of 5 done' badge, '0% completed' prominent heading with compact progress bar (0% filled).\n  - Breakdown: '0 Homework done · 1 Class scheduled · 1 Parent practice scheduled'.\n  - 'Earned this week: 0 pts'.\n  - ABSOLUTELY NO REWARDS, no reward goal, no parent approval copy.\n\nReal product UI state. Ready for a child to use. Typography: Newsreader serif for headings, DM Sans for UI.",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AEtjO1UCVfjOdqllf0C1J0ktgAguCjuHWlHMa_d5RUpJ_cNTq6a3Yd0dv-4Z33LoGrMQ6v9aZqmIzOqPkhiGcyAUlUX5A4nZStjx8QCCvcmc83Vm_SU3Qfow_TzdE5priBN-NNstsO2kZMZvpNZxVNljDAtaeZ5AIST6uHiSuCSclgpi9iByaYoUiuymdut_L3KieyVrsXxqxl7poq33dm1-3F8o1WOIYf9j_g89K9yLLc-sSchf05nINx0AC8t9",
+                  "name": "projects/11564338292359506401/files/e19ff2f35d2d40588da955b2e3a9cd7d"
+                },
+                "theme": {
+                  "bodyFont": "DM_SANS",
+                  "bodyFontFamily": "DM Sans",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#c86545",
+                  "font": "NEWSREADER",
+                  "headlineFont": "NEWSREADER",
+                  "headlineFontFamily": "Newsreader",
+                  "labelFont": "DM_SANS",
+                  "labelFontFamily": "DM Sans",
+                  "namedColors": {
+                    "background": "#fff8f2",
+                    "error": "#ba1a1a",
+                    "error_container": "#ffdad6",
+                    "inverse_on_surface": "#faefe2",
+                    "inverse_primary": "#ffb59e",
+                    "inverse_surface": "#353027",
+                    "on_background": "#1f1b13",
+                    "on_error": "#ffffff",
+                    "on_error_container": "#93000a",
+                    "on_primary": "#ffffff",
+                    "on_primary_container": "#fffbff",
+                    "on_primary_fixed": "#3a0b00",
+                    "on_primary_fixed_variant": "#7d2d11",
+                    "on_secondary": "#ffffff",
+                    "on_secondary_container": "#446966",
+                    "on_secondary_fixed": "#00201e",
+                    "on_secondary_fixed_variant": "#274d4a",
+                    "on_surface": "#1f1b13",
+                    "on_surface_variant": "#56423d",
+                    "on_tertiary": "#ffffff",
+                    "on_tertiary_container": "#fffbff",
+                    "on_tertiary_fixed": "#2a1700",
+                    "on_tertiary_fixed_variant": "#653e00",
+                    "outline": "#89726b",
+                    "outline_variant": "#dcc1b9",
+                    "primary": "#994124",
+                    "primary_container": "#b8593a",
+                    "primary_fixed": "#ffdbd0",
+                    "primary_fixed_dim": "#ffb59e",
+                    "secondary": "#406562",
+                    "secondary_container": "#bfe8e3",
+                    "secondary_fixed": "#c2eae6",
+                    "secondary_fixed_dim": "#a7ceca",
+                    "status-review": "#8C4E80",
+                    "status-scheduled": "#5A6578",
+                    "surface": "#fff8f2",
+                    "surface-card": "#F3ECE1",
+                    "surface-cream": "#FBF8F2",
+                    "surface-gold-subtle": "#FDF4E2",
+                    "surface_bright": "#fff8f2",
+                    "surface_container": "#f7ecdf",
+                    "surface_container_high": "#f1e7d9",
+                    "surface_container_highest": "#ebe1d4",
+                    "surface_container_low": "#fcf2e4",
+                    "surface_container_lowest": "#ffffff",
+                    "surface_dim": "#e2d9cb",
+                    "surface_tint": "#9c4326",
+                    "surface_variant": "#ebe1d4",
+                    "tertiary": "#825100",
+                    "tertiary_container": "#a46700",
+                    "tertiary_fixed": "#ffddb8",
+                    "tertiary_fixed_dim": "#ffb95f"
+                  },
+                  "overrideNeutralColor": "#766f64",
+                  "overridePrimaryColor": "#c86545",
+                  "overrideSecondaryColor": "#204643",
+                  "overrideTertiaryColor": "#d99026",
+                  "roundness": "ROUND_EIGHT",
+                  "spacing": {
+                    "gutter": "1.5rem",
+                    "margin": "2rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2.5rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "18px",
+                      "fontWeight": "400",
+                      "lineHeight": "28px"
+                    },
+                    "body-md": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "16px",
+                      "fontWeight": "400",
+                      "lineHeight": "24px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "14px",
+                      "fontWeight": "400",
+                      "lineHeight": "20px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Newsreader",
+                      "fontSize": "32px",
+                      "fontWeight": "500",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "40px"
+                    },
+                    "headline-lg-mobile": {
+                      "fontFamily": "Newsreader",
+                      "fontSize": "26px",
+                      "fontWeight": "500",
+                      "lineHeight": "34px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Newsreader",
+                      "fontSize": "24px",
+                      "fontWeight": "500",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Newsreader",
+                      "fontSize": "20px",
+                      "fontWeight": "500",
+                      "lineHeight": "28px"
+                    },
+                    "headline-xl": {
+                      "fontFamily": "Newsreader",
+                      "fontSize": "40px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "48px"
+                    },
+                    "headline-xl-mobile": {
+                      "fontFamily": "Newsreader",
+                      "fontSize": "30px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "38px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "15px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "20px"
+                    },
+                    "label-md": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "13px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.03em",
+                      "lineHeight": "18px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "11px",
+                      "fontWeight": "700",
+                      "letterSpacing": "0.05em",
+                      "lineHeight": "16px"
+                    },
+                    "title-md": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "18px",
+                      "fontWeight": "700",
+                      "lineHeight": "26px"
+                    },
+                    "title-sm": {
+                      "fontFamily": "DM Sans",
+                      "fontSize": "16px",
+                      "fontWeight": "700",
+                      "lineHeight": "24px"
+                    }
+                  }
+                },
+                "title": "Homework Tracker — Child Space Low Density Tablet",
+                "width": "2560"
+              }
+            ],
+            "theme": {}
+          }
+        },
+        {
+          "text": "I have created the high-clarity, low-density Child Space tablet-landscape screen (`Homework Tracker — Child Space Low Density Tablet`), designed specifically for comfortable viewing on iPad (1180×820) and Android tablets (1280×800) with strict viewport containment and zero reward references.\n\n### Key Design Implementation Highlights:\n\n1. **Zero Reward References**:\n   - Eliminated every reward navigation item, goal card, redemption button, star icon, reward approval note, and reward progress gauge.\n   - Header navigation contains solely the selected `Work` tab and `Leave child space` action.\n   - Points are shown strictly as per-task point badges (`+15 pts`, `+20 pts`) and the current factual metric `Earned this week: 0 pts`.\n\n2. **Strict Viewport Containment & Low-Density Layout**:\n   - Fits comfortably inside the fixed tablet landscape viewport with no page-level scrolling and generous breathing room.\n   - Structured with large, child-friendly type (18–20px task titles, 14–15px crisp metadata) and minimum 48px tactile touch targets.\n\n3. **Task Hierarchy & Attention States**:\n   - **Segmented Control**: Clearly visible, interactive tabs for `Today` (active) and `This week`, accompanied by the date caption `Today · Thursday, Oct 24`.\n   - **Needs Attention (1)**: Features *Fractions worksheet* (Math) with an amber warning badge (`Not completed`), an explicit child-readable note (`Finish this first`), and a primary `Mark complete` action.\n   - **Today (2)**:\n     - *Science Plant Cell diagram* (+20 pts) with active `Mark complete` button.\n     - *Piano lesson* (Class, violet token) with a clock icon, `Scheduled` status, `Available after class` disabled state, and `Check in after class` hint.\n   - **Context Panel**: A compact `This week` overview panel showing upcoming schedule items across Wednesday, Today, and Friday.\n   - **Bottom Summary Strip**: Confirms `3 tasks need you today · 1 from earlier this week` and `Earned this week: 0 pts`.\n\n4. **Task Progress Sidebar (No Rewards)**:\n   - Displays `Weekly progress` with exact data: `0 of 5 done`, `0% completed`, and an empty progress bar reflecting uncompleted tasks.\n   - Includes the breakdown: `0 Homework done · 1 Class scheduled · 1 Parent practice scheduled`, along with `Earned this week: 0 pts` and a quiet study card without adult or reward distraction."
+        },
+        {
+          "suggestion": "View the completed task state after checking off the Fractions worksheet"
+        },
+        {
+          "suggestion": "Explore the 'This week' expanded schedule view"
+        },
+        {
+          "suggestion": "Review dark mode or high-contrast adjustments for tablet study"
+        }
+      ],
+      "projectId": "11564338292359506401",
+      "sessionId": "2459615228509535367"
+    }
+  }
+}

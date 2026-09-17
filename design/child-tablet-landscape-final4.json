@@ -1,0 +1,81 @@
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"11564338292359506401\",\"sessionId\":\"2710323764971653221\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/11564338292359506401/files/cac5b2f7a8f94621bf4330924e0da5cf\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AEtjO1VRkOCwgmjMHUYeCrubX14VjoEyhKH5yD79dRaSd4OnpOOvk4hVvvthBcJYEVJFUT0M_8miB_X7iNBs_mXgWmoAXnJZWkFldV8LGK1-zSEHMotwkitNVOsBpwD1Z0NifWE0VMOCuB0kQtVI-Lr_AoaHRZGELO50g51bci38QRY_wSZIUwvbQ5_npV8UeJbg-XTmOadyFYxgXH6jAyk5_a-3dhnAA955GekFYJA-Dy4Tu2z6tv0iqHG7CJIw\"},\"htmlCode\":{\"name\":\"projects/11564338292359506401/files/e66a8a90308b403696c4ac851acebbb7\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzJhMDZiMDU1ZDM1NTQ3YWM4ZWFjYWMzMjMzZmI3MmU5EgsSBxD4rZv-nxgYAZIBJAoKcHJvamVjdF9pZBIWQhQxMTU2NDMzODI5MjM1OTUwNjQwMQ&filename=&opi=96797242\",\"mimeType\":\"text/html\"},\"id\":\"6b72ab0a018c4f069728d3c35e60314a\",\"generatedBy\":\"create_datastore_entry\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Homework Tracker — Child Space Experience (Tablet Landscape)\",\"name\":\"projects/11564338292359506401/screens/6b72ab0a018c4f069728d3c35e60314a\",\"theme\":{},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"},\"designSystem\":{\"name\":\"assets/414884790255980840\",\"designSystem\":{\"displayName\":\"Homework Tracker — Warm Family Productivity\",\"theme\":{\"colorMode\":\"LIGHT\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#D97757\",\"headlineFont\":\"NEWSREADER\",\"bodyFont\":\"DM_SANS\",\"labelFont\":\"DM_SANS\",\"colorVariant\":\"TONAL_SPOT\",\"overridePrimaryColor\":\"#D97757\",\"overrideSecondaryColor\":\"#315C5A\",\"overrideTertiaryColor\":\"#E7B85C\",\"overrideNeutralColor\":\"#F6F2EA\"}},\"version\":\"1\"}}],\"theme\":{}}},{\"text\":\"The tablet Child Space experience has been updated for complete data consistency across all tasks, progress indicators, and point calculations:\\n\\n### Key Enhancements & Consistency Corrections\\n\\n1. **Synchronized 3 of 5 Task Progression**:\\n   - **Progress Header**: Explicitly displays `3 of 5 tasks completed` and `60% completed` with a 60% progress bar.\\n   - **Full Five-Task Roster in Scroll Area**:\\n     1. **Fractions worksheet** (Math) — *Completed* — `+15 pts earned` (Due Wednesday, strikethrough title, green check icon).\\n     2. **Read Chapter 4 (Bridge to Terabithia)** (ELA / Reading) — *Completed* — `+10 pts earned` (Due Wednesday, strikethrough title, green check icon).\\n     3. **Science Plant Cell diagram** (Science) — *Completed · Parent review pending* — `+20 pts pending review`. Currently selected with assignment instructions displayed in the Parent note box. Replaced \\\"Mark as complete\\\" with a clear disabled confirmation button: **\\\"Submitted for parent review\\\"**, accompanied by the note: *\\\"Parent reviews completed work before points are awarded (+20 pts pending)\\\"*.\\n     4. **State Symbols & Capital Research** (Social Studies) — *Scheduled* — `+15 pts` (Due Friday 3:30 PM).\\n     5. **Vocabulary review** (ELA) — *Scheduled* — `+10 pts` (Due Friday).\\n\\n2. **Transparent Points Accounting & Balance Alignment**:\\n   - Explicitly decoupled confirmed vs. pending points:\\n     - **Points Earned Box**: Displays `+25 pts` from `2 confirmed tasks`, with an explicit indicator for `+20 pts pending review`.\\n     - **Current Balance Box**: Displays `45 pts` (`ready for rewards · excludes pending`).\\n     - **Family Goal**: Displays `Progress: 45 / 70 pts` (`Need 25 more pts`) for *Friday Movie Night*, with helpful contextual text clarifying that approved review of the diagram will progress the goal.\\n\\n3. **Pure Tablet Child Space Architecture**:\\n   - **Full Viewport Shell**: Built specifically for iPad landscape (1180×820) and Android tablet landscape (1280×800) with a 64px header and 60/40 two-column split.\\n   - **Local Scrolling Only**: Left task list is the only local vertical scroll area; no page-level horizontal overflow or whole-page scrollbars.\\n   - **Child-Safe Boundary**: Clean child header (Elena, Grade 5, Home, This week's work, Rewards, 45 pts, Leave child space). Zero sync text, debug statuses, billing, ads, LMS claims, or edit/delete controls. Accessible ≥48px touch targets throughout.\"},{\"suggestion\":\"Show the Rewards modal or tab with unlocked family treats\"},{\"suggestion\":\"Simulate the parent view after approving Elena's Science diagram\"},{\"suggestion\":\"View the completed celebration state when the family goal reaches 70 pts\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "screens": [
+              {
+                "designSystem": {
+                  "designSystem": {
+                    "displayName": "Homework Tracker — Warm Family Productivity",
+                    "theme": {
+                      "bodyFont": "DM_SANS",
+                      "colorMode": "LIGHT",
+                      "colorVariant": "TONAL_SPOT",
+                      "customColor": "#D97757",
+                      "headlineFont": "NEWSREADER",
+                      "labelFont": "DM_SANS",
+                      "overrideNeutralColor": "#F6F2EA",
+                      "overridePrimaryColor": "#D97757",
+                      "overrideSecondaryColor": "#315C5A",
+                      "overrideTertiaryColor": "#E7B85C",
+                      "roundness": "ROUND_EIGHT"
+                    }
+                  },
+                  "name": "assets/414884790255980840",
+                  "version": "1"
+                },
+                "deviceType": "DESKTOP",
+                "generatedBy": "create_datastore_entry",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzJhMDZiMDU1ZDM1NTQ3YWM4ZWFjYWMzMjMzZmI3MmU5EgsSBxD4rZv-nxgYAZIBJAoKcHJvamVjdF9pZBIWQhQxMTU2NDMzODI5MjM1OTUwNjQwMQ&filename=&opi=96797242",
+                  "mimeType": "text/html",
+                  "name": "projects/11564338292359506401/files/e66a8a90308b403696c4ac851acebbb7"
+                },
+                "id": "6b72ab0a018c4f069728d3c35e60314a",
+                "name": "projects/11564338292359506401/screens/6b72ab0a018c4f069728d3c35e60314a",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AEtjO1VRkOCwgmjMHUYeCrubX14VjoEyhKH5yD79dRaSd4OnpOOvk4hVvvthBcJYEVJFUT0M_8miB_X7iNBs_mXgWmoAXnJZWkFldV8LGK1-zSEHMotwkitNVOsBpwD1Z0NifWE0VMOCuB0kQtVI-Lr_AoaHRZGELO50g51bci38QRY_wSZIUwvbQ5_npV8UeJbg-XTmOadyFYxgXH6jAyk5_a-3dhnAA955GekFYJA-Dy4Tu2z6tv0iqHG7CJIw",
+                  "name": "projects/11564338292359506401/files/cac5b2f7a8f94621bf4330924e0da5cf"
+                },
+                "theme": {},
+                "title": "Homework Tracker — Child Space Experience (Tablet Landscape)",
+                "width": "2560"
+              }
+            ],
+            "theme": {}
+          }
+        },
+        {
+          "text": "The tablet Child Space experience has been updated for complete data consistency across all tasks, progress indicators, and point calculations:\n\n### Key Enhancements & Consistency Corrections\n\n1. **Synchronized 3 of 5 Task Progression**:\n   - **Progress Header**: Explicitly displays `3 of 5 tasks completed` and `60% completed` with a 60% progress bar.\n   - **Full Five-Task Roster in Scroll Area**:\n     1. **Fractions worksheet** (Math) — *Completed* — `+15 pts earned` (Due Wednesday, strikethrough title, green check icon).\n     2. **Read Chapter 4 (Bridge to Terabithia)** (ELA / Reading) — *Completed* — `+10 pts earned` (Due Wednesday, strikethrough title, green check icon).\n     3. **Science Plant Cell diagram** (Science) — *Completed · Parent review pending* — `+20 pts pending review`. Currently selected with assignment instructions displayed in the Parent note box. Replaced \"Mark as complete\" with a clear disabled confirmation button: **\"Submitted for parent review\"**, accompanied by the note: *\"Parent reviews completed work before points are awarded (+20 pts pending)\"*.\n     4. **State Symbols & Capital Research** (Social Studies) — *Scheduled* — `+15 pts` (Due Friday 3:30 PM).\n     5. **Vocabulary review** (ELA) — *Scheduled* — `+10 pts` (Due Friday).\n\n2. **Transparent Points Accounting & Balance Alignment**:\n   - Explicitly decoupled confirmed vs. pending points:\n     - **Points Earned Box**: Displays `+25 pts` from `2 confirmed tasks`, with an explicit indicator for `+20 pts pending review`.\n     - **Current Balance Box**: Displays `45 pts` (`ready for rewards · excludes pending`).\n     - **Family Goal**: Displays `Progress: 45 / 70 pts` (`Need 25 more pts`) for *Friday Movie Night*, with helpful contextual text clarifying that approved review of the diagram will progress the goal.\n\n3. **Pure Tablet Child Space Architecture**:\n   - **Full Viewport Shell**: Built specifically for iPad landscape (1180×820) and Android tablet landscape (1280×800) with a 64px header and 60/40 two-column split.\n   - **Local Scrolling Only**: Left task list is the only local vertical scroll area; no page-level horizontal overflow or whole-page scrollbars.\n   - **Child-Safe Boundary**: Clean child header (Elena, Grade 5, Home, This week's work, Rewards, 45 pts, Leave child space). Zero sync text, debug statuses, billing, ads, LMS claims, or edit/delete controls. Accessible ≥48px touch targets throughout."
+        },
+        {
+          "suggestion": "Show the Rewards modal or tab with unlocked family treats"
+        },
+        {
+          "suggestion": "Simulate the parent view after approving Elena's Science diagram"
+        },
+        {
+          "suggestion": "View the completed celebration state when the family goal reaches 70 pts"
+        }
+      ],
+      "projectId": "11564338292359506401",
+      "sessionId": "2710323764971653221"
+    }
+  }
+}

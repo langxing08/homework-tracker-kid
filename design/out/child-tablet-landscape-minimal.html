@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface-cream text-on-surface" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Child Space - Homework Tracker</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#e2d9cb",
+            "surface-cream": "#FBF8F2",
+            "error-container": "#ffdad6",
+            "surface-variant": "#ebe1d4",
+            "inverse-primary": "#ffb59e",
+            "status-scheduled": "#5A6578",
+            "surface": "#fff8f2",
+            "on-secondary-fixed-variant": "#274d4a",
+            "tertiary": "#825100",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#353027",
+            "status-review": "#8C4E80",
+            "surface-container": "#f7ecdf",
+            "secondary-fixed": "#c2eae6",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "on-background": "#1f1b13",
+            "on-error": "#ffffff",
+            "surface-container-high": "#f1e7d9",
+            "on-tertiary-fixed-variant": "#653e00",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-primary-fixed": "#3a0b00",
+            "surface-tint": "#9c4326",
+            "outline": "#89726b",
+            "secondary-container": "#bfe8e3",
+            "primary-fixed": "#ffdbd0",
+            "on-primary-container": "#fffbff",
+            "surface-gold-subtle": "#FDF4E2",
+            "background": "#fff8f2",
+            "surface-card": "#F3ECE1",
+            "on-tertiary-fixed": "#2a1700",
+            "primary-container": "#b8593a",
+            "primary-fixed-dim": "#ffb59e",
+            "secondary": "#406562",
+            "surface-bright": "#fff8f2",
+            "on-surface-variant": "#56423d",
+            "on-secondary-container": "#446966",
+            "secondary-fixed-dim": "#a7ceca",
+            "outline-variant": "#dcc1b9",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#ffddb8",
+            "on-primary": "#ffffff",
+            "inverse-on-surface": "#faefe2",
+            "primary": "#994124",
+            "surface-container-highest": "#ebe1d4",
+            "on-primary-fixed-variant": "#7d2d11",
+            "tertiary-container": "#a46700",
+            "on-secondary-fixed": "#00201e",
+            "surface-container-low": "#fcf2e4",
+            "on-tertiary-container": "#fffbff",
+            "on-surface": "#1f1b13",
+            "on-tertiary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "label-lg": ["DM Sans"],
+            "headline-xl-mobile": ["Newsreader"],
+            "label-sm": ["DM Sans"],
+            "title-md": ["DM Sans"],
+            "label-md": ["DM Sans"],
+            "headline-lg": ["Newsreader"],
+            "headline-xl": ["Newsreader"],
+            "body-md": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "headline-sm": ["Newsreader"],
+            "title-sm": ["DM Sans"],
+            "headline-md": ["Newsreader"],
+            "headline-lg-mobile": ["Newsreader"],
+            "body-sm": ["DM Sans"]
+          },
+          "fontSize": {
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-xl-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "title-sm": ["16px", { "lineHeight": "24px", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    /* Subtle quiet scrollbar for tasks column */
+    .quiet-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .quiet-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .quiet-scroll::-webkit-scrollbar-thumb {
+      background-color: #e4d8c5;
+      border-radius: 9999px;
+    }
+    .quiet-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: #dcc1b9;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden bg-surface-cream text-on-surface flex flex-col antialiased select-none">
+<!-- HEADER -->
+<header class="w-full shrink-0 min-h-[64px] h-16 bg-surface px-6 flex items-center justify-between border-b border-outline-variant/60 shadow-sm z-20">
+<!-- Left: Child Identifier -->
+<div class="flex items-center gap-3">
+<span class="font-headline-md text-headline-md text-secondary tracking-tight">Elena</span>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant/50">
+<span class="material-symbols-outlined text-[15px] text-secondary" data-icon="lock">lock</span>
+<span class="font-label-sm text-label-sm text-secondary">Child space</span>
+</div>
+</div>
+<!-- Center: Primary Navigation (Exactly two child tabs) -->
+<nav class="flex items-center gap-2 h-full">
+<button class="min-h-[48px] px-4 py-2 rounded-xl bg-secondary-container text-on-secondary-container flex items-center gap-2 font-label-md text-label-md transition-transform active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="assignment">assignment</span>
+<span>This Week's Work</span>
+</button>
+<button class="min-h-[48px] px-4 py-2 rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-high font-label-md text-label-md flex items-center gap-2 transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="stars">stars</span>
+<span>Rewards</span>
+</button>
+</nav>
+<!-- Right: Leave Child Space Boundary Action -->
+<div class="flex items-center">
+<a class="min-h-[48px] px-4 py-2 inline-flex items-center gap-2 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-card hover:text-primary font-label-md text-label-md transition-colors active:scale-[0.98]" href="/child/access">
+<span class="material-symbols-outlined text-[16px]" data-icon="lock">lock</span>
+<span>Leave Child Space</span>
+</a>
+</div>
+</header>
+<!-- MAIN VIEWPORT: 60/40 Landscape Split Grid -->
+<main class="flex-1 w-full max-w-[1400px] mx-auto px-6 py-5 flex overflow-hidden gap-6">
+<!-- LEFT COLUMN (60% width) - Local Scrolling Task Stream -->
+<section class="w-[60%] h-full flex flex-col overflow-hidden">
+<!-- Section Header -->
+<div class="flex items-center justify-between pb-3 shrink-0">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">This week's schoolwork</h1>
+<div class="px-3 py-1 rounded-full bg-surface-card border border-outline-variant/60 font-label-md text-label-md text-secondary font-semibold">
+          3 of 5 completed
+        </div>
+</div>
+<!-- Task Card List (Exactly 5 items) -->
+<div class="flex-1 overflow-y-auto quiet-scroll pr-2 space-y-3.5 pb-4">
+<!-- 1. Fractions worksheet -->
+<article class="bg-surface-card border border-outline-variant/70 rounded-xl p-4 transition-all duration-150 hover:border-secondary/40">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-secondary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h2 class="font-title-sm text-title-sm text-on-surface leading-tight">Fractions worksheet</h2>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary">Math</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-status-scheduled">Due Wednesday</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary font-semibold bg-secondary-container/60 px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]" data-icon="stars">stars</span>
+                +15 pts earned
+              </span>
+</div>
+</div>
+</article>
+<!-- 2. Read Chapter 4 (Bridge to Terabithia) -->
+<article class="bg-surface-card border border-outline-variant/70 rounded-xl p-4 transition-all duration-150 hover:border-secondary/40">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-secondary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h2 class="font-title-sm text-title-sm text-on-surface leading-tight">Read Chapter 4 (Bridge to Terabithia)</h2>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary">ELA / Reading</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-status-scheduled">Completed</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary font-semibold bg-secondary-container/60 px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]" data-icon="stars">stars</span>
+                +10 pts earned
+              </span>
+</div>
+</div>
+</article>
+<!-- 3. Science Plant Cell diagram (Active / Expanded Card) -->
+<article class="bg-[#FFFEFC] border-2 border-primary/70 rounded-xl p-4 shadow-sm space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container text-status-review flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="hourglass_top">hourglass_top</span>
+</div>
+<div>
+<h2 class="font-title-sm text-title-sm text-on-surface leading-tight">Science Plant Cell diagram</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary">Science</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-status-scheduled">Due today at 5:00 PM</span>
+<span class="text-outline-variant">•</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#f6ebf4] text-status-review font-label-sm text-label-sm font-semibold">
+                    Parent review pending
+                  </span>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<span class="inline-flex items-center gap-1 font-label-md text-label-md text-status-review font-semibold bg-[#f6ebf4] px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]" data-icon="stars">stars</span>
+                +20 pts pending review
+              </span>
+</div>
+</div>
+<!-- Parent Note Box -->
+<div class="bg-surface-gold-subtle border border-[#eedab6] rounded-lg p-3 text-on-surface">
+<p class="font-body-sm text-body-sm leading-relaxed">
+              "Draw and color the chloroplast, cell wall, and nucleus on the 8.5×11 handout. Write a 1-sentence caption for what the cell wall does."
+            </p>
+</div>
+<!-- Status Banner & Quiet Reassurance Notice -->
+<div class="pt-1 flex flex-col gap-1.5 border-t border-outline-variant/30">
+<div class="flex items-center gap-1.5 text-secondary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+<span>Submitted for parent review</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Points are added after parent review.
+            </p>
+</div>
+</article>
+<!-- 4. State Symbols & Capital Research -->
+<article class="bg-surface-card border border-outline-variant/70 rounded-xl p-4 transition-all duration-150 hover:border-secondary/40">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container text-status-scheduled flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_today">calendar_today</span>
+</div>
+<div>
+<h2 class="font-title-sm text-title-sm text-on-surface leading-tight">State Symbols &amp; Capital Research</h2>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary">Social Studies</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-status-scheduled">Due Friday 3:30 PM</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="inline-flex items-center gap-1 font-label-md text-label-md text-on-surface-variant font-semibold bg-surface-container px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]" data-icon="stars">stars</span>
+                +15 pts
+              </span>
+</div>
+</div>
+</article>
+<!-- 5. Vocabulary review -->
+<article class="bg-surface-card border border-outline-variant/70 rounded-xl p-4 transition-all duration-150 hover:border-secondary/40">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container text-status-scheduled flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="book">book</span>
+</div>
+<div>
+<h2 class="font-title-sm text-title-sm text-on-surface leading-tight">Vocabulary review</h2>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary">ELA</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-status-scheduled">Due Friday</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="inline-flex items-center gap-1 font-label-md text-label-md text-on-surface-variant font-semibold bg-surface-container px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]" data-icon="stars">stars</span>
+                +10 pts
+              </span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- RIGHT COLUMN (40% width) - Fixed Calm Motivational Stack -->
+<aside class="w-[40%] h-full flex flex-col gap-4 overflow-hidden">
+<!-- 1. Weekly Progress Card -->
+<div class="bg-surface-card border border-outline-variant/70 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider font-bold">Weekly progress</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[16px]" data-icon="stars" data-weight="fill" style="font-variation-settings: 'FILL' 1;">stars</span>
+              45 pts available
+            </span>
+</div>
+<div class="mt-2">
+<h3 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">60% completed</h3>
+</div>
+<!-- Progress Bar (60%) -->
+<div class="w-full h-3.5 bg-surface-container-high rounded-full overflow-hidden mt-3 p-0.5 border border-outline-variant/40">
+<div class="h-full bg-secondary rounded-full" style="width: 60%;"></div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between text-on-surface-variant">
+<span class="font-body-sm text-body-sm text-status-review font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]" data-icon="hourglass_empty">hourglass_empty</span>
+            +20 pts pending review
+          </span>
+</div>
+</div>
+<!-- 2. Friday Movie Night Reward Goal Card -->
+<div class="bg-surface-card border border-outline-variant/70 rounded-2xl p-5 shadow-sm flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-gold-subtle text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="stars" data-weight="fill" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Friday Movie Night</h3>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary font-label-md text-label-md font-semibold">
+              Need 25 more pts
+            </span>
+</div>
+<div class="mt-4">
+<div class="flex items-baseline justify-between mb-1.5">
+<span class="font-label-md text-label-md text-on-surface-variant">Progress to reward</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">45 <span class="text-on-surface-variant font-normal text-body-md">/ 70 pts</span></span>
+</div>
+<!-- Warm Visual Progress Indicator (45/70 ≈ 64.2%) -->
+<div class="w-full h-3.5 bg-surface-container-high rounded-full overflow-hidden p-0.5 border border-outline-variant/40 mt-1">
+<div class="h-full bg-primary rounded-full transition-all duration-300" style="width: 64.3%;"></div>
+</div>
+</div>
+</div>
+<!-- Quiet Helper Line -->
+<div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="family_restroom">family_restroom</span>
+<p class="font-body-sm text-body-sm leading-normal">
+            Ask your parent to approve reward requests.
+          </p>
+</div>
+</div>
+</aside>
+</main>
+</body></html>

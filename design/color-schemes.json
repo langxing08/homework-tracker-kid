@@ -1,0 +1,132 @@
+{
+  "0 现状 Warm Terracotta": {
+    "canvas": "#FFF9F0",
+    "surface": "#FFFFFF",
+    "border": "#EDE4D5",
+    "primary": "#D97757",
+    "primary_dark": "#B95728",
+    "secondary": "#315C5A",
+    "text": "#24324A",
+    "muted": "#5B687A",
+    "accent": "#D97706",
+    "accent_bg": "#FEF3C7",
+    "success": "#16805F",
+    "success_bg": "#E7F7F0",
+    "c_hw": [
+      "#E8F3FF",
+      "#2563A6"
+    ],
+    "c_cls": [
+      "#F1EBFF",
+      "#7045B5"
+    ],
+    "c_pp": [
+      "#FFF0E6",
+      "#B95728"
+    ]
+  },
+  "1 Calm Indigo 冷静靛蓝": {
+    "canvas": "#F7F8FC",
+    "surface": "#FFFFFF",
+    "border": "#E2E6F0",
+    "primary": "#4B5BD6",
+    "primary_dark": "#3A47B0",
+    "secondary": "#5A6B87",
+    "text": "#1B2233",
+    "muted": "#5D6B82",
+    "accent": "#C2700A",
+    "accent_bg": "#FDF0D8",
+    "success": "#1E7F5C",
+    "success_bg": "#E4F5EE",
+    "c_hw": [
+      "#E4ECFF",
+      "#2A55A8"
+    ],
+    "c_cls": [
+      "#EFE8FF",
+      "#6B44C7"
+    ],
+    "c_pp": [
+      "#E1F4F1",
+      "#17756A"
+    ]
+  },
+  "2 Sage & Forest 鼠尾草绿": {
+    "canvas": "#F6F8F4",
+    "surface": "#FFFFFF",
+    "border": "#DDE5DA",
+    "primary": "#2F7A5A",
+    "primary_dark": "#24614A",
+    "secondary": "#5F7168",
+    "text": "#1D2A23",
+    "muted": "#5B6B62",
+    "accent": "#B06C14",
+    "accent_bg": "#FBEEDA",
+    "success": "#2F7A5A",
+    "success_bg": "#E3F2EA",
+    "c_hw": [
+      "#E6F0FB",
+      "#275C97"
+    ],
+    "c_cls": [
+      "#EDE9F9",
+      "#5F4BB5"
+    ],
+    "c_pp": [
+      "#FBEFE0",
+      "#A9661F"
+    ]
+  },
+  "3 Ink & Amber 墨黑琥珀": {
+    "canvas": "#FAF8F4",
+    "surface": "#FFFFFF",
+    "border": "#E6E2DA",
+    "primary": "#23272E",
+    "primary_dark": "#14171C",
+    "secondary": "#6E6A62",
+    "text": "#1C1F24",
+    "muted": "#6A675F",
+    "accent": "#B8811A",
+    "accent_bg": "#FBF0D6",
+    "success": "#2E6B4F",
+    "success_bg": "#E5F1EA",
+    "c_hw": [
+      "#E8EEF6",
+      "#2B5A8C"
+    ],
+    "c_cls": [
+      "#EFEAF8",
+      "#5E4BA6"
+    ],
+    "c_pp": [
+      "#F8EBDC",
+      "#96601C"
+    ]
+  },
+  "4 Coastal Teal 海岸青绿": {
+    "canvas": "#F5FAFA",
+    "surface": "#FFFFFF",
+    "border": "#DCE8E8",
+    "primary": "#17696B",
+    "primary_dark": "#11504F",
+    "secondary": "#54707A",
+    "text": "#132629",
+    "muted": "#53707A",
+    "accent": "#C46A2E",
+    "accent_bg": "#FBE9DD",
+    "success": "#157A5E",
+    "success_bg": "#E2F3EC",
+    "c_hw": [
+      "#E4F0FA",
+      "#22608F"
+    ],
+    "c_cls": [
+      "#EDE9FB",
+      "#5B46B8"
+    ],
+    "c_pp": [
+      "#FCEADF",
+      "#B05A25"
+    ]
+  }
+}

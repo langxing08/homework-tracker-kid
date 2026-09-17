@@ -1,0 +1,7 @@
+{
+  "projectId": "11564338292359506401",
+  "selectedScreenIds": ["547e91dc115342bd870386543d431f5f"],
+  "deviceType": "MOBILE",
+  "modelId": "GEMINI_3_8_FLASH",
+  "prompt": "Perform a precise cleanup on this mobile homepage. The complete Pricing section immediately after the Hero is the only Pricing section that must remain. Remove the duplicate old Pricing section later in the page, including its duplicate heading, plan cards, pricing disclosures, and duplicate Choose Basic/Choose Plus buttons. Do not remove the first Pricing section after the Hero. Replace every remaining user-facing occurrence of ‘free period’ with ‘free trial’, including the exact sentence ‘The 7-day free period does not automatically charge you.’ which must become ‘The 7-day free trial does not automatically charge you.’ Ensure all trial CTAs say exactly ‘Start your 7-day free trial’ with correct sentence case. Keep Basic and Plus links as /checkout?plan=basic and /checkout?plan=plus. Keep the page single-column at 390px with no horizontal overflow, keep the sticky bottom CTA only if it does not duplicate the Pricing section, and do not change the approved content or add features." 
+}

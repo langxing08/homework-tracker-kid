@@ -1,0 +1,7 @@
+{
+  "projectId": "11564338292359506401",
+  "selectedScreenIds": ["2d3965f49eae481d80abaa27f012d2a0"],
+  "deviceType": "DESKTOP",
+  "modelId": "GEMINI_3_8_FLASH",
+  "prompt": "Apply a final targeted correction only. Keep the current corrected desktop layout and copy. Remove the literal comment text Most Popular from the HTML source if present; do not add a popularity badge. In the Parent Dashboard mockup remove the Week of Oct 21 – Oct 27 date strip if it creates density; keep only the Example parent dashboard label and the approved product data. Ensure no marketing CTA exists inside the dashboard. Keep exactly one pricing section and all routes, title, meta description, approved FAQ including the COPPA cautious answer, and accessibility changes unchanged. Return the complete screen."
+}

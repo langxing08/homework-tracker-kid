@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#FDFBF7]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework Tracker — Child Space Experience (Portrait & Responsive Web)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FFFCF7',
+              100: '#FDFBF7',
+              200: '#F7F2EB',
+              300: '#EFE7DA',
+              400: '#E2D6C3'
+            },
+            terracotta: {
+              DEFAULT: '#C86545',
+              hover: '#B55536',
+              light: '#F8EDE7',
+              dark: '#8C3820'
+            },
+            teal: {
+              DEFAULT: '#204643',
+              dark: '#163331',
+              light: '#E6EFEF',
+              muted: '#315C5A'
+            },
+            gold: {
+              DEFAULT: '#D4962C',
+              light: '#FBF4E4',
+              border: '#E8D4A8'
+            }
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .touch-target {
+      min-height: 48px;
+      min-width: 48px;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Smooth focus rings */
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid #C86545;
+      outline-offset: 2px;
+    }
+    /* Hide scrollbar for tabs while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-full font-sans text-stone-800 bg-[#FDFBF7] antialiased flex flex-col items-center">
+
+  <!-- TOP APP/DEMO CONTROL BAR FOR CANVAS INSPECTION & ROUTE PREVIEWS -->
+  <header class="w-full bg-[#204643] text-cream-100 border-b border-[#163331] px-4 py-3 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[#E8D4A8] text-xl">child_care</span>
+        <span class="font-serif text-lg tracking-tight font-medium text-white">Homework Tracker</span>
+        <span class="text-xs bg-[#315C5A] text-[#FBF4E4] px-2 py-0.5 rounded-full font-medium ml-1">Child Space • Touch-First Portrait</span>
+      </div>
+
+      <!-- State & Screen Selector Switcher -->
+      <nav aria-label="Child App Route Switcher" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 text-xs">
+        <button onclick="switchChildView('access')" id="btn-access" class="nav-tab px-3 py-1.5 rounded-lg font-medium transition-colors bg-white/15 text-white hover:bg-white/20 touch-target flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">key</span>
+          <span>1. Access / PIN</span>
+        </button>
+        <button onclick="switchChildView('home')" id="btn-home" class="nav-tab px-3 py-1.5 rounded-lg font-medium transition-colors bg-white/10 text-cream-200 hover:bg-white/20 touch-target flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">home</span>
+          <span>2. Child Home</span>
+        </button>
+        <button onclick="switchChildView('tasks')" id="btn-tasks" class="nav-tab px-3 py-1.5 rounded-lg font-medium transition-colors bg-white/10 text-cream-200 hover:bg-white/20 touch-target flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">checklist</span>
+          <span>3. Weekly Tasks</span>
+        </button>
+        <button onclick="switchChildView('task-detail')" id="btn-task-detail" class="nav-tab px-3 py-1.5 rounded-lg font-medium transition-colors bg-white/10 text-cream-200 hover:bg-white/20 touch-target flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">article</span>
+          <span>4. Task Detail</span>
+        </button>
+        <button onclick="switchChildView('rewards')" id="btn-rewards" class="nav-tab px-3 py-1.5 rounded-lg font-medium transition-colors bg-white/10 text-cream-200 hover:bg-white/20 touch-target flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">stars</span>
+          <span>5. Rewards</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT SHELL (Portrait Tablet & Responsive Handheld Viewport Simulator) -->
+  <main class="w-full max-w-md my-4 md:my-8 px-3 sm:px-0 flex-1 flex flex-col justify-start">
+
+    <!-- PORTRAIT CONTAINER CARD -->
+    <div class="w-full bg-[#FFFCF7] border border-stone-200/90 rounded-2xl shadow-sm flex flex-col min-h-[780px] overflow-hidden relative">
+
+      <!-- ========================================================================= -->
+      <!-- VIEW 1: /child/access (Family Code & Child PIN Entry Screen) -->
+      <!-- ========================================================================= -->
+      <section id="view-access" class="flex-1 flex flex-col p-6 sm:p-7 justify-between bg-gradient-to-b from-[#FFFDF9] to-[#F7F2EB]">
+        <div>
+          <!-- Security & Child Boundary Header -->
+          <div class="flex items-center justify-between pb-4 border-b border-stone-200/60 mb-6">
+            <div class="flex items-center gap-2 text-[#204643]">
+              <span class="material-symbols-outlined text-terracotta">lock_clock</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-stone-600">Parent-Protected Child Space</span>
+            </div>
+            <span class="text-xs text-stone-500 bg-stone-100 px-2.5 py-1 rounded-md border border-stone-200">iPad / Tablet Safe</span>
+          </div>
+
+          <!-- Hero Friendly Welcome -->
+          <div class="text-center mt-2 mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-terracotta/10 text-terracotta flex items-center justify-center mx-auto mb-3">
+              <span class="material-symbols-outlined text-3xl">local_library</span>
+            </div>
+            <h1 class="font-serif text-3xl font-medium text-stone-900 tracking-tight">Welcome to Child Space</h1>
+            <p class="text-stone-600 text-sm mt-1.5 max-w-xs mx-auto">
+              Enter your family code and personal 4-digit PIN set up by your parent.
+            </p>
+          </div>
+
+          <!-- Interactive Code & PIN Form (Simulated States) -->
+          <div class="space-y-4 max-w-xs mx-auto">
+            <div>
+              <label for="family-code" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">Family Code</label>
+              <div class="relative">
+                <input type="text" id="family-code" value="MILLER-2025" readonly 
+                  class="w-full bg-white border border-stone-300 rounded-xl px-4 py-3 text-stone-800 font-mono text-center text-sm font-semibold tracking-wider focus:border-terracotta focus:ring-1 focus:ring-terracotta shadow-xs" 
+                  aria-label="Family Code">
+                <span class="absolute right-3 top-3 text-emerald-600 material-symbols-outlined text-sm">verified</span>
+              </div>
+              <p class="text-[11px] text-stone-500 mt-1">Preset on your family's home device</p>
+            </div>
+
+            <div>
+              <label for="child-pin" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">Child 4-Digit PIN</label>
+              <!-- 4-digit visual circles/inputs -->
+              <div class="flex justify-center gap-3 my-2" role="group" aria-label="Enter 4-digit child PIN">
+                <div class="w-12 h-13 py-3 text-center text-xl font-bold bg-white border-2 border-terracotta rounded-xl shadow-xs text-stone-900">4</div>
+                <div class="w-12 h-13 py-3 text-center text-xl font-bold bg-white border-2 border-terracotta rounded-xl shadow-xs text-stone-900">1</div>
+                <div class="w-12 h-13 py-3 text-center text-xl font-bold bg-white border-2 border-terracotta rounded-xl shadow-xs text-stone-900">8</div>
+                <div class="w-12 h-13 py-3 text-center text-xl font-bold bg-stone-100 border border-stone-300 rounded-xl animate-pulse text-terracotta">|</div>
+              </div>
+            </div>
+
+            <!-- Primary Access Button -->
+            <button onclick="switchChildView('home')" 
+              class="w-full touch-target bg-terracotta hover:bg-terracotta-hover text-white font-medium text-base rounded-xl py-3.5 px-4 shadow-sm transition-all duration-150 flex items-center justify-center gap-2 mt-4 active:scale-[0.99]">
+              <span>Enter Elena's Space</span>
+              <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </button>
+          </div>
+
+          <!-- Dynamic State Previews (Invalid, Expired, Locked, Loading) -->
+          <div class="mt-6 border-t border-stone-200/80 pt-4">
+            <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider block mb-2 text-center">Simulate Edge States</span>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button onclick="showAccessState('invalid')" class="p-2 border border-rose-200 rounded-lg bg-rose-50/60 text-rose-800 text-left hover:bg-rose-100/60 transition">
+                <span class="font-semibold block">⚠️ Invalid PIN</span>
+                <span class="text-[10px] text-rose-600">Incorrect digits entered</span>
+              </button>
+              <button onclick="showAccessState('locked')" class="p-2 border border-amber-200 rounded-lg bg-amber-50/60 text-amber-900 text-left hover:bg-amber-100/60 transition">
+                <span class="font-semibold block">🔒 Locked (3 min)</span>
+                <span class="text-[10px] text-amber-700">Too many tries</span>
+              </button>
+            </div>
+            
+            <!-- Edge state banner display area -->
+            <div id="access-state-banner" class="hidden mt-3 p-3 rounded-xl text-xs border" role="alert"></div>
+          </div>
+        </div>
+
+        <!-- Ask Parent Footnote & Boundary -->
+        <div class="mt-6 pt-4 border-t border-stone-200/80 text-center">
+          <div class="inline-flex items-center gap-1.5 text-xs text-stone-600 bg-white/70 px-3 py-1.5 rounded-full border border-stone-200">
+            <span class="material-symbols-outlined text-sm text-[#315C5A]">help</span>
+            <span>Forgot your PIN? Ask your parent to look it up on their phone.</span>
+          </div>
+          <p class="text-[11px] text-stone-500 mt-2">
+            No independent registration. Access is created and managed by parents only.
+          </p>
+        </div>
+      </section>
+
+
+      <!-- ========================================================================= -->
+      <!-- VIEW 2: /child/home (Elena's Overview & Weekly Summary) -->
+      <!-- ========================================================================= -->
+      <section id="view-home" class="hidden flex-1 flex flex-col bg-[#FFFCF7]">
+        <!-- Persistent Child Header -->
+        <div class="px-5 py-4 bg-[#FDFBF7] border-b border-stone-200 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#204643] text-[#FBF4E4] font-serif font-bold text-lg flex items-center justify-center border-2 border-white shadow-xs">
+              E
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h2 class="font-serif font-bold text-lg text-stone-900 leading-tight">Elena</h2>
+                <span class="text-[11px] bg-stone-100 text-stone-600 px-2 py-0.5 rounded-full border border-stone-200 font-medium">Grade 5</span>
+              </div>
+              <p class="text-[11px] text-[#315C5A] font-medium">Parent-created child space</p>
+            </div>
+          </div>
+          <button onclick="switchChildView('access')" 
+            class="touch-target px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-600 hover:text-stone-900 hover:bg-stone-50 text-xs font-medium flex items-center gap-1.5 shadow-2xs"
+            aria-label="Leave Child Space and return to access screen">
+            <span class="material-symbols-outlined text-sm">lock</span>
+            <span>Leave Space</span>
+          </button>
+        </div>
+
+        <!-- Home Scrollable Content -->
+        <div class="p-5 space-y-4 flex-1 overflow-y-auto">
+          <!-- Friendly Greeting Hero -->
+          <div class="bg-gradient-to-br from-[#F7F2EB] to-[#EFE7DA]/60 p-4 rounded-2xl border border-stone-200">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="text-xs font-semibold text-terracotta uppercase tracking-wider">This Week's Schoolwork</span>
+                <h3 class="font-serif text-2xl font-bold text-stone-900 mt-0.5">Good afternoon, Elena</h3>
+                <p class="text-xs text-stone-600 mt-1">Here is what your parents planned for this week.</p>
+              </div>
+              <div class="bg-white/90 border border-gold-border text-stone-800 px-3 py-2 rounded-xl text-right shadow-2xs">
+                <span class="text-[10px] uppercase font-bold text-stone-500 block">Current Balance</span>
+                <span class="font-serif text-xl font-bold text-terracotta flex items-center justify-end gap-1">
+                  <span class="material-symbols-filled text-gold text-lg">star</span>
+                  45 pts
+                </span>
+              </div>
+            </div>
+
+            <!-- Weekly Progress Widget -->
+            <div class="mt-4 pt-3 border-t border-stone-200/60">
+              <div class="flex justify-between items-center text-xs font-medium mb-1.5">
+                <span class="text-stone-700">Weekly Completion</span>
+                <span class="text-[#204643] font-bold">3 of 5 completed (60%)</span>
+              </div>
+              <div class="w-full bg-stone-200/80 rounded-full h-3 overflow-hidden p-0.5">
+                <div class="bg-[#204643] h-2 rounded-full transition-all duration-300" style="width: 60%;" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Navigation Cards to Core Sections -->
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="switchChildView('tasks')" class="touch-target p-4 rounded-2xl bg-white border border-stone-200 hover:border-terracotta text-left transition-all group shadow-2xs">
+              <div class="w-9 h-9 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform">
+                <span class="material-symbols-outlined text-lg">assignment</span>
+              </div>
+              <span class="block font-serif font-bold text-base text-stone-900 group-hover:text-terracotta">This Week's Work</span>
+              <span class="text-[11px] text-stone-500 mt-0.5 block">2 tasks still to finish</span>
+            </button>
+
+            <button onclick="switchChildView('rewards')" class="touch-target p-4 rounded-2xl bg-white border border-stone-200 hover:border-gold text-left transition-all group shadow-2xs">
+              <div class="w-9 h-9 rounded-xl bg-gold-light text-gold flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform">
+                <span class="material-symbols-filled text-lg">stars</span>
+              </div>
+              <span class="block font-serif font-bold text-base text-stone-900 group-hover:text-gold">Family Rewards</span>
+              <span class="text-[11px] text-stone-500 mt-0.5 block">Friday Movie Night</span>
+            </button>
+          </div>
+
+          <!-- Up Next Highlight Card -->
+          <div class="border border-stone-200 rounded-2xl p-4 bg-white shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold text-amber-700 uppercase tracking-wider bg-amber-50 px-2 py-0.5 rounded border border-amber-200 flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">schedule</span> In Progress
+              </span>
+              <span class="text-xs font-bold text-stone-600 font-mono">+10 pts</span>
+            </div>
+            <h4 class="font-serif font-bold text-base text-stone-900">Read Chapter 4 (Bridge to Terabithia)</h4>
+            <p class="text-xs text-stone-600 mt-1 line-clamp-2">Read pages 42 through 58. Think about how Jess feels when Leslie joins the race.</p>
+            <div class="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between">
+              <span class="text-[11px] text-stone-500">Due Thursday 5:00 PM</span>
+              <button onclick="switchChildView('task-detail')" class="touch-target text-xs font-semibold text-terracotta hover:text-terracotta-hover flex items-center gap-1">
+                <span>Open Task Details</span>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Calm Safe Space Footnote -->
+          <div class="p-3 bg-stone-50 rounded-xl border border-stone-200/70 text-[11px] text-stone-500 flex items-start gap-2">
+            <span class="material-symbols-outlined text-stone-400 text-sm mt-0.5">verified_user</span>
+            <span>Parent-controlled workspace. Work is submitted directly to your parent's phone or computer for review.</span>
+          </div>
+        </div>
+
+        <!-- Persistent Child Bottom Navigation -->
+        <nav aria-label="Child Space Primary Navigation" class="border-t border-stone-200 bg-white px-6 py-2 flex justify-around items-center">
+          <button onclick="switchChildView('home')" class="flex flex-col items-center py-1 text-terracotta touch-target">
+            <span class="material-symbols-filled text-xl">home</span>
+            <span class="text-[11px] font-bold mt-0.5">Home</span>
+          </button>
+          <button onclick="switchChildView('tasks')" class="flex flex-col items-center py-1 text-stone-500 hover:text-stone-900 touch-target">
+            <span class="material-symbols-outlined text-xl">checklist</span>
+            <span class="text-[11px] font-medium mt-0.5">Work</span>
+          </button>
+          <button onclick="switchChildView('rewards')" class="flex flex-col items-center py-1 text-stone-500 hover:text-stone-900 touch-target">
+            <span class="material-symbols-outlined text-xl">stars</span>
+            <span class="text-[11px] font-medium mt-0.5">Rewards</span>
+          </button>
+        </nav>
+      </section>
+
+
+      <!-- ========================================================================= -->
+      <!-- VIEW 3: /child/tasks (Grouped Weekly Task List) -->
+      <!-- ========================================================================= -->
+      <section id="view-tasks" class="hidden flex-1 flex flex-col bg-[#FFFCF7]">
+        <!-- Child Header -->
+        <div class="px-5 py-3.5 bg-[#FDFBF7] border-b border-stone-200 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <button onclick="switchChildView('home')" class="p-1.5 -ml-1 text-stone-600 hover:text-stone-900 rounded-lg touch-target" aria-label="Back to home">
+              <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <div>
+              <h2 class="font-serif font-bold text-lg text-stone-900 leading-tight">This Week's Schoolwork</h2>
+              <p class="text-[11px] text-stone-500">Tap any assignment to read details or check off</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold font-serif text-terracotta bg-terracotta/10 px-2.5 py-1 rounded-full">
+            45 pts
+          </span>
+        </div>
+
+        <!-- Task List Content -->
+        <div class="p-4 space-y-4 flex-1 overflow-y-auto">
+
+          <!-- Section: In Progress / Up Next -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-[#204643] uppercase tracking-wider">Assigned for This Week (2)</span>
+              <span class="text-[11px] text-stone-500">2 remaining</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <!-- Item 1: In Progress (ELA) -->
+              <div onclick="switchChildView('task-detail')" class="cursor-pointer border-2 border-terracotta/40 hover:border-terracotta rounded-xl p-3.5 bg-white shadow-2xs transition-all flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full border-2 border-terracotta flex items-center justify-center mt-0.5 text-terracotta shrink-0">
+                    <div class="w-2.5 h-2.5 rounded-full bg-terracotta"></div>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[10px] font-bold bg-[#F8EDE7] text-terracotta px-2 py-0.5 rounded">ELA</span>
+                      <span class="text-[11px] text-amber-700 font-medium">In Progress</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-sm text-stone-900 mt-1">Read Chapter 4 (Bridge to Terabithia)</h3>
+                    <p class="text-xs text-stone-600 mt-0.5 line-clamp-1">Pages 42–58. Consider Jess's feelings during recess.</p>
+                    <span class="text-[11px] text-stone-500 mt-1 block">Due Thursday 5:00 PM</span>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="text-xs font-bold text-stone-800 bg-stone-100 px-2 py-1 rounded-md font-mono">+10 pts</span>
+                  <span class="material-symbols-outlined text-stone-400 text-sm block mt-2 ml-auto">chevron_right</span>
+                </div>
+              </div>
+
+              <!-- Item 2: Scheduled (Science) -->
+              <div onclick="switchChildView('task-detail')" class="cursor-pointer border border-stone-200 hover:border-stone-300 rounded-xl p-3.5 bg-white shadow-2xs transition-all flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full border-2 border-stone-300 flex items-center justify-center mt-0.5 shrink-0"></div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[10px] font-bold bg-stone-100 text-stone-700 px-2 py-0.5 rounded">SCIENCE</span>
+                      <span class="text-[11px] text-stone-500 font-medium">Scheduled</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-sm text-stone-900 mt-1">Plant Cell diagram</h3>
+                    <p class="text-xs text-stone-600 mt-0.5 line-clamp-1">Label nucleus, chloroplasts, and cell wall.</p>
+                    <span class="text-[11px] text-stone-500 mt-1 block">Due Friday 3:30 PM</span>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="text-xs font-bold text-stone-800 bg-stone-100 px-2 py-1 rounded-md font-mono">+20 pts</span>
+                  <span class="material-symbols-outlined text-stone-400 text-sm block mt-2 ml-auto">chevron_right</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Completed (Parent Reviewed) -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-stone-600 uppercase tracking-wider">Completed This Week (1)</span>
+              <span class="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">check_circle</span> Parent Approved
+              </span>
+            </div>
+
+            <!-- Item 3: Completed (Math) -->
+            <div class="border border-emerald-200/80 rounded-xl p-3.5 bg-emerald-50/40 flex items-start justify-between gap-3 opacity-90">
+              <div class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center mt-0.5 shrink-0">
+                  <span class="material-symbols-outlined text-sm font-bold">check</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">MATH</span>
+                    <span class="text-[11px] text-emerald-800 font-medium">Parent review confirmed</span>
+                  </div>
+                  <h3 class="font-serif font-bold text-sm text-stone-800 line-through mt-1">Fractions worksheet</h3>
+                  <span class="text-[11px] text-stone-500 mt-0.5 block">Checked off Wednesday 4:00 PM</span>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs font-bold text-emerald-800 bg-emerald-100/80 px-2 py-1 rounded-md font-mono">+15 pts</span>
+                <span class="text-[10px] text-emerald-700 block mt-1">Earned</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Edge State Tester: Empty State / Overdue State -->
+          <div class="pt-3 border-t border-stone-200/60">
+            <span class="text-[10px] font-bold text-stone-400 uppercase tracking-wider block mb-1">State Previews</span>
+            <div class="flex gap-2">
+              <button onclick="toggleOverdueState()" class="px-2.5 py-1 text-xs border border-stone-200 bg-white rounded-lg text-stone-700 hover:bg-stone-50">
+                Toggle Overdue Demo
+              </button>
+            </div>
+            <div id="overdue-demo" class="hidden mt-2 p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800">
+              <div class="flex items-center gap-1.5 font-bold">
+                <span class="material-symbols-outlined text-sm">error</span> Overdue Assignment Warning
+              </div>
+              <p class="text-[11px] mt-1">History Worksheet was due yesterday at 5:00 PM. Ask your parent to update the deadline or review your notes.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Persistent Bottom Nav -->
+        <nav aria-label="Child Space Primary Navigation" class="border-t border-stone-200 bg-white px-6 py-2 flex justify-around items-center">
+          <button onclick="switchChildView('home')" class="flex flex-col items-center py-1 text-stone-500 hover:text-stone-900 touch-target">
+            <span class="material-symbols-outlined text-xl">home</span>
+            <span class="text-[11px] font-medium mt-0.5">Home</span>
+          </button>
+          <button onclick="switchChildView('tasks')" class="flex flex-col items-center py-1 text-terracotta touch-target">
+            <span class="material-symbols-filled text-xl">checklist</span>
+            <span class="text-[11px] font-bold mt-0.5">Work</span>
+          </button>
+          <button onclick="switchChildView('rewards')" class="flex flex-col items-center py-1 text-stone-500 hover:text-stone-900 touch-target">
+            <span class="material-symbols-outlined text-xl">stars</span>
+            <span class="text-[11px] font-medium mt-0.5">Rewards</span>
+          </button>
+        </nav>
+      </section>
+
+
+      <!-- ========================================================================= -->
+      <!-- VIEW 4: /child/tasks/:taskId (Read-only Assignment Detail & Completion) -->
+      <!-- ========================================================================= -->
+      <section id="view-task-detail" class="hidden flex-1 flex flex-col bg-[#FFFCF7]">
+        <!-- Task Header with Back Button -->
+        <div class="px-5 py-3.5 bg-[#FDFBF7] border-b border-stone-200 flex items-center justify-between">
+          <button onclick="switchChildView('tasks')" class="touch-target p-1 -ml-1 text-stone-600 hover:text-stone-900 rounded-lg flex items-center gap-1 text-xs font-semibold" aria-label="Return to all tasks">
+            <span class="material-symbols-outlined">arrow_back</span>
+            <span>Back to Work</span>
+          </button>
+          <span class="text-xs font-mono font-bold text-stone-700 bg-stone-100 px-2.5 py-1 rounded-md border border-stone-200">
+            Task ID: ELA-04
+          </span>
+        </div>
+
+        <!-- Task Detail Body -->
+        <div class="p-5 space-y-4 flex-1 overflow-y-auto">
+          <!-- Meta Tags -->
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold bg-[#F8EDE7] text-terracotta px-2.5 py-1 rounded-md">ENGLISH LANGUAGE ARTS</span>
+            <span class="text-xs font-bold text-stone-800 bg-gold-light border border-gold-border px-3 py-1 rounded-full font-mono flex items-center gap-1">
+              <span class="material-symbols-filled text-gold text-sm">star</span> +10 Points
+            </span>
+          </div>
+
+          <!-- Assignment Title -->
+          <div>
+            <h2 class="font-serif font-bold text-2xl text-stone-900 leading-tight">Read Chapter 4 (Bridge to Terabithia)</h2>
+            <div class="flex items-center gap-3 text-xs text-stone-500 mt-2">
+              <span class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">calendar_today</span> Due Thursday at 5:00 PM
+              </span>
+              <span>•</span>
+              <span class="text-amber-700 font-medium">Ready for review</span>
+            </div>
+          </div>
+
+          <!-- Parent's Instructions Card (Read-only; No editing allowed for child) -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-2xs space-y-2.5">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-stone-700 uppercase tracking-wider">
+              <span class="material-symbols-outlined text-sm text-[#315C5A]">sticky_note_2</span>
+              <span>Parent's Assignment Notes</span>
+            </div>
+            <p class="text-sm text-stone-700 leading-relaxed">
+              Read pages 42 through 58 in your paperback book. Think about how Jess feels when Leslie joins the recess race, and be ready to discuss what happens next with Mom or Dad before dinner.
+            </p>
+            <div class="p-2.5 bg-stone-50 rounded-xl border border-stone-200/70 text-[11px] text-stone-500 flex items-center gap-2">
+              <span class="material-symbols-outlined text-sm text-stone-400">info</span>
+              <span>Need help? Ask your parent directly. AI answer generators and photo uploads are disabled for privacy.</span>
+            </div>
+          </div>
+
+          <!-- Save-Failure & Completion Simulation Zone -->
+          <div id="save-failure-banner" class="hidden p-3.5 bg-rose-50 border border-rose-200 rounded-2xl text-xs text-rose-800 space-y-2">
+            <div class="flex items-center gap-2 font-bold text-rose-900">
+              <span class="material-symbols-outlined text-base">cloud_off</span>
+              <span>We couldn't save that yet</span>
+            </div>
+            <p class="text-rose-700">Check your internet connection or ask your parent. Points will not be awarded until the server confirms.</p>
+            <button onclick="retrySaveTask()" class="touch-target px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-medium rounded-lg text-xs flex items-center gap-1 shadow-2xs">
+              <span class="material-symbols-outlined text-sm">refresh</span>
+              <span>Retry Saving Work</span>
+            </button>
+          </div>
+
+          <!-- Success Confirmation Banner (State Simulation) -->
+          <div id="save-success-banner" class="hidden p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs text-emerald-800 space-y-1">
+            <div class="flex items-center gap-1.5 font-bold text-emerald-900">
+              <span class="material-symbols-outlined text-base">task_alt</span>
+              <span>Work submitted to parent!</span>
+            </div>
+            <p class="text-emerald-700">Your parent has been notified to confirm. +10 points will unlock as soon as they approve.</p>
+          </div>
+
+          <!-- The Single Primary Action Button (Touch Target >= 48px) -->
+          <div class="pt-2">
+            <button id="btn-mark-complete" onclick="handleTaskCompletion()" 
+              class="w-full touch-target bg-terracotta hover:bg-terracotta-hover text-white font-medium text-base rounded-2xl py-4 px-4 shadow-sm transition-all flex items-center justify-center gap-2 active:scale-[0.99]">
+              <span class="material-symbols-outlined text-xl font-bold">check_circle</span>
+              <span>Mark as Complete</span>
+            </button>
+            <p class="text-[11px] text-center text-stone-500 mt-2">
+              Marking complete submits this assignment for parent confirmation.
+            </p>
+          </div>
+
+          <!-- Edge State Buttons for Inspection -->
+          <div class="pt-3 border-t border-stone-200/70 flex gap-2">
+            <button onclick="triggerSaveFailure()" class="text-[11px] text-stone-600 hover:text-stone-900 underline">
+              Simulate Network Error State
+            </button>
+          </div>
+        </div>
+
+        <!-- Persistent Bottom Nav -->
+        <nav aria-label="Child Space Primary Navigation" class="border-t border-stone-200 bg-white px-6 py-2 flex justify-around items-center">
+          <button onclick="switchChildView('home')" class="flex flex-col items-center py-1 text-stone-500 hover:text-stone-900 touch-target">
+            <span class="material-symbols-outlined text-xl">home</span>
+            <span class="text-[11px] font-medium mt-0.5">Home</span>
+          </button>
+          <button onclick="switchChildView('tasks')" class="flex flex-col items-center py-1 text-terracotta touch-target">
+            <span class="material-symbols-filled text-xl">checklist</span>
+            <span class="text-[11px] font-bold mt-0.5">Work</span>
+          </button>
+          <button onclick="switchChildView('rewards')" class="flex flex-col items-center py-1 text-stone-500 hover:text-stone-900 touch-target">
+            <span class="material-symbols-outlined text-xl">stars</span>
+            <span class="text-[11px] font-medium mt-0.5">Rewards</span>
+          </button>
+        </nav>
+      </section>
+
+
+      <!-- ========================================================================= -->
+      <!-- VIEW 5: /child/rewards (Browse Parent-Set Rewards & Redemption) -->
+      <!-- ========================================================================= -->
+      <section id="view-rewards" class="hidden flex-1 flex flex-col bg-[#FFFCF7]">
+        <!-- Child Header -->
+        <div class="px-5 py-3.5 bg-[#FDFBF7] border-b border-stone-200 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <button onclick="switchChildView('home')" class="p-1.5 -ml-1 text-stone-600 hover:text-stone-900 rounded-lg touch-target" aria-label="Back to home">
+              <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <div>
+              <h2 class="font-serif font-bold text-lg text-stone-900 leading-tight">Family Rewards</h2>
+              <p class="text-[11px] text-stone-500">Earned with your schoolwork</p>
+            </div>
+          </div>
+          <div class="bg-gold-light border border-gold-border px-3 py-1 rounded-full text-stone-800 flex items-center gap-1 font-serif font-bold text-sm">
+            <span class="material-symbols-filled text-gold text-base">star</span>
+            <span>45 pts available</span>
+          </div>
+        </div>
+
+        <!-- Rewards Scrollable Content -->
+        <div class="p-4 space-y-4 flex-1 overflow-y-auto">
+
+          <!-- Goal Progress Banner -->
+          <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-4 shadow-2xs">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[10px] font-bold text-amber-800 uppercase tracking-wider">Current Target Goal</span>
+                <h3 class="font-serif font-bold text-xl text-stone-900 mt-0.5">Friday Movie Night</h3>
+                <p class="text-xs text-stone-600 mt-0.5">Pick the family movie and weekend popcorn flavor.</p>
+              </div>
+              <span class="text-xs font-bold bg-white text-stone-800 px-2.5 py-1 rounded-lg border border-amber-200 font-mono">
+                70 pts
+              </span>
+            </div>
+
+            <!-- Goal Meter -->
+            <div class="mt-3.5 pt-2 border-t border-amber-200/60">
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-stone-700">Progress to unlock</span>
+                <span class="text-terracotta font-bold">45 / 70 pts (Need 25 more)</span>
+              </div>
+              <div class="w-full bg-amber-200/60 rounded-full h-3 overflow-hidden p-0.5">
+                <div class="bg-terracotta h-2 rounded-full transition-all duration-300" style="width: 64%;" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="70"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Available Rewards Catalog -->
+          <div class="space-y-3">
+            <span class="text-xs font-bold text-[#204643] uppercase tracking-wider block">Parent-Created Rewards</span>
+
+            <!-- Reward 1: Ready to Request (30 pts balance suffices) -->
+            <div class="border border-stone-200 rounded-2xl p-4 bg-white shadow-2xs flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-xl">icecream</span>
+                  </div>
+                  <div>
+                    <h4 class="font-serif font-bold text-base text-stone-900">Ice Cream Trip</h4>
+                    <p class="text-xs text-stone-600 mt-0.5">One weekend trip to the local parlor with two scoops.</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-stone-800 bg-stone-100 px-2 py-1 rounded-md font-mono shrink-0">
+                  30 pts
+                </span>
+              </div>
+
+              <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                <span class="text-[11px] text-emerald-700 font-medium flex items-center gap-1">
+                  <span class="material-symbols-outlined text-sm">check</span> You have enough points!
+                </span>
+                <button onclick="requestReward('Ice Cream Trip')" class="touch-target px-3 py-1.5 bg-terracotta hover:bg-terracotta-hover text-white text-xs font-medium rounded-xl shadow-2xs">
+                  Request Reward
+                </button>
+              </div>
+            </div>
+
+            <!-- Reward 2: Target Goal (70 pts - Insufficient Balance State) -->
+            <div class="border border-stone-200 rounded-2xl p-4 bg-white shadow-2xs flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-gold-light text-gold flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-xl">movie</span>
+                  </div>
+                  <div>
+                    <h4 class="font-serif font-bold text-base text-stone-900">Friday Movie Night</h4>
+                    <p class="text-xs text-stone-600 mt-0.5">Pick the family film and choose popcorn toppings.</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-stone-800 bg-stone-100 px-2 py-1 rounded-md font-mono shrink-0">
+                  70 pts
+                </span>
+              </div>
+
+              <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+                <span class="text-[11px] text-stone-500 font-medium">
+                  Need 25 more points
+                </span>
+                <button disabled class="touch-target px-3 py-1.5 bg-stone-100 text-stone-400 text-xs font-medium rounded-xl cursor-not-allowed">
+                  Points Needed
+                </button>
+              </div>
+            </div>
+
+            <!-- Reward 3: Pending Parent Approval State -->
+            <div class="border border-amber-200 rounded-2xl p-4 bg-amber-50/40 shadow-2xs flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-xl">schedule</span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <h4 class="font-serif font-bold text-base text-stone-900">30 Min Extra Reading Time</h4>
+                      <span class="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-bold">Pending Review</span>
+                    </div>
+                    <p class="text-xs text-stone-600 mt-0.5">Stay up 30 minutes later on Friday with a book.</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-stone-700 font-mono">20 pts</span>
+              </div>
+              <p class="text-[11px] text-amber-800 pt-1 border-t border-amber-200/50">
+                Requested yesterday. Waiting for mom or dad to review.
+              </p>
+            </div>
+          </div>
+
+          <!-- Friendly Boundaries Note -->
+          <div class="p-3 bg-stone-50 rounded-xl border border-stone-200 text-[11px] text-stone-500 text-center">
+            All rewards are approved and scheduled by parents from their dashboard.
+          </div>
+        </div>
+
+        <!-- Persistent Bottom Nav -->
+        <nav aria-label="Child Space Primary Navigation" class="border-t border-stone-200 bg-white px-6 py-2 flex justify-around items-center">
+          <button onclick="switchChildView('home')" class="flex flex-col items-center py-1 text-stone-500 hover:text-stone-900 touch-target">
+            <span class="material-symbols-outlined text-xl">home</span>
+            <span class="text-[11px] font-medium mt-0.5">Home</span>
+          </button>
+          <button onclick="switchChildView('tasks')" class="flex flex-col items-center py-1 text-stone-500 hover:text-stone-900 touch-target">
+            <span class="material-symbols-outlined text-xl">checklist</span>
+            <span class="text-[11px] font-medium mt-0.5">Work</span>
+          </button>
+          <button onclick="switchChildView('rewards')" class="flex flex-col items-center py-1 text-terracotta touch-target">
+            <span class="material-symbols-filled text-xl">stars</span>
+            <span class="text-[11px] font-bold mt-0.5">Rewards</span>
+          </button>
+        </nav>
+      </section>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- COMPACT ANNOTATION PANEL FOR FRONTEND HANDOFF & PERMISSION BOUNDARIES -->
+    <!-- ========================================================================= -->
+    <aside class="mt-6 p-4 sm:p-5 bg-white border border-stone-200 rounded-2xl text-xs space-y-3 shadow-sm">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-2">
+        <div class="flex items-center gap-1.5 font-bold text-[#204643]">
+          <span class="material-symbols-outlined text-sm">integration_instructions</span>
+          <span>Child Space Handoff Spec & Privacy Boundary</span>
+        </div>
+        <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded font-mono font-bold">Compliant Spec</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-stone-600">
+        <div>
+          <span class="font-bold text-stone-800 block mb-1">Strict Child Boundaries</span>
+          <ul class="list-disc list-inside space-y-0.5 text-[11px]">
+            <li>Parent-created access only (family code + PIN).</li>
+            <li>No independent registration or email requirements.</li>
+            <li>Read & check-off only: zero task creation/editing.</li>
+            <li>Zero checkout, signup, billing, or marketing CTAs.</li>
+            <li>No AI answer generation or sensitive uploads.</li>
+          </ul>
+        </div>
+        <div>
+          <span class="font-bold text-stone-800 block mb-1">State Transitions & Network Guard</span>
+          <ul class="list-disc list-inside space-y-0.5 text-[11px]">
+            <li>Optimistic completion UI is blocked: points update only after server 200 OK.</li>
+            <li>"We couldn't save that yet" error banner with retry.</li>
+            <li>"Leave space" returns strictly to <code>/child/access</code>.</li>
+            <li>Responsive 390px portrait mobile up to 1024px iPad.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- JAVASCRIPT FOR ROUTE SWITCHING AND STATE SIMULATION -->
+  <script>
+    function switchChildView(viewId) {
+      // Hide all views
+      document.querySelectorAll('section[id^="view-"]').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+
+      // Show selected view
+      const target = document.getElementById('view-' + viewId);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      // Update control bar button visual active states
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-white/25', 'text-white', 'font-bold');
+        btn.classList.add('bg-white/10', 'text-cream-200');
+      });
+      const activeBtn = document.getElementById('btn-' + viewId);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-white/10', 'text-cream-200');
+        activeBtn.classList.add('bg-white/25', 'text-white', 'font-bold');
+      }
+
+      // Scroll to top of portrait viewport container
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showAccessState(state) {
+      const banner = document.getElementById('access-state-banner');
+      banner.classList.remove('hidden', 'bg-rose-50', 'border-rose-200', 'text-rose-800', 'bg-amber-50', 'border-amber-200', 'text-amber-800');
+
+      if (state === 'invalid') {
+        banner.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+        banner.innerHTML = '<strong>Incorrect PIN:</strong> Please re-enter Elena’s 4-digit code. Need help? Ask your parent to check their phone.';
+      } else if (state === 'locked') {
+        banner.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        banner.innerHTML = '<strong>Too many attempts:</strong> Space locked for 3 minutes for safety. Your parent can unlock it immediately from their device.';
+      }
+    }
+
+    function toggleOverdueState() {
+      const el = document.getElementById('overdue-demo');
+      el.classList.toggle('hidden');
+    }
+
+    function handleTaskCompletion() {
+      const successBanner = document.getElementById('save-success-banner');
+      const failureBanner = document.getElementById('save-failure-banner');
+      const btn = document.getElementById('btn-mark-complete');
+
+      failureBanner.classList.add('hidden');
+      successBanner.classList.remove('hidden');
+      btn.classList.remove('bg-terracotta', 'hover:bg-terracotta-hover');
+      btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+      btn.innerHTML = '<span class="material-symbols-outlined text-xl">check</span><span>Submitted for Parent Review</span>';
+      btn.disabled = true;
+    }
+
+    function triggerSaveFailure() {
+      const successBanner = document.getElementById('save-success-banner');
+      const failureBanner = document.getElementById('save-failure-banner');
+      const btn = document.getElementById('btn-mark-complete');
+
+      successBanner.classList.add('hidden');
+      failureBanner.classList.remove('hidden');
+      btn.classList.add('bg-terracotta');
+      btn.classList.remove('bg-emerald-600');
+      btn.innerHTML = '<span class="material-symbols-outlined text-xl">check_circle</span><span>Mark as Complete</span>';
+      btn.disabled = false;
+    }
+
+    function retrySaveTask() {
+      handleTaskCompletion();
+    }
+
+    function requestReward(rewardName) {
+      alert('Reward request for "' + rewardName + '" has been sent to your parent! They will see it on their parent dashboard.');
+    }
+  </script>
+</body>
+</html>

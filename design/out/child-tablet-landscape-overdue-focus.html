@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Elena's Space — Homework Tracker</title>
+  <!-- Google Fonts: Newsreader (editorial serif headings) and DM Sans (warm legible UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cream: '#FFF9F0',
+              card: '#FFFFFF',
+              navy: '#24324A',
+              slate: '#5B687A',
+              border: '#E8E1D5',
+              borderLight: '#F0E9DD',
+              subtle: '#F7F2E8',
+              hwBlue: '#2A6496',
+              hwBg: '#EFF6FC',
+              hwBorder: '#CFE2F3',
+              classViolet: '#684FA3',
+              classBg: '#F5F2FB',
+              classBorder: '#E2D9F3',
+              practiceCoral: '#C86545',
+              practiceBg: '#FDF4F0',
+              practiceBorder: '#F5DCD2',
+              amberAttention: '#B85D19',
+              amberBg: '#FEF6EE',
+              amberBorder: '#FAD8B5',
+              tealDone: '#1F7A65',
+              tealBg: '#EEF8F5',
+              tealBorder: '#C6EADF',
+            }
+          },
+          boxShadow: {
+            subtle: '0 2px 8px -2px rgba(36, 50, 74, 0.05), 0 1px 3px 0 rgba(36, 50, 74, 0.03)',
+            elevated: '0 4px 16px -4px rgba(36, 50, 74, 0.08), 0 2px 6px -1px rgba(36, 50, 74, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Safe area and scrollbar refinements */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #FFF9F0;
+      color: #24324A;
+      font-family: "DM Sans", system-ui, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    /* Smooth, subtle custom scrollbar for local scrolling containers */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D9D0C3;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #B8AF9F;
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col antialiased select-none">
+
+  <!-- ================================================================= -->
+  <!-- CHILD-ONLY HEADER (Strict 64px height, distraction-free)           -->
+  <!-- ================================================================= -->
+  <header class="h-16 shrink-0 bg-[#FFF9F0] border-b border-brand-border px-6 flex items-center justify-between z-20">
+    <!-- Left: Name + Protected Child Mode Badge -->
+    <div class="flex items-center gap-3">
+      <span class="font-serif text-2xl font-bold tracking-tight text-brand-navy">Elena</span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#EFE8DC] text-brand-navy border border-brand-border">
+        <!-- Padlock SVG -->
+        <svg class="w-3.5 h-3.5 text-brand-slate" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="10" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Child space</span>
+      </span>
+    </div>
+
+    <!-- Center: Main Child Navigation (Work selected, Rewards secondary) -->
+    <nav class="flex items-center bg-[#ECE4D6] p-1 rounded-xl shadow-inner" aria-label="Main Child Navigation">
+      <button id="nav-work-btn" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-brand-navy shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy" aria-current="page">
+        <!-- Notebook icon -->
+        <svg class="w-4 h-4 text-brand-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6 6h10M6 10h10" stroke-linecap="round"/>
+        </svg>
+        <span>Work</span>
+      </button>
+      <button id="nav-rewards-btn" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium text-brand-slate hover:text-brand-navy transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
+        <!-- Star icon -->
+        <svg class="w-4 h-4 text-brand-slate" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Rewards</span>
+      </button>
+    </nav>
+
+    <!-- Right: Leave Child Space exit button (Prompts parent lock in real app) -->
+    <button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-[#EFE8DC]/70 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy" title="Exit to parent PIN confirmation">
+      <span>Leave child space</span>
+      <!-- Sign-out / Arrow-right-from-bracket icon -->
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="16 17 21 12 16 7" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="21" y1="12" x2="9" y2="12" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- ================================================================= -->
+  <!-- MAIN TABLET WORKSPACE (60 / 40 Split, safe-area aware, no page scroll) -->
+  <!-- ================================================================= -->
+  <main class="flex-1 flex overflow-hidden max-w-[1400px] w-full mx-auto px-6 py-4 gap-6">
+
+    <!-- ------------------------------------------------------------- -->
+    <!-- LEFT COLUMN (~60% width): Primary Work View & Task Stream     -->
+    <!-- ------------------------------------------------------------- -->
+    <section class="w-[60%] flex flex-col h-full overflow-hidden" aria-labelledby="view-heading">
+      
+      <!-- Top Bar: Heading + Compact Segmented Control -->
+      <div class="shrink-0 flex items-center justify-between pb-3 border-b border-brand-border">
+        <!-- Date / Scope Heading -->
+        <div>
+          <h1 id="view-heading" class="font-serif text-3xl font-bold tracking-tight text-brand-navy leading-none">
+            <span id="heading-title">Today</span>
+            <span class="font-sans text-lg font-normal text-brand-slate ml-2" id="heading-subtitle">Thursday, Oct 24</span>
+          </h1>
+        </div>
+
+        <!-- Segmented Control: Today / This week (The only range switcher) -->
+        <div class="bg-[#ECE4D6] p-1 rounded-xl flex items-center gap-1 shadow-inner" role="tablist" aria-label="Task view filter">
+          <button id="filter-today" role="tab" aria-selected="true" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-brand-navy shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
+            Today
+          </button>
+          <button id="filter-week" role="tab" aria-selected="false" class="px-4 py-1.5 rounded-lg text-sm font-medium text-brand-slate hover:text-brand-navy transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
+            This week
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Task List Container (Scrolls locally only) -->
+      <div id="tasks-scroll-container" class="flex-1 overflow-y-auto custom-scrollbar pt-3 pr-2 space-y-4">
+        
+        <!-- ========================================================= -->
+        <!-- STATE A: TODAY VIEW (Default)                             -->
+        <!-- ========================================================= -->
+        <div id="today-view" class="space-y-4">
+          
+          <!-- 1. NEEDS ATTENTION (PRIORITIZED OVERDUE / UNFINISHED SECTION) -->
+          <div class="space-y-2">
+            <!-- Section Header Badge -->
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-amberBg text-brand-amberAttention border border-brand-amberBorder">
+                  <!-- Warning triangle icon -->
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Needs attention
+                </span>
+                <span class="text-xs font-medium text-brand-slate">Unfinished work from earlier this week</span>
+              </div>
+              <span class="text-xs font-semibold text-brand-amberAttention">2 tasks</span>
+            </div>
+
+            <!-- Overdue Task 1: Fractions worksheet -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-brand-amberBorder shadow-subtle hover:shadow-elevated transition-shadow flex items-start gap-4" id="task-fractions">
+              <!-- Custom Touch Action Target (>= 48px) -->
+              <button onclick="toggleComplete('task-fractions', 15)" class="mt-0.5 w-12 h-12 rounded-xl border-2 border-brand-amberAttention/50 hover:border-brand-amberAttention hover:bg-brand-amberBg active:scale-95 flex items-center justify-center shrink-0 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-amberAttention" aria-label="Mark Fractions worksheet as completed">
+                <div class="w-6 h-6 rounded-lg border-2 border-brand-amberAttention/40 flex items-center justify-center">
+                  <!-- Checkmark placeholder -->
+                  <svg class="w-4 h-4 text-transparent transition-colors check-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+
+              <!-- Card Content -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <!-- Chips: Type + Subject -->
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-brand-hwBg text-brand-hwBlue border border-brand-hwBorder">
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
+                      HOMEWORK
+                    </span>
+                    <span class="text-xs font-bold text-brand-slate uppercase tracking-wide">MATH</span>
+                    <span class="text-xs text-brand-border">·</span>
+                    <span class="text-xs font-semibold text-brand-amberAttention flex items-center gap-1">
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      Due Wednesday
+                    </span>
+                  </div>
+                  <!-- Points Tag -->
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF2DE] text-[#9A5210] border border-[#FCD9A8] shrink-0">
+                    +15 pts
+                  </span>
+                </div>
+
+                <h2 class="font-serif text-xl font-bold text-brand-navy leading-snug">Fractions worksheet</h2>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-amberAttention bg-brand-amberBg px-2 py-0.5 rounded">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                    Not completed
+                  </span>
+                  <span class="text-xs text-brand-slate">Adding unlike denominators · Pages 14–15</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Overdue Task 2: Read Chapter 4 -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-brand-amberBorder shadow-subtle hover:shadow-elevated transition-shadow flex items-start gap-4" id="task-reading">
+              <!-- Custom Touch Action Target (>= 48px) -->
+              <button onclick="toggleComplete('task-reading', 10)" class="mt-0.5 w-12 h-12 rounded-xl border-2 border-brand-amberAttention/50 hover:border-brand-amberAttention hover:bg-brand-amberBg active:scale-95 flex items-center justify-center shrink-0 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-amberAttention" aria-label="Mark Read Chapter 4 as completed">
+                <div class="w-6 h-6 rounded-lg border-2 border-brand-amberAttention/40 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-transparent transition-colors check-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+
+              <!-- Card Content -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-brand-hwBg text-brand-hwBlue border border-brand-hwBorder">
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
+                      HOMEWORK
+                    </span>
+                    <span class="text-xs font-bold text-brand-slate uppercase tracking-wide">ELA / READING</span>
+                    <span class="text-xs text-brand-border">·</span>
+                    <span class="text-xs font-semibold text-brand-amberAttention flex items-center gap-1">
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      Due Wednesday
+                    </span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF2DE] text-[#9A5210] border border-[#FCD9A8] shrink-0">
+                    +10 pts
+                  </span>
+                </div>
+
+                <h2 class="font-serif text-xl font-bold text-brand-navy leading-snug">Read Chapter 4</h2>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-amberAttention bg-brand-amberBg px-2 py-0.5 rounded">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                    Not completed
+                  </span>
+                  <span class="text-xs text-brand-slate">Bridge to Terabithia · 15 mins reading</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 2. DUE TODAY SECTION (COMPACT & DIRECTLY VISIBLE IN FIRST VIEWPORT) -->
+          <div class="space-y-2 pt-1">
+            <!-- Section Header -->
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-brand-navy border border-brand-border">
+                  <!-- Calendar check icon -->
+                  <svg class="w-3.5 h-3.5 text-brand-slate" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  Due today
+                </span>
+                <span class="text-xs font-medium text-brand-slate">Thursday schedule</span>
+              </div>
+              <span class="text-xs font-semibold text-brand-slate">2 items</span>
+            </div>
+
+            <!-- Today Task 1: Science Plant Cell diagram (Active incomplete) -->
+            <div class="bg-white rounded-2xl p-4 border border-brand-border shadow-subtle hover:shadow-elevated transition-shadow flex items-start gap-4" id="task-science">
+              <!-- Action Button (48px target) -->
+              <button onclick="toggleComplete('task-science', 20)" class="mt-0.5 w-12 h-12 rounded-xl border-2 border-brand-border hover:border-brand-tealDone hover:bg-brand-tealBg active:scale-95 flex items-center justify-center shrink-0 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-tealDone" aria-label="Mark Science Plant Cell diagram as completed">
+                <div class="w-6 h-6 rounded-lg border-2 border-brand-border flex items-center justify-center">
+                  <svg class="w-4 h-4 text-transparent transition-colors check-icon" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+
+              <!-- Content -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-brand-hwBg text-brand-hwBlue border border-brand-hwBorder">
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
+                      HOMEWORK
+                    </span>
+                    <span class="text-xs font-bold text-brand-slate uppercase tracking-wide">SCIENCE</span>
+                    <span class="text-xs text-brand-border">·</span>
+                    <span class="text-xs font-medium text-brand-slate flex items-center gap-1">
+                      <svg class="w-3 h-3 text-brand-slate" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      Due today at 5:00 PM
+                    </span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF2DE] text-[#9A5210] border border-[#FCD9A8] shrink-0">
+                    +20 pts
+                  </span>
+                </div>
+
+                <h2 class="font-serif text-xl font-bold text-brand-navy leading-snug">Science Plant Cell diagram</h2>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="inline-flex items-center gap-1 text-xs font-bold text-stone-600 bg-stone-100 px-2 py-0.5 rounded">
+                    <svg class="w-3 h-3 text-stone-500" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                    Not completed
+                  </span>
+                  <span class="text-xs text-brand-slate">Color chloroplast &amp; cell wall on 8.5×11 handout</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Today Task 2: Piano lesson (Class - scheduled, disabled until time) -->
+            <div class="bg-[#FCFAF6] rounded-2xl p-4 border border-brand-border shadow-subtle flex items-start gap-4 opacity-95">
+              <!-- Disabled / Locked Time-Gated Indicator (48px target) -->
+              <div class="mt-0.5 w-12 h-12 rounded-xl bg-[#EFE8DC] border border-brand-border flex items-center justify-center shrink-0 text-brand-slate" title="Available after class (5:30 PM)">
+                <!-- Clock icon -->
+                <svg class="w-5 h-5 text-brand-slate" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+
+              <!-- Content -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <!-- Class violet chip -->
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-brand-classBg text-brand-classViolet border border-brand-classBorder">
+                      <!-- Music note icon -->
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                      CLASS
+                    </span>
+                    <span class="text-xs font-bold text-brand-slate uppercase tracking-wide">PIANO</span>
+                    <span class="text-xs text-brand-border">·</span>
+                    <span class="text-xs font-medium text-brand-slate flex items-center gap-1">
+                      Today, 4:30–5:30 PM
+                    </span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF2DE] text-[#9A5210] border border-[#FCD9A8] shrink-0">
+                    +15 pts
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 mt-0.5">
+                  <div>
+                    <h2 class="font-serif text-xl font-bold text-brand-navy leading-snug">Piano lesson</h2>
+                    <div class="flex items-center gap-2 mt-1">
+                      <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-classViolet bg-brand-classBg px-2 py-0.5 rounded border border-brand-classBorder">
+                        Scheduled
+                      </span>
+                      <span class="text-xs text-brand-slate">Check in after class</span>
+                    </div>
+                  </div>
+
+                  <!-- Explicit Disabled Action Pill -->
+                  <div class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#E8E1D5] text-brand-slate cursor-not-allowed border border-[#DCD3C5]" aria-disabled="true">
+                    <!-- Padlock SVG -->
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="5" y="11" width="14" height="10" rx="2"/>
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                    </svg>
+                    <span>Available after class</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- STATE B: THIS WEEK VIEW (Explicit Day Grouping)           -->
+        <!-- ========================================================= -->
+        <div id="week-view" class="space-y-5 hidden">
+          
+          <!-- Sticky/Visible Needs Attention Notice in Weekly View -->
+          <div class="bg-brand-amberBg border border-brand-amberBorder rounded-2xl p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-brand-amberAttention text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+              </span>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-amberAttention">Needs attention</span>
+                <p class="text-xs text-brand-navy font-medium">2 unfinished items from Wednesday require your attention</p>
+              </div>
+            </div>
+            <button onclick="document.getElementById('filter-today').click()" class="text-xs font-semibold text-brand-amberAttention underline hover:text-brand-navy">
+              View in Today
+            </button>
+          </div>
+
+          <!-- GROUP 1: WEDNESDAY (Earlier this week - 2 Unfinished tasks) -->
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-bold text-brand-amberAttention uppercase tracking-wider">
+              <span>Wednesday, Oct 23</span>
+              <span class="h-px bg-brand-amberBorder flex-1"></span>
+              <span>2 Unfinished</span>
+            </div>
+
+            <!-- Wednesday 1: Fractions worksheet -->
+            <div class="bg-white rounded-xl p-3.5 border-2 border-brand-amberBorder shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg border-2 border-brand-amberAttention/40 flex items-center justify-center text-brand-amberAttention font-bold text-sm shrink-0">
+                  !
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-brand-hwBg text-brand-hwBlue">MATH</span>
+                    <span class="text-xs font-bold text-brand-amberAttention">Not completed</span>
+                  </div>
+                  <div class="font-serif font-bold text-base text-brand-navy">Fractions worksheet</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-[#FFF2DE] text-[#9A5210]">+15 pts</span>
+            </div>
+
+            <!-- Wednesday 2: Read Chapter 4 -->
+            <div class="bg-white rounded-xl p-3.5 border-2 border-brand-amberBorder shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg border-2 border-brand-amberAttention/40 flex items-center justify-center text-brand-amberAttention font-bold text-sm shrink-0">
+                  !
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-brand-hwBg text-brand-hwBlue">ELA / READING</span>
+                    <span class="text-xs font-bold text-brand-amberAttention">Not completed</span>
+                  </div>
+                  <div class="font-serif font-bold text-base text-brand-navy">Read Chapter 4</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-[#FFF2DE] text-[#9A5210]">+10 pts</span>
+            </div>
+          </div>
+
+          <!-- GROUP 2: TODAY (Thursday, Oct 24) -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center gap-2 text-xs font-bold text-brand-navy uppercase tracking-wider">
+              <span>Thursday, Oct 24 (Today)</span>
+              <span class="h-px bg-brand-border flex-1"></span>
+              <span>2 Scheduled</span>
+            </div>
+
+            <!-- Thursday 1: Science Plant Cell diagram -->
+            <div class="bg-white rounded-xl p-3.5 border border-brand-border shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg border border-brand-border flex items-center justify-center text-brand-slate font-bold text-sm shrink-0">
+                  ○
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-brand-hwBg text-brand-hwBlue">SCIENCE</span>
+                    <span class="text-xs text-brand-slate">Due 5:00 PM</span>
+                  </div>
+                  <div class="font-serif font-bold text-base text-brand-navy">Science Plant Cell diagram</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-[#FFF2DE] text-[#9A5210]">+20 pts</span>
+            </div>
+
+            <!-- Thursday 2: Piano lesson -->
+            <div class="bg-[#FAF7F2] rounded-xl p-3.5 border border-brand-border flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-[#EFE8DC] flex items-center justify-center text-brand-slate shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-brand-classBg text-brand-classViolet">PIANO</span>
+                    <span class="text-xs text-brand-slate">4:30–5:30 PM</span>
+                  </div>
+                  <div class="font-serif font-bold text-base text-brand-navy">Piano lesson</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-[#FFF2DE] text-[#9A5210]">+15 pts</span>
+            </div>
+          </div>
+
+          <!-- GROUP 3: FRIDAY (Upcoming - 1 Item) -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center gap-2 text-xs font-bold text-brand-slate uppercase tracking-wider">
+              <span>Friday, Oct 25</span>
+              <span class="h-px bg-brand-border flex-1"></span>
+              <span>1 Scheduled</span>
+            </div>
+
+            <!-- Friday 1: Vocabulary review (Parent practice) -->
+            <div class="bg-white rounded-xl p-3.5 border border-brand-border shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <!-- Coral practice chip -->
+                <div class="w-9 h-9 rounded-lg border border-brand-practiceBorder bg-brand-practiceBg flex items-center justify-center text-brand-practiceCoral font-bold text-sm shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-brand-practiceBg text-brand-practiceCoral border border-brand-practiceBorder">PARENT PRACTICE</span>
+                    <span class="text-xs font-bold text-brand-slate uppercase">ELA</span>
+                    <span class="text-xs text-brand-border">·</span>
+                    <span class="text-xs text-brand-slate">Due Friday</span>
+                  </div>
+                  <div class="font-serif font-bold text-base text-brand-navy">Vocabulary review</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-medium text-brand-slate">Scheduled</span>
+                <span class="px-2 py-0.5 rounded text-xs font-bold bg-[#FFF2DE] text-[#9A5210]">+10 pts</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- -->
+    <!-- RIGHT COLUMN (~40% width): Weekly Scope & Reward Goal Card   -->
+    <!-- ------------------------------------------------------------- -->
+    <aside class="w-[40%] flex flex-col h-full overflow-hidden space-y-4" aria-label="Weekly progress and rewards">
+
+      <!-- CARD 1: WEEKLY PROGRESS (Strict Truthful Counts for Unfinished State) -->
+      <div class="bg-white rounded-3xl p-5 border border-brand-border shadow-subtle flex flex-col gap-4">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-slate">Weekly progress</span>
+            <div class="text-xs text-brand-slate">This week</div>
+          </div>
+          <!-- Completed chip -->
+          <span id="badge-done" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F4EFE6] text-brand-slate border border-brand-border">
+            0 of 5 done
+          </span>
+        </div>
+
+        <!-- Big Headline Metric -->
+        <div>
+          <div class="flex items-baseline justify-between">
+            <h3 id="metric-percentage" class="font-serif text-4xl font-bold text-brand-navy tracking-tight">0% completed</h3>
+            <span id="metric-pts-earned" class="text-sm font-semibold text-brand-slate">0 pts toward rewards</span>
+          </div>
+
+          <!-- Progress Bar (Truthful 0% width initially) -->
+          <div class="w-full h-3 bg-[#EFE8DC] rounded-full overflow-hidden mt-3 p-0.5">
+            <div id="progress-bar-fill" class="h-full bg-brand-tealDone rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Child-Readable Guiding Prompt -->
+        <div class="bg-brand-amberBg border border-brand-amberBorder/70 rounded-xl p-2.5 flex items-center gap-2 text-brand-amberAttention text-xs font-medium">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span><strong>Start with Needs attention:</strong> Finishing Wednesday’s tasks will unlock +25 points!</span>
+        </div>
+
+        <!-- Compact Status Breakdown (Exact visible counts) -->
+        <div class="pt-2 border-t border-brand-borderLight text-xs text-brand-slate space-y-1.5 font-medium">
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-brand-hwBlue"></span>
+              <span id="count-hw">0 Homework done (3 to do)</span>
+            </span>
+            <span class="font-bold text-brand-navy">3 tasks</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-brand-classViolet"></span>
+              <span>1 Class scheduled</span>
+            </span>
+            <span class="text-brand-slate">Today</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-brand-practiceCoral"></span>
+              <span>1 Parent practice scheduled</span>
+            </span>
+            <span class="text-brand-slate">Friday</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CARD 2: REWARD GOAL (Friday Movie Night) -->
+      <div class="bg-white rounded-3xl p-5 border border-brand-border shadow-subtle flex flex-col justify-between flex-1">
+        
+        <div class="space-y-3">
+          <!-- Reward Header -->
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-practiceCoral">
+              <!-- Trophy icon -->
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                <path d="M4 22h16"/>
+                <path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34"/>
+                <path d="M6 2h12v7a6 6 0 0 1-12 0V2z"/>
+              </svg>
+              Reward goal
+            </span>
+            <!-- Need pts badge -->
+            <span id="badge-need-pts" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FDF4F0] text-brand-practiceCoral border border-brand-practiceBorder">
+              Need 70 more pts
+            </span>
+          </div>
+
+          <!-- Goal Title & Fun Child Note -->
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-brand-navy leading-snug">Friday Movie Night</h3>
+            <p class="text-xs text-brand-slate mt-1">Pick the family movie and favorite snack for the weekend!</p>
+          </div>
+
+          <!-- Goal Progress Metric -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+              <span class="text-brand-slate">Goal progress</span>
+              <span id="text-goal-pts" class="text-brand-navy font-serif text-sm">0 / 70 pts</span>
+            </div>
+            <!-- Reward bar -->
+            <div class="w-full h-2.5 bg-[#EFE8DC] rounded-full overflow-hidden">
+              <div id="reward-bar-fill" class="h-full bg-brand-practiceCoral rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Parent Approval Note (Distraction-free) -->
+        <div class="mt-4 pt-3 border-t border-brand-borderLight flex items-center gap-2 text-xs text-brand-slate">
+          <!-- Info icon -->
+          <svg class="w-4 h-4 text-brand-slate shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span>Your parent approves rewards. Points unlock when verified.</span>
+        </div>
+
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- ================================================================= -->
+  <!-- WORKING INTERACTION SCRIPT (Segmented Control & Realistic Checks)  -->
+  <!-- ================================================================= -->
+  <script>
+    // Tab switching between Today and This week
+    const btnToday = document.getElementById('filter-today');
+    const btnWeek = document.getElementById('filter-week');
+    const todayView = document.getElementById('today-view');
+    const weekView = document.getElementById('week-view');
+    const headingTitle = document.getElementById('heading-title');
+    const headingSubtitle = document.getElementById('heading-subtitle');
+
+    btnToday.addEventListener('click', () => {
+      // Toggle button styles
+      btnToday.className = "px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-brand-navy shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy";
+      btnToday.setAttribute('aria-selected', 'true');
+      btnWeek.className = "px-4 py-1.5 rounded-lg text-sm font-medium text-brand-slate hover:text-brand-navy transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy";
+      btnWeek.setAttribute('aria-selected', 'false');
+
+      // Toggle views
+      todayView.classList.remove('hidden');
+      weekView.classList.add('hidden');
+
+      // Headings
+      headingTitle.textContent = "Today";
+      headingSubtitle.textContent = "Thursday, Oct 24";
+    });
+
+    btnWeek.addEventListener('click', () => {
+      // Toggle button styles
+      btnWeek.className = "px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-brand-navy shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy";
+      btnWeek.setAttribute('aria-selected', 'true');
+      btnToday.className = "px-4 py-1.5 rounded-lg text-sm font-medium text-brand-slate hover:text-brand-navy transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy";
+      btnToday.setAttribute('aria-selected', 'false');
+
+      // Toggle views
+      weekView.classList.remove('hidden');
+      todayView.classList.add('hidden');
+
+      // Headings
+      headingTitle.textContent = "This week's schoolwork";
+      headingSubtitle.textContent = "Oct 21 – Oct 25";
+    });
+
+    // Realistic interactive completion state demo
+    let completedCount = 0;
+    let earnedPoints = 0;
+    const totalGoalPoints = 70;
+
+    function toggleComplete(taskId, points) {
+      const card = document.getElementById(taskId);
+      if (!card) return;
+
+      const isCompleted = card.getAttribute('data-completed') === 'true';
+      const checkIcon = card.querySelector('.check-icon');
+      const actionBtn = card.querySelector('button');
+
+      if (!isCompleted) {
+        // Mark as completed
+        card.setAttribute('data-completed', 'true');
+        card.classList.remove('border-brand-amberBorder', 'border-brand-border');
+        card.classList.add('border-brand-tealBorder', 'bg-brand-tealBg/40');
+        
+        if (checkIcon) {
+          checkIcon.classList.remove('text-transparent');
+          checkIcon.classList.add('text-brand-tealDone');
+        }
+        if (actionBtn) {
+          actionBtn.classList.remove('border-brand-amberAttention/50', 'border-brand-border');
+          actionBtn.classList.add('border-brand-tealDone', 'bg-brand-tealBg');
+        }
+
+        completedCount++;
+        earnedPoints += points;
+      } else {
+        // Toggle back to incomplete
+        card.setAttribute('data-completed', 'false');
+        card.classList.remove('border-brand-tealBorder', 'bg-brand-tealBg/40');
+        if (taskId === 'task-fractions' || taskId === 'task-reading') {
+          card.classList.add('border-brand-amberBorder');
+        } else {
+          card.classList.add('border-brand-border');
+        }
+
+        if (checkIcon) {
+          checkIcon.classList.add('text-transparent');
+          checkIcon.classList.remove('text-brand-tealDone');
+        }
+        if (actionBtn) {
+          actionBtn.classList.remove('border-brand-tealDone', 'bg-brand-tealBg');
+          if (taskId === 'task-fractions' || taskId === 'task-reading') {
+            actionBtn.classList.add('border-brand-amberAttention/50');
+          } else {
+            actionBtn.classList.add('border-brand-border');
+          }
+        }
+
+        completedCount--;
+        earnedPoints -= points;
+      }
+
+      // Update right column live numbers
+      const percent = Math.round((completedCount / 5) * 100);
+      document.getElementById('badge-done').textContent = `${completedCount} of 5 done`;
+      document.getElementById('metric-percentage').textContent = `${percent}% completed`;
+      document.getElementById('metric-pts-earned').textContent = `${earnedPoints} pts toward rewards`;
+      document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+
+      document.getElementById('text-goal-pts').textContent = `${earnedPoints} / ${totalGoalPoints} pts`;
+      const needed = Math.max(0, totalGoalPoints - earnedPoints);
+      document.getElementById('badge-need-pts').textContent = `Need ${needed} more pts`;
+      const rewardPercent = Math.min(100, Math.round((earnedPoints / totalGoalPoints) * 100));
+      document.getElementById('reward-bar-fill').style.width = `${rewardPercent}%`;
+
+      document.getElementById('count-hw').textContent = `${completedCount} Homework done (${3 - completedCount} to do)`;
+    }
+  </script>
+</body>
+</html>

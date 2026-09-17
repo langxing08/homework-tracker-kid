@@ -1,0 +1,2 @@
+import { LegalPage } from '../legal';
+export default function Refunds(){return <LegalPage title="Refund Policy" intro="Refund eligibility, processing fees, timing, and exceptions are governed by the final Refund Policy and applicable PayPal rules. This page is not a promise of a fixed refund percentage or full refund."><h2>Before production</h2><p>The payment, cancellation, refund, dispute, and webhook flows must be implemented and tested before this policy is published as final.</p><h2>Contact</h2><p>Billing and refunds: billing@homework-kid.online</p></LegalPage>}

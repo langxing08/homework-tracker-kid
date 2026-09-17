@@ -1,0 +1,266 @@
+{
+ "homework tracker": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "app",
+   "excel",
+   "google sheets",
+   "pdf",
+   "printable",
+   "template"
+  ],
+  "suggestions": [
+   "homework tracker",
+   "homework tracker template",
+   "homework tracker app",
+   "homework tracker google sheets",
+   "homework tracker printable",
+   "homework tracker template google sheets",
+   "homework tracker extension",
+   "homework tracker free",
+   "homework tracker pdf",
+   "homework tracker excel"
+  ]
+ },
+ "homework checklist": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "app",
+   "printable",
+   "template"
+  ],
+  "suggestions": [
+   "homework checklist",
+   "homework checklist template",
+   "homework checklist printable",
+   "homework checklist for students",
+   "homework checklist template free",
+   "homework checklist for teachers",
+   "homework checklist for kids",
+   "homework checklist app",
+   "homework checklist for students free",
+   "homework checklist online"
+  ]
+ },
+ "homework planner": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "amazon",
+   "app",
+   "pdf",
+   "printable",
+   "template"
+  ],
+  "suggestions": [
+   "homework planner",
+   "homework planner template",
+   "homework planner for adhd students",
+   "homework planner app",
+   "homework planner printable",
+   "homework planner pdf",
+   "homework planner for kids",
+   "homework planner online",
+   "homework planner amazon",
+   "homework planner printable free"
+  ]
+ },
+ "homework organizer": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "app",
+   "google sheets",
+   "template"
+  ],
+  "suggestions": [
+   "homework organizer",
+   "homework organizer app",
+   "homework organizer template",
+   "homework organizer for kids",
+   "homework organizer folder",
+   "homework organizer google sheets",
+   "homework organizer online",
+   "homework organizer for home",
+   "homework organizer website",
+   "homework organizer sheet"
+  ]
+ },
+ "assignment tracker": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "app",
+   "excel",
+   "google sheets",
+   "template"
+  ],
+  "suggestions": [
+   "assignment tracker",
+   "assignment tracker template",
+   "assignment tracker google sheets",
+   "assignment tracker template google sheets",
+   "assignment tracker template excel",
+   "assignment tracker excel",
+   "assignment tracker app",
+   "assignment tracker college",
+   "assignment tracker template google sheets free",
+   "assignment tracker free"
+  ]
+ },
+ "student assignment tracker": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "app",
+   "excel",
+   "google sheets",
+   "pdf",
+   "template"
+  ],
+  "suggestions": [
+   "student assignment tracker",
+   "student assignment tracker template",
+   "student assignment tracker template excel",
+   "student assignment tracker template google sheets",
+   "student assignment tracker google sheets",
+   "student assignment tracker template excel free",
+   "student assignment tracker free",
+   "student assignment tracker app",
+   "student assignment tracker excel",
+   "student assignment tracker pdf"
+  ]
+ },
+ "kids homework planner": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "app",
+   "printable"
+  ],
+  "suggestions": [
+   "kids homework planner",
+   "kids school planner",
+   "kids student planner",
+   "kids school planner printable",
+   "child homework planner",
+   "kids assignment planner",
+   "kids school planner app",
+   "boys homework planner",
+   "kids homework organizer",
+   "kids homework diary"
+  ]
+ },
+ "online homework tracker": {
+  "verdict": "confirmed_exact_first",
+  "drift": [],
+  "suggestions": [
+   "online homework tracker",
+   "online homework tracker for teachers",
+   "online assignment tracker",
+   "online assignment tracker free",
+   "online homework log",
+   "online homework manager",
+   "online homework manager ohm"
+  ]
+ },
+ "homework tracker for parents": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "app"
+  ],
+  "suggestions": [
+   "homework tracker for parents",
+   "homework tracking app for parents",
+   "can a parent track a child's phone",
+   "what app to use to track your child",
+   "how to track your child",
+   "location tracker for parents"
+  ]
+ },
+ "weekly homework planner": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "free download",
+   "pdf",
+   "printable",
+   "template"
+  ],
+  "suggestions": [
+   "weekly homework planner",
+   "weekly homework planner pdf free download",
+   "weekly homework planner for kids",
+   "weekly homework planner template free",
+   "weekly homework planner template",
+   "weekly homework planner free",
+   "weekly school planner",
+   "weekly student planner printable pdf free",
+   "weekly student planner",
+   "weekly assignment planner"
+  ]
+ },
+ "homework reward chart": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "pdf",
+   "printable"
+  ],
+  "suggestions": [
+   "homework reward chart",
+   "homework reward chart printable pdf",
+   "homework reward chart printable",
+   "homework reward chart for kids",
+   "homework reward chart free",
+   "homework sticker chart",
+   "homework sticker chart printable",
+   "homework incentive chart",
+   "school work reward chart",
+   "free printable homework reward chart"
+  ]
+ },
+ "homework points system": {
+  "verdict": "no_demand",
+  "drift": [],
+  "suggestions": []
+ },
+ "school assignment tracker": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "app",
+   "excel",
+   "google sheets",
+   "template"
+  ],
+  "suggestions": [
+   "school assignment tracker",
+   "school assignment tracker google sheets",
+   "school assignment tracker google sheets template",
+   "school assignment tracker excel",
+   "school assignment tracker app",
+   "school assignment tracker template",
+   "school assignment tracker notion",
+   "school assignment tracker excel template",
+   "school assignment tracker free",
+   "college assignment tracker"
+  ]
+ },
+ "after school checklist homework": {
+  "verdict": "no_demand",
+  "drift": [],
+  "suggestions": []
+ },
+ "study planner for kids": {
+  "verdict": "confirmed_exact_first",
+  "drift": [
+   "app",
+   "pdf"
+  ],
+  "suggestions": [
+   "study planner for kids",
+   "study plan for kids",
+   "study schedule for kids",
+   "study timetable for kids",
+   "student planner for kids with adhd",
+   "student planner for kids",
+   "daily study planner for kids",
+   "study planner for students",
+   "study planner for students app",
+   "study planner for students pdf"
+  ]
+ }
+}

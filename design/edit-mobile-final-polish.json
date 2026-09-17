@@ -1,0 +1,7 @@
+{
+  "projectId": "11564338292359506401",
+  "selectedScreenIds": ["0191e6c640cb4fd69e149edf46f238b0"],
+  "deviceType": "MOBILE",
+  "modelId": "GEMINI_3_8_FLASH",
+  "prompt": "Apply a final targeted correction only. Keep the current corrected mobile 390px single-column layout and exact section order. Remove the literal comment text Most Popular from HTML source if present and do not add any popularity badge. Remove the Week of Oct 21 – Oct 27 date strip from the dashboard if it causes wrapping or density; retain the Example parent dashboard label and approved product data. The fixed sticky CTA must never visually overlap the Hero dashboard: hide it while the dashboard section is visible, and keep it outside the dashboard DOM. Ensure the dashboard contains no marketing CTA. Replace any remaining free trial period wording with exactly The 7-day free trial does not automatically charge you. Keep exactly one pricing section, one Basic link, one Plus link, title, meta description, approved FAQ including COPPA cautious answer, and no horizontal overflow. Keep all other corrected layout and copy unchanged. Return the complete screen."
+}

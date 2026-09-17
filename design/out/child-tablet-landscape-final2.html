@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#FAF6F0]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Elena's Schoolwork | Child Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#FAF6F0',
+              surface: '#FFFDF9',
+              card: '#FFFFFF',
+              border: '#E8DFD3',
+              borderSubtle: '#F0E9DF',
+              teal: '#1F4743',
+              tealLight: '#E6F0EE',
+              tealDark: '#153330',
+              terracotta: '#C86545',
+              terracottaHover: '#B55536',
+              terracottaLight: '#FDF1EC',
+              gold: '#D97706',
+              goldLight: '#FEF3C7',
+              goldSurface: '#FFFBEB',
+              textMain: '#24211D',
+              textMuted: '#686259',
+              textLight: '#8C8479',
+              successGreen: '#2E7D32',
+              greenBg: '#EDF7ED',
+            }
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar styling for tablet touch experience */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D9D0C3;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #C4B9AA;
+    }
+  </style>
+</head>
+<body class="h-full w-full bg-[#FAF6F0] text-brand-textMain font-sans antialiased overflow-hidden flex flex-col select-none">
+
+  <!-- Compact 64px Tablet App Top Bar -->
+  <header class="h-16 shrink-0 bg-brand-surface border-b border-brand-border px-6 flex items-center justify-between z-20">
+    <!-- Left: Identity & Subtle Sync Status -->
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-brand-teal text-white font-serif text-xl font-bold flex items-center justify-center shadow-xs">
+          E
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-lg font-bold text-brand-teal leading-none">Elena</span>
+            <span class="text-[11px] font-medium tracking-wide uppercase px-2 py-0.5 rounded-full bg-brand-tealLight text-brand-teal">Grade 5</span>
+          </div>
+          <span class="text-xs text-brand-textMuted mt-0.5">Parent-created child space</span>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-1.5 pl-4 border-l border-brand-borderSubtle text-xs text-brand-textMuted">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Synced with family plan</span>
+      </div>
+    </div>
+
+    <!-- Center: Child Navigation with 48px touch targets -->
+    <nav class="flex items-center bg-[#F3ECE0] p-1 rounded-xl" aria-label="Child navigation">
+      <button type="button" class="min-h-[40px] px-3.5 py-1.5 text-xs font-medium text-brand-textMuted hover:text-brand-textMain rounded-lg transition-colors flex items-center gap-1.5 active:scale-98">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" class="min-h-[40px] px-4 py-1.5 text-xs font-semibold text-brand-teal bg-white rounded-lg shadow-xs transition-all flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-brand-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        <span>This week's work</span>
+      </button>
+
+      <button type="button" class="min-h-[40px] px-3.5 py-1.5 text-xs font-medium text-brand-textMuted hover:text-brand-textMain rounded-lg transition-colors flex items-center gap-1.5 active:scale-98">
+        <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <span>Rewards</span>
+      </button>
+    </nav>
+
+    <!-- Right: Points Badge & Leave Child Space -->
+    <div class="flex items-center gap-3">
+      <div class="h-11 px-3.5 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center gap-2 text-amber-900 font-semibold text-sm shadow-xs">
+        <svg class="w-4 h-4 text-amber-500 fill-amber-500" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <span>45 pts</span>
+      </div>
+
+      <button type="button" class="min-h-[48px] px-4 py-2 rounded-xl bg-brand-surface hover:bg-[#F3ECE0] border border-brand-border text-brand-textMuted hover:text-brand-textMain font-medium text-xs flex items-center gap-2 transition-colors active:scale-98">
+        <svg class="w-3.5 h-3.5 text-brand-textLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <span>Leave child space</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Tablet Viewport Main Body: Balanced 60/40 Landscape Grid, strictly fill height, zero page scroll -->
+  <main class="flex-1 w-full p-5 lg:p-6 overflow-hidden">
+    <div class="h-full w-full max-w-7xl mx-auto grid grid-cols-12 gap-5 lg:gap-6">
+
+      <!-- LEFT COLUMN (60%): Weekly Schoolwork List + Embedded Active Detail -->
+      <section class="col-span-7 h-full flex flex-col min-h-0 bg-transparent" aria-label="Schoolwork assignments">
+        <!-- Section Header -->
+        <div class="shrink-0 flex items-center justify-between pb-3">
+          <div class="flex items-center gap-3">
+            <h1 class="font-serif text-2xl lg:text-[26px] font-bold text-brand-teal tracking-tight">This week's schoolwork</h1>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 border border-emerald-200/70 text-emerald-800">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+              3 of 5 completed
+            </span>
+          </div>
+          <span class="text-xs text-brand-textLight">Tap any task to view instructions</span>
+        </div>
+
+        <!-- Scrollable Task List with 4 Tasks + Embedded Active Detail (No page scroll) -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar pr-1.5 space-y-3 pb-2">
+
+          <!-- Task 1: Fractions worksheet (Completed) -->
+          <div class="p-4 rounded-2xl bg-white border border-emerald-200/80 shadow-xs flex items-center justify-between transition-all opacity-95">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 px-2 py-0.5 rounded bg-emerald-50">Math</span>
+                  <span class="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Completed
+                  </span>
+                </div>
+                <h3 class="text-base font-semibold text-brand-textMain truncate mt-0.5">Fractions worksheet</h3>
+                <p class="text-xs text-brand-textLight mt-0.5">Due Wednesday · Parent review confirmed</p>
+              </div>
+            </div>
+            <div class="shrink-0 pl-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
+                +15 pts earned
+              </span>
+            </div>
+          </div>
+
+          <!-- Task 2: Read Chapter 4 (Completed) -->
+          <div class="p-4 rounded-2xl bg-white border border-emerald-200/80 shadow-xs flex items-center justify-between transition-all opacity-95">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 px-2 py-0.5 rounded bg-emerald-50">ELA · Reading</span>
+                  <span class="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Completed
+                  </span>
+                </div>
+                <h3 class="text-base font-semibold text-brand-textMain truncate mt-0.5">Read Chapter 4 (Bridge to Terabithia)</h3>
+                <p class="text-xs text-brand-textLight mt-0.5">Pages 42–58 · Checked off yesterday</p>
+              </div>
+            </div>
+            <div class="shrink-0 pl-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
+                +10 pts earned
+              </span>
+            </div>
+          </div>
+
+          <!-- Task 3: Science Plant Cell diagram (In progress & SELECTED with Contained Detail Panel) -->
+          <div class="rounded-2xl bg-white border-2 border-brand-terracotta shadow-sm overflow-hidden transition-all ring-4 ring-brand-terracotta/10">
+            <!-- Header row of the selected task -->
+            <div class="p-4 pb-3 flex items-start justify-between border-b border-orange-100 bg-[#FFFDFB]">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-brand-terracottaLight text-brand-terracotta flex items-center justify-center shrink-0 mt-0.5 border border-brand-terracotta/30">
+                  <!-- In progress icon -->
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2" stroke-dasharray="4 3"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7v5l3 2"/></svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-terracotta px-2 py-0.5 rounded bg-brand-terracottaLight">Science</span>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-terracotta">
+                      <span class="w-1.5 h-1.5 rounded-full bg-brand-terracotta animate-pulse"></span>
+                      In progress · Selected
+                    </span>
+                  </div>
+                  <h2 class="text-lg font-serif font-bold text-brand-textMain mt-1">Science Plant Cell diagram</h2>
+                  <p class="text-xs font-medium text-brand-terracotta mt-0.5 flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Due today at 5:00 PM
+                  </p>
+                </div>
+              </div>
+              <div class="shrink-0">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                  <svg class="w-3.5 h-3.5 text-amber-500 fill-amber-500" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  +20 pts
+                </span>
+              </div>
+            </div>
+
+            <!-- Contained Detail Panel: short parent notes + completion button -->
+            <div class="p-4 bg-[#FFFBF7] space-y-3.5">
+              <!-- Short parent-provided instructions -->
+              <div class="p-3.5 rounded-xl bg-white border border-brand-borderSubtle text-sm text-brand-textMain">
+                <div class="flex items-center gap-1.5 text-xs font-semibold text-brand-textMuted uppercase tracking-wider mb-1">
+                  <svg class="w-3.5 h-3.5 text-brand-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  Parent note
+                </div>
+                <p class="leading-relaxed">Draw and color the chloroplast, cell wall, and nucleus on the 8.5×11 handout. Write a 1-sentence caption for what the cell wall does.</p>
+              </div>
+
+              <!-- Reassurance Boundary note -->
+              <div class="flex items-center gap-2 text-xs text-brand-textMuted px-1">
+                <svg class="w-4 h-4 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                <span>Parent reviews completed work before points are granted. No file uploads or camera required.</span>
+              </div>
+
+              <!-- Primary Completion Touch Action (≥48px height) -->
+              <button type="button" class="w-full min-h-[52px] px-5 py-3 rounded-xl bg-brand-terracotta hover:bg-brand-terracottaHover text-white font-medium text-base shadow-sm flex items-center justify-center gap-2.5 transition-all active:scale-98 focus:outline-none focus:ring-4 focus:ring-brand-terracotta/30">
+                <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Mark as complete (+20 pts)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Task 4: State Symbols & Capital Research (Scheduled) -->
+          <div class="p-4 rounded-2xl bg-white border border-brand-borderSubtle hover:border-brand-border shadow-xs flex items-center justify-between transition-all">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200 text-stone-500 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-stone-600 px-2 py-0.5 rounded bg-stone-100">Social Studies</span>
+                  <span class="inline-flex items-center gap-1 text-xs font-medium text-stone-500">
+                    Scheduled
+                  </span>
+                </div>
+                <h3 class="text-base font-semibold text-brand-textMain truncate mt-0.5">State Symbols &amp; Capital Research</h3>
+                <p class="text-xs text-brand-textLight mt-0.5">Due Friday 3:30 PM · 3 questions in notebook</p>
+              </div>
+            </div>
+            <div class="shrink-0 pl-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-50 text-stone-700 border border-stone-200">
+                +15 pts
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (40%): Purposeful Cards filling vertical space naturally -->
+      <section class="col-span-5 h-full flex flex-col gap-4 min-h-0" aria-label="Progress and Rewards">
+
+        <!-- Card 1: Weekly Progress Card (Balanced height) -->
+        <div class="flex-1 p-5 rounded-3xl bg-white border border-brand-border shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-textMuted">This Week</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-tealLight text-brand-teal">Week of Oct 21</span>
+            </div>
+            <h2 class="font-serif text-xl lg:text-2xl font-bold text-brand-teal mt-1">Weekly Progress</h2>
+
+            <div class="mt-4 flex items-baseline justify-between">
+              <div>
+                <span class="font-serif text-3xl lg:text-4xl font-extrabold text-brand-teal leading-none">3 of 5</span>
+                <span class="text-sm font-medium text-brand-textMuted ml-1.5">tasks done</span>
+              </div>
+              <span class="text-xl font-bold text-brand-terracotta">60%</span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-3.5 bg-stone-100 rounded-full overflow-hidden mt-3 p-0.5 border border-stone-200/60">
+              <div class="h-full bg-gradient-to-r from-brand-teal to-brand-terracotta rounded-full transition-all duration-500" style="width: 60%"></div>
+            </div>
+          </div>
+
+          <!-- Points Breakdown -->
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-brand-borderSubtle">
+            <div class="p-3 rounded-2xl bg-brand-cream/70 border border-brand-borderSubtle">
+              <div class="flex items-center gap-1.5 text-xs text-brand-textMuted font-medium">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                Points Earned
+              </div>
+              <div class="font-serif text-2xl font-bold text-brand-teal mt-1">+25 pts</div>
+              <div class="text-[11px] text-brand-textLight">2 completed tasks</div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-100">
+              <div class="flex items-center gap-1.5 text-xs text-amber-900 font-medium">
+                <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7v5l3 2"/></svg>
+                Still Available
+              </div>
+              <div class="font-serif text-2xl font-bold text-amber-700 mt-1">+35 pts</div>
+              <div class="text-[11px] text-amber-800/70">2 remaining tasks</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Current Family Goal & Rewards (Fills remaining height) -->
+        <div class="flex-1 p-5 rounded-3xl bg-white border border-brand-border shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200/60">
+                <svg class="w-3 h-3 text-amber-500 fill-amber-500" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                Family Goal
+              </span>
+              <span class="text-xs font-bold text-brand-textMuted bg-stone-100 px-2.5 py-0.5 rounded-full">70 pts Goal</span>
+            </div>
+
+            <div class="mt-2.5">
+              <h3 class="font-serif text-xl lg:text-2xl font-bold text-brand-teal">Friday Movie Night</h3>
+              <p class="text-xs text-brand-textMuted mt-1 leading-relaxed">Pick the family movie and favorite popcorn snack for the weekend!</p>
+            </div>
+
+            <!-- Goal Meter -->
+            <div class="mt-4 p-3.5 rounded-2xl bg-[#FFFDF9] border border-amber-100">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-brand-textMain">45 / 70 pts</span>
+                <span class="font-bold text-brand-terracotta">Need 25 more pts</span>
+              </div>
+              <div class="w-full h-3 bg-amber-100/70 rounded-full overflow-hidden mt-2">
+                <div class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 64.2%"></div>
+              </div>
+              <p class="text-[11px] text-brand-textLight mt-2 text-center">
+                Finishing the Science diagram (+20) will get you almost there!
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom Action: Parent validation note + Rewards Navigation (≥48px touch target) -->
+          <div class="pt-3">
+            <div class="flex items-center gap-1.5 text-[11px] text-brand-textLight mb-2.5 px-1">
+              <svg class="w-3.5 h-3.5 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Rewards are approved and unlocked by your parent.</span>
+            </div>
+
+            <button type="button" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-brand-teal/30 hover:border-brand-teal bg-brand-tealLight/40 hover:bg-brand-tealLight text-brand-teal font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors active:scale-98">
+              <span>View all 3 family rewards</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>

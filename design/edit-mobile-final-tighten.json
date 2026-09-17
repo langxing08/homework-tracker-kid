@@ -1,0 +1,7 @@
+{
+  "projectId": "11564338292359506401",
+  "selectedScreenIds": ["56fa9c0cfd194695af70088e2253b541"],
+  "deviceType": "MOBILE",
+  "modelId": "GEMINI_3_8_FLASH",
+  "prompt": "Final visual polish only. Keep all current copy, routes, metadata, FAQ, compliance boundaries, exact one Pricing section, and 390px no-overflow layout. In the Example parent dashboard, remove the Week of Oct 21 – Oct 27 date label entirely; keep only the clear Example parent dashboard label. Ensure the dashboard contains no marketing CTA. Keep the sticky CTA hidden whenever the Hero or Pricing section is visible and never let it overlap dashboard content. Return the complete screen."
+}

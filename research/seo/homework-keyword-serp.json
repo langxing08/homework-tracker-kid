@@ -1,0 +1,162 @@
+{
+ "homework tracker": {
+  "source": "duckduckgo",
+  "count": 10,
+  "top10": [
+   {
+    "domain": "mystudylife.com",
+    "title": "MyStudyLife | Free Student Planner, Homework Tracker & Study App"
+   },
+   {
+    "domain": "homeworktracker.app",
+    "title": "Homework Tracker"
+   },
+   {
+    "domain": "spreadsheetpoint.com",
+    "title": "Free Assignment Tracking Template for Google Sheets | SSP"
+   },
+   {
+    "domain": "myhomeworktracker.com",
+    "title": "Homework Tracker - Stay on Top of Every Assignment"
+   },
+   {
+    "domain": "101planners.com",
+    "title": "Free Homework Assignment Tracker (Sheets, Excel, Notion)"
+   },
+   {
+    "domain": "chromewebstore.google.com",
+    "title": "Homework Tracker - Chrome Web Store"
+   },
+   {
+    "domain": "homework-tracker.io",
+    "title": "Homework Tracker"
+   },
+   {
+    "domain": "notion.com",
+    "title": "Assignment Tracker Templates | Notion Marketplace"
+   },
+   {
+    "domain": "directtextbook.com",
+    "title": "Homework Planner Apps: Top-Rated Options to Stay on Task"
+   },
+   {
+    "domain": "chromewebstore.google.com",
+    "title": "Homework Tracker - Chrome Web Store"
+   }
+  ],
+  "page_types": [
+   "template_or_printable_intent",
+   "review_roundup_present",
+   "marketplace_present"
+  ]
+ },
+ "homework checklist": {
+  "source": "duckduckgo",
+  "count": 10,
+  "top10": [
+   {
+    "domain": "101planners.com",
+    "title": "FREE Printable Homework Planner Template | PDF, Word, Excel or Jpg"
+   },
+   {
+    "domain": "mystudylife.com",
+    "title": "MyStudyLife | Free Student Planner, Homework Tracker & Study App"
+   },
+   {
+    "domain": "printablee.com",
+    "title": "Homework Checklist - 15 Free PDF Printables | Printablee"
+   },
+   {
+    "domain": "templatelab.com",
+    "title": "15 Printable Homework Planners (PDF, Word, Excel)"
+   },
+   {
+    "domain": "checklistforge.com",
+    "title": "Homework Checklist (Free Printable PDF) · ChecklistForge"
+   },
+   {
+    "domain": "printablesforlife.com",
+    "title": "Free Printable Student Homework Planner PDF [Weekly Assignment Tracker]"
+   },
+   {
+    "domain": "checklist.com",
+    "title": "PDF Homework Checklist"
+   },
+   {
+    "domain": "thegoodocs.com",
+    "title": "Homework List Templates - Free Google Docs Templates"
+   },
+   {
+    "domain": "printsimple.org",
+    "title": "Free Homework Checklist PDF - Printable Student Routine | PrintSimple"
+   },
+   {
+    "domain": "printsimple.org",
+    "title": "Homework Checklist Printable - Free Student Routine PDF | PrintSimple"
+   }
+  ],
+  "page_types": [
+   "template_or_printable_intent"
+  ]
+ },
+ "homework planner": {
+  "source": "bing",
+  "count": 0,
+  "top10": [],
+  "page_types": []
+ },
+ "homework organizer": {
+  "source": "bing",
+  "count": 0,
+  "top10": [],
+  "page_types": []
+ },
+ "assignment tracker": {
+  "source": "bing",
+  "count": 0,
+  "top10": [],
+  "page_types": []
+ },
+ "student assignment tracker": {
+  "source": "bing",
+  "count": 0,
+  "top10": [],
+  "page_types": []
+ },
+ "kids homework planner": {
+  "source": "bing",
+  "count": 0,
+  "top10": [],
+  "page_types": []
+ },
+ "online homework tracker": {
+  "source": "bing",
+  "count": 0,
+  "top10": [],
+  "page_types": []
+ },
+ "homework tracker for parents": {
+  "source": "bing",
+  "count": 0,
+  "top10": [],
+  "page_types": []
+ },
+ "weekly homework planner": {
+  "source": "bing",
+  "count": 0,
+  "top10": [],
+  "page_types": []
+ },
+ "homework reward chart": {
+  "source": "bing",
+  "count": 0,
+  "top10": [],
+  "page_types": []
+ },
+ "homework points system": {
+  "source": "bing",
+  "count": 0,
+  "top10": [],
+  "page_types": []
+ }
+}

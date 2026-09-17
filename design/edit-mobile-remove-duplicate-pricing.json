@@ -1,0 +1,7 @@
+{
+  "projectId": "11564338292359506401",
+  "selectedScreenIds": ["822fde5c5ed64d4497fa06b45622374c"],
+  "deviceType": "MOBILE",
+  "modelId": "GEMINI_3_8_FLASH",
+  "prompt": "Fix a duplicate-section bug only. This mobile homepage currently contains two complete Pricing sections: one immediately after the Hero and another later after the Features section. Keep the first Pricing section immediately after the Hero. Delete the later duplicate Pricing section completely, including its heading ‘Choose the plan that fits your family.’, duplicate Basic and Plus cards, duplicate disclosures, and duplicate checkout links. After deletion, the page must contain exactly one element with id=pricing, exactly one pricing heading, exactly one /checkout?plan=basic link, and exactly one /checkout?plan=plus link. Keep the Hero-merged simplified Parent Dashboard, the 390px single-column mobile layout, all other sections, trial wording, routes, and approved copy unchanged. Do not add or reorder anything else." 
+}
