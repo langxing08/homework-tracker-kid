@@ -72,9 +72,9 @@ test.describe('homepage information architecture', () => {
   });
 });
 
-// The approved design centers the Pricing, How it works, and FAQ headings
-// (text-center + mx-auto), and lays the four steps out in one row of four.
-// These had all drifted to left-aligned three-column layouts.
+// The approved layout centers the Pricing card group, while keeping the
+// Pricing heading and disclosure copy aligned to the content edge. How it
+// works and FAQ headings remain centered, with four steps in one row.
 test.describe('approved horizontal alignment', () => {
   for (const width of [1280, 1440]) {
     test(`centered sections are horizontally centered at ${width}px`, async ({ page }) => {
@@ -96,17 +96,22 @@ test.describe('approved horizontal alignment', () => {
         return {
           pricingHeading: measure('#pricing .section-heading'),
           pricingGrid: measure('#pricing .pricing'),
+          pricingNote: measure('#pricing .price-note'),
           howHeading: measure('#how .section-heading'),
           faqHeading: measure('#faq .section-heading'),
           faqBlock: measure('#faq .faq'),
         };
       });
 
-      for (const [name, box] of Object.entries(gaps)) {
+      for (const name of ['pricingGrid', 'howHeading', 'faqHeading', 'faqBlock'] as const) {
+        const box = gaps[name];
         expect(box, `${name} should exist`).not.toBeNull();
         expect(Math.abs(box!.left - box!.right), `${name} should be horizontally centered`).toBeLessThanOrEqual(2);
       }
-      expect(gaps.pricingHeading!.align).toBe('center');
+      expect(gaps.pricingHeading!.align).toBe('start');
+      expect(gaps.pricingHeading!.left).toBeLessThanOrEqual(2);
+      expect(gaps.pricingNote!.align).toBe('left');
+      expect(gaps.pricingNote!.left).toBeLessThanOrEqual(2);
       expect(gaps.howHeading!.align).toBe('center');
       expect(gaps.faqHeading!.align).toBe('center');
     });
