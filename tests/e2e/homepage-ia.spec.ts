@@ -54,18 +54,26 @@ test.describe('homepage information architecture', () => {
     expect(present).toEqual(sorted);
   });
 
-  test('pricing contains monthly and annual groups with Basic and Plus in each', async ({ page }) => {
+  test('pricing uses one billing switcher and shows only the selected period', async ({ page }) => {
     await page.goto('/');
     const pricing = page.locator('#pricing');
-    await expect(pricing.locator('.annual-plans .price-card')).toHaveCount(2);
-    await expect(pricing.locator('.monthly-plans .price-card')).toHaveCount(2);
-    await expect(pricing.locator('.annual-plans')).toContainText('Recommended');
-    await expect(pricing.locator('.annual-plans')).toContainText('$99');
-    await expect(pricing.locator('.annual-plans')).toContainText('$199');
-    await expect(pricing.locator('.monthly-plans')).toContainText('$9.90');
-    await expect(pricing.locator('.monthly-plans')).toContainText('$19.90');
-    await expect(pricing.locator('.annual-plans a[href="/checkout?plan=basic&billing=annual"]')).toHaveCount(1);
-    await expect(pricing.locator('.monthly-plans a[href="/checkout?plan=plus&billing=monthly"]')).toHaveCount(1);
+    const tabs = pricing.locator('.pricing-tab');
+    await expect(tabs).toHaveCount(2);
+    await expect(tabs.nth(0)).toContainText('Annual');
+    await expect(tabs.nth(0)).toContainText('Recommended');
+    await expect(tabs.nth(1)).toContainText('Monthly');
+    await expect(tabs.nth(1)).not.toContainText('Recommended');
+    await expect(pricing.locator('.pricing .price-card')).toHaveCount(2);
+    await expect(pricing.locator('.pricing')).toContainText('$99');
+    await expect(pricing.locator('.pricing')).toContainText('$199');
+    await expect(pricing.locator('.pricing')).not.toContainText('$9.90');
+    await expect(pricing.locator('.pricing')).not.toContainText('$19.90');
+    await tabs.nth(1).click();
+    await expect(pricing.locator('.pricing-tab').nth(1)).toHaveAttribute('aria-selected', 'true');
+    await expect(pricing.locator('.pricing')).toContainText('$9.90');
+    await expect(pricing.locator('.pricing')).toContainText('$19.90');
+    await expect(pricing.locator('.pricing')).not.toContainText('$99');
+    await expect(pricing.locator('.pricing')).not.toContainText('$199');
   });
 
 
