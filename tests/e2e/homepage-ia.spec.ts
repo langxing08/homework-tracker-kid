@@ -77,6 +77,30 @@ test.describe('homepage information architecture', () => {
   });
 
 
+  test('selected billing tab is taller, centered, and keeps annual recommendation visible', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const pricing = page.locator('#pricing');
+    const annual = pricing.locator('.pricing-tab').nth(0);
+    const monthly = pricing.locator('.pricing-tab').nth(1);
+    await expect(annual).toContainText('Recommended');
+    const annualBox = await annual.boundingBox();
+    const monthlyBox = await monthly.boundingBox();
+    expect(annualBox).not.toBeNull();
+    expect(monthlyBox).not.toBeNull();
+    expect(annualBox!.height).toBeGreaterThan(monthlyBox!.height);
+    const annualText = await annual.locator('span').boundingBox();
+    const monthlyText = await monthly.locator('span').boundingBox();
+    expect(annualText).not.toBeNull();
+    expect(monthlyText).not.toBeNull();
+    expect(Math.abs((annualText!.x + annualText!.width / 2) - (annualBox!.x + annualBox!.width / 2))).toBeLessThanOrEqual(2);
+    expect(Math.abs((monthlyText!.x + monthlyText!.width / 2) - (monthlyBox!.x + monthlyBox!.width / 2))).toBeLessThanOrEqual(2);
+    await monthly.click();
+    await expect(annual).toContainText('Recommended');
+    const selectedMonthlyBox = await monthly.boundingBox();
+    const inactiveAnnualBox = await annual.boundingBox();
+    expect(selectedMonthlyBox!.height).toBeGreaterThan(inactiveAnnualBox!.height);
+  });
   test('trial copy uses the approved free trial wording', async ({ page }) => {
     await page.goto('/');
     const body = await page.locator('body').innerText();
