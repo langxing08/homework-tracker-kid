@@ -71,3 +71,58 @@ test.describe('homepage information architecture', () => {
     expect(body.toLowerCase()).toContain('free trial');
   });
 });
+
+// The approved design centers the Pricing, How it works, and FAQ headings
+// (text-center + mx-auto), and lays the four steps out in one row of four.
+// These had all drifted to left-aligned three-column layouts.
+test.describe('approved horizontal alignment', () => {
+  for (const width of [1280, 1440]) {
+    test(`centered sections are horizontally centered at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto('/');
+
+      const gaps = await page.evaluate(() => {
+        const measure = (sel: string) => {
+          const el = document.querySelector(sel);
+          if (!el) return null;
+          const b = el.getBoundingClientRect();
+          const p = el.parentElement!.getBoundingClientRect();
+          return {
+            left: Math.round(b.left - p.left),
+            right: Math.round(p.right - b.right),
+            align: getComputedStyle(el).textAlign,
+          };
+        };
+        return {
+          pricingHeading: measure('#pricing .section-heading'),
+          pricingGrid: measure('#pricing .pricing'),
+          howHeading: measure('#how .section-heading'),
+          faqHeading: measure('#faq .section-heading'),
+          faqBlock: measure('#faq .faq'),
+        };
+      });
+
+      for (const [name, box] of Object.entries(gaps)) {
+        expect(box, `${name} should exist`).not.toBeNull();
+        expect(Math.abs(box!.left - box!.right), `${name} should be horizontally centered`).toBeLessThanOrEqual(2);
+      }
+      expect(gaps.pricingHeading!.align).toBe('center');
+      expect(gaps.howHeading!.align).toBe('center');
+      expect(gaps.faqHeading!.align).toBe('center');
+    });
+  }
+
+  test('how it works renders four steps in a single row on desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto('/');
+    const layout = await page.evaluate(() => {
+      const steps = document.querySelector('#how .steps');
+      if (!steps) return null;
+      const tops = [...steps.children].map((c) => Math.round(c.getBoundingClientRect().top));
+      return { count: steps.children.length, rows: new Set(tops).size };
+    });
+    expect(layout).not.toBeNull();
+    expect(layout!.count).toBe(4);
+    expect(layout!.rows, 'four steps should share one row').toBe(1);
+  });
+});
