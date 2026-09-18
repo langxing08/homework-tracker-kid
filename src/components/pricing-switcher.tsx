@@ -45,10 +45,12 @@ export function PricingSwitcher() {
           </button>
         ))}
       </div>
-      <div className="pricing" role="tabpanel" aria-label={`${current.label} plans`}>
-        {current.cards.map((card) => (
-          <PricingPlanCard key={card.plan} {...card} billing={billing} />
-        ))}
+      <div className="pricing-panel">
+        <div className="pricing" role="tabpanel" aria-label={`${current.label} plans`}>
+          {current.cards.map((card) => (
+            <PricingPlanCard key={card.plan} {...card} billing={billing} />
+          ))}
+        </div>
       </div>
     </div>
   );
