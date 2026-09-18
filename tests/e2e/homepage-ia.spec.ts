@@ -54,29 +54,20 @@ test.describe('homepage information architecture', () => {
     expect(present).toEqual(sorted);
   });
 
-  test('pricing plans keep functional checkout links and approved prices', async ({ page }) => {
+  test('pricing contains monthly and annual groups with Basic and Plus in each', async ({ page }) => {
     await page.goto('/');
     const pricing = page.locator('#pricing');
-    await expect(pricing.locator('.price-card')).toHaveCount(2);
-    await expect(pricing.locator('a[href="/checkout?plan=basic"]')).toHaveCount(1);
-    await expect(pricing.locator('a[href="/checkout?plan=plus"]')).toHaveCount(1);
-    await expect(pricing).toContainText('$9.90');
-    await expect(pricing).toContainText('$19.90');
+    await expect(pricing.locator('.annual-plans .price-card')).toHaveCount(2);
+    await expect(pricing.locator('.monthly-plans .price-card')).toHaveCount(2);
+    await expect(pricing.locator('.annual-plans')).toContainText('Recommended');
+    await expect(pricing.locator('.annual-plans')).toContainText('$99');
+    await expect(pricing.locator('.annual-plans')).toContainText('$199');
+    await expect(pricing.locator('.monthly-plans')).toContainText('$9.90');
+    await expect(pricing.locator('.monthly-plans')).toContainText('$19.90');
+    await expect(pricing.locator('.annual-plans a[href="/checkout?plan=basic&billing=annual"]')).toHaveCount(1);
+    await expect(pricing.locator('.monthly-plans a[href="/checkout?plan=plus&billing=monthly"]')).toHaveCount(1);
   });
 
-  test('pricing keeps annual selected and exposes separate monthly and annual choices', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto('/');
-    const basic = page.locator('#pricing .price-card').first();
-    await expect(basic.locator('.billing-option')).toHaveCount(2);
-    await expect(basic.locator('.billing-option').first()).toHaveAttribute('aria-pressed', 'true');
-    await expect(basic.locator('.billing-option').first()).toContainText('$99');
-    await expect(basic.locator('.billing-option').first()).toContainText('Recommended');
-    await expect(basic.locator('.price-selected')).toContainText('$99');
-    await basic.locator('.billing-option').nth(1).click();
-    await expect(basic.locator('.price-selected')).toContainText('$9.90');
-    await expect(basic.locator('a[href*="billing=monthly"]')).toHaveCount(1);
-  });
 
   test('trial copy uses the approved free trial wording', async ({ page }) => {
     await page.goto('/');
