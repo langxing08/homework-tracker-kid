@@ -70,6 +70,9 @@ test.describe('homepage information architecture', () => {
     await expect(pricing.locator('.pricing')).not.toContainText('$19.90');
     await tabs.nth(1).click();
     await expect(pricing.locator('.pricing-tab').nth(1)).toHaveAttribute('aria-selected', 'true');
+    await expect(pricing.locator('.pricing .price-card.featured')).toHaveCount(1);
+    await expect(pricing.locator('.pricing .price-card.featured h3')).toHaveText('Plus');
+    await expect(pricing.locator('.pricing .price-card.featured')).toContainText('Best value');
     await expect(pricing.locator('.pricing')).toContainText('$9.90');
     await expect(pricing.locator('.pricing')).toContainText('$19.90');
     await expect(pricing.locator('.pricing')).not.toContainText('$99');
