@@ -1,0 +1,72 @@
+import { test, expect } from '@playwright/test';
+
+// Approved information architecture: the full Pricing section must sit immediately
+// after the Hero, before the product preview, problem, value proposition, how it
+// works, features, parent control/privacy, FAQ, and final CTA.
+const EXPECTED_ORDER = [
+  'hero',
+  'pricing',
+  'product preview',
+  'problem',
+  'value proposition',
+  'how it works',
+  'core features',
+  'parent control',
+  'faq',
+  'cta',
+];
+
+test.describe('homepage information architecture', () => {
+  test('sections render in the approved order with pricing directly after the hero', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+
+    const sections = await page.evaluate(() => {
+      return [...document.querySelectorAll('main section')].map((s) => {
+        const kicker = s.querySelector('.kicker, .eyebrow')?.textContent.trim() ?? '';
+        return { id: s.id, cls: s.className, kicker };
+      });
+    });
+
+    // Hero is first, Pricing is second.
+    expect(sections[0].cls).toContain('hero');
+    expect(sections[1].id).toBe('pricing');
+
+    // Pricing sits flush against the bottom of the hero (no section in between).
+    const flush = await page.evaluate(() => {
+      const hero = document.querySelector('main section.hero');
+      const pricing = document.getElementById('pricing');
+      return Math.abs(hero.getBoundingClientRect().bottom - pricing.getBoundingClientRect().top) <= 1;
+    });
+    expect(flush, 'pricing should start exactly where the hero ends').toBe(true);
+
+    // Each approved section appears exactly once.
+    for (const label of ['how', 'features', 'faq', 'pricing']) {
+      await expect(page.locator(`main section#${label}`)).toHaveCount(1);
+    }
+
+    // Order of the identifying kickers.
+    const kickers = sections.map((s) => s.kicker.toLowerCase());
+    const seq = EXPECTED_ORDER.map((name) => kickers.findIndex((k) => k.includes(name)));
+    const present = seq.filter((i) => i >= 0);
+    const sorted = [...present].sort((a, b) => a - b);
+    expect(present).toEqual(sorted);
+  });
+
+  test('pricing plans keep functional checkout links and approved prices', async ({ page }) => {
+    await page.goto('/');
+    const pricing = page.locator('#pricing');
+    await expect(pricing.locator('.price-card')).toHaveCount(2);
+    await expect(pricing.locator('a[href="/checkout?plan=basic"]')).toHaveCount(1);
+    await expect(pricing.locator('a[href="/checkout?plan=plus"]')).toHaveCount(1);
+    await expect(pricing).toContainText('$9.90');
+    await expect(pricing).toContainText('$19.90');
+  });
+
+  test('trial copy uses the approved free trial wording', async ({ page }) => {
+    await page.goto('/');
+    const body = await page.locator('body').innerText();
+    expect(body.toLowerCase()).not.toContain('free period');
+    expect(body.toLowerCase()).toContain('free trial');
+  });
+});

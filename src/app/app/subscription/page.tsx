@@ -6,8 +6,8 @@ export default function Subscription() {
     <ParentShell action={<Link className="btn btn-outline" href="/app">Back to dashboard</Link>}>
       <PageTitle kicker="Parent controls">Subscription</PageTitle>
       <section className="app-card card-narrow">
-        <h2>7-day free period</h2>
-        <p className="muted">Your free period does not automatically charge you. Choose a plan when you are ready.</p>
+        <h2>7-day free trial</h2>
+        <p className="muted">Your free trial does not automatically charge you. Choose a plan when you are ready.</p>
         <div className="pricing">
           <div className="price-card">
             <h3>Basic</h3>

@@ -74,7 +74,7 @@ test.describe('marketing header navigation', () => {
     await page.goto('/');
     await page.locator('.nav-toggle').click();
     const menu = page.locator('#site-menu');
-    await expect(menu.getByRole('link', { name: 'Start your free period', exact: true })).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Start your free trial', exact: true })).toBeVisible();
     await expect(menu.getByRole('link', { name: 'Continue with Google', exact: true })).toBeVisible();
   });
 
