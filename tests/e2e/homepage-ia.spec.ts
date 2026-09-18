@@ -36,6 +36,7 @@ test.describe('homepage information architecture', () => {
     const flush = await page.evaluate(() => {
       const hero = document.querySelector('main section.hero');
       const pricing = document.getElementById('pricing');
+      if (!hero || !pricing) return false;
       return Math.abs(hero.getBoundingClientRect().bottom - pricing.getBoundingClientRect().top) <= 1;
     });
     expect(flush, 'pricing should start exactly where the hero ends').toBe(true);

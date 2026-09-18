@@ -54,7 +54,7 @@ export function SiteHeader() {
 
         <div className="nav-actions">
           <Link className="login-link" href="/login">
-            Continue with Google
+            Log in
           </Link>
           <Link className="btn btn-primary" href="/signup">
             Start your free trial
@@ -82,7 +82,7 @@ export function SiteHeader() {
             </a>
           ))}
           <Link href="/login" onClick={() => setOpen(false)}>
-            Continue with Google
+            Log in
           </Link>
           <Link href="/signup" onClick={() => setOpen(false)}>
             Start your free trial

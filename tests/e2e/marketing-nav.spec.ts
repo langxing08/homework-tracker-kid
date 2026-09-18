@@ -28,7 +28,7 @@ test.describe('marketing header navigation', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(menu).toBeVisible();
 
-    for (const label of ['How it works', 'Features', 'Pricing', 'FAQ', 'Continue with Google']) {
+    for (const label of ['How it works', 'Features', 'Pricing', 'FAQ', 'Log in', 'Start your free trial']) {
       const link = menu.getByRole('link', { name: label, exact: true });
       await expect(link).toBeVisible();
       const box = await link.boundingBox();
@@ -75,7 +75,7 @@ test.describe('marketing header navigation', () => {
     await page.locator('.nav-toggle').click();
     const menu = page.locator('#site-menu');
     await expect(menu.getByRole('link', { name: 'Start your free trial', exact: true })).toBeVisible();
-    await expect(menu.getByRole('link', { name: 'Continue with Google', exact: true })).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Log in', exact: true })).toBeVisible();
   });
 
   test('mobile header has no horizontal overflow', async ({ page }) => {
