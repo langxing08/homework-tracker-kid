@@ -18,10 +18,10 @@
 
 ## Gate 1：中国经营和税务可行性
 
-向北京市西城区的会计师或律师咨询一次 MVP 可行性。不要泛泛地问“是否合规”，直接提供以下事实：
+向the service provider’s jurisdiction的会计师或律师咨询一次 MVP 可行性。不要泛泛地问“是否合规”，直接提供以下事实：
 
 - 个人经营者：DONG HAITAO
-- 实际经营地：中国北京市西城区
+- 实际经营地：the service provider’s jurisdiction
 - 产品：面向全球家长的 Web 订阅软件
 - 价格：$9.90/月、$99/年；$19.90/月、$199/年
 - 收款：已申请中国区 PayPal 个人卖家账号，正在等待/进行实际功能核验
@@ -104,7 +104,7 @@
 
 ### 第 2 天
 
-联系 PayPal 官方，发送 Gate 2 的问题；同时预约北京市西城区会计师/律师。
+联系 PayPal 官方，发送 Gate 2 的问题；同时预约the service provider’s jurisdiction会计师/律师。
 
 ### 第 3–5 天
 

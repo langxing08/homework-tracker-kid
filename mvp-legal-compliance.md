@@ -11,8 +11,8 @@ MVP 按个人经营者（sole proprietor / individual operator）运营，实际
 ```text
 运营主体法定名称：DONG HAITAO
 实际经营国家/地区：中国
-实际经营省/直辖市/自治区：北京市
-实际经营城市/辖区：北京市西城区
+实际经营省/直辖市/自治区：the service provider’s jurisdiction
+实际经营城市/辖区：the service provider’s jurisdiction
 网站域名：homework-kid.online
 支持邮箱：support@homework-kid.online
 隐私请求邮箱：privacy@homework-kid.online
@@ -148,7 +148,7 @@ MVP 按个人经营者（sole proprietor / individual operator）运营，实际
 - 允许 13 岁以下儿童使用，但只能由家长创建和控制；孩子不能独立注册。
 - MVP 先完成法律页面、运营主体和支付披露，再开启付费。
 - 全球用户可访问；支付按 PayPal 实际支持的地区开放。
-- 运营形式：个人经营者；法定名称：DONG HAITAO；实际经营地：中国北京市西城区。
+- 运营形式：个人经营者；法定名称：DONG HAITAO；实际经营地：the service provider’s jurisdiction。
 - 美国 California / Los Angeles 不再作为运营所在地；美国仅作为面向用户和支付/法律评估的重点市场之一。
 
 ## 11. 自动续费的工程要求
@@ -171,7 +171,7 @@ MVP 按个人经营者（sole proprietor / individual operator）运营，实际
 - `support@homework-kid.online`、`privacy@homework-kid.online`、`billing@homework-kid.online`：均转发至 `dennis.donght@outlook.com`；上线前须逐个发送测试邮件并确认可收取。
 - 法律页面计划生效日期：`2026-09-14`，仅在页面正式发布当天使用；计划最后更新日期同为 `2026-09-14`，发布前如有改动则按实际最终修改日更新。
 - 最终托管、数据库、日志、备份、错误监控、邮件、CDN、字体和其他第三方服务。
-- [x] 已确认实际经营地：中国，北京市，北京市西城区；美国 California / Los Angeles 不作为运营所在地。
+- [x] 已确认实际经营地：中国，北京市，the service provider’s jurisdiction；美国 California / Los Angeles 不作为运营所在地。
 - 上线前需分别核对中国经营地要求，以及目标用户所在地区的消费者、隐私、儿童数据和税费规则；PayPal 基础收款流程已验证，自动续费、退款、取消、提现和 webhook 属于后续开发/运营验证。
 - [x] Cloudflare 账户和 PayPal 商户账户的主体名称均使用 `DONG HAITAO`；PayPal 沙箱和正式环境收款流程均已验证通过；仍需确认订阅、结算和账户限制等具体能力。
 
@@ -181,7 +181,7 @@ MVP 按个人经营者（sole proprietor / individual operator）运营，实际
 
 ### 现在就决定
 
-- MVP 继续按中国北京市西城区个人经营者规划。
+- MVP 继续按the service provider’s jurisdiction个人经营者规划。
 - PayPal 基础收款流程已在沙箱和正式环境验证；自动续费、退款、取消、提现和 webhook 由开发阶段验证，本合规阶段不判定其技术可行性。
 - 默认最小化收集家长和儿童相关数据；不在儿童端加载 GA4、Clarity、广告或其他非必要第三方脚本。
 - 将 Google OAuth、PayPal、Cloudflare、GA4、Clarity 作为可能的境外接收方/处理方纳入数据流图和 Privacy Policy。

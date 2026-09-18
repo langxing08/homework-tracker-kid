@@ -5,7 +5,7 @@
 **Effective date:** September 14, 2026  
 **Last updated:** September 14, 2026
 
-This Cookie Policy explains how **DONG HAITAO**, an individual operator based in Xicheng District, Beijing, China ("we," "us," or "our"), uses cookies and similar browser storage in Homework Tracker for Kids (the "Service"). This is a product draft, not legal advice. Confirm the final technical implementation before production launch.
+This Cookie Policy explains how **DONG HAITAO**, an individual operator based in the service provider’s jurisdiction ("we," "us," or "our"), uses cookies and similar browser storage in Homework Tracker for Kids (the "Service"). This is a product draft, not legal advice. Confirm the final technical implementation before production launch.
 
 ## 1. What Cookies Are
 
@@ -68,5 +68,5 @@ These links and the final hosting/database/logging provider list must be verifie
 For privacy or cookie questions, contact `privacy@homework-kid.online`.  
 For general support, contact `support@homework-kid.online`.
 
-**Operator:** DONG HAITAO, Xicheng District, Beijing, China
+**Operator:** DONG HAITAO, the service provider’s jurisdiction
 

@@ -10,7 +10,7 @@
 ## 已确认事实
 
 - 运营主体：个人经营者 `DONG HAITAO`
-- 实际经营地：中国北京市西城区
+- 实际经营地：the service provider’s jurisdiction
 - 目标用户：全球中小学生家长
 - 孩子：只能在家长账户下的受限孩子入口中使用受限功能，不独立注册
 - MVP 默认：US / English、美国定价体验、`America/Los_Angeles` 时间基线

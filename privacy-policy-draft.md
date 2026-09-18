@@ -5,7 +5,7 @@
 **Effective date:** September 14, 2026  
 **Last updated:** September 14, 2026
 
-This Privacy Policy explains how **DONG HAITAO**, an individual operator based in Xicheng District, Beijing, China ("we," "us," or "our"), processes information when you use Homework Tracker for Kids (the "Service"). The Service is designed primarily for parents and guardians of school-age children. Children may use a limited area inside the parent account; the Service creates the internal workspace and a default child profile automatically, and children may not create their own accounts or families.
+This Privacy Policy explains how **DONG HAITAO**, an individual operator based in the service provider’s jurisdiction ("we," "us," or "our"), processes information when you use Homework Tracker for Kids (the "Service"). The Service is designed primarily for parents and guardians of school-age children. Children may use a limited area inside the parent account; the Service creates the internal workspace and a default child profile automatically, and children may not create their own accounts or families.
 
 This document is a product draft, not legal advice. Before production launch, replace every bracketed placeholder, confirm the final providers, and obtain an appropriate legal review for the countries where the Service is offered.
 
@@ -108,5 +108,5 @@ We may update this Policy. We will post the revised version, update the "Last up
 
 **Privacy contact:** privacy@homework-kid.online  
 **General support:** support@homework-kid.online  
-**Operator:** DONG HAITAO, Xicheng District, Beijing, China
+**Operator:** DONG HAITAO, the service provider’s jurisdiction
 
