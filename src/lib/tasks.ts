@@ -21,11 +21,11 @@ export function groupChildTasks(tasks: Task[], today: string, weekStart: string,
     const date = dateOnly(task.taskDate);
     return date >= weekStart && date <= weekEnd;
   });
-  const needsAttention = currentWeek.filter((task) => task.status !== 'completed' && dateOnly(task.taskDate) < today);
+  const needsAttention = tasks.filter((task) => task.status !== 'completed' && dateOnly(task.taskDate) < today);
   const attentionIds = new Set(needsAttention.map((task) => task.id));
-  const todayTasks = currentWeek.filter((task) => dateOnly(task.taskDate) === today && !attentionIds.has(task.id));
-  const thisWeek = currentWeek.filter((task) => !attentionIds.has(task.id) && !todayTasks.some((item) => item.id === task.id));
-  return { needsAttention, today: todayTasks, thisWeek };
+  const todayTasks = currentWeek.filter((task) => dateOnly(task.taskDate) === today);
+  const thisWeek = [...currentWeek].sort((a, b) => dateOnly(a.taskDate).localeCompare(dateOnly(b.taskDate)));
+  return { needsAttention, today: todayTasks, thisWeek, attentionIds };
 }
 
 export function taskCounts(tasks: Task[]) {
