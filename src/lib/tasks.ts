@@ -16,15 +16,26 @@ export type Task = {
 
 const dateOnly = (value: string) => value.slice(0, 10);
 
+// Creation order is the order parents added tasks, which is the order of the task array.
+const creationIndexOf = (tasks: Task[]) => new Map(tasks.map((task, index) => [task.id, index]));
+
 export function groupChildTasks(tasks: Task[], today: string, weekStart: string, weekEnd: string) {
+  const order = creationIndexOf(tasks);
+  const byCreationOrder = (a: Task, b: Task) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0);
   const currentWeek = tasks.filter((task) => {
     const date = dateOnly(task.taskDate);
     return date >= weekStart && date <= weekEnd;
   });
-  const needsAttention = tasks.filter((task) => task.status !== 'completed' && dateOnly(task.taskDate) < today);
+  const needsAttention = tasks.filter((task) => task.status !== 'completed' && dateOnly(task.taskDate) < today).sort(byCreationOrder);
   const attentionIds = new Set(needsAttention.map((task) => task.id));
-  const todayTasks = currentWeek.filter((task) => dateOnly(task.taskDate) === today);
-  const thisWeek = [...currentWeek].sort((a, b) => dateOnly(a.taskDate).localeCompare(dateOnly(b.taskDate)));
+  const todayTasks = currentWeek
+    .filter((task) => dateOnly(task.taskDate) === today)
+    .sort((a, b) => {
+      const aDone = a.status === 'completed' ? 1 : 0;
+      const bDone = b.status === 'completed' ? 1 : 0;
+      return aDone - bDone || byCreationOrder(a, b);
+    });
+  const thisWeek = [...currentWeek].sort((a, b) => dateOnly(a.taskDate).localeCompare(dateOnly(b.taskDate)) || byCreationOrder(a, b));
   return { needsAttention, today: todayTasks, thisWeek, attentionIds };
 }
 
