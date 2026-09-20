@@ -15,14 +15,17 @@ function dowMon(dateStr: string) {
   return (d + 6) % 7;
 }
 
-/** Month grid for a given year/month; cells outside the month are null. */
+/** Month grid for a given year/month; cells outside the month are null.
+ *  Trailing all-empty week rows are trimmed so short months don't show blank weeks. */
 function monthGrid(year: number, month: number): (string | null)[] {
   const first = new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10);
   const start = addDays(first, -dowMon(first));
-  return Array.from({ length: 42 }, (_, i) => {
+  const cells: (string | null)[] = Array.from({ length: 42 }, (_, i) => {
     const d = addDays(start, i);
     return Number(d.slice(5, 7)) - 1 === month ? d : null;
   });
+  while (cells.length > 35 && cells.slice(-7).every((c) => c === null)) cells.length -= 7;
+  return cells;
 }
 
 /** PRD: tasks can be planned at most 4 weeks ahead. */
