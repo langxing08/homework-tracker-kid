@@ -23,6 +23,7 @@ export function TaskForm({
   const [date, setDate] = useState(task ? task.taskDate.slice(0, 10) : defaultDate);
   const [dateText, setDateText] = useState(isoToSlash(date));
   const [time, setTime] = useState(task?.taskTime ?? '22:00');
+  const [timeText, setTimeText] = useState(task?.taskTime ?? '');
   const [priority, setPriority] = useState<TaskPriority>(task?.priority ?? 'medium');
   const [note, setNote] = useState(task?.description ?? '');
   const [error, setError] = useState('');
@@ -40,6 +41,14 @@ export function TaskForm({
     return `${y}/${Number(m)}/${Number(d)}`;
   }
 
+  function parseTime(text: string) {
+    const m = text.trim().match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return null;
+    const h = Number(m[1]); const min = Number(m[2]);
+    if (h > 23 || min > 59) return null;
+    return `${String(h).padStart(2, '0')}:${m[2]}`;
+  }
+
   function slashToIso(text: string) {
     const m = text.trim().match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
     if (!m) return null;
@@ -55,14 +64,19 @@ export function TaskForm({
     if (!subject.trim()) { setError('Subject is required.'); return; }
     const iso = slashToIso(dateText);
     if (!iso) { setError('Enter the date as 2026/9/20.'); return; }
-    if (type === 'class' && !time) { setError('Time is required for classes.'); return; }
+    let validTime: string | undefined;
+    if (type === 'class' || timeText.trim()) {
+      const parsed = parseTime(timeText);
+      if (!parsed) { setError('Enter the time as 9:30 or 22:00.'); return; }
+      validTime = parsed;
+    }
     setError('');
     const payload = {
       type,
       subject: subject.trim(),
       title: title.trim(),
       taskDate: iso,
-      taskTime: time || undefined,
+      taskTime: validTime,
       priority,
       points,
       description: note.trim() || undefined,
@@ -94,7 +108,13 @@ export function TaskForm({
           />
         </label>
         <label className="field"><span className="field-label">Time{type === 'class' ? '' : ' (optional)'}</span>
-          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} required={type === 'class'} />
+          <input
+            type="text"
+            inputMode="numeric"
+            placeholder="22:00"
+            value={timeText}
+            onChange={(e) => { setTimeText(e.target.value); const parsed = parseTime(e.target.value); if (parsed) setTime(parsed); }}
+          />
         </label>
         <label className="field"><span className="field-label">Priority</span>
           <select value={priority} onChange={(e) => setPriority(e.target.value as TaskPriority)}>
