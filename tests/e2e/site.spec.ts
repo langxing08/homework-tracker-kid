@@ -27,7 +27,8 @@ test('parent creates a task and it persists after reload', async ({ page }) => {
 test('child completes a task and progress updates once', async ({ page }) => {
   await page.goto('/child/demo/tasks');
   const before = await page.locator('.progress-ring').innerText();
-  const firstTask = page.getByRole('button', { name: /Mark .* complete/ }).first();
+  const todaySection = page.locator('.child-section', { has: page.getByRole('heading', { name: /^Today/ }) });
+  const firstTask = todaySection.getByRole('button', { name: /Mark .* complete/ }).first();
   const label = await firstTask.getAttribute('aria-label');
   await firstTask.click();
   const after = await page.locator('.progress-ring').innerText();
