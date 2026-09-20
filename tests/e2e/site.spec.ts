@@ -51,7 +51,7 @@ test('parent navigation stays reachable on small screens', async ({ page }) => {
       await expect(tabbar).toBeVisible();
       // Every bottom-nav target must satisfy the 44px minimum touch size.
       const heights = await tabbar.locator('a').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
-      expect(heights.length, `${route} tabbar targets`).toBeGreaterThanOrEqual(6);
+      expect(heights.length, `${route} tabbar targets`).toBeGreaterThanOrEqual(4);
       expect(Math.min(...heights), `${route} min tabbar touch height`).toBeGreaterThanOrEqual(44);
     }
   }
@@ -59,7 +59,7 @@ test('parent navigation stays reachable on small screens', async ({ page }) => {
 
 test("parent bottom nav navigates between sections", async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 1280) > 800, 'bottom nav is a small-screen affordance');
-  await page.goto('/app');
+  await page.goto('/app'); // redirects to /app/tasks
   const tabbar = page.locator('.app-tabbar');
   await tabbar.getByRole('link', { name: 'Tasks' }).click();
   await expect(page).toHaveURL(/\/app\/tasks$/);

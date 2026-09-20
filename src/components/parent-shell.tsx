@@ -4,16 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const NAV = [
-  { href: '/app', label: 'Dashboard' },
   { href: '/app/tasks', label: 'Tasks' },
   { href: '/app/progress', label: 'Progress' },
   { href: '/app/points', label: 'Points' },
-  { href: '/app/subscription', label: 'Subscription' },
   { href: '/app/settings', label: 'Settings' },
 ];
 
 function isCurrent(pathname: string, href: string) {
-  if (href === '/app') return pathname === '/app';
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -30,9 +27,7 @@ export function ParentShell({ children, action }: { children: React.ReactNode; a
               <Link key={item.href} href={item.href} aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}>{item.label}</Link>
             ))}
           </nav>
-          <div className="app-nav-actions">
-            {action ?? <Link className="btn btn-primary" href="/app/tasks/new">Add task</Link>}
-          </div>
+          {action ? <div className="app-nav-actions">{action}</div> : null}
         </div>
       </header>
       <nav className="app-tabbar" aria-label="Parent navigation">

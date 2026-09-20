@@ -69,8 +69,10 @@ export default function PlanTasks() {
             <button type="button" className="plan-arrow" aria-label="Next week" onClick={() => setWeekAnchor(addDays(weekAnchor, 7))}>›</button>
           </div>
           <nav className="plan-tabs" aria-label="Parent navigation">
-            <Link href="/app/tasks" aria-current="page">Plan tasks</Link>
+            <Link href="/app/tasks" aria-current="page">Tasks</Link>
             <Link href="/app/progress">Progress</Link>
+            <Link href="/app/points">Points</Link>
+            <Link href="/app/settings">Settings</Link>
           </nav>
           <div className="plan-child-pill" title="Child selector (demo: single child)">
             <span className="plan-child-avatar" aria-hidden="true">M</span>
