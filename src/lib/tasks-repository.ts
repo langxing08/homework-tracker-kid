@@ -1,7 +1,7 @@
 import { initialTasks } from './mock-data';
 import type { Task } from './tasks';
 
-export const TASKS_STORAGE_KEY = 'homework-tracker:tasks:v1';
+export const TASKS_STORAGE_KEY = 'homework-tracker:tasks:v2';
 export type TaskStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | Map<string, string>;
 
 function getValue(storage: TaskStorage, key: string) {
