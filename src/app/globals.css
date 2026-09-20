@@ -103,10 +103,10 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .plan-add-btn { width:100%; min-height:52px; border:1.5px dashed var(--hearth-border); border-radius:14px; background:#fff; color:var(--hearth-primary); font-weight:700; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
 .plan-add-btn:hover { border-color:var(--hearth-primary); background:#fffdfb; }
 .plan-form { display:grid; gap:12px; }
-.plan-form-row { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+.plan-form-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 150px 105px minmax(0,1fr); gap:10px; }
 .plan-form .field { display:grid; gap:5px; min-width:0; }
 .plan-form .field-label { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--hearth-muted); }
-.plan-form input, .plan-form select { min-height:44px; border:1px solid var(--hearth-border); border-radius:10px; padding:8px 10px; background:#fff; color:var(--hearth-ink); width:100%; }
+.plan-form input, .plan-form select { min-height:44px; border:1px solid var(--hearth-border); border-radius:10px; padding:8px 10px; background:#fff; color:var(--hearth-ink); width:100%; min-width:0; }
 .plan-form input:focus-visible, .plan-form select:focus-visible { outline:2px solid var(--hearth-primary); outline-offset:1px; }
 .plan-form-actions { display:flex; justify-content:flex-end; gap:10px; }
 .plan-form-error { color:var(--attention); font-size:13px; margin:0; }
