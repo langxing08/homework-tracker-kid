@@ -15,16 +15,19 @@ function dowMon(dateStr: string) {
   return (d + 6) % 7;
 }
 
-/** Month grid for a given year/month; cells outside the month are null.
- *  Trailing all-empty week rows are trimmed so short months don't show blank weeks. */
-function monthGrid(year: number, month: number): (string | null)[] {
+/** Month grid cell: date plus whether it belongs to the viewed month.
+ *  Out-of-month days (previous/next month) fill the first and last week rows. */
+type CalCell = { date: string; inMonth: boolean };
+
+function monthGrid(year: number, month: number): CalCell[] {
   const first = new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10);
   const start = addDays(first, -dowMon(first));
-  const cells: (string | null)[] = Array.from({ length: 42 }, (_, i) => {
+  const cells: CalCell[] = Array.from({ length: 42 }, (_, i) => {
     const d = addDays(start, i);
-    return Number(d.slice(5, 7)) - 1 === month ? d : null;
+    return { date: d, inMonth: Number(d.slice(5, 7)) - 1 === month };
   });
-  while (cells.length > 35 && cells.slice(-7).every((c) => c === null)) cells.length -= 7;
+  // trim trailing week rows that contain no in-month days
+  while (cells.length > 35 && cells.slice(-7).every((c) => !c.inMonth)) cells.length -= 7;
   return cells;
 }
 
@@ -111,13 +114,13 @@ export default function PlanTasks() {
               {WEEKDAYS.map((d) => <span key={d}>{d}</span>)}
             </div>
             <div className="plan-cal-grid">
-              {grid.map((day) => {
-                if (!day) return <span key={`pad-${day}`} className="plan-cal-cell plan-cal-pad" aria-hidden="true" />;
+              {grid.map((cell) => {
+                const day = cell.date;
                 const count = dayCounts.get(day) ?? 0;
                 const isToday = day === today;
                 const isSelected = day === selectedDay;
                 const inSelWeek = day >= selectedWeek && day < addDays(selectedWeek, 7);
-                const disabled = day < today || day > maxDate;
+                const disabled = day < today || day > maxDate || !cell.inMonth;
                 return (
                   <button
                     type="button"
@@ -125,6 +128,7 @@ export default function PlanTasks() {
                     className={[
                       'plan-cal-cell',
                       'plan-cal-day',
+                      cell.inMonth ? '' : 'is-out',
                       isToday ? 'is-today' : '',
                       isSelected ? 'is-selected' : '',
                       inSelWeek ? 'in-week' : '',

@@ -60,9 +60,10 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .plan-cal { padding:16px; }
 .plan-cal-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
 .plan-cal-title { font-weight:700; font-size:16px; color:var(--hearth-ink); }
-.plan-cal-arrow { width:36px; height:36px; min-width:36px; border-radius:50%; border:1px solid var(--hearth-border); background:#fff; font-size:18px; line-height:1; cursor:pointer; display:grid; place-items:center; color:var(--hearth-ink); }
-.plan-cal-arrow:hover:not(:disabled) { background:var(--hearth-bg); }
-.plan-cal-arrow:disabled { opacity:.35; cursor:default; }
+.plan-cal-arrow { width:40px; height:40px; min-width:40px; border:none; background:transparent; font-size:26px; font-weight:700; line-height:1; cursor:pointer; display:grid; place-items:center; color:var(--hearth-ink); padding:0; }
+.plan-cal-arrow:hover:not(:disabled) { color:var(--hearth-primary); }
+.plan-cal-arrow:disabled { opacity:.3; cursor:default; }
+.plan-cal-day.is-out .plan-cal-num { color:var(--hearth-border); }
 .plan-cal-weekdays { display:grid; grid-template-columns:repeat(7,1fr); margin-bottom:2px; }
 .plan-cal-weekdays span { text-align:center; font-size:12px; font-weight:700; color:var(--hearth-muted); padding:6px 0; }
 .plan-cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
