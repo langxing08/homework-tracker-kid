@@ -48,10 +48,12 @@ export default function Points() {
   return (
     <ParentShell>
       <PageTitle kicker="Parent view">Points</PageTitle>
-      <section className="app-card card-narrow">
-        <h2>Current balance</h2>
-        <strong className="points-balance">{ready ? balance : '—'} pts</strong>
-        <p className="muted">Earned {earned} · Redeemed {redeemed}</p>
+      <section className="app-card points-balance-card">
+        <div>
+          <h2>Current balance</h2>
+          <strong className="points-balance">{ready ? balance : '—'} pts</strong>
+          <p className="muted">Earned {earned} · Redeemed {redeemed}</p>
+        </div>
         <button className="btn btn-primary" type="button" onClick={() => setDialogOpen(true)}>Redeem points</button>
       </section>
       <section className="app-card">
