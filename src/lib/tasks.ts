@@ -6,6 +6,7 @@ export type Task = {
   type: TaskType;
   subject: string;
   title: string;
+  description?: string;
   taskDate: string;
   taskTime?: string;
   endTime?: string;
