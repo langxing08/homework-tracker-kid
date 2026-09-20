@@ -1,47 +1,68 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { addDays, applyCopyWeek, dateOnly, weekStartOf } from '@/lib/copy-week';
 import type { Task } from '@/lib/tasks';
 import { useTasks } from '@/lib/use-tasks';
 import { TaskForm } from '@/components/plan-task-form';
 import { ParentShell } from '@/components/parent-shell';
 
-const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
-function fmtRange(start: string) {
-  const a = new Date(`${start}T00:00:00Z`);
-  const b = new Date(`${addDays(start, 6)}T00:00:00Z`);
-  const f = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-  return `${f(a)}–${f(b)}`;
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** Monday-first calendar index: Mon=0 … Sun=6 */
+function dowMon(dateStr: string) {
+  const d = new Date(`${dateStr}T00:00:00Z`).getUTCDay();
+  return (d + 6) % 7;
 }
 
-function weekLabel(start: string) {
-  const a = new Date(`${start}T00:00:00Z`);
-  const b = new Date(`${addDays(start, 6)}T00:00:00Z`);
-  const f = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-  return `Week of ${f(a)} – ${f(b)}`;
+/** Month grid for a given year/month; cells outside the month are null. */
+function monthGrid(year: number, month: number): (string | null)[] {
+  const first = new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10);
+  const start = addDays(first, -dowMon(first));
+  return Array.from({ length: 42 }, (_, i) => {
+    const d = addDays(start, i);
+    return Number(d.slice(5, 7)) - 1 === month ? d : null;
+  });
+}
+
+/** PRD: tasks can be planned at most 4 weeks ahead. */
+function maxPlannableDate(today: string) {
+  return addDays(today, 28);
 }
 
 export default function PlanTasks() {
   const { tasks, ready, replaceTasks, removeTask, updateTask, addTask } = useTasks();
   const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
-  const [weekAnchor, setWeekAnchor] = useState(() => weekStartOf(new Date().toISOString()));
-  const [selectedDay, setSelectedDay] = useState(() => dateOnly(new Date().toISOString()));
+  const [selectedDay, setSelectedDay] = useState(today);
+  const [viewYear, setViewYear] = useState(() => Number(today.slice(0, 4)));
+  const [viewMonth, setViewMonth] = useState(() => Number(today.slice(5, 7)) - 1);
   const [adding, setAdding] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [copyResult, setCopyResult] = useState<string | null>(null);
   const [autoCopy, setAutoCopy] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'empty'>('idle');
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const days = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(weekAnchor, i)), [weekAnchor]);
+  useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
+
+  const grid = useMemo(() => monthGrid(viewYear, viewMonth), [viewYear, viewMonth]);
   const dayCounts = useMemo(() => {
     const map = new Map<string, number>();
     tasks.forEach((t) => map.set(dateOnly(t.taskDate), (map.get(dateOnly(t.taskDate)) ?? 0) + 1));
     return map;
   }, [tasks]);
-  const weekTasks = useMemo(() => tasks.filter((t) => days.includes(dateOnly(t.taskDate))), [tasks, days]);
   const dayTasks = useMemo(() => tasks.filter((t) => dateOnly(t.taskDate) === selectedDay), [tasks, selectedDay]);
-  const inCurrentWeek = useMemo(() => weekAnchor === weekStartOf(today), [weekAnchor, today]);
+  const selectedWeek = useMemo(() => weekStartOf(selectedDay), [selectedDay]);
+  const maxDate = useMemo(() => maxPlannableDate(today), [today]);
+  const firstOfView = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-01`;
+  /** Month navigation is limited so every shown month stays within today..+4 weeks. */
+  const canGoPrev = viewYear > Number(today.slice(0, 4)) || (viewYear === Number(today.slice(0, 4)) && viewMonth > Number(today.slice(5, 7)) - 1);
+  const canGoNext = firstOfView < maxDate;
+
+  function shiftMonth(delta: number) {
+    const d = new Date(Date.UTC(viewYear, viewMonth + delta, 1));
+    setViewYear(d.getUTCFullYear());
+    setViewMonth(d.getUTCMonth());
+  }
 
   function saveTask(payload: Omit<Task, 'id' | 'status'>) {
     if (editingId) updateTask(editingId, payload);
@@ -49,95 +70,137 @@ export default function PlanTasks() {
     setAdding(false);
     setEditingId(null);
     setSelectedDay(payload.taskDate.slice(0, 10));
+    // keep calendar in sync when the form's date is in another month
+    if (Number(payload.taskDate.slice(0, 4)) !== viewYear || Number(payload.taskDate.slice(5, 7)) - 1 !== viewMonth) {
+      setViewYear(Number(payload.taskDate.slice(0, 4)));
+      setViewMonth(Number(payload.taskDate.slice(5, 7)) - 1);
+    }
+  }
+
+  function flash(state: 'copied' | 'empty') {
+    setCopyState(state);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setCopyState('idle'), 1500);
   }
 
   function copyNow() {
-    if (weekTasks.length === 0) return;
-    const { tasks: next, result } = applyCopyWeek(tasks, weekAnchor);
+    const week = new Set(Array.from({ length: 7 }, (_, i) => addDays(selectedWeek, i)));
+    if (!tasks.some((t) => week.has(dateOnly(t.taskDate)))) { flash('empty'); return; }
+    const { tasks: next, result } = applyCopyWeek(tasks, selectedWeek);
+    if (result.copied === 0) { flash('empty'); return; }
     replaceTasks(next);
-    setCopyResult(`Copied ${result.copied}${result.skipped ? `, skipped ${result.skipped} duplicate` : ''}`);
+    flash('copied');
   }
+
+  const monthLabel = `${MONTHS[viewMonth]} ${viewYear}`;
 
   return (
     <ParentShell>
-      <div className="plan-toolbar">
-        <div className="plan-week-nav" aria-label="Week navigation">
-          <button type="button" className="plan-arrow" aria-label="Previous week" onClick={() => setWeekAnchor(addDays(weekAnchor, -7))}>‹</button>
-          <span className="plan-week-label">{weekLabel(weekAnchor)}</span>
-          <button type="button" className="plan-arrow" aria-label="Next week" onClick={() => setWeekAnchor(addDays(weekAnchor, 7))}>›</button>
-        </div>
-        <div className="plan-child-pill" title="Child selector (demo: single child)">
-          <span className="plan-child-avatar" aria-hidden="true">M</span>
-          <span>My Child · Grade 5</span>
-        </div>
-      </div>
       <div className="plan-layout">
-          <aside className="plan-side">
-            <section className="app-card plan-copy-card">
-              <h2>Copy week</h2>
-              <p className="muted">{fmtRange(weekAnchor)} → {fmtRange(addDays(weekAnchor, 7))}</p>
-              <button type="button" className="btn btn-primary" onClick={copyNow} disabled={weekTasks.length === 0}>
-                {weekTasks.length === 0 ? 'No tasks to copy' : 'Copy now'}
-              </button>
-              {copyResult && <p className="plan-copy-result" role="status">{copyResult}</p>}
-              <label className="plan-switch">
-                <input type="checkbox" checked={autoCopy} onChange={(e) => setAutoCopy(e.target.checked)} />
-                <span>Auto-copy weekly{inCurrentWeek ? '' : ' (this week)'}</span>
-              </label>
-            </section>
-            <section className="app-card plan-days" aria-label="Days of the week">
-              {days.map((day, i) => {
+        <aside className="plan-side">
+          <section className="app-card plan-cal" aria-label="Month calendar">
+            <div className="plan-cal-head">
+              <button type="button" className="plan-cal-arrow" aria-label="Previous month" onClick={() => shiftMonth(-1)} disabled={!canGoPrev}>‹</button>
+              <span className="plan-cal-title">{monthLabel}</span>
+              <button type="button" className="plan-cal-arrow" aria-label="Next month" onClick={() => shiftMonth(1)} disabled={!canGoNext}>›</button>
+            </div>
+            <div className="plan-cal-weekdays">
+              {WEEKDAYS.map((d) => <span key={d}>{d}</span>)}
+            </div>
+            <div className="plan-cal-grid">
+              {grid.map((day) => {
+                if (!day) return <span key={`pad-${day}`} className="plan-cal-cell plan-cal-pad" aria-hidden="true" />;
                 const count = dayCounts.get(day) ?? 0;
-                const active = day === selectedDay;
+                const isToday = day === today;
+                const isSelected = day === selectedDay;
+                const inSelWeek = day >= selectedWeek && day < addDays(selectedWeek, 7);
+                const disabled = day < today || day > maxDate;
                 return (
-                  <button type="button" key={day} className={`plan-day ${active ? 'active' : ''}`} onClick={() => setSelectedDay(day)} aria-pressed={active}>
-                    <span className="plan-day-name">{DAY_LABELS[i]}</span>
-                    <span className="plan-day-num">{Number(day.slice(8))}</span>
-                    <span className="plan-day-count">{count > 0 ? `${count} task${count > 1 ? 's' : ''}` : 'Empty'}</span>
+                  <button
+                    type="button"
+                    key={day}
+                    className={[
+                      'plan-cal-cell',
+                      'plan-cal-day',
+                      isToday ? 'is-today' : '',
+                      isSelected ? 'is-selected' : '',
+                      inSelWeek ? 'in-week' : '',
+                      disabled ? 'is-off' : '',
+                    ].filter(Boolean).join(' ')}
+                    onClick={() => setSelectedDay(day)}
+                    disabled={disabled}
+                    aria-pressed={isSelected}
+                    aria-label={`${day}${count ? `, ${count} task${count > 1 ? 's' : ''}` : ''}`}
+                  >
+                    <span className="plan-cal-num">{Number(day.slice(8))}</span>
+                    {count > 0 && <span className="plan-cal-count">{count}</span>}
                   </button>
                 );
               })}
-            </section>
-          </aside>
-          <section className="plan-content">
-            <section className="app-card plan-add">
-              {adding ? (
-                <TaskForm defaultDate={selectedDay} onCancel={() => setAdding(false)} onSave={saveTask} />
-              ) : (
-                <button type="button" className="plan-add-btn" onClick={() => { setAdding(true); setEditingId(null); }}>
-                  <span aria-hidden="true">+</span> Add task — {new Date(`${selectedDay}T00:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })}
-                </button>
-              )}
-            </section>
-            <section className="app-card plan-list" aria-label="Tasks for selected day">
-              {!ready ? <div className="state">Loading tasks…</div> : dayTasks.length === 0 ? (
-                <div className="state"><h2>No tasks</h2><p>Nothing planned for this day.</p></div>
-              ) : dayTasks.map((task) => (
-                <div className="plan-task-row" key={task.id}>
-                  {editingId === task.id ? (
-                    <TaskForm task={task} defaultDate={selectedDay} onCancel={() => setEditingId(null)} onSave={saveTask} />
-                  ) : (
-                    <>
-                      <div className="plan-task-info">
-                        <strong>{task.title}</strong>
-                        <small>{task.subject}{task.taskTime ? ` · ${task.taskTime}` : ''}</small>
-                      </div>
-                      {task.priority === 'high' && <span className="plan-prio-high">High</span>}
-                      {task.status === 'completed' ? (
-                        <span className="plan-readonly">Read-only</span>
-                      ) : (
-                        <div className="plan-task-actions">
-                          <button type="button" className="btn-ghost" onClick={() => { setEditingId(task.id); setAdding(false); }}>Edit</button>
-                          <button type="button" className="btn-ghost danger" onClick={() => removeTask(task.id)}>Delete</button>
-                        </div>
-                      )}
-                    </>
-                  )}
-                </div>
-              ))}
-            </section>
+            </div>
           </section>
-        </div>
+
+          <section className="app-card plan-copy-card" aria-label="Copy tasks to next week">
+            <button
+              type="button"
+              className={`plan-copy-btn ${copyState === 'copied' ? 'is-copied' : ''} ${copyState === 'empty' ? 'is-empty' : ''}`}
+              onClick={copyNow}
+            >
+              {copyState === 'copied' ? 'Copied ✓' : copyState === 'empty' ? 'No tasks to copy' : 'Copy to next week'}
+            </button>
+            <div className="plan-copy-divider" />
+            <label className="plan-switch-row">
+              <span className="plan-switch-label">Auto-copy weekly</span>
+              <input
+                type="checkbox"
+                className="plan-switch-input"
+                checked={autoCopy}
+                onChange={(e) => setAutoCopy(e.target.checked)}
+              />
+            </label>
+            <p className="plan-copy-desc">Every Sunday: this week → next week</p>
+          </section>
+        </aside>
+
+        <section className="plan-content">
+          <section className="app-card plan-add">
+            {adding ? (
+              <TaskForm defaultDate={selectedDay} onCancel={() => setAdding(false)} onSave={saveTask} />
+            ) : (
+              <button type="button" className="plan-add-btn" onClick={() => { setAdding(true); setEditingId(null); }}>
+                <span aria-hidden="true">+</span> Add task
+              </button>
+            )}
+          </section>
+          <section className="app-card plan-list" aria-label="Tasks for selected day">
+            {!ready ? <div className="state"><h2>Loading tasks…</h2></div> : dayTasks.length === 0 ? (
+              <div className="state"><h2>No tasks</h2><p>Nothing planned for this day.</p></div>
+            ) : dayTasks.map((task) => (
+              <div className="plan-task-row" key={task.id}>
+                {editingId === task.id ? (
+                  <TaskForm task={task} defaultDate={selectedDay} onCancel={() => setEditingId(null)} onSave={saveTask} />
+                ) : (
+                  <>
+                    <div className="plan-task-info">
+                      <strong>{task.title}</strong>
+                      <small>{task.subject}{task.taskTime ? ` · ${task.taskTime}` : ''}</small>
+                    </div>
+                    {task.priority === 'high' && <span className="plan-prio-high">High</span>}
+                    {task.status === 'completed' ? (
+                      <span className="plan-readonly">Read-only</span>
+                    ) : (
+                      <div className="plan-task-actions">
+                        <button type="button" className="btn-ghost" onClick={() => { setEditingId(task.id); setAdding(false); }}>Edit</button>
+                        <button type="button" className="btn-ghost danger" onClick={() => removeTask(task.id)}>Delete</button>
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+            ))}
+          </section>
+        </section>
+      </div>
     </ParentShell>
   );
 }

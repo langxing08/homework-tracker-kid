@@ -33,10 +33,15 @@ test('child completes a task and progress updates once', async ({ page }) => {
   await expect(page.getByRole('button', { name: label ?? '' })).toHaveCount(0);
 });
 
-test('plan page exposes non color status text', async ({ page }) => {
+test('plan page exposes month calendar and copy controls', async ({ page }) => {
   await page.goto('/app/tasks');
-  // High priority renders a text label; read-only completed rows say so in words.
-  await expect(page.locator('.plan-days').first()).toBeVisible();
+  await expect(page.locator('.plan-cal-grid').first()).toBeVisible();
+  // Today is selected by default and its week row is highlighted.
+  await expect(page.locator('.plan-cal-day.is-selected').first()).toBeVisible();
+  await expect(page.locator('.plan-cal-day.in-week').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy to next week' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Auto-copy weekly' })).toHaveCount(0);
+  await expect(page.locator('.plan-switch-row').locator('input[type="checkbox"]')).toBeVisible();
 });
 
 test('parent navigation stays reachable on small screens', async ({ page }) => {
