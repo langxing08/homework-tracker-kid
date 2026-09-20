@@ -54,19 +54,14 @@ button, a { -webkit-tap-highlight-color:transparent; }
 .redeem-dialog-actions { display:flex; justify-content:flex-end; gap:10px; }
 .form-error { color:var(--attention); font-size:14px; margin:0; }
 /* plan tasks page */
-.plan-topbar { background:#fff; border-bottom:1px solid var(--hearth-border); }
-.plan-topbar-inner { max-width:1120px; margin:auto; min-height:64px; display:flex; align-items:center; gap:16px; padding:8px 20px; flex-wrap:wrap; }
+.plan-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:20px; }
 .plan-week-nav { display:flex; align-items:center; gap:10px; }
 .plan-arrow { width:36px; height:36px; min-width:36px; border-radius:50%; border:1px solid var(--hearth-border); background:#fff; font-size:18px; line-height:1; cursor:pointer; display:grid; place-items:center; color:var(--hearth-ink); }
 .plan-arrow:hover { background:var(--hearth-bg); }
 .plan-week-label { font-weight:700; font-size:15px; white-space:nowrap; }
-.plan-tabs { display:flex; gap:4px; margin-left:auto; }
-.plan-tabs a { padding:10px 14px; border-radius:999px; color:var(--hearth-muted); font-weight:700; font-size:14px; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
-.plan-tabs a[aria-current="page"] { background:#f6ece6; color:var(--hearth-primary); }
 .plan-child-pill { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--hearth-border); border-radius:999px; padding:6px 14px 6px 6px; font-size:14px; font-weight:700; color:var(--hearth-ink); }
 .plan-child-avatar { width:30px; height:30px; border-radius:50%; background:var(--hearth-accent); color:#fff; display:grid; place-items:center; font-size:14px; }
-.plan-main { padding:24px 0 72px; }
-.plan-layout { display:grid; grid-template-columns:300px minmax(0,1fr); gap:20px; max-width:1120px; margin:auto; padding:0 20px; }
+.plan-layout { display:grid; grid-template-columns:300px minmax(0,1fr); gap:20px; }
 .plan-side { display:grid; gap:16px; align-content:start; }
 .plan-copy-card h2 { font:600 24px 'Newsreader',serif; margin:0 0 4px; }
 .plan-copy-card .btn { margin-top:12px; width:100%; }
@@ -105,8 +100,7 @@ button, a { -webkit-tap-highlight-color:transparent; }
 .plan-task-actions { display:flex; gap:8px; flex:none; }
 @media (max-width:900px) {
   .plan-layout { grid-template-columns:1fr; }
-  .plan-tabs { margin-left:0; }
-  .plan-topbar-inner { gap:10px; }
+  .plan-toolbar { flex-direction:column; align-items:flex-start; }
   .plan-days { grid-template-columns:repeat(4,1fr); gap:6px; }
   .plan-day { grid-template-columns:1fr; text-align:center; padding:8px 4px; }
   .plan-form-row { grid-template-columns:repeat(2,minmax(0,1fr)); }

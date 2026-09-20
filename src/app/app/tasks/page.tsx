@@ -1,12 +1,11 @@
 'use client';
 
-import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { addDays, applyCopyWeek, dateOnly, weekStartOf } from '@/lib/copy-week';
 import type { Task } from '@/lib/tasks';
 import { useTasks } from '@/lib/use-tasks';
 import { TaskForm } from '@/components/plan-task-form';
-import { ParentTabbar } from '@/components/parent-shell';
+import { ParentShell } from '@/components/parent-shell';
 
 const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -60,28 +59,19 @@ export default function PlanTasks() {
   }
 
   return (
-    <div className="app-shell">
-      <header className="plan-topbar">
-        <div className="plan-topbar-inner">
-          <div className="plan-week-nav" aria-label="Week navigation">
-            <button type="button" className="plan-arrow" aria-label="Previous week" onClick={() => setWeekAnchor(addDays(weekAnchor, -7))}>‹</button>
-            <span className="plan-week-label">{weekLabel(weekAnchor)}</span>
-            <button type="button" className="plan-arrow" aria-label="Next week" onClick={() => setWeekAnchor(addDays(weekAnchor, 7))}>›</button>
-          </div>
-          <nav className="plan-tabs" aria-label="Parent navigation">
-            <Link href="/app/tasks" aria-current="page">Tasks</Link>
-            <Link href="/app/progress">Progress</Link>
-            <Link href="/app/points">Points</Link>
-            <Link href="/app/settings">Settings</Link>
-          </nav>
-          <div className="plan-child-pill" title="Child selector (demo: single child)">
-            <span className="plan-child-avatar" aria-hidden="true">M</span>
-            <span>My Child · Grade 5</span>
-          </div>
+    <ParentShell>
+      <div className="plan-toolbar">
+        <div className="plan-week-nav" aria-label="Week navigation">
+          <button type="button" className="plan-arrow" aria-label="Previous week" onClick={() => setWeekAnchor(addDays(weekAnchor, -7))}>‹</button>
+          <span className="plan-week-label">{weekLabel(weekAnchor)}</span>
+          <button type="button" className="plan-arrow" aria-label="Next week" onClick={() => setWeekAnchor(addDays(weekAnchor, 7))}>›</button>
         </div>
-      </header>
-      <main className="app-main plan-main">
-        <div className="plan-layout">
+        <div className="plan-child-pill" title="Child selector (demo: single child)">
+          <span className="plan-child-avatar" aria-hidden="true">M</span>
+          <span>My Child · Grade 5</span>
+        </div>
+      </div>
+      <div className="plan-layout">
           <aside className="plan-side">
             <section className="app-card plan-copy-card">
               <h2>Copy week</h2>
@@ -148,8 +138,6 @@ export default function PlanTasks() {
             </section>
           </section>
         </div>
-      </main>
-      <ParentTabbar active="tasks" />
-    </div>
+    </ParentShell>
   );
 }
