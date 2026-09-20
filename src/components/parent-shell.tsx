@@ -47,6 +47,17 @@ export function ParentShell({ children, action }: { children: React.ReactNode; a
   );
 }
 
+export function ParentTabbar({ active }: { active: string }) {
+  const pathname = usePathname();
+  return (
+    <nav className="app-tabbar" aria-label="Parent navigation">
+      {NAV.map((item) => (
+        <Link key={item.href} href={item.href} aria-current={active ? (isCurrent(pathname, item.href) ? 'page' : undefined) : undefined}>{item.label}</Link>
+      ))}
+    </nav>
+  );
+}
+
 export function PageTitle({ kicker, children }: { kicker: string; children: React.ReactNode }) {
   return <><p className="kicker">{kicker}</p><h1 className="page-title">{children}</h1></>;
 }

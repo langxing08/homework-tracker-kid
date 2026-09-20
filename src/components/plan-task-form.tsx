@@ -1,0 +1,95 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { PRIORITY_POINTS, type Task, type TaskPriority, type TaskType } from '@/lib/tasks';
+
+const SUBJECTS = ['Math', 'Reading', 'Science', 'English', 'History', 'Art', 'Music', 'PE', 'Other'];
+const PRIORITIES: TaskPriority[] = ['normal', 'medium', 'high'];
+
+export function TaskForm({
+  task,
+  defaultDate,
+  onCancel,
+  onSave,
+}: {
+  task?: Task;
+  defaultDate: string;
+  onCancel: () => void;
+  onSave: (payload: Omit<Task, 'id' | 'status'>) => void;
+}) {
+  const [type, setType] = useState<TaskType>(task?.type === 'class' ? 'class' : 'homework');
+  const [subject, setSubject] = useState(task?.subject ?? 'Math');
+  const [title, setTitle] = useState(task?.title ?? '');
+  const [date, setDate] = useState(task ? task.taskDate.slice(0, 10) : defaultDate);
+  const [time, setTime] = useState(task?.taskTime ?? '22:00');
+  const [priority, setPriority] = useState<TaskPriority>(task?.priority ?? 'medium');
+  const [note, setNote] = useState(task?.description ?? '');
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    // class requires a time; homework prefills 22:00 shown explicitly
+    if (type === 'class' && !time) setTime('22:00');
+  }, [type, time]);
+
+  const points = PRIORITY_POINTS[priority];
+
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!title.trim()) { setError('Title is required.'); return; }
+    if (!subject.trim()) { setError('Subject is required.'); return; }
+    if (!date) { setError('Date is required.'); return; }
+    if (type === 'class' && !time) { setError('Time is required for classes.'); return; }
+    setError('');
+    const payload = {
+      type,
+      subject: subject.trim(),
+      title: title.trim(),
+      taskDate: date,
+      taskTime: time || undefined,
+      priority,
+      points,
+      description: note.trim() || undefined,
+    };
+    onSave(payload as Omit<Task, 'id' | 'status'>);
+  }
+
+  return (
+    <form className="plan-form" onSubmit={submit} aria-label={task ? 'Edit task' : 'Add task'}>
+      <div className="plan-form-row">
+        <label className="field"><span className="field-label">Type</span>
+          <select value={type} onChange={(e) => setType(e.target.value as TaskType)}>
+            <option value="homework">Homework</option>
+            <option value="class">Class</option>
+          </select>
+        </label>
+        <label className="field"><span className="field-label">Subject</span>
+          <select value={subject} onChange={(e) => setSubject(e.target.value)}>
+            {SUBJECTS.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </label>
+        <label className="field"><span className="field-label">Date</span>
+          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        </label>
+        <label className="field"><span className="field-label">Time{type === 'class' ? '' : ' (optional)'}</span>
+          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} required={type === 'class'} />
+        </label>
+        <label className="field"><span className="field-label">Priority</span>
+          <select value={priority} onChange={(e) => setPriority(e.target.value as TaskPriority)}>
+            {PRIORITIES.map((p) => <option key={p} value={p}>{p.charAt(0).toUpperCase() + p.slice(1)}</option>)}
+          </select>
+        </label>
+      </div>
+      <label className="field"><span className="field-label">Title</span>
+        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Science: Ecosystem notes" maxLength={80} />
+      </label>
+      <label className="field"><span className="field-label">Note (optional)</span>
+        <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Pages, instructions, materials…" maxLength={200} />
+      </label>
+      {error && <p className="plan-form-error" role="alert">{error}</p>}
+      <div className="plan-form-actions">
+        <button type="button" className="btn-ghost" onClick={onCancel}>Cancel</button>
+        <button type="submit" className="btn btn-primary">Save</button>
+      </div>
+    </form>
+  );
+}

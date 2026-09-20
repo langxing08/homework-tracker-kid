@@ -19,8 +19,9 @@
 8. `/root/projects/homework-tracker-for-kids/design/stitch-design-system.json`
 9. `/root/projects/homework-tracker-for-kids/05-copy-to-visual-design-handoff.md`
 10. `/root/projects/homework-tracker-for-kids/mvp-launch-gate-checklist.md`
-11. `/root/projects/homework-tracker-for-kids/privacy-policy-draft.md`
-12. `/root/projects/homework-tracker-for-kids/cookie-policy-draft.md`
+12. `/root/projects/homework-tracker-for-kids/privacy-policy-draft.md`
+13. `/root/projects/homework-tracker-for-kids/cookie-policy-draft.md`
+14. `/root/projects/homework-tracker-for-kids/design/07-plan-tasks-page-handoff.md`（家长端任务安排页定稿规范 + 变更记录，实现 /app/tasks 时以此为准并优先于本文件的对应部分）
 
 The following are required implementation inputs; do not treat them as optional background reading:
 

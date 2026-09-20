@@ -1,4 +1,6 @@
 export type TaskType = 'homework' | 'class' | 'practice';
+export type TaskPriority = 'normal' | 'medium' | 'high';
+export const PRIORITY_POINTS: Record<TaskPriority, number> = { normal: 1, medium: 2, high: 3 };
 export type TaskStatus = 'pending' | 'completed' | 'overdue';
 
 export type Task = {
@@ -11,6 +13,7 @@ export type Task = {
   taskTime?: string;
   endTime?: string;
   status: TaskStatus;
+  priority?: TaskPriority;
   points: number;
   scheduled?: boolean;
 };
