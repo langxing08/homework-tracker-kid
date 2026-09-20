@@ -21,6 +21,7 @@ export function TaskForm({
   const [subject, setSubject] = useState(task?.subject ?? 'Math');
   const [title, setTitle] = useState(task?.title ?? '');
   const [date, setDate] = useState(task ? task.taskDate.slice(0, 10) : defaultDate);
+  const [dateText, setDateText] = useState(isoToSlash(date));
   const [time, setTime] = useState(task?.taskTime ?? '22:00');
   const [priority, setPriority] = useState<TaskPriority>(task?.priority ?? 'medium');
   const [note, setNote] = useState(task?.description ?? '');
@@ -33,18 +34,34 @@ export function TaskForm({
 
   const points = PRIORITY_POINTS[priority];
 
+  function isoToSlash(iso: string) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+    const [y, m, d] = iso.split('-');
+    return `${y}/${Number(m)}/${Number(d)}`;
+  }
+
+  function slashToIso(text: string) {
+    const m = text.trim().match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+    if (!m) return null;
+    const [, y, mo, d] = m;
+    const iso = `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
+    const dt = new Date(`${iso}T00:00:00Z`);
+    return Number.isNaN(dt.getTime()) ? null : dt.toISOString().slice(0, 10);
+  }
+
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!title.trim()) { setError('Title is required.'); return; }
     if (!subject.trim()) { setError('Subject is required.'); return; }
-    if (!date) { setError('Date is required.'); return; }
+    const iso = slashToIso(dateText);
+    if (!iso) { setError('Enter the date as 2026/9/20.'); return; }
     if (type === 'class' && !time) { setError('Time is required for classes.'); return; }
     setError('');
     const payload = {
       type,
       subject: subject.trim(),
       title: title.trim(),
-      taskDate: date,
+      taskDate: iso,
       taskTime: time || undefined,
       priority,
       points,
@@ -68,7 +85,13 @@ export function TaskForm({
           </select>
         </label>
         <label className="field"><span className="field-label">Date</span>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          <input
+            type="text"
+            inputMode="numeric"
+            placeholder="2026/9/20"
+            value={dateText}
+            onChange={(e) => { setDateText(e.target.value); const iso = slashToIso(e.target.value); if (iso) setDate(iso); }}
+          />
         </label>
         <label className="field"><span className="field-label">Time{type === 'class' ? '' : ' (optional)'}</span>
           <input type="time" value={time} onChange={(e) => setTime(e.target.value)} required={type === 'class'} />
