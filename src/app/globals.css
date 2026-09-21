@@ -164,8 +164,11 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .pg-remind-btn:disabled { background:var(--hearth-bg); color:var(--hearth-muted); opacity:1; }
 .pg-star-btn { border:2px solid var(--hearth-accent); color:var(--hearth-accent); background:#fff; }
 .pg-starred { background:var(--hearth-bg); color:var(--hearth-muted); border:none; }
-.pg-week-stats-in { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding-bottom:16px; border-bottom:1px solid var(--hearth-border); margin-bottom:16px; }
-.pg-week-stats-in .pg-week-stat-in:first-child { grid-column: 1; }
+.pg-body { display:grid; gap:20px; }
+.pg-weekcard-title { margin:0 0 10px; font:600 20px 'Newsreader',serif; }
+.pg-weekcard .pg-stat-text { margin:0 0 8px; }
+.pg-weekcard .pg-mini-bar { margin-bottom:14px; }
+.pg-weekcard .pg-segments { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--hearth-border); }
 .pg-week-stat { padding:18px 24px 20px; }
 .pg-stat-text { margin:0 0 12px; font-size:16px; font-weight:700; color:var(--hearth-ink); }
 .pg-segments { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }

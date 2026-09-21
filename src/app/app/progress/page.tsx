@@ -128,7 +128,7 @@ export default function Progress() {
         <ChildSwitcher />
       </div>
 
-      {!ready ? <div className="state">Loading progress…</div> : <>
+      {!ready ? <div className="state">Loading progress…</div> : <div className="pg-body">
         {/* ---------- NEEDS ATTENTION ---------- */}
         {attentionTasks.length > 0 && (
           <>
@@ -194,19 +194,14 @@ export default function Progress() {
 
         {/* ---------- WEEKLY ---------- */}
         <section className="app-card pg-weekcard" aria-label="Weekly progress">
-          <div className="pg-week-stats-in">
-            <div className="pg-week-stat-in">
-              <p className="pg-stat-text">{week.completed} of {week.total} tasks completed</p>
-              <div className="pg-mini-bar" role="progressbar" aria-valuenow={week.completed} aria-valuemax={week.total}>
-                <span style={{ width: `${week.total ? (week.completed / week.total) * 100 : 0}%` }} />
-              </div>
-            </div>
-            <div className="pg-week-stat-in">
-              <p className="pg-stat-text">{streakThisWeek} {streakThisWeek === 1 ? 'day' : 'days'} streak this week</p>
-              <div className="pg-segments" aria-hidden="true">
-                {Array.from({ length: 7 }, (_, i) => <span key={i} className={i < streakThisWeek ? 'on' : ''} />)}
-              </div>
-            </div>
+          <h2 className="pg-weekcard-title">Weekly</h2>
+          <p className="pg-stat-text">{week.completed} of {week.total} tasks completed</p>
+          <div className="pg-mini-bar" role="progressbar" aria-valuenow={week.completed} aria-valuemax={week.total}>
+            <span style={{ width: `${week.total ? (week.completed / week.total) * 100 : 0}%` }} />
+          </div>
+          <p className="pg-stat-text">{streakThisWeek} {streakThisWeek === 1 ? 'day' : 'days'} streak this week</p>
+          <div className="pg-segments" aria-hidden="true">
+            {Array.from({ length: 7 }, (_, i) => <span key={i} className={i < streakThisWeek ? 'on' : ''} />)}
           </div>
           <div className="pg-week-head">
             <div className="pg-week-nav">
@@ -274,7 +269,7 @@ export default function Progress() {
           </div>
           {planHint && <p className="pg-plan-hint">{planHint} <a href="/app/subscription">Upgrade →</a></p>}
         </section>
-      </>}
+      </div>}
       {toast && <div className="pg-toast" role="status">{toast}</div>}
     </ParentShell>
   );
