@@ -124,9 +124,7 @@ export default function Progress() {
 
   return (
     <ParentShell>
-      <div className="pg-head pg-head-switch-only">
-        <ChildSwitcher />
-      </div>
+      <ChildSwitcher />
 
       {!ready ? <div className="state">Loading progress…</div> : <div className="pg-body">
         {/* ---------- NEEDS ATTENTION ---------- */}

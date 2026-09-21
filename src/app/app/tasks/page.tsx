@@ -104,9 +104,7 @@ export default function PlanTasks() {
 
   return (
     <ParentShell>
-      <div className="pg-head pg-head-switch-only">
-        <ChildSwitcher />
-      </div>
+      <ChildSwitcher />
       <div className="plan-layout">
         <aside className="plan-side">
           <section className="app-card plan-cal" aria-label="Month calendar">

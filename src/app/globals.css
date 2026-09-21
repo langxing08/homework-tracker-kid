@@ -205,7 +205,6 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .pg-child-avatar { width:30px; height:30px; border-radius:50%; background:var(--hearth-accent); display:flex; align-items:center; justify-content:center; font-size:15px; line-height:1; padding-top:1px; }
 .pg-child-caret { color:var(--hearth-muted); font-size:12px; }
 .pg-head-switch-only { display: flex; justify-content: flex-end; margin-bottom: 18px; }
-.pg-head-switch-only:not(:has(.pg-child-pill)) { display: none; margin-bottom: 0; }
 .pg-child-menu { position:absolute; right:0; top:calc(100% + 6px); background:#fff; border:1px solid var(--hearth-border); border-radius:12px; box-shadow:0 6px 24px #3a302e1a; list-style:none; margin:0; padding:6px; min-width:190px; z-index:40; }
 .pg-child-menu li { padding:10px 12px; border-radius:8px; font-size:14px; font-weight:600; }
 .pg-child-menu li:hover { background:var(--hearth-bg); }

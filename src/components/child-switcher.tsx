@@ -37,7 +37,8 @@ export function ChildSwitcher() {
   }
 
   return (
-    <div className="pg-child-switcher">
+    <div className="pg-head pg-head-switch-only">
+      <div className="pg-child-switcher">
       <button type="button" className="pg-child-pill" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="pg-child-avatar" aria-hidden="true">{active.avatar}</span>
         <span className="pg-child-name">{active.nickname}</span>
@@ -58,6 +59,7 @@ export function ChildSwitcher() {
           </ul>
         </>
       )}
+      </div>
     </div>
   );
 }

@@ -56,9 +56,7 @@ export default function Points() {
 
   return (
     <ParentShell>
-      <div className="pg-head pg-head-switch-only">
-        <ChildSwitcher />
-      </div>
+      <ChildSwitcher />
 
       <section className="app-card points-balance-card">
         <div>
