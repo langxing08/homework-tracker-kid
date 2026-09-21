@@ -145,7 +145,6 @@ export default function Progress() {
         )}
 
         {/* ---------- TODAY ---------- */}
-        <p className="pg-section">Today</p>
         <section className="app-card pg-today" aria-label="Today's progress">
           <div className="pg-today-head">
             <h2>Today</h2>
@@ -194,23 +193,21 @@ export default function Progress() {
         </section>
 
         {/* ---------- WEEKLY ---------- */}
-        <p className="pg-section">Weekly</p>
-        <div className="pg-week-stats">
-          <div className="app-card pg-week-stat" aria-label="Weekly completed">
-            <p className="pg-stat-text">{week.completed} of {week.total} tasks completed</p>
-            <div className="pg-mini-bar" role="progressbar" aria-valuenow={week.completed} aria-valuemax={week.total}>
-              <span style={{ width: `${week.total ? (week.completed / week.total) * 100 : 0}%` }} />
-            </div>
-          </div>
-          <div className="app-card pg-week-stat" aria-label="Streak this week">
-            <p className="pg-stat-text">{streakThisWeek} {streakThisWeek === 1 ? 'day' : 'days'} streak this week</p>
-            <div className="pg-segments" aria-hidden="true">
-              {Array.from({ length: 7 }, (_, i) => <span key={i} className={i < streakThisWeek ? 'on' : ''} />)}
-            </div>
-          </div>
-        </div>
-
         <section className="app-card pg-weekcard" aria-label="Weekly progress">
+          <div className="pg-week-stats-in">
+            <div className="pg-week-stat-in">
+              <p className="pg-stat-text">{week.completed} of {week.total} tasks completed</p>
+              <div className="pg-mini-bar" role="progressbar" aria-valuenow={week.completed} aria-valuemax={week.total}>
+                <span style={{ width: `${week.total ? (week.completed / week.total) * 100 : 0}%` }} />
+              </div>
+            </div>
+            <div className="pg-week-stat-in">
+              <p className="pg-stat-text">{streakThisWeek} {streakThisWeek === 1 ? 'day' : 'days'} streak this week</p>
+              <div className="pg-segments" aria-hidden="true">
+                {Array.from({ length: 7 }, (_, i) => <span key={i} className={i < streakThisWeek ? 'on' : ''} />)}
+              </div>
+            </div>
+          </div>
           <div className="pg-week-head">
             <div className="pg-week-nav">
               <button type="button" className="pg-nav-arrow" aria-label="Previous week" onClick={() => shiftWeek(-1)} disabled={weekStart <= oldestWeek}>‹</button>
