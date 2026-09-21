@@ -9,8 +9,6 @@ import {
   removeChild, updateChild, type Child,
 } from '@/lib/children';
 
-const PLAN_PRICE: Record<Plan, string> = { free: 'Free', basic: '$99/year', plus: '$199/year' };
-
 type DialogState =
   | { mode: 'closed' }
   | { mode: 'edit'; child: Child }
@@ -101,7 +99,6 @@ export default function Settings() {
     <div className="set-plan-row">
       <span className="set-plan-label">Current plan</span>
       <strong className="set-plan-name">{plan === 'free' ? 'Free' : plan === 'basic' ? 'Basic' : 'Plus'}</strong>
-      <span className="set-plan-price">{plan === 'free' ? '' : `· ${PLAN_PRICE[plan]}`}</span>
       {plan !== 'plus' && <Link className="set-upgrade-btn" href="/#pricing">Upgrade</Link>}
     </div>
   ), [plan]);
@@ -138,24 +135,23 @@ export default function Settings() {
             </li>
           ))}
         </ul>
-        {confirmDeleteId && <p className="set-delete-hint">Removes tasks &amp; points</p>}
         {atLimit ? (
-          <Link className="set-add-upgrade" href="/#pricing">Upgrade to add more →</Link>
+          <Link className="set-add-ghost" href="/#pricing">Upgrade to add more →</Link>
         ) : (
-          <button type="button" className="set-add-btn" onClick={openAdd}>+ Add child</button>
+          <button type="button" className="set-add-ghost" onClick={openAdd}>+ Add child</button>
         )}
+        {confirmDeleteId && <p className="set-delete-hint">Removes tasks &amp; points</p>}
+
       </section>
 
       {/* ---------- CHILD SIGN-IN ---------- */}
       <section className="app-card set-card" aria-label="Child sign-in">
         <h2>Child sign-in</h2>
-        <p className="set-sub">Share this link with your child to sign in on their device.</p>
-        <p className="set-field-label">Child entry link</p>
+        <p className="set-sub">Kids sign in themselves — no account needed.</p>
         <div className="set-link-row">
-          <input className="set-link-input" readOnly value={entryUrl || '…'} aria-label="Child entry link" onFocus={(e) => e.currentTarget.select()} />
+          <input className="set-link-input" readOnly value={entryUrl || '…'} aria-label="Family sign-in link" onFocus={(e) => e.currentTarget.select()} />
           <button type="button" className={`set-copy-btn ${copied ? 'is-done' : ''}`} onClick={copyLink}>{copied ? 'Copied ✓' : 'Copy link'}</button>
         </div>
-        <p className="set-field-label">Child PINs</p>
         <ul className="set-pin-list">
           {list.map((c) => (
             <li key={c.id} className="set-pin-row">
