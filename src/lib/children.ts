@@ -8,10 +8,6 @@ export type FamilyStore = { list: Child[]; activeId: string };
 type Store = Pick<globalThis.Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 export const CHILDREN_STORAGE_KEY = 'homework-tracker:children:v1';
-// Bump this whenever the demo dataset changes: browsers holding an older seed
-// (or stale legacy data) get the fresh demo family on next open.
-const DEMO_SEED_KEY = 'homework-tracker:demo-seed';
-const DEMO_SEED_VERSION = '2';
 export const ACTIVE_CHILD_EVENT = 'ht:active-child';
 export const CHILD_EMOJI = ['🌟', '🐳', '🚀', '🌈', '🦊', '🐨'];
 
@@ -63,27 +59,9 @@ function seedDemoTasks(storage: Store, childId: string, tasks: Task[]) {
  *  - First open ever: seed the demo family (2 children, lived-in data).
  *  - Legacy single-child data (pre multi-child builds): adopt it as child 1.
  */
-function seedDemoFamily(storage: Store): FamilyStore {
-  const c1: Child = { id: 'c1', nickname: 'My Child', avatar: '🌟', pin: '246810' };
-  const c2: Child = { id: 'c2', nickname: 'My Child 2', avatar: '🐳', pin: '135790' };
-  seedDemoTasks(storage, 'c1', initialTasks);
-  writeJSON(storage, starsKey('c1'), demoStars());
-  writeJSON(storage, redeemKey('c1'), demoRedemptions());
-  seedDemoTasks(storage, 'c2', child2Tasks());
-  writeJSON(storage, starsKey('c2'), demoStars2());
-  const store: FamilyStore = { list: [c1, c2], activeId: 'c1' };
-  writeFamily(storage, store);
-  writeJSON(storage, DEMO_SEED_KEY, DEMO_SEED_VERSION);
-  return store;
-}
-
 export function ensureFamilyStore(storage: Store): FamilyStore {
   const existing = readFamily(storage);
-  if (existing) {
-    // Old demo seed (or stale pre-multi-child leftovers): reseed the demo family.
-    if (readJSON<string>(storage, DEMO_SEED_KEY) !== DEMO_SEED_VERSION) return seedDemoFamily(storage);
-    return existing;
-  }
+  if (existing) return existing;
 
   const legacyTasks = storage.getItem(TASKS_KEY);
   if (legacyTasks != null) {
@@ -100,7 +78,16 @@ export function ensureFamilyStore(storage: Store): FamilyStore {
   }
 
   // ---- first open: demo family ----
-  return seedDemoFamily(storage);
+  const c1: Child = { id: 'c1', nickname: 'My Child', avatar: '🌟', pin: '246810' };
+  const c2: Child = { id: 'c2', nickname: 'My Child 2', avatar: '🐳', pin: '135790' };
+  seedDemoTasks(storage, 'c1', initialTasks);
+  writeJSON(storage, starsKey('c1'), demoStars());
+  writeJSON(storage, redeemKey('c1'), demoRedemptions());
+  seedDemoTasks(storage, 'c2', child2Tasks());
+  writeJSON(storage, starsKey('c2'), demoStars2());
+  const store: FamilyStore = { list: [c1, c2], activeId: 'c1' };
+  writeFamily(storage, store);
+  return store;
 }
 
 export function activeChild(storage: Store): Child {
