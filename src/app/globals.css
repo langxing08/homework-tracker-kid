@@ -238,23 +238,24 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .set-sub { font-size: 13px; color: var(--hearth-muted); margin: 2px 0 0; }
 .set-field-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--hearth-muted); margin: 20px 0 8px; }
 .set-child-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
-.set-child-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 8px 14px; border-radius: 14px; border: 1px solid var(--hearth-border); background: var(--hearth-bg); text-align: left; cursor: pointer; }
-.set-child-row.is-current { border: 2px solid var(--hearth-primary); background: #fff7f1; }
+.set-child-item { display: flex; align-items: center; gap: 8px; border-radius: 14px; border: 1px solid var(--hearth-border); background: var(--hearth-bg); padding-right: 8px; }
+.set-child-item.is-current { border: 2px solid var(--hearth-primary); background: #fff7f1; }
+.set-child-row { display: flex; align-items: center; gap: 14px; flex: 1; min-height: 58px; padding: 8px 6px 8px 14px; background: transparent; border: 0; text-align: left; cursor: pointer; }
 .set-child-row.is-current .set-child-name { color: var(--hearth-ink); }
+.set-row-actions { display: flex; gap: 6px; }
+.set-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; border: 0; background: transparent; font-size: 16px; cursor: pointer; }
+.set-icon-btn:hover { background: #fff; }
+.set-delete.is-confirm { background: #fdecea; color: #c0483e; font-size: 12px; font-weight: 800; padding: 0 10px; width: auto; }
+.set-delete-hint { margin: 8px 0 0; font-size: 12px; color: #c0483e; }
 .set-child-avatar { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1px solid var(--hearth-border); font-size: 16px; line-height: 1; padding-top: 1px; }
 .set-child-name { flex: 1; font-size: 15px; font-weight: 700; color: var(--hearth-ink); }
 .set-current-tag { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--hearth-primary); border-radius: 999px; padding: 4px 10px; }
 .set-add-btn { margin-top: 14px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid var(--hearth-primary); background: #fff; color: var(--hearth-primary); font-weight: 700; font-size: 14px; cursor: pointer; }
 .set-add-btn:hover { background: #fff7f1; }
 .set-add-upgrade { display: inline-block; margin-top: 14px; font-weight: 700; font-size: 14px; color: var(--hearth-primary); }
-.set-add-form { margin-top: 14px; display: grid; gap: 14px; }
-.set-add-actions { display: flex; gap: 10px; justify-content: flex-end; }
-.set-divider { border: 0; border-top: 2px solid var(--hearth-bg); margin: 22px 0 0; }
 .set-emoji-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .set-emoji { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 12px; border: 1px solid var(--hearth-border); background: var(--hearth-bg); font-size: 24px; line-height: 1; padding-top: 2px; cursor: pointer; }
 .set-emoji.is-on { border: 2px solid var(--hearth-primary); background: #fff7f1; }
-.set-save-row { display: flex; justify-content: flex-end; margin-top: 18px; }
-.set-save-row .btn { min-width: 140px; }
 .set-link-row { display: flex; gap: 12px; flex-wrap: wrap; }
 .set-link-input { flex: 1; min-width: 220px; min-height: 46px; border: 1px solid var(--hearth-border); border-radius: 10px; padding: 10px 14px; background: var(--hearth-bg); color: var(--hearth-ink); font-size: 14px; }
 .set-copy-btn { min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--hearth-primary); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
@@ -276,6 +277,7 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
   .set-card { padding: 20px 18px 22px; }
   .set-copy-btn { width: 100%; }
   .set-plan-row .set-upgrade-btn { margin-left: 0; }
+  .set-child-row { gap: 10px; padding-left: 10px; }
 }
 
 .pts-earn { color: var(--completed, #3f6b40); }

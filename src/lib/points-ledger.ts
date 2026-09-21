@@ -93,7 +93,7 @@ export function earnLedger(tasks: Task[], stars: StarMap, today: string): Ledger
 }
 
 /** Parent-initiated redemptions (persisted per child). */
-export function loadRedemptions(storage: Pick<Storage, 'getItem' | 'setItem'>, childId?: string): LedgerEntry[] {
+export function loadRedemptions(storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>, childId?: string): LedgerEntry[] {
   try {
     const id = childId ?? activeChild(storage).id;
     const raw = storage.getItem(redeemKey(id));
@@ -103,7 +103,7 @@ export function loadRedemptions(storage: Pick<Storage, 'getItem' | 'setItem'>, c
   } catch { return []; }
 }
 
-export function saveRedemptions(storage: Pick<Storage, 'getItem' | 'setItem'>, entries: LedgerEntry[], childId?: string) {
+export function saveRedemptions(storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>, entries: LedgerEntry[], childId?: string) {
   try {
     const id = childId ?? activeChild(storage).id;
     storage.setItem(redeemKey(id), JSON.stringify(entries));

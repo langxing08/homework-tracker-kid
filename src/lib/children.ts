@@ -5,7 +5,7 @@ import type { Plan } from './plan';
 export type Child = { id: string; nickname: string; avatar: string; pin: string };
 export type FamilyStore = { list: Child[]; activeId: string };
 
-type Store = Pick<globalThis.Storage, 'getItem' | 'setItem'>;
+type Store = Pick<globalThis.Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 export const CHILDREN_STORAGE_KEY = 'homework-tracker:children:v1';
 export const ACTIVE_CHILD_EVENT = 'ht:active-child';
@@ -137,6 +137,22 @@ export function updateChild(storage: Store, id: string, patch: Partial<Pick<Chil
     : c);
   writeFamily(storage, store);
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(ACTIVE_CHILD_EVENT));
+}
+
+/** Remove a child and all their data (tasks/stars/points). Last child cannot be removed. */
+export function removeChild(storage: Store, id: string): boolean {
+  const store = readFamily(storage);
+  if (!store || store.list.length <= 1) return false;
+  const idx = store.list.findIndex((c) => c.id === id);
+  if (idx < 0) return false;
+  store.list.splice(idx, 1);
+  if (store.activeId === id) store.activeId = store.list[0].id;
+  writeFamily(storage, store);
+  for (const key of [tasksKey(id), starsKey(id), reminderKey(id), redeemKey(id)]) {
+    try { storage.removeItem(key); } catch { /* ignore */ }
+  }
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(ACTIVE_CHILD_EVENT));
+  return true;
 }
 
 /** Find a child by access token ('demo' = the active child). */

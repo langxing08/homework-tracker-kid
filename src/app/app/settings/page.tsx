@@ -1,29 +1,33 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ParentShell } from '@/components/parent-shell';
 import { loadPlan, type Plan } from '@/lib/plan';
 import {
-  ACTIVE_CHILD_EVENT, CHILD_EMOJI, CHILD_LIMITS, addChild, ensureFamilyStore, readFamily, setActiveChild, updateChild,
-  type Child,
+  ACTIVE_CHILD_EVENT, CHILD_EMOJI, CHILD_LIMITS, addChild, ensureFamilyStore, readFamily,
+  removeChild, setActiveChild, updateChild, type Child,
 } from '@/lib/children';
 
 const PLAN_PRICE: Record<Plan, string> = { free: 'Free', basic: '$99/year', plus: '$199/year' };
+
+type DialogState =
+  | { mode: 'closed' }
+  | { mode: 'edit'; child: Child }
+  | { mode: 'add' };
 
 export default function Settings() {
   const [list, setList] = useState<Child[]>([]);
   const [active, setActive] = useState<Child | null>(null);
   const [plan, setPlan] = useState<Plan>('plus');
+  const [copied, setCopied] = useState(false);
+  const [dialog, setDialog] = useState<DialogState>({ mode: 'closed' });
   const [nickname, setNickname] = useState('');
   const [avatar, setAvatar] = useState('🌟');
-  const [saved, setSaved] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [adding, setAdding] = useState(false);
-  const [newNickname, setNewNickname] = useState('');
-  const [newAvatar, setNewAvatar] = useState('🐳');
-  const [addError, setAddError] = useState('');
+  const [formError, setFormError] = useState('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [entryUrl, setEntryUrl] = useState('');
+  const confirmTimer = useRef<number | null>(null);
 
   useEffect(() => {
     setPlan(loadPlan());
@@ -33,30 +37,53 @@ export default function Settings() {
       const store = readFamily(window.localStorage);
       if (!store) return;
       setList(store.list);
-      const cur = store.list.find((c) => c.id === store.activeId) ?? store.list[0];
-      setActive(cur);
-      setNickname(cur.nickname);
-      setAvatar(cur.avatar);
+      setActive(store.list.find((c) => c.id === store.activeId) ?? store.list[0]);
     }
     load();
     window.addEventListener(ACTIVE_CHILD_EVENT, load);
     return () => window.removeEventListener(ACTIVE_CHILD_EVENT, load);
   }, []);
 
-  useEffect(() => { if (!saved) return; const t = setTimeout(() => setSaved(false), 1500); return () => clearTimeout(t); }, [saved]);
   useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(false), 1500); return () => clearTimeout(t); }, [copied]);
+  useEffect(() => { if (!confirmDeleteId) return; const t = setTimeout(() => setConfirmDeleteId(null), 3000); return () => clearTimeout(t); }, [confirmDeleteId]);
 
   const limit = CHILD_LIMITS[plan];
   const atLimit = list.length >= limit;
 
-  function saveProfile() {
-    if (!active) return;
-    updateChild(window.localStorage, active.id, { nickname, avatar });
-    setSaved(true);
+  function openEdit(child: Child) {
+    setNickname(child.nickname);
+    setAvatar(child.avatar);
+    setFormError('');
+    setDialog({ mode: 'edit', child });
   }
 
-  function pick(id: string) {
-    setActiveChild(window.localStorage, id);
+  function openAdd() {
+    setNickname('');
+    setAvatar(CHILD_EMOJI.includes('🐳') ? '🐳' : CHILD_EMOJI[0]);
+    setFormError('');
+    setDialog({ mode: 'add' });
+  }
+
+  function saveDialog() {
+    const name = nickname.trim();
+    if (!name) { setFormError('Give your child a nickname.'); return; }
+    if (dialog.mode === 'edit') {
+      updateChild(window.localStorage, dialog.child.id, { nickname: name, avatar });
+    } else if (dialog.mode === 'add') {
+      const child = addChild(window.localStorage, plan, name, avatar);
+      if (!child) { setFormError(`Plan limit reached (${limit}).`); return; }
+    }
+    setDialog({ mode: 'closed' });
+  }
+
+  function askDelete(id: string) {
+    if (confirmTimer.current) { window.clearTimeout(confirmTimer.current); confirmTimer.current = null; }
+    if (confirmDeleteId === id) {
+      removeChild(window.localStorage, id);
+      setConfirmDeleteId(null);
+      return;
+    }
+    setConfirmDeleteId(id);
   }
 
   function copyLink() {
@@ -65,25 +92,21 @@ export default function Settings() {
     setCopied(true);
   }
 
-  function submitAdd() {
-    const name = newNickname.trim();
-    if (!name) { setAddError('Give your child a nickname.'); return; }
-    const child = addChild(window.localStorage, plan, name, newAvatar);
-    if (!child) { setAddError(`Plan limit reached (${limit}).`); return; }
-    setAdding(false); setNewNickname(''); setAddError('');
-  }
+  useEffect(() => {
+    if (dialog.mode === 'closed') return;
+    function onKey(e: KeyboardEvent) { if (e.key === 'Escape') setDialog({ mode: 'closed' }); }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [dialog.mode]);
 
-  const planRow = useMemo(() => {
-    if (!active) return null;
-    return (
-      <div className="set-plan-row">
-        <span className="set-plan-label">Current plan</span>
-        <strong className="set-plan-name">{plan === 'free' ? 'Free' : plan === 'basic' ? 'Basic' : 'Plus'}</strong>
-        <span className="set-plan-price">{PLAN_PRICE[plan] === 'Free' ? '' : `· ${PLAN_PRICE[plan]}`}</span>
-        {plan !== 'plus' && <Link className="set-upgrade-btn" href="/#pricing">Upgrade</Link>}
-      </div>
-    );
-  }, [plan, active]);
+  const planRow = useMemo(() => (
+    <div className="set-plan-row">
+      <span className="set-plan-label">Current plan</span>
+      <strong className="set-plan-name">{plan === 'free' ? 'Free' : plan === 'basic' ? 'Basic' : 'Plus'}</strong>
+      <span className="set-plan-price">{plan === 'free' ? '' : `· ${PLAN_PRICE[plan]}`}</span>
+      {plan !== 'plus' && <Link className="set-upgrade-btn" href="/#pricing">Upgrade</Link>}
+    </div>
+  ), [plan]);
 
   return (
     <ParentShell>
@@ -104,65 +127,32 @@ export default function Settings() {
           {list.map((c) => {
             const isCur = active?.id === c.id;
             return (
-              <li key={c.id}>
-                <button type="button" className={`set-child-row ${isCur ? 'is-current' : ''}`} aria-pressed={isCur} onClick={() => pick(c.id)}>
+              <li key={c.id} className={`set-child-item ${isCur ? 'is-current' : ''}`}>
+                <button type="button" className="set-child-row" aria-pressed={isCur} onClick={() => setActiveChild(window.localStorage, c.id)} title="Set as current">
                   <span className="set-child-avatar" aria-hidden="true">{c.avatar}</span>
                   <span className="set-child-name">{c.nickname}</span>
                   {isCur && <span className="set-current-tag">Current</span>}
                 </button>
+                <div className="set-row-actions">
+                  <button type="button" className="set-icon-btn" aria-label={`Edit ${c.nickname}`} onClick={() => openEdit(c)}>✏️</button>
+                  {list.length > 1 && (
+                    <button type="button" className={`set-icon-btn set-delete ${confirmDeleteId === c.id ? 'is-confirm' : ''}`}
+                            aria-label={confirmDeleteId === c.id ? `Confirm removing ${c.nickname}` : `Remove ${c.nickname}`}
+                            onClick={() => askDelete(c.id)}>
+                      {confirmDeleteId === c.id ? 'Delete?' : '🗑'}
+                    </button>
+                  )}
+                </div>
               </li>
             );
           })}
         </ul>
+        {confirmDeleteId && <p className="set-delete-hint">Removes tasks &amp; points</p>}
         {atLimit ? (
           <Link className="set-add-upgrade" href="/#pricing">Upgrade to add more →</Link>
-        ) : adding ? (
-          <form className="set-add-form" onSubmit={(e) => { e.preventDefault(); submitAdd(); }}>
-            <div className="field">
-              <label htmlFor="new-nickname">Nickname</label>
-              <input id="new-nickname" value={newNickname} maxLength={30} onChange={(e) => { setNewNickname(e.target.value); setAddError(''); }} placeholder="New child's nickname" />
-            </div>
-            <div className="field">
-              <label>Avatar</label>
-              <div className="set-emoji-row" role="radiogroup" aria-label="New child avatar">
-                {CHILD_EMOJI.map((e) => (
-                  <button key={e} type="button" role="radio" aria-checked={newAvatar === e}
-                          className={`set-emoji ${newAvatar === e ? 'is-on' : ''}`} onClick={() => setNewAvatar(e)}>
-                    {e}
-                  </button>
-                ))}
-              </div>
-            </div>
-            {addError && <p className="form-error" role="alert">{addError}</p>}
-            <div className="set-add-actions">
-              <button type="button" className="btn btn-outline" onClick={() => { setAdding(false); setAddError(''); }}>Cancel</button>
-              <button type="submit" className="btn btn-primary">Add child</button>
-            </div>
-          </form>
         ) : (
-          <button type="button" className="set-add-btn" onClick={() => setAdding(true)}>+ Add child</button>
+          <button type="button" className="set-add-btn" onClick={openAdd}>+ Add child</button>
         )}
-
-        <div className="set-divider" />
-        <p className="set-field-label">Edit selected child</p>
-        <div className="field">
-          <label htmlFor="nickname">Nickname</label>
-          <input id="nickname" value={nickname} maxLength={30} onChange={(e) => setNickname(e.target.value)} />
-        </div>
-        <div className="field">
-          <label>Avatar</label>
-          <div className="set-emoji-row" role="radiogroup" aria-label="Child avatar">
-            {CHILD_EMOJI.map((e) => (
-              <button key={e} type="button" role="radio" aria-checked={avatar === e}
-                      className={`set-emoji ${avatar === e ? 'is-on' : ''}`} onClick={() => setAvatar(e)}>
-                {e}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="set-save-row">
-          <button type="button" className={`btn ${saved ? '' : 'btn-primary'}`} onClick={saveProfile}>{saved ? 'Saved ✓' : 'Save profile'}</button>
-        </div>
       </section>
 
       {/* ---------- CHILD SIGN-IN ---------- */}
@@ -192,6 +182,38 @@ export default function Settings() {
         <h2>Subscription</h2>
         {planRow}
       </section>
+
+      {/* ---------- EDIT / ADD DIALOG ---------- */}
+      {dialog.mode !== 'closed' && (
+        <div className="redeem-dialog" role="dialog" aria-modal="true"
+             aria-labelledby="child-dialog-title"
+             onClick={(e) => { if (e.target === e.currentTarget) setDialog({ mode: 'closed' }); }}>
+          <div className="redeem-dialog-card">
+            <h2 id="child-dialog-title">{dialog.mode === 'edit' ? 'Edit child' : 'Add child'}</h2>
+            <div className="field">
+              <label htmlFor="dialog-nickname">Nickname</label>
+              <input id="dialog-nickname" value={nickname} maxLength={30} autoFocus
+                     onChange={(e) => { setNickname(e.target.value); setFormError(''); }} />
+            </div>
+            <div className="field">
+              <label>Avatar</label>
+              <div className="set-emoji-row" role="radiogroup" aria-label="Child avatar">
+                {CHILD_EMOJI.map((e) => (
+                  <button key={e} type="button" role="radio" aria-checked={avatar === e}
+                          className={`set-emoji ${avatar === e ? 'is-on' : ''}`} onClick={() => setAvatar(e)}>
+                    {e}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {formError && <p className="form-error" role="alert">{formError}</p>}
+            <div className="redeem-dialog-actions">
+              <button className="btn btn-outline" type="button" onClick={() => setDialog({ mode: 'closed' })}>Cancel</button>
+              <button className="btn btn-primary" type="button" onClick={saveDialog}>{dialog.mode === 'edit' ? 'Save' : 'Add child'}</button>
+            </div>
+          </div>
+        </div>
+      )}
     </ParentShell>
   );
 }
