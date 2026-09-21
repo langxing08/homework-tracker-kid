@@ -72,7 +72,7 @@ export default function Progress() {
     [plan, thisWeekStart],
   );
 
-  const planBadge = plan === 'free' ? 'Free · 7 days' : plan === 'basic' ? 'Basic · 4 weeks' : 'Plus · full history';
+  const planBadge = plan === 'free' ? 'Free · 7 days' : plan === 'basic' ? 'Basic · 4 weeks' : '';
   const planHint = plan === 'free'
     ? 'Free plan shows 7 days of history. Upgrade to see more.'
     : plan === 'basic'
@@ -174,7 +174,7 @@ export default function Progress() {
           <div className="pg-actions">
             {todaySum.completed < todaySum.total && (
               <button type="button" className="pg-action-btn pg-remind-btn" onClick={remindChild} disabled={remindedRecently}>
-                {remindedRecently ? 'Reminder sent ✓' : '🔔 Remind My Child'}
+                {remindedRecently ? 'Reminder sent ✓' : '🔔 Remind'}
               </button>
             )}
             {todaySum.completed > 0 && (

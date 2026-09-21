@@ -53,6 +53,9 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .redeem-dialog { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; background:rgba(58,48,46,.45); padding:20px; }
 .redeem-dialog-card { background:#fff; border-radius:18px; border:1px solid var(--hearth-border); padding:26px; width:min(440px,100%); display:grid; gap:16px; box-shadow:0 24px 60px rgba(58,48,46,.18); }
 .redeem-dialog-card h2 { font:600 26px 'Newsreader',serif; margin:0; }
+.set-delete-warn { margin:0; font-size:14px; line-height:1.6; color:var(--hearth-muted); }
+.btn-danger { color:#fff; background:#c0483e; }
+.btn-danger:hover { background:#a83a31; }
 .redeem-dialog-actions { display:flex; justify-content:flex-end; gap:10px; }
 .form-error { color:var(--attention); font-size:14px; margin:0; }
 /* plan tasks page */
@@ -102,8 +105,8 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .plan-switch-input:focus-visible { outline:2px solid var(--hearth-primary); outline-offset:2px; }
 .plan-copy-desc { margin:8px 0 0; font-size:13px; color:var(--hearth-muted); }
 .plan-content { display:grid; gap:16px; align-content:start; }
-.plan-add-btn { width:100%; min-height:46px; border:1.5px dashed var(--hearth-border); border-radius:999px; background:#fff; color:var(--hearth-primary); font-weight:700; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
-.plan-add-btn:hover { border-color:var(--hearth-primary); background:#fffdfb; }
+.plan-add-btn { width:100%; min-height:46px; border:none; border-radius:999px; background:var(--hearth-primary); color:#fff; font-weight:700; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
+.plan-add-btn:hover { background:#a45526; }
 .plan-form { display:grid; gap:12px; }
 .plan-form-row { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
 .plan-form .field { display:grid; gap:5px; min-width:0; }
@@ -177,6 +180,8 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .pg-segments span { height:10px; border-radius:3px; background:var(--hearth-border); }
 .pg-segments span.on { background:var(--hearth-accent); }
 .pg-weekcard { padding:24px; }
+.pg-week-nav { flex:1; }
+.pg-week-label { flex:1; text-align:center; }
 .pg-week-head { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:14px; flex-wrap:wrap; }
 .pg-week-nav { display:flex; align-items:center; gap:10px; }
 .pg-nav-arrow { width:40px; height:40px; min-width:40px; border:none; background:transparent; font-size:26px; font-weight:700; color:var(--hearth-ink); cursor:pointer; display:grid; place-items:center; padding:0; }
@@ -279,7 +284,7 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .pg-child-menu a { color: var(--hearth-primary); font-weight: 700; }
 @media (max-width: 640px) {
   .set-card { padding: 20px 18px 22px; }
-  .set-copy-btn { width: 100%; }
+  .set-copy-btn, .set-add-btn { width: 100%; }
   .set-plan-row .set-upgrade-btn { margin-left: 0; }
 }
 

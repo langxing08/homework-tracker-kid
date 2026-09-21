@@ -160,7 +160,7 @@ export default function PlanTasks() {
             </button>
             <div className="plan-copy-divider" />
             <label className="plan-switch-row">
-              <span className="plan-switch-label">Auto-copy weekly</span>
+              <span className="plan-switch-label">Auto copy tasks weekly</span>
               <input
                 type="checkbox"
                 className="plan-switch-input"
@@ -168,7 +168,6 @@ export default function PlanTasks() {
                 onChange={(e) => setAutoCopy(e.target.checked)}
               />
             </label>
-            <p className="plan-copy-desc">Every Sunday: this week → next week</p>
           </section>
         </aside>
 
@@ -196,9 +195,7 @@ export default function PlanTasks() {
                       <small>{task.subject}{task.taskTime ? ` · ${task.taskTime}` : ''}</small>
                     </div>
                     {task.priority === 'high' && <span className="plan-prio-high">High</span>}
-                    {task.status === 'completed' ? (
-                      <span className="plan-readonly">Read-only</span>
-                    ) : (
+                    {task.status !== 'completed' && (
                       <div className="plan-task-actions">
                         <button type="button" className="btn-ghost" onClick={() => { setEditingId(task.id); setAdding(false); }}>Edit</button>
                         <button type="button" className="btn-ghost danger" onClick={() => removeTask(task.id)}>Delete</button>

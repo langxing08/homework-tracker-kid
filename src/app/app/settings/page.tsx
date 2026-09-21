@@ -12,7 +12,8 @@ import {
 type DialogState =
   | { mode: 'closed' }
   | { mode: 'edit'; child: Child }
-  | { mode: 'add' };
+  | { mode: 'add' }
+  | { mode: 'delete'; child: Child };
 
 export default function Settings() {
   const [list, setList] = useState<Child[]>([]);
@@ -22,9 +23,7 @@ export default function Settings() {
   const [nickname, setNickname] = useState('');
   const [avatar, setAvatar] = useState('🌟');
   const [formError, setFormError] = useState('');
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [entryUrl, setEntryUrl] = useState('');
-  const confirmTimer = useRef<number | null>(null);
 
   useEffect(() => {
     setPlan(loadPlan());
@@ -41,7 +40,6 @@ export default function Settings() {
   }, []);
 
   useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(false), 1500); return () => clearTimeout(t); }, [copied]);
-  useEffect(() => { if (!confirmDeleteId) return; const t = setTimeout(() => setConfirmDeleteId(null), 3000); return () => clearTimeout(t); }, [confirmDeleteId]);
 
   const limit = CHILD_LIMITS[plan];
   const atLimit = list.length >= limit;
@@ -73,13 +71,13 @@ export default function Settings() {
   }
 
   function askDelete(id: string) {
-    if (confirmTimer.current) { window.clearTimeout(confirmTimer.current); confirmTimer.current = null; }
-    if (confirmDeleteId === id) {
-      removeChild(window.localStorage, id);
-      setConfirmDeleteId(null);
-      return;
-    }
-    setConfirmDeleteId(id);
+    const child = list.find((c) => c.id === id);
+    if (child) setDialog({ mode: 'delete', child });
+  }
+
+  function confirmDelete() {
+    if (dialog.mode === 'delete' && dialog.child) removeChild(window.localStorage, dialog.child.id);
+    setDialog({ mode: 'closed' });
   }
 
   function copyLink() {
@@ -116,10 +114,7 @@ export default function Settings() {
               <div className="set-row-actions">
                 <button type="button" className="set-text-btn" onClick={() => openEdit(c)}>Edit</button>
                 {list.length > 1 && (
-                  <button type="button" className={`set-text-btn set-delete ${confirmDeleteId === c.id ? 'is-confirm' : ''}`}
-                          onClick={() => askDelete(c.id)}>
-                    {confirmDeleteId === c.id ? 'Delete?' : 'Delete'}
-                  </button>
+                  <button type="button" className="set-text-btn set-delete" onClick={() => askDelete(c.id)}>Delete</button>
                 )}
               </div>
             </li>
@@ -132,7 +127,6 @@ export default function Settings() {
             <button type="button" className="set-add-btn" onClick={openAdd}>+ Add child</button>
           )}
         </div>
-        {confirmDeleteId && <p className="set-delete-hint">Removes tasks &amp; points</p>}
 
       </section>
 
@@ -162,12 +156,23 @@ export default function Settings() {
         {planRow}
       </section>
 
-      {/* ---------- EDIT / ADD DIALOG ---------- */}
+      {/* ---------- EDIT / ADD / DELETE DIALOG ---------- */}
       {dialog.mode !== 'closed' && (
         <div className="redeem-dialog" role="dialog" aria-modal="true"
              aria-labelledby="child-dialog-title"
              onClick={(e) => { if (e.target === e.currentTarget) setDialog({ mode: 'closed' }); }}>
           <div className="redeem-dialog-card">
+            {dialog.mode === 'delete' ? (
+              <>
+                <h2 id="child-dialog-title">Delete {dialog.child.nickname}?</h2>
+                <p className="set-delete-warn">All of {dialog.child.nickname}’s tasks, progress and points will be deleted. This can’t be undone.</p>
+                <div className="redeem-dialog-actions">
+                  <button className="btn btn-outline" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>Cancel</button>
+                  <button className="btn btn-danger" type="button" onClick={confirmDelete}>Delete</button>
+                </div>
+              </>
+            ) : (
+            <>
             <h2 id="child-dialog-title">{dialog.mode === 'edit' ? 'Edit child' : 'Add child'}</h2>
             <div className="field">
               <label htmlFor="dialog-nickname">Nickname</label>
@@ -190,6 +195,8 @@ export default function Settings() {
               <button className="btn btn-outline" type="button" onClick={() => setDialog({ mode: 'closed' })}>Cancel</button>
               <button className="btn btn-primary" type="button" onClick={saveDialog}>{dialog.mode === 'edit' ? 'Save' : 'Add child'}</button>
             </div>
+            </>
+            )}
           </div>
         </div>
       )}
