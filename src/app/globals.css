@@ -217,3 +217,14 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
   .pg-attn-card { padding:14px 16px 12px; }
   .pg-today-list li { font-size:13px; }
 }
+
+/* ---------- Child reminder popup ---------- */
+.child-reminder { position:fixed; inset:0; background:#3a302e4d; display:grid; place-items:center; z-index:60; padding:20px; }
+.child-reminder-card { background:#fff; border-radius:20px; box-shadow:0 18px 50px #3a302e33; padding:28px 26px 22px; max-width:340px; width:100%; text-align:center; }
+.child-reminder-icon { width:52px; height:52px; margin:0 auto 10px; border-radius:50%; background:var(--hearth-bg); display:grid; place-items:center; font-size:24px; }
+.child-reminder-card h2 { margin:0 0 6px; font:700 18px 'Newsreader',serif; color:var(--hearth-ink); }
+.child-reminder-card p { margin:0 0 18px; font-size:14px; color:var(--hearth-muted); }
+.child-reminder-card p b { color:var(--hearth-ink); }
+.child-reminder-actions { display:flex; gap:10px; }
+.child-reminder-ok { flex:2; min-height:46px; border:none; border-radius:12px; background:var(--hearth-primary); color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
+.child-reminder-later { flex:1; min-height:46px; border:1px solid var(--hearth-border); border-radius:12px; background:#fff; color:var(--hearth-muted); font-weight:600; font-size:15px; cursor:pointer; }
