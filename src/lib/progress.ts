@@ -1,4 +1,5 @@
 import { dateOnly, weekStartOf, addDays } from './copy-week';
+import { demoStars } from './mock-data';
 import type { Task } from './tasks';
 
 export type Plan = 'free' | 'basic' | 'plus';
@@ -33,6 +34,12 @@ export function loadStars(): StarMap {
   try {
     const raw = window.localStorage.getItem(STAR_STORAGE_KEY);
     if (raw) return JSON.parse(raw) as StarMap;
+    // first open (no tasks stored yet): seed demo stars so ledger/history feel lived-in
+    if (!window.localStorage.getItem('homework-tracker:tasks:v2')) {
+      const demo = demoStars();
+      window.localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(demo));
+      return demo;
+    }
   } catch { /* ignore */ }
   return {};
 }

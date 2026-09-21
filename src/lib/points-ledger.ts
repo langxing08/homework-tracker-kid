@@ -1,6 +1,7 @@
 import type { Task } from './tasks';
 import { dateOnly, addDays, weekStartOf } from './copy-week';
 import { loadStars, type StarMap } from './progress';
+import { demoRedemptions } from './mock-data';
 
 export type LedgerKind = 'task' | 'star' | 'streak' | 'weekly' | 'redeem';
 
@@ -93,12 +94,23 @@ export function earnLedger(tasks: Task[], stars: StarMap, today: string): Ledger
 }
 
 /** Parent-initiated redemptions (persisted separately). */
-export function loadRedemptions(storage: Pick<Storage, 'getItem'>): LedgerEntry[] {
+export function loadRedemptions(storage: Pick<Storage, 'getItem' | 'setItem'>): LedgerEntry[] {
   try {
     const raw = storage.getItem(REDEEM_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as LedgerEntry[];
-    return Array.isArray(parsed) ? parsed : [];
+    if (raw) {
+      const parsed = JSON.parse(raw) as LedgerEntry[];
+      return Array.isArray(parsed) ? parsed : [];
+    }
+    // first open (demo not yet consumed): seed the demo redemption so the
+    // spend side of the ledger is visible; persist immediately
+    const tasksRaw = storage.getItem('homework-tracker:tasks:v2');
+    const seeded = storage.getItem('homework-tracker:demo-seeded:v1');
+    if (!tasksRaw && !seeded) {
+      const demo = demoRedemptions();
+      saveRedemptions(storage, demo);
+      return demo;
+    }
+    return [];
   } catch { return []; }
 }
 
