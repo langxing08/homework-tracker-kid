@@ -27,7 +27,8 @@ export function ChildSwitcher() {
     };
   }, []);
 
-  if (!active) return null;
+  // single-child families have nothing to switch — hide the pill entirely
+  if (!active || list.length < 2) return null;
 
   function pick(id: string) {
     setActiveChild(window.localStorage, id);
