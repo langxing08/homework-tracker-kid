@@ -6,7 +6,7 @@ import { ParentShell } from '@/components/parent-shell';
 import { loadPlan, type Plan } from '@/lib/plan';
 import {
   ACTIVE_CHILD_EVENT, CHILD_EMOJI, CHILD_LIMITS, addChild, ensureFamilyStore, readFamily,
-  removeChild, setActiveChild, updateChild, type Child,
+  removeChild, updateChild, type Child,
 } from '@/lib/children';
 
 const PLAN_PRICE: Record<Plan, string> = { free: 'Free', basic: '$99/year', plus: '$199/year' };
@@ -18,7 +18,6 @@ type DialogState =
 
 export default function Settings() {
   const [list, setList] = useState<Child[]>([]);
-  const [active, setActive] = useState<Child | null>(null);
   const [plan, setPlan] = useState<Plan>('plus');
   const [copied, setCopied] = useState(false);
   const [dialog, setDialog] = useState<DialogState>({ mode: 'closed' });
@@ -37,7 +36,6 @@ export default function Settings() {
       const store = readFamily(window.localStorage);
       if (!store) return;
       setList(store.list);
-      setActive(store.list.find((c) => c.id === store.activeId) ?? store.list[0]);
     }
     load();
     window.addEventListener(ACTIVE_CHILD_EVENT, load);
@@ -124,28 +122,21 @@ export default function Settings() {
           <span className="set-count">{list.length} of {limit}</span>
         </div>
         <ul className="set-child-list">
-          {list.map((c) => {
-            const isCur = active?.id === c.id;
-            return (
-              <li key={c.id} className={`set-child-item ${isCur ? 'is-current' : ''}`}>
-                <button type="button" className="set-child-row" aria-pressed={isCur} onClick={() => setActiveChild(window.localStorage, c.id)} title="Set as current">
-                  <span className="set-child-avatar" aria-hidden="true">{c.avatar}</span>
-                  <span className="set-child-name">{c.nickname}</span>
-                  {isCur && <span className="set-current-tag">Current</span>}
-                </button>
-                <div className="set-row-actions">
-                  <button type="button" className="set-icon-btn" aria-label={`Edit ${c.nickname}`} onClick={() => openEdit(c)}>✏️</button>
-                  {list.length > 1 && (
-                    <button type="button" className={`set-icon-btn set-delete ${confirmDeleteId === c.id ? 'is-confirm' : ''}`}
-                            aria-label={confirmDeleteId === c.id ? `Confirm removing ${c.nickname}` : `Remove ${c.nickname}`}
-                            onClick={() => askDelete(c.id)}>
-                      {confirmDeleteId === c.id ? 'Delete?' : '🗑'}
-                    </button>
-                  )}
-                </div>
-              </li>
-            );
-          })}
+          {list.map((c) => (
+            <li key={c.id} className="set-child-item">
+              <span className="set-child-avatar" aria-hidden="true">{c.avatar}</span>
+              <span className="set-child-name">{c.nickname}</span>
+              <div className="set-row-actions">
+                <button type="button" className="set-text-btn" onClick={() => openEdit(c)}>Edit</button>
+                {list.length > 1 && (
+                  <button type="button" className={`set-text-btn set-delete ${confirmDeleteId === c.id ? 'is-confirm' : ''}`}
+                          onClick={() => askDelete(c.id)}>
+                    {confirmDeleteId === c.id ? 'Delete?' : 'Delete'}
+                  </button>
+                )}
+              </div>
+            </li>
+          ))}
         </ul>
         {confirmDeleteId && <p className="set-delete-hint">Removes tasks &amp; points</p>}
         {atLimit ? (
