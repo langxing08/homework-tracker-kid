@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { PRIORITY_POINTS, type Task, type TaskPriority, type TaskType } from '@/lib/tasks';
+import { DAILY_TASK_LIMITS, loadPlan } from '@/lib/progress';
 
 const SUBJECTS = ['Math', 'Reading', 'Science', 'English', 'History', 'Art', 'Music', 'PE', 'Other'];
 const PRIORITIES: TaskPriority[] = ['normal', 'medium', 'high'];
@@ -9,11 +10,13 @@ const PRIORITIES: TaskPriority[] = ['normal', 'medium', 'high'];
 export function TaskForm({
   task,
   defaultDate,
+  dayCount,
   onCancel,
   onSave,
 }: {
   task?: Task;
   defaultDate: string;
+  dayCount: number;
   onCancel: () => void;
   onSave: (payload: Omit<Task, 'id' | 'status'>) => void;
 }) {
@@ -27,6 +30,9 @@ export function TaskForm({
   const [priority, setPriority] = useState<TaskPriority>(task?.priority ?? 'medium');
   const [note, setNote] = useState(task?.description ?? '');
   const [error, setError] = useState('');
+  const [dailyLimit, setDailyLimit] = useState(30);
+
+  useEffect(() => { setDailyLimit(DAILY_TASK_LIMITS[loadPlan()]); }, []);
 
   useEffect(() => {
     // class requires a time; homework prefills 22:00 shown explicitly
@@ -64,6 +70,13 @@ export function TaskForm({
     if (!subject.trim()) { setError('Subject is required.'); return; }
     const iso = slashToIso(dateText);
     if (!iso) { setError('Enter the date as 2026/9/20.'); return; }
+    const editingOtherDay = task ? task.taskDate.slice(0, 10) !== iso : false;
+    if (!task || editingOtherDay) {
+      if (dayCount >= dailyLimit) {
+        setError(`Daily limit reached: ${dailyLimit} tasks per child per day on your plan.`);
+        return;
+      }
+    }
     let validTime: string | undefined;
     if (type === 'class' || timeText.trim()) {
       const parsed = parseTime(timeText);
@@ -98,7 +111,7 @@ export function TaskForm({
             {SUBJECTS.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
         </label>
-        <label className="field"><span className="field-label">Date</span>
+        <label className="field"><span className="field-label">Date <small className="muted">{dayCount}/{dailyLimit} today</small></span>
           <input
             type="text"
             inputMode="numeric"

@@ -57,6 +57,7 @@ export default function PlanTasks() {
     return map;
   }, [tasks]);
   const dayTasks = useMemo(() => tasks.filter((t) => dateOnly(t.taskDate) === selectedDay), [tasks, selectedDay]);
+  const selectedCount = dayTasks.length;
   const selectedWeek = useMemo(() => weekStartOf(selectedDay), [selectedDay]);
   const maxDate = useMemo(() => maxPlannableDate(today), [today]);
   const firstOfView = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-01`;
@@ -172,7 +173,7 @@ export default function PlanTasks() {
         <section className="plan-content">
           <section className="app-card plan-add">
             {adding ? (
-              <TaskForm defaultDate={selectedDay} onCancel={() => setAdding(false)} onSave={saveTask} />
+              <TaskForm defaultDate={selectedDay} dayCount={selectedCount} onCancel={() => setAdding(false)} onSave={saveTask} />
             ) : (
               <button type="button" className="plan-add-btn" onClick={() => { setAdding(true); setEditingId(null); }}>
                 <span aria-hidden="true">+</span> Add task
@@ -185,7 +186,7 @@ export default function PlanTasks() {
             ) : dayTasks.map((task) => (
               <div className="plan-task-row" key={task.id}>
                 {editingId === task.id ? (
-                  <TaskForm task={task} defaultDate={selectedDay} onCancel={() => setEditingId(null)} onSave={saveTask} />
+                  <TaskForm task={task} defaultDate={selectedDay} dayCount={selectedCount} onCancel={() => setEditingId(null)} onSave={saveTask} />
                 ) : (
                   <>
                     <div className="plan-task-info">

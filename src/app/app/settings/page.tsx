@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ParentShell, PageTitle } from '@/components/parent-shell';
+import { loadPlan, savePlan, type Plan } from '@/lib/progress';
 
 const CHILD_STORAGE_KEY = 'homework-tracker:child-profile:v1';
 const EMOJI = ['🌟', '🐳', '🚀', '🌈', '🦊', '🐨'];
@@ -11,6 +12,7 @@ export default function Settings() {
   const [nickname, setNickname] = useState('My Child');
   const [avatar, setAvatar] = useState('🌟');
   const [saved, setSaved] = useState(false);
+  const [plan, setPlan] = useState<Plan>('plus');
 
   useEffect(() => {
     try {
@@ -21,7 +23,10 @@ export default function Settings() {
         if (parsed.avatar) setAvatar(parsed.avatar);
       }
     } catch { /* keep defaults */ }
+    setPlan(loadPlan());
   }, []);
+
+  function pickPlan(next: Plan) { setPlan(next); savePlan(next); }
 
   function saveProfile() {
     try {
@@ -61,6 +66,17 @@ export default function Settings() {
         </section>
         <section className="app-card">
           <h2>Subscription</h2>
+          <p className="muted" style={{ marginTop: 8 }}>Demo plan (controls Progress history range):</p>
+          <div className="stack-actions" role="radiogroup" aria-label="Demo plan">
+            {(['free', 'basic', 'plus'] as Plan[]).map((p2) => (
+              <button key={p2} type="button" role="radio" aria-checked={plan === p2}
+                className={`btn ${plan === p2 ? 'btn-primary' : ''}`}
+                onClick={() => pickPlan(p2)}
+                style={{ textTransform: 'capitalize' }}>
+                {p2} — {p2 === 'free' ? '7 days history' : p2 === 'basic' ? '4 weeks' : 'full history'}
+              </button>
+            ))}
+          </div>
           <p className="muted">Free trial status, plan choice, and PayPal billing.</p>
           <Link className="btn btn-outline" href="/app/subscription">Manage subscription</Link>
         </section>
