@@ -105,13 +105,6 @@ export default function Settings() {
 
   return (
     <ParentShell>
-      <div className="pg-head">
-        <div>
-          <p className="kicker">Parent settings</p>
-          <h1 className="page-title">Settings</h1>
-        </div>
-      </div>
-
       {/* ---------- CHILDREN ---------- */}
       <section className="app-card set-card" aria-label="Children">
         <div className="set-card-head">
@@ -147,7 +140,7 @@ export default function Settings() {
       {/* ---------- CHILD SIGN-IN ---------- */}
       <section className="app-card set-card" aria-label="Child sign-in">
         <h2>Child sign-in</h2>
-        <p className="set-sub">Kids sign in themselves — no account needed.</p>
+        <p className="set-sub">Copy the link to your child’s device. They sign in with their own PIN.</p>
         <div className="set-link-row">
           <input className="set-link-input" readOnly value={entryUrl || '…'} aria-label="Family sign-in link" onFocus={(e) => e.currentTarget.select()} />
           <button type="button" className={`set-copy-btn ${copied ? 'is-done' : ''}`} onClick={copyLink}>{copied ? 'Copied ✓' : 'Copy link'}</button>
