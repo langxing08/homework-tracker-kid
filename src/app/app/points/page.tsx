@@ -57,6 +57,7 @@ export default function Points() {
   return (
     <ParentShell>
       <ChildSwitcher />
+      <div className="pg-body">
 
       <section className="app-card points-balance-card">
         <div>
@@ -78,6 +79,7 @@ export default function Points() {
           </div>
         ))}
       </section>
+      </div>
 
       {dialogOpen && (
         <div className="redeem-dialog" role="dialog" aria-modal="true" aria-labelledby="redeem-title"
