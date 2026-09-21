@@ -97,7 +97,7 @@ export default function Settings() {
 
   const planRow = useMemo(() => (
     <div className="set-plan-row">
-      <span className="set-plan-label">Current plan</span>
+      <span className="set-plan-label">Current plan:</span>
       <strong className="set-plan-name">{plan === 'free' ? 'Free' : plan === 'basic' ? 'Basic' : 'Plus'}</strong>
       {plan !== 'plus' && <Link className="set-upgrade-btn" href="/#pricing">Upgrade</Link>}
     </div>
@@ -125,11 +125,13 @@ export default function Settings() {
             </li>
           ))}
         </ul>
-        {atLimit ? (
-          <Link className="set-add-upgrade" href="/#pricing">Upgrade to add more →</Link>
-        ) : (
-          <button type="button" className="set-add-btn" onClick={openAdd}>+ Add child</button>
-        )}
+        <div className="set-add-row">
+          {atLimit ? (
+            <Link className="set-add-upgrade" href="/#pricing">Upgrade to add more →</Link>
+          ) : (
+            <button type="button" className="set-add-btn" onClick={openAdd}>+ Add child</button>
+          )}
+        </div>
         {confirmDeleteId && <p className="set-delete-hint">Removes tasks &amp; points</p>}
 
       </section>
