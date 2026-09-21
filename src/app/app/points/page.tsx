@@ -56,11 +56,7 @@ export default function Points() {
 
   return (
     <ParentShell>
-      <div className="pg-head">
-        <div>
-          <p className="kicker">Parent view</p>
-          <h1 className="page-title">Points</h1>
-        </div>
+      <div className="pg-head pg-head-switch-only">
         <ChildSwitcher />
       </div>
 

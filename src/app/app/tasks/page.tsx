@@ -6,6 +6,7 @@ import type { Task } from '@/lib/tasks';
 import { useTasks } from '@/lib/use-tasks';
 import { TaskForm } from '@/components/plan-task-form';
 import { ParentShell } from '@/components/parent-shell';
+import { ChildSwitcher } from '@/components/child-switcher';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -103,6 +104,9 @@ export default function PlanTasks() {
 
   return (
     <ParentShell>
+      <div className="pg-head pg-head-switch-only">
+        <ChildSwitcher />
+      </div>
       <div className="plan-layout">
         <aside className="plan-side">
           <section className="app-card plan-cal" aria-label="Month calendar">

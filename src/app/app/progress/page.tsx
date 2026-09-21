@@ -124,11 +124,7 @@ export default function Progress() {
 
   return (
     <ParentShell>
-      <div className="pg-head">
-        <div>
-          <p className="kicker">Parent view</p>
-          <h1 className="page-title">Progress</h1>
-        </div>
+      <div className="pg-head pg-head-switch-only">
         <ChildSwitcher />
       </div>
 
