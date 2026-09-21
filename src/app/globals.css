@@ -226,5 +226,4 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .child-reminder-card p { margin:0 0 18px; font-size:14px; color:var(--hearth-muted); }
 .child-reminder-card p b { color:var(--hearth-ink); }
 .child-reminder-actions { display:flex; gap:10px; }
-.child-reminder-ok { flex:2; min-height:46px; border:none; border-radius:12px; background:var(--hearth-primary); color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
-.child-reminder-later { flex:1; min-height:46px; border:1px solid var(--hearth-border); border-radius:12px; background:#fff; color:var(--hearth-muted); font-weight:600; font-size:15px; cursor:pointer; }
+.child-reminder-ok { width:100%; min-height:46px; border:none; border-radius:12px; background:var(--hearth-primary); color:#fff; font-weight:700; font-size:15px; cursor:pointer; }

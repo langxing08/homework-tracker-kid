@@ -66,7 +66,6 @@ export function ChildReminderPopup() {
         <p>Time to finish <b>{reminder.pendingTask}</b>!</p>
         <div className="child-reminder-actions">
           <button type="button" className="child-reminder-ok" onClick={dismiss}>Got it</button>
-          <button type="button" className="child-reminder-later" onClick={dismiss}>Later</button>
         </div>
       </div>
     </div>
