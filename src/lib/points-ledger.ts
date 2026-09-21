@@ -122,18 +122,18 @@ export type DayGroup = { date: string; entries: LedgerEntry[]; net: number };
 
 /** Full ledger: earn entries + redemptions, grouped by day, newest day first,
  *  within a day newest first (by id timestamp for redemptions, insertion for earns). */
-export function ledgerByDay(earn: LedgerEntry[], redemptions: LedgerEntry[], today: string): { groups: DayGroup[]; balance: number } {
+/** Flat ledger, newest first; within the same day redemptions (real-time ids) before earns. */
+export function flatLedger(earn: LedgerEntry[], redemptions: LedgerEntry[]): { rows: LedgerEntry[]; balance: number } {
   const all = [...earn, ...redemptions];
   const balance = all.reduce((sum, e) => sum + e.points, 0);
-  const byDate = new Map<string, LedgerEntry[]>();
-  for (const e of all) {
-    if (!byDate.has(e.date)) byDate.set(e.date, []);
-    byDate.get(e.date)!.push(e);
-  }
-  const groups: DayGroup[] = [...byDate.entries()]
-    .map(([date, entries]) => ({ date, entries: entries.sort((a, b) => (a.id < b.id ? 1 : -1)), net: entries.reduce((s, e) => s + e.points, 0) }))
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
-  return { groups: groups.filter((g) => g.date <= today || g.date > today), balance };
+  const rows = all.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    const aTime = Number(a.id.replace(/^redeem-/, '')) || 0;
+    const bTime = Number(b.id.replace(/^redeem-/, '')) || 0;
+    if (aTime !== bTime) return bTime - aTime; // newest redemption first
+    return a.id < b.id ? 1 : -1;
+  });
+  return { rows, balance };
 }
 
 export function loadStarsSafe(): StarMap {

@@ -228,12 +228,6 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .child-reminder-actions { display:flex; gap:10px; }
 .child-reminder-ok { width:100%; min-height:46px; border:none; border-radius:12px; background:var(--hearth-primary); color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
 
-/* ---------- Points day groups ---------- */
-.pts-day { border-bottom: 1px solid var(--hearth-border); padding: 6px 0 10px; }
-.pts-day:last-child { border-bottom: 0; }
-.pts-day-head { display: flex; align-items: baseline; justify-content: space-between; padding: 8px 2px 4px; }
-.pts-day-head strong { font-size: 13px; color: var(--hearth-muted); }
-.pts-day-head .muted { font-size: 12px; font-weight: 700; color: var(--hearth-ink); }
 .pts-icon { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--hearth-bg); font-size: 11px; margin-right: 2px; }
 .pts-earn { color: var(--completed, #3f6b40); }
 .pts-spend { color: #c0483e; }

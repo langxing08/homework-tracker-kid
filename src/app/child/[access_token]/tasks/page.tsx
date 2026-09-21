@@ -5,7 +5,7 @@ import { today, weekEnd, weekStart } from '@/lib/mock-data';
 import { completeTask, groupChildTasks, progressPercent, taskCounts, type Task } from '@/lib/tasks';
 import { useTasks } from '@/lib/use-tasks';
 import { ChildReminderPopup } from '@/components/child-reminder';
-import { earnLedger, ledgerByDay, loadRedemptions } from '@/lib/points-ledger';
+import { earnLedger, flatLedger, loadRedemptions } from '@/lib/points-ledger';
 import { loadStars } from '@/lib/progress';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -32,7 +32,7 @@ export default function ChildTasks(){
     setStars(loadStars());
   }, []);
   const balance = useMemo(
-    () => ledgerByDay(earnLedger(tasks, stars, todayStr), redemptions, todayStr).balance,
+    () => flatLedger(earnLedger(tasks, stars, todayStr), redemptions).balance,
     [tasks, stars, redemptions, todayStr],
   );
   useEffect(() => { if (!celebrate) return; const timer = window.setTimeout(() => setCelebrate(null), 2400); return () => window.clearTimeout(timer); }, [celebrate]);

@@ -5,7 +5,7 @@ import { ParentShell } from '@/components/parent-shell';
 import { ChildSwitcher } from '@/components/child-switcher';
 import { useTasks } from '@/lib/use-tasks';
 import {
-  earnLedger, ledgerByDay, ledgerKindLabel, loadRedemptions, saveRedemptions,
+  earnLedger, flatLedger, ledgerKindLabel, loadRedemptions, saveRedemptions,
   loadStarsSafe, type LedgerEntry,
 } from '@/lib/points-ledger';
 import { fmtDayLabel } from '@/lib/progress';
@@ -34,13 +34,7 @@ export default function Points() {
   }, []);
 
   const earn = useMemo(() => earnLedger(tasks, stars, today), [tasks, stars, today]);
-  const { groups, balance } = useMemo(() => ledgerByDay(earn, redemptions, today), [earn, redemptions, today]);
-  const thisWeekStart = useMemo(() => {
-    const d = new Date(`${today}T00:00:00Z`);
-    const dow = (d.getUTCDay() + 6) % 7; // Mon=0
-    d.setUTCDate(d.getUTCDate() - dow);
-    return d.toISOString().slice(0, 10);
-  }, [today]);
+  const { rows, balance } = useMemo(() => flatLedger(earn, redemptions), [earn, redemptions]);
 
   function confirmRedeem() {
     const n = Number(amount);
@@ -80,27 +74,15 @@ export default function Points() {
 
       <section className="app-card">
         <h2>History</h2>
-        {groups.length === 0 ? <div className="state">No point activity yet.</div> : groups.map((g) => {
-          const isThisWeek = g.date >= thisWeekStart;
-          const label = g.date === today ? 'Today' : fmtDayLabel(g.date);
-          return (
-            <div key={g.date} className="pts-day">
-              <div className="pts-day-head">
-                <strong>{label}</strong>
-                <span className="muted">{g.net > 0 ? `+${g.net}` : g.net} pts</span>
-              </div>
-              {g.entries.map((e) => (
-                <div className="task-row" key={e.id}>
-                  <div className="task-meta">
-                    <strong><span className="pts-icon" aria-hidden="true">{KIND_ICON[e.kind]}</span> {ledgerKindLabel(e.kind)}</strong>
-                    <small>{e.note ? e.note : ''}</small>
-                  </div>
-                  <strong className={e.points > 0 ? 'pts-earn' : 'pts-spend'}>{e.points > 0 ? `+${e.points}` : e.points}</strong>
-                </div>
-              ))}
+        {rows.length === 0 ? <div className="state">No point activity yet.</div> : rows.map((e) => (
+          <div className="task-row" key={e.id}>
+            <div className="task-meta">
+              <strong><span className="pts-icon" aria-hidden="true">{KIND_ICON[e.kind]}</span> {ledgerKindLabel(e.kind)}</strong>
+              <small>{e.date === today ? 'Today' : fmtDayLabel(e.date)}{e.note ? ` · ${e.note}` : ''}</small>
             </div>
-          );
-        })}
+            <strong className={e.points > 0 ? 'pts-earn' : 'pts-spend'}>{e.points > 0 ? `+${e.points}` : e.points}</strong>
+          </div>
+        ))}
       </section>
 
       {dialogOpen && (
