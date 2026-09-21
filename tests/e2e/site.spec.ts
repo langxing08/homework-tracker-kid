@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const routes = ['/', '/app', '/app/tasks', '/app/tasks/new', '/app/progress', '/app/points', '/app/subscription', '/child/access', '/child/demo/tasks', '/privacy', '/terms', '/refunds', '/cookies'];
+const routes = ['/', '/app', '/app/tasks', '/app/tasks/new', '/app/progress', '/app/points', '/app/subscription', '/child/access', '/child/c1/tasks', '/privacy', '/terms', '/refunds', '/cookies'];
 
 test('all public and app routes return 200 without horizontal overflow', async ({ page }) => {
   for (const route of routes) {
@@ -22,7 +22,7 @@ test('parent creates a task inline and it persists after reload', async ({ page 
 });
 
 test('child completes a task and progress updates once', async ({ page }) => {
-  await page.goto('/child/demo/tasks');
+  await page.goto('/child/c1/tasks');
   const before = await page.locator('.progress-ring').innerText();
   const todaySection = page.locator('.child-section', { has: page.getByRole('heading', { name: /^Today/ }) });
   const firstTask = todaySection.getByRole('button', { name: /Mark .* complete/ }).first();

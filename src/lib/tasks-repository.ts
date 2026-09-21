@@ -1,4 +1,3 @@
-import { initialTasks } from './mock-data';
 import type { Task } from './tasks';
 
 export const TASKS_STORAGE_KEY = 'homework-tracker:tasks:v2';
@@ -11,18 +10,20 @@ function setValue(storage: TaskStorage, key: string, value: string) {
   if (storage instanceof Map) storage.set(key, value); else storage.setItem(key, value);
 }
 
-export function loadTasks(storage: TaskStorage, fallback: Task[] = initialTasks): Task[] {
+export function scopedTasksKey(childId: string) { return `${TASKS_STORAGE_KEY}:${childId}`; }
+
+/** Load the task list of one child (per-child storage, set up by children.ts). */
+export function loadTasks(storage: TaskStorage, childId: string): Task[] {
   try {
-    const raw = getValue(storage, TASKS_STORAGE_KEY) ?? getValue(storage, 'tasks');
-    if (!raw) return fallback;
+    const raw = getValue(storage, scopedTasksKey(childId));
+    if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed as Task[] : fallback;
-  } catch { return fallback; }
+    return Array.isArray(parsed) ? parsed as Task[] : [];
+  } catch { return []; }
 }
 
-export function saveTasks(storage: TaskStorage, tasks: Task[]) {
-  setValue(storage, TASKS_STORAGE_KEY, JSON.stringify(tasks));
-  if (storage instanceof Map) storage.set('tasks', JSON.stringify(tasks));
+export function saveTasks(storage: TaskStorage, childId: string, tasks: Task[]) {
+  setValue(storage, scopedTasksKey(childId), JSON.stringify(tasks));
 }
 
 export function addTask(tasks: Task[], task: Task) { return [...tasks, task]; }

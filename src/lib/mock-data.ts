@@ -88,3 +88,31 @@ export function demoRedemptions() {
 export const weekStart = iso(0, base);
 export const today = iso(0, base); // real Monday of current week; child page anchors "today" here
 export const weekEnd = iso(6, base);
+
+
+// ---- second child (My Child 2): joined a few days ago, lighter usage ----
+function t2(offsetDays: number, id: string, subject: string, title: string, points: number, status: Task['status'] = 'completed', extra: Partial<Task> = {}): Task {
+  return { id: `demo2-${id}`, type: 'homework', subject, title, taskDate: iso(offsetDays, base), status, points, ...extra };
+}
+
+export function child2Tasks(): Task[] {
+  return [
+    t2(-4, 'mon-a', 'Math', 'Addition worksheet', 1),
+    t2(-4, 'mon-b', 'Reading', 'Read 10 minutes', 1),
+    t2(-3, 'tue-a', 'English', 'Sight words', 2),
+    t2(-2, 'wed-a', 'Math', 'Counting coins', 1),
+    t2(-2, 'wed-b', 'Art', 'Color the rainbow', 1),
+    t2(-1, 'thu-a', 'Reading', 'Read 10 minutes', 1),
+    t2(0, 'fri-a', 'Math', 'Shapes hunt', 1, 'pending'),
+    t2(0, 'fri-b', 'Reading', 'Read 10 minutes', 1, 'completed'),
+    t2(1, 'sat-a', 'PE', 'Bike ride', 1, 'pending', { type: 'class', taskTime: '10:00', scheduled: true }),
+  ];
+}
+
+/** Stars for child 2: parent starred a few of the past days. */
+export function demoStars2(): Record<string, string> {
+  const days = [-4, -2, 0];
+  const out: Record<string, string> = {};
+  for (const d of days) out[iso(d, base)] = `${iso(d, base)}T20:00:00.000Z`;
+  return out;
+}

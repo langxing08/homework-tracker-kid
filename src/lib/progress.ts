@@ -1,65 +1,49 @@
 import { dateOnly, weekStartOf, addDays } from './copy-week';
-import { demoStars } from './mock-data';
 import type { Task } from './tasks';
 
-export type Plan = 'free' | 'basic' | 'plus';
-
-const PLAN_STORAGE_KEY = 'homework-tracker:plan:v1';
-export const DAILY_TASK_LIMITS: Record<Plan, number> = { free: 10, basic: 10, plus: 30 };
+import type { Plan } from './plan';
+export type { Plan } from './plan';
+export { loadPlan, savePlan, DAILY_TASK_LIMITS, historyWeeks } from './plan';
 export const STAR_STORAGE_KEY = 'homework-tracker:stars:v1';
 export const REMINDER_STORAGE_KEY = 'homework-tracker:reminders:v1';
 
-/** How far back history is viewable per plan (in weeks, including current). */
-export function historyWeeks(plan: Plan): number {
-  if (plan === 'free') return 1;
-  if (plan === 'basic') return 4;
-  return 52; // plus: whole subscription; demo clamps to a year
-}
-
-export function loadPlan(): Plan {
-  try {
-    const raw = window.localStorage.getItem(PLAN_STORAGE_KEY);
-    if (raw === 'free' || raw === 'basic' || raw === 'plus') return raw;
-  } catch { /* ignore */ }
-  return 'plus';
-}
-
-export function savePlan(plan: Plan) {
-  try { window.localStorage.setItem(PLAN_STORAGE_KEY, plan); } catch { /* ignore */ }
-}
-
 export type StarMap = Record<string, string>; // date -> ISO timestamp of star
 
-export function loadStars(): StarMap {
+import { activeChild, starsKey, reminderKey } from './children';
+
+export function loadStars(childId?: string): StarMap {
   try {
-    const raw = window.localStorage.getItem(STAR_STORAGE_KEY);
+    const key = starsKey(childId ?? activeChild(window.localStorage).id);
+    const raw = window.localStorage.getItem(key);
     if (raw) return JSON.parse(raw) as StarMap;
-    // first open (no tasks stored yet): seed demo stars so ledger/history feel lived-in
-    if (!window.localStorage.getItem('homework-tracker:tasks:v2')) {
-      const demo = demoStars();
-      window.localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(demo));
-      return demo;
-    }
+    return {};
   } catch { /* ignore */ }
   return {};
 }
 
-export function saveStars(map: StarMap) {
-  try { window.localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(map)); } catch { /* ignore */ }
+export function saveStars(map: StarMap, childId?: string) {
+  try {
+    const key = starsKey(childId ?? activeChild(window.localStorage).id);
+    window.localStorage.setItem(key, JSON.stringify(map));
+  } catch { /* ignore */ }
 }
 
 export type ReminderState = { lastSent: string }; // ISO timestamp of last reminder
 
-export function loadReminder(): ReminderState | null {
+export function loadReminder(childId?: string): ReminderState | null {
   try {
-    const raw = window.localStorage.getItem(REMINDER_STORAGE_KEY);
+    const key = reminderKey(childId ?? activeChild(window.localStorage).id);
+    const raw = window.localStorage.getItem(key);
     if (raw) return JSON.parse(raw) as ReminderState;
   } catch { /* ignore */ }
   return null;
 }
 
-export function saveReminder(state: ReminderState) {
-  try { window.localStorage.setItem(REMINDER_STORAGE_KEY, JSON.stringify(state)); } catch { /* ignore */ }
+export function saveReminder(state: ReminderState, childId?: string) {
+  try {
+    const key = reminderKey(childId ?? activeChild(window.localStorage).id);
+    window.localStorage.setItem(key, JSON.stringify(state));
+  } catch { /* ignore */ }
 }
 
 export const REMINDER_COOLDOWN_MS = 10 * 60 * 1000;

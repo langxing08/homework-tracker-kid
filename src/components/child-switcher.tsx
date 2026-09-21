@@ -1,48 +1,61 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { ACTIVE_CHILD_EVENT, ensureFamilyStore, readFamily, setActiveChild } from '@/lib/children';
 
-const CHILD_STORAGE_KEY = 'homework-tracker:child-profile:v1';
-
-/** Global child selector pill (demo: single child). Shown next to page titles. */
+/** Header pill: switches the active child. Real switch — all pages follow via ACTIVE_CHILD_EVENT. */
 export function ChildSwitcher() {
-  const [nickname, setNickname] = useState('My Child');
-  const [avatar, setAvatar] = useState('🌟');
+  const [list, setList] = useState<{ id: string; nickname: string; avatar: string }[]>([]);
+  const [active, setActive] = useState<{ id: string; nickname: string; avatar: string } | null>(null);
   const [open, setOpen] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(CHILD_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed.nickname) setNickname(parsed.nickname);
-        if (parsed.avatar) setAvatar(parsed.avatar);
-      }
-    } catch { /* defaults */ }
-    function onStorage(e: StorageEvent) {
-      if (e.key !== CHILD_STORAGE_KEY || !e.newValue) return;
-      try {
-        const parsed = JSON.parse(e.newValue);
-        if (parsed.nickname) setNickname(parsed.nickname);
-        if (parsed.avatar) setAvatar(parsed.avatar);
-      } catch { /* ignore */ }
+    function load() {
+      const store = readFamily(window.localStorage) ?? ensureFamilyStore(window.localStorage);
+      if (!store) return;
+      setList(store.list);
+      setActive(store.list.find((c) => c.id === store.activeId) ?? store.list[0]);
     }
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    load();
+    window.addEventListener(ACTIVE_CHILD_EVENT, load);
+    window.addEventListener('storage', load);
+    return () => {
+      window.removeEventListener(ACTIVE_CHILD_EVENT, load);
+      window.removeEventListener('storage', load);
+    };
   }, []);
+
+  if (!active) return null;
+
+  function pick(id: string) {
+    setActiveChild(window.localStorage, id);
+    setOpen(false);
+    router.refresh();
+  }
 
   return (
     <div className="pg-child-switcher">
       <button type="button" className="pg-child-pill" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="pg-child-avatar" aria-hidden="true">{avatar}</span>
-        <span className="pg-child-name">{nickname}</span>
+        <span className="pg-child-avatar" aria-hidden="true">{active.avatar}</span>
+        <span className="pg-child-name">{active.nickname}</span>
         <span className="pg-child-caret" aria-hidden="true">▾</span>
       </button>
       {open && (
-        <ul className="pg-child-menu" role="listbox" aria-label="Children">
-          <li role="option" aria-selected="true">{avatar} {nickname}</li>
-          <li role="option" className="pg-child-add">＋ Add child <small className="muted">(soon)</small></li>
-        </ul>
+        <>
+          <button type="button" className="pg-child-backdrop" aria-label="Close" onClick={() => setOpen(false)} />
+          <ul className="pg-child-menu" role="listbox" aria-label="Children">
+            {list.map((c) => (
+              <li key={c.id} role="option" aria-selected={c.id === active.id}>
+                <button type="button" className={c.id === active.id ? 'is-active' : ''} onClick={() => pick(c.id)}>
+                  <span aria-hidden="true">{c.avatar}</span> {c.nickname}
+                </button>
+              </li>
+            ))}
+            <li className="pg-child-manage"><a href="/app/settings">Manage children →</a></li>
+          </ul>
+        </>
       )}
     </div>
   );

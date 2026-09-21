@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const QUEUE_KEY = 'homework-tracker:reminder-queue:v1';
-const SEEN_KEY = 'homework-tracker:reminder-seen:v1';
+const QUEUE_KEY = 'homework-tracker:reminder-queue:v1'; // value: { [childId]: ChildReminder[] }
+const SEEN_KEY = 'homework-tracker:reminder-seen:v1'; // value: { [childId]: string[] }
 
 export type ChildReminder = { at: string; pendingTask: string };
 
@@ -13,26 +13,33 @@ export type ChildReminder = { at: string; pendingTask: string };
  * page pops the newest unseen reminder and shows a gentle popup.
  * Real push notifications arrive with the backend phase.
  */
-export function ChildReminderPopup() {
+export function ChildReminderPopup({ childId }: { childId?: string }) {
   const [reminder, setReminder] = useState<ChildReminder | null>(null);
   const seenRef = useRef(false);
 
   useEffect(() => {
+    if (!childId) return;
+    const id = childId;
     function pop() {
       try {
         const rawQueue = window.localStorage.getItem(QUEUE_KEY);
         const rawSeen = window.localStorage.getItem(SEEN_KEY);
-        const queue: ChildReminder[] = rawQueue ? JSON.parse(rawQueue) : [];
-        const seen: string[] = rawSeen ? JSON.parse(rawSeen) : [];
+        const allQueue = rawQueue ? JSON.parse(rawQueue) as Record<string, ChildReminder[]> : {};
+        const allSeen = rawSeen ? JSON.parse(rawSeen) as Record<string, string[]> : {};
+        const queue = id ? allQueue[id] ?? [] : [];
+        const seen = id ? allSeen[id] ?? [] : [];
         const fresh = queue.filter((r) => !seen.includes(r.at));
         if (fresh.length === 0) return;
         const latest = fresh[fresh.length - 1];
         setReminder(latest);
-        const nextSeen = [...seen, ...fresh.map((r) => r.at)].slice(-50);
-        window.localStorage.setItem(SEEN_KEY, JSON.stringify(nextSeen));
+        if (id) allSeen[id] = [...seen, ...fresh.map((r) => r.at)].slice(-50);
+        window.localStorage.setItem(SEEN_KEY, JSON.stringify(allSeen));
         // prune queue to keep storage small
         const kept = queue.slice(-20);
-        if (kept.length !== queue.length) window.localStorage.setItem(QUEUE_KEY, JSON.stringify(kept));
+        if (kept.length !== queue.length) {
+          if (id) allQueue[id] = kept;
+          window.localStorage.setItem(QUEUE_KEY, JSON.stringify(allQueue));
+        }
       } catch { /* ignore */ }
     }
     pop();
@@ -46,7 +53,7 @@ export function ChildReminderPopup() {
       window.removeEventListener('focus', onFocus);
       window.clearInterval(poll);
     };
-  }, []);
+  }, [childId]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) { if (e.key === 'Escape') setReminder(null); }

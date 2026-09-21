@@ -1,28 +1,35 @@
 import { describe, expect, it } from 'vitest';
-import { addTask, deleteTask, loadTasks, saveTasks, updateTask } from './tasks-repository';
+import { addTask, deleteTask, loadTasks, saveTasks, updateTask, scopedTasksKey } from './tasks-repository';
 import type { Task } from './tasks';
 
 const seed: Task[] = [{ id: 'one', type: 'homework', subject: 'Math', title: 'Worksheet', taskDate: '2026-09-24', status: 'pending', points: 2 }];
 
-describe('tasks repository', () => {
-  it('returns the initial dataset when storage is empty or invalid', () => {
+describe('tasks repository (per-child storage)', () => {
+  it('returns an empty list for a child with no stored tasks', () => {
     const storage = new Map<string, string>();
-    expect(loadTasks(storage, seed)).toEqual(seed);
-    storage.set('tasks', '{bad json');
-    expect(loadTasks(storage, seed)).toEqual(seed);
+    expect(loadTasks(storage, 'c1')).toEqual([]);
   });
 
-  it('saves and reads a task collection', () => {
+  it('invalid JSON falls back to empty', () => {
     const storage = new Map<string, string>();
-    saveTasks(storage, seed);
-    expect(loadTasks(storage, [])).toEqual(seed);
+    storage.set(scopedTasksKey('c1'), '{bad json');
+    expect(loadTasks(storage, 'c1')).toEqual([]);
   });
 
-  it('adds, updates, and deletes without mutating the input', () => {
-    const added = addTask(seed, { id: 'two', type: 'practice', subject: 'English', title: 'Words', taskDate: '2026-09-25', status: 'pending', points: 1 });
-    expect(added).toHaveLength(2);
-    expect(updateTask(added, 'two', { title: 'Vocabulary' })[1].title).toBe('Vocabulary');
-    expect(deleteTask(added, 'one').map(task => task.id)).toEqual(['two']);
+  it('roundtrips through save/load and keys are scoped per child', () => {
+    const storage = new Map<string, string>();
+    saveTasks(storage, 'c1', seed);
+    saveTasks(storage, 'c2', []);
+    expect(loadTasks(storage, 'c1')).toEqual(seed);
+    expect(loadTasks(storage, 'c2')).toEqual([]);
+  });
+
+  it('add / update / delete are immutable', () => {
+    const withNew = addTask(seed, { ...seed[0], id: 'two' });
+    expect(withNew).toHaveLength(2);
+    const updated = updateTask(withNew, 'two', { title: 'Changed' });
+    expect(updated.find((t) => t.id === 'two')?.title).toBe('Changed');
+    expect(deleteTask(updated, 'two')).toHaveLength(1);
     expect(seed).toHaveLength(1);
   });
 });

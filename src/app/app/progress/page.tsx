@@ -13,7 +13,7 @@ import {
 const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 export default function Progress() {
-  const { tasks, ready } = useTasks();
+  const { tasks, ready, childId } = useTasks();
   const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const thisWeekStart = useMemo(() => weekStartOf(today), [today]);
   const [plan, setPlan] = useState<Plan>('plus');
@@ -94,9 +94,12 @@ export default function Progress() {
     saveReminder(state);
     setNow(Date.now());
     try {
-      const queue = JSON.parse(window.localStorage.getItem('homework-tracker:reminder-queue:v1') ?? '[]');
+      const key = 'homework-tracker:reminder-queue:v1';
+      const all = JSON.parse(window.localStorage.getItem(key) ?? '{}');
+      const queue = all[childId ?? ''] ?? [];
       queue.push({ at: state.lastSent, pendingTask: todayTasks.find((t) => t.status !== 'completed')?.title ?? 'your tasks' });
-      window.localStorage.setItem('homework-tracker:reminder-queue:v1', JSON.stringify(queue));
+      all[childId ?? ''] = queue.slice(-20);
+      window.localStorage.setItem(key, JSON.stringify(all));
     } catch { /* ignore */ }
     setToast('Reminder sent 🔔');
   }
