@@ -107,10 +107,7 @@ export default function Settings() {
     <ParentShell>
       {/* ---------- CHILDREN ---------- */}
       <section className="app-card set-card" aria-label="Children">
-        <div className="set-card-head">
-          <h2>Children</h2>
-          <span className="set-count">{list.length} of {limit}</span>
-        </div>
+        <h2>Children</h2>
         <ul className="set-child-list">
           {list.map((c) => (
             <li key={c.id} className="set-child-item">
@@ -129,9 +126,9 @@ export default function Settings() {
           ))}
         </ul>
         {atLimit ? (
-          <Link className="set-add-ghost" href="/#pricing">Upgrade to add more →</Link>
+          <Link className="set-add-upgrade" href="/#pricing">Upgrade to add more →</Link>
         ) : (
-          <button type="button" className="set-add-ghost" onClick={openAdd}>+ Add child</button>
+          <button type="button" className="set-add-btn" onClick={openAdd}>+ Add child</button>
         )}
         {confirmDeleteId && <p className="set-delete-hint">Removes tasks &amp; points</p>}
 
