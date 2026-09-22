@@ -116,7 +116,7 @@ export async function GET(req: NextRequest) {
     .run();
 
   const secure = origin.startsWith('https');
-  const res = NextResponse.redirect(`${origin}${state.redirectTo ?? '/app/onboarding'}`);
+  const res = NextResponse.redirect(`${origin}${state.redirectTo ?? '/app'}`);
   res.headers.append('Set-Cookie', sessionCookie(token, secure, SESSION_TTL_DAYS * 86400));
   return res;
 }

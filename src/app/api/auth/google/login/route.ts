@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'auth_not_configured' }, { status: 500 });
   }
 
-  const redirectTo = sanitizeRedirect(req.nextUrl.searchParams.get('redirectTo') ?? '/app/onboarding');
+  const redirectTo = sanitizeRedirect(req.nextUrl.searchParams.get('redirectTo') ?? '/app');
 
   const state = await signState(
     { nonce: randomToken(16), issuedAt: new Date().toISOString(), redirectTo },
@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
 }
 
 function sanitizeRedirect(target: string | null): string {
-  if (!target) return '/app/onboarding';
-  if (!target.startsWith('/') || target.startsWith('//')) return '/app/onboarding';
+  if (!target) return '/app';
+  if (!target.startsWith('/') || target.startsWith('//')) return '/app';
   return target;
 }

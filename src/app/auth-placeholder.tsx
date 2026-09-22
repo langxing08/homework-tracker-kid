@@ -14,7 +14,7 @@ export default function AuthPlaceholder({ mode }: { mode: 'login' | 'signup' }) 
         </p>
         <a
           className="btn btn-primary"
-          href={`/api/auth/google/login?redirectTo=${encodeURIComponent('/app/onboarding')}`}
+          href={`/api/auth/google/login?redirectTo=${encodeURIComponent('/app')}`}
         >
           Continue with Google
         </a>
