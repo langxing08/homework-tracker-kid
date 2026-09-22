@@ -193,8 +193,7 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .pg-day-btn { cursor:pointer; font:inherit; color:inherit; }
 .pg-day-btn:focus-visible { outline:2px solid var(--hearth-primary); outline-offset:2px; }
 .pg-day.is-selected { border-color:var(--hearth-primary); background:#fff; }
-.pg-day.is-today:not(.is-selected) .pg-day-num { position:relative; }
-.pg-day.is-today:not(.is-selected) .pg-day-num:after { content:''; display:block; width:4px; height:4px; border-radius:50%; background:var(--hearth-primary); margin:2px auto 0; }
+.pg-day.is-today .pg-day-num { color:var(--hearth-primary); font-weight:700; }
 .pg-day-name { font-size:11px; font-weight:700; color:var(--hearth-muted); }
 .pg-day-num { font-size:14px; font-weight:700; color:var(--hearth-ink); }
 .pg-day-mark { margin-top:6px; min-width:24px; height:20px; padding:0 2px; border-radius:999px; display:grid; place-items:center; font-size:10px; font-weight:800; color:#fff; }
