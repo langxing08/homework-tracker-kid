@@ -161,7 +161,7 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .pg-today-list { list-style:none; display:flex; flex-wrap:wrap; gap:6px 26px; margin:14px 0 0; padding:0; }
 .pg-today-list li { font-size:14px; color:var(--hearth-muted); display:flex; gap:8px; align-items:center; }
 .pg-today-list li.done { color:var(--hearth-ink); }
-.pg-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+.pg-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; justify-content:flex-end; }
 .pg-action-btn { min-height:46px; padding:0 22px; border-radius:999px; font-weight:700; font-size:14px; cursor:pointer; border:none; display:inline-flex; align-items:center; gap:8px; }
 .pg-action-btn:disabled { cursor:default; opacity:.55; }
 .pg-remind-btn { background:var(--hearth-primary); color:#fff; }
