@@ -78,6 +78,33 @@ export default function ChildTasks() {
 
   useEffect(() => { if (authed === false) router.replace('/child/access'); }, [authed, router]);
 
+  // reminder polling: every 30s + on focus (design/11)
+  const [reminder, setReminder] = useState<{ id: string; message: string } | null>(null);
+  useEffect(() => {
+    if (authed !== true) return;
+    let alive = true;
+    async function poll() {
+      try {
+        const r = await fetch('/api/child/reminders', { cache: 'no-store' });
+        if (r.status === 401) return;
+        const d = (await r.json()) as { reminders: { id: string; message: string }[] };
+        if (alive) setReminder(d.reminders?.[0] ?? null);
+      } catch { /* offline */ }
+    }
+    void poll();
+    const t = setInterval(poll, 30_000);
+    window.addEventListener('focus', poll);
+    return () => { alive = false; clearInterval(t); window.removeEventListener('focus', poll); };
+  }, [authed]);
+
+  async function dismissReminder() {
+    const id = reminder?.id;
+    setReminder(null);
+    if (id) await fetch('/api/child/reminders/ack', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }),
+    }).catch(() => null);
+  }
+
   if (authed === false) return null;
   if (authed === null || !me) return <div className="child-shell"><main className="child-main"><div className="container"><div className="state">Loading your tasks…</div></div></main></div>;
 
@@ -86,5 +113,5 @@ export default function ChildTasks() {
     router.replace('/child/access');
   }
 
-  return <div className="child-shell"><main className="child-main"><div className="container"><div className="child-layout"><section className="child-card"><div className="child-list">{visible.length===0?<div className="child-empty"><h2>All clear</h2><p>You have no tasks waiting here.</p></div>:<>{view==='today'&&groups.needsAttention.length>0&&<div className="child-section"><h3><span>Needs attention</span><span>{groups.needsAttention.length}</span></h3>{groups.needsAttention.map(t=><TaskRow task={t} onComplete={(id)=>void onComplete(id)} key={t.id}/>)}</div>}{view==='today'?<div className="child-section"><h3><span>Today</span><span>{groups.today.length}</span></h3>{groups.today.map(t=><TaskRow task={t} onComplete={(id)=>void onComplete(id)} key={t.id}/>)}</div>:weekDays.map(([date, dayTasks])=><div className="child-section" key={date}><h3><span>{formatTaskDate(date)}</span><span>{dayTasks.length}</span></h3>{dayTasks.map(t=><TaskRow task={t} onComplete={(id)=>void onComplete(id)} key={t.id}/>)}</div>)}</>}</div></section><aside className="child-side"><div className="child-card"><div className="child-tabs" role="tablist"><button className={view==='today'?'active':''} onClick={()=>setView('today')} role="tab" aria-selected={view==='today'}>Today</button><button className={view==='week'?'active':''} onClick={()=>setView('week')} role="tab" aria-selected={view==='week'}>This week</button></div><h2>{view==='today'?'Today progress':'Weekly progress'}</h2><div className="progress-ring">{progressPercent(view==='today'?groups.today:tasks)}%</div><div className="progress-bar"><span style={{width:`${progressPercent(view==='today'?groups.today:tasks)}%`}}/></div><p className="muted">{(view==='today'?groups.today:tasks).filter(t=>t.status==='completed').length} of {(view==='today'?groups.today:tasks).length} done</p><p className="muted">Earned {view==='today'?'today':'this week'}: {(view==='today'?groups.today:tasks).filter(t=>t.status==='completed').reduce((sum,t)=>sum+t.points,0)} pts</p></div><div className="child-card child-account"><div className="child-brand"><div className="child-avatar">{me.avatar_emoji || '🌟'}</div><div><strong>{me.nickname}</strong><small className="child-points-total">{balance} pts</small></div><Link className="btn-quiet" href="" onClick={(e) => { e.preventDefault(); void exit(); }}>Exit</Link></div></div></aside></div>{celebrate && <div className="celebrate" role="status" aria-live="polite" onClick={() => setCelebrate(null)}><div className="celebrate-card"><div className="celebrate-badge">✓</div><h2>Great job!</h2><p>You finished <b>{celebrate.title}</b></p><div className="celebrate-pts">+{celebrate.points} pts earned</div><div className="celebrate-sparks" aria-hidden="true"><span>⭐</span><span>🎉</span><span>✨</span><span>🎈</span><span>🌟</span><span>🎊</span></div></div></div>}</div></main></div>;
+  return <div className="child-shell"><main className="child-main"><div className="container">{reminder && <div className="child-reminder" role="alert"><span aria-hidden="true">🔔</span> {reminder.message} <button type="button" className="child-reminder-x" aria-label="Dismiss reminder" onClick={() => void dismissReminder()}>×</button></div>}<div className="child-layout"><section className="child-card"><div className="child-list">{visible.length===0?<div className="child-empty"><h2>All clear</h2><p>You have no tasks waiting here.</p></div>:<>{view==='today'&&groups.needsAttention.length>0&&<div className="child-section"><h3><span>Needs attention</span><span>{groups.needsAttention.length}</span></h3>{groups.needsAttention.map(t=><TaskRow task={t} onComplete={(id)=>void onComplete(id)} key={t.id}/>)}</div>}{view==='today'?<div className="child-section"><h3><span>Today</span><span>{groups.today.length}</span></h3>{groups.today.map(t=><TaskRow task={t} onComplete={(id)=>void onComplete(id)} key={t.id}/>)}</div>:weekDays.map(([date, dayTasks])=><div className="child-section" key={date}><h3><span>{formatTaskDate(date)}</span><span>{dayTasks.length}</span></h3>{dayTasks.map(t=><TaskRow task={t} onComplete={(id)=>void onComplete(id)} key={t.id}/>)}</div>)}</>}</div></section><aside className="child-side"><div className="child-card"><div className="child-tabs" role="tablist"><button className={view==='today'?'active':''} onClick={()=>setView('today')} role="tab" aria-selected={view==='today'}>Today</button><button className={view==='week'?'active':''} onClick={()=>setView('week')} role="tab" aria-selected={view==='week'}>This week</button></div><h2>{view==='today'?'Today progress':'Weekly progress'}</h2><div className="progress-ring">{progressPercent(view==='today'?groups.today:tasks)}%</div><div className="progress-bar"><span style={{width:`${progressPercent(view==='today'?groups.today:tasks)}%`}}/></div><p className="muted">{(view==='today'?groups.today:tasks).filter(t=>t.status==='completed').length} of {(view==='today'?groups.today:tasks).length} done</p><p className="muted">Earned {view==='today'?'today':'this week'}: {(view==='today'?groups.today:tasks).filter(t=>t.status==='completed').reduce((sum,t)=>sum+t.points,0)} pts</p></div><div className="child-card child-account"><div className="child-brand"><div className="child-avatar">{me.avatar_emoji || '🌟'}</div><div><strong>{me.nickname}</strong><small className="child-points-total">{balance} pts</small></div><Link className="btn-quiet" href="" onClick={(e) => { e.preventDefault(); void exit(); }}>Exit</Link></div></div></aside></div>{celebrate && <div className="celebrate" role="status" aria-live="polite" onClick={() => setCelebrate(null)}><div className="celebrate-card"><div className="celebrate-badge">✓</div><h2>Great job!</h2><p>You finished <b>{celebrate.title}</b></p><div className="celebrate-pts">+{celebrate.points} pts earned</div><div className="celebrate-sparks" aria-hidden="true"><span>⭐</span><span>🎉</span><span>✨</span><span>🎈</span><span>🌟</span><span>🎊</span></div></div></div>}</div></main></div>;
 }

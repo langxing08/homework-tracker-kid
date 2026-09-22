@@ -5,8 +5,8 @@ import { ParentShell } from '@/components/parent-shell';
 import { ChildSwitcher } from '@/components/child-switcher';
 import { useTasks } from '@/lib/use-tasks';
 import { dateOnly, addDays, weekStartOf } from '@/lib/copy-week';
-import { fmtDayLabel, fmtWeekLabel, loadReminder, saveReminder, REMINDER_COOLDOWN_MS } from '@/lib/progress';
-import { fetchProgress, giveStarApi, type ApiProgress } from '@/lib/api-client';
+import { fmtDayLabel, fmtWeekLabel, loadReminder, REMINDER_COOLDOWN_MS } from '@/lib/progress';
+import { fetchProgress, giveStarApi, remindApi, type ApiProgress } from '@/lib/api-client';
 
 const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -117,12 +117,17 @@ export default function Progress() {
   }
 
   function remindChild() {
-    if (remindedRecently) return;
-    const state = { lastSent: new Date().toISOString() };
-    setLastReminder(state.lastSent);
-    saveReminder(state);
-    setNow(Date.now());
+    if (remindedRecently || !childId) return;
+    const optimistic = new Date().toISOString();
+    setLastReminder(optimistic);
     setToast('Reminder sent 🔔');
+    remindApi(childId).catch((e) => {
+      // server cooldown wins: restore the real countdown
+      const retry = e instanceof Error && 'retryAfterSec' in (e as Error & { retryAfterSec?: number })
+        ? (e as Error & { retryAfterSec?: number }).retryAfterSec
+        : undefined;
+      setLastReminder(retry ? new Date(Date.now() - (REMINDER_COOLDOWN_MS - retry * 1000)).toISOString() : null);
+    });
   }
 
   function dueLabel(iso: string) {

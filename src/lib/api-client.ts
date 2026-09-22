@@ -16,8 +16,12 @@ export interface ApiChild {
 }
 
 async function json<T>(res: Response): Promise<T> {
-  const body = (await res.json().catch(() => ({}))) as T & { error?: string };
-  if (!res.ok) throw new ApiError(body.error ?? `http_${res.status}`, res.status);
+  const body = (await res.json().catch(() => ({}))) as T & { error?: string; retryAfterSec?: number };
+  if (!res.ok) {
+    const err = new ApiError(body.error ?? `http_${res.status}`, res.status) as ApiError & { retryAfterSec?: number };
+    if (typeof body.retryAfterSec === 'number') err.retryAfterSec = body.retryAfterSec;
+    throw err;
+  }
   return body as T;
 }
 
@@ -219,5 +223,13 @@ export async function copyToNextWeekApi(weekStart: string) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ weekStart }),
     }),
+  );
+}
+
+// ---- reminders (Phase 6) ----
+
+export async function remindApi(childId: string) {
+  return json<{ reminderId: string; createdAt: string; retryAfterSec?: number }>(
+    await fetch(`/api/children/${childId}/remind`, { method: 'POST' }),
   );
 }
