@@ -103,7 +103,7 @@ export function child2Tasks(): Task[] {
     t2(-2, 'wed-a', 'Math', 'Counting coins', 1),
     t2(-2, 'wed-b', 'Art', 'Color the rainbow', 1),
     t2(-1, 'thu-a', 'Reading', 'Read 10 minutes', 1),
-    t2(0, 'fri-a', 'Math', 'Shapes hunt', 1, 'pending'),
+    t2(0, 'fri-a', 'Math', 'Shapes hunt', 1, 'completed'),
     t2(0, 'fri-b', 'Reading', 'Read 10 minutes', 1, 'completed'),
     t2(1, 'sat-a', 'PE', 'Bike ride', 1, 'pending', { type: 'class', taskTime: '10:00', scheduled: true }),
   ];
@@ -111,7 +111,7 @@ export function child2Tasks(): Task[] {
 
 /** Stars for child 2: parent starred a few of the past days. */
 export function demoStars2(): Record<string, string> {
-  const days = [-4, -2, 0];
+  const days = [-4, -2];
   const out: Record<string, string> = {};
   for (const d of days) out[iso(d, base)] = `${iso(d, base)}T20:00:00.000Z`;
   return out;
