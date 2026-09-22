@@ -144,7 +144,7 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .pg-section { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--hearth-primary); margin:26px 0 10px; display:flex; align-items:center; gap:12px; }
 .pg-section::after { content:''; flex:1; height:1px; background:var(--hearth-border); }
 .pg-section-warn { color:#c0483e; }
-.pg-attn-card { padding:20px 24px 18px; border-left:4px solid #c0483e; }
+.pg-attn-card { padding:24px; }
 .pg-attn-title { margin:0 0 10px; font:600 20px var(--font-newsreader),serif; color:#c0483e; }
 .pg-attn-list { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
 .pg-attn-list li { font-size:14px; color:var(--hearth-ink); display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
