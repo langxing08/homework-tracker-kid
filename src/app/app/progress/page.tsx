@@ -129,17 +129,14 @@ export default function Progress() {
       {!ready ? <div className="state">Loading progress…</div> : <div className="pg-body">
         {/* ---------- NEEDS ATTENTION ---------- */}
         {attentionTasks.length > 0 && (
-          <>
-            <p className="pg-section pg-section-warn">Needs attention</p>
-            <section className="app-card pg-attn-card" aria-label="Tasks needing attention">
-              <p className="pg-attn-title">{attentionTasks.length} {attentionTasks.length === 1 ? 'task needs' : 'tasks need'} attention</p>
-              <ul className="pg-attn-list">
-                {attentionTasks.slice(0, 8).map((t) => (
-                  <li key={t.id}><span aria-hidden="true">○</span>{t.title}<em>— {dueLabel(dateOnly(t.taskDate))}</em></li>
-                ))}
-              </ul>
-            </section>
-          </>
+          <section className="app-card pg-attn-card" aria-label="Tasks needing attention">
+            <h2 className="pg-attn-title">Needs attention</h2>
+            <ul className="pg-attn-list">
+              {attentionTasks.slice(0, 8).map((t) => (
+                <li key={t.id}><span aria-hidden="true">○</span>{t.title}<em>— {dueLabel(dateOnly(t.taskDate))}</em></li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {/* ---------- TODAY ---------- */}
