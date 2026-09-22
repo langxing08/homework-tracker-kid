@@ -81,11 +81,11 @@ export default function Progress() {
       : '';
 
   function giveStar() {
-    if (!canStar) { setToast('Already starred today'); return; }
+    if (!canStar) { setToast('Flower already sent today'); return; }
     const next = { ...stars, [today]: new Date().toISOString() };
     setStars(next);
     saveStars(next);
-    setToast('Star sent 🌟');
+    setToast('Flower sent ❀');
   }
 
   function remindChild() {
@@ -182,7 +182,7 @@ export default function Progress() {
                 onClick={giveStar}
                 disabled={starredToday}
               >
-                {starredToday ? '❀ Starred' : '❀ Give a star'}
+                {starredToday ? '❀ Flower sent' : '❀ Send a flower'}
               </button>
             )}
           </div>
@@ -235,7 +235,6 @@ export default function Progress() {
                   <span className="pg-day-mark" aria-hidden="true">
                     {d.status === 'done' ? '✓' : d.status === 'partial' ? `${d.completed}/${d.total}` : d.status === 'none' ? '–' : ''}
                   </span>
-                  {starred && <span className="pg-day-star" aria-label="Starred">❀</span>}
                 </button>
               );
             })}
