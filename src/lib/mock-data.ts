@@ -96,17 +96,22 @@ function t2(offsetDays: number, id: string, subject: string, title: string, poin
 }
 
 export function child2Tasks(): Task[] {
-  return [
+  // Offset of the REAL today within the current week (Mon=0), so the demo
+  // always has today's tasks on today regardless of which day you open it.
+  const todayOff = (new Date().getUTCDay() + 6) % 7;
+  const tasks = [
     t2(-4, 'mon-a', 'Math', 'Addition worksheet', 1),
     t2(-4, 'mon-b', 'Reading', 'Read 10 minutes', 1),
     t2(-3, 'tue-a', 'English', 'Sight words', 2),
     t2(-2, 'wed-a', 'Math', 'Counting coins', 1),
     t2(-2, 'wed-b', 'Art', 'Color the rainbow', 1),
     t2(-1, 'thu-a', 'Reading', 'Read 10 minutes', 1),
-    t2(0, 'fri-a', 'Math', 'Shapes hunt', 1, 'completed'),
-    t2(0, 'fri-b', 'Reading', 'Read 10 minutes', 1, 'completed'),
     t2(1, 'sat-a', 'PE', 'Bike ride', 1, 'pending', { type: 'class', taskTime: '10:00', scheduled: true }),
+    // today: both tasks completed (star button demo-able)
+    t2(todayOff, 'today-a', 'Math', 'Shapes hunt', 1),
+    t2(todayOff, 'today-b', 'Reading', 'Read 10 minutes', 1),
   ];
+  return tasks;
 }
 
 /** Stars for child 2: parent starred a few of the past days. */
