@@ -81,11 +81,11 @@ export default function Progress() {
       : '';
 
   function giveStar() {
-    if (!canStar) { setToast('Flower already sent today'); return; }
+    if (!canStar) { setToast('Star already sent today'); return; }
     const next = { ...stars, [today]: new Date().toISOString() };
     setStars(next);
     saveStars(next);
-    setToast('Flower sent ❀');
+    setToast('Star sent ⭐');
   }
 
   function remindChild() {
@@ -182,7 +182,7 @@ export default function Progress() {
                 onClick={giveStar}
                 disabled={starredToday}
               >
-                {starredToday ? '❀ Flower sent' : '❀ Send a flower'}
+                {starredToday ? '⭐ Starred' : '⭐ Give a star'}
               </button>
             )}
           </div>
