@@ -13,6 +13,14 @@
 	},
 	"workers_dev": true,
 	"preview_urls": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "homework-tracker-kids-db",
+			"database_id": "8519755b-e1fe-4728-a828-40f9416993a3",
+			"migrations_dir": "migrations"
+		}
+	],
 	"services": [
 		{
 			// Self-reference service binding, the service name must match the worker name
