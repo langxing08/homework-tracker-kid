@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { addDays, applyCopyWeek, dateOnly, weekStartOf } from '@/lib/copy-week';
+import { addDays, dateOnly, weekStartOf } from '@/lib/copy-week';
 import type { Task, TaskPriority } from '@/lib/tasks';
 import { useTasks } from '@/lib/use-tasks';
+import { copyToNextWeekApi, fetchTasks, fetchWorkspace, updateAutoCopy } from '@/lib/api-client';
 import { TaskForm } from '@/components/plan-task-form';
 import { ParentShell } from '@/components/parent-shell';
 import { ChildSwitcher } from '@/components/child-switcher';
@@ -38,7 +39,7 @@ function maxPlannableDate(today: string) {
 }
 
 export default function PlanTasks() {
-  const { tasks, ready, replaceTasks, removeTask, updateTask, addTask } = useTasks();
+  const { tasks, ready, replaceTasks, removeTask, updateTask, addTask, childId } = useTasks();
   const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const [selectedDay, setSelectedDay] = useState(today);
   const [viewYear, setViewYear] = useState(() => Number(today.slice(0, 4)));
@@ -46,8 +47,22 @@ export default function PlanTasks() {
   const [adding, setAdding] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [autoCopy, setAutoCopy] = useState(false);
+  const [autoCopyBusy, setAutoCopyBusy] = useState(false);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'empty'>('idle');
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    fetchWorkspace().then((w) => setAutoCopy(w.autoCopyEnabled)).catch(() => null);
+  }, []);
+
+  function toggleAutoCopy(next: boolean) {
+    setAutoCopy(next);
+    setAutoCopyBusy(true);
+    updateAutoCopy(next)
+      .then((w) => setAutoCopy(w.autoCopyEnabled))
+      .catch(() => setAutoCopy(!next))
+      .finally(() => setAutoCopyBusy(false));
+  }
 
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
@@ -92,13 +107,16 @@ export default function PlanTasks() {
     timerRef.current = setTimeout(() => setCopyState('idle'), 1500);
   }
 
-  function copyNow() {
+  async function copyNow() {
     const week = new Set(Array.from({ length: 7 }, (_, i) => addDays(selectedWeek, i)));
     if (!tasks.some((t) => week.has(dateOnly(t.taskDate)))) { flash('empty'); return; }
-    const { tasks: next, result } = applyCopyWeek(tasks, selectedWeek);
-    if (result.copied === 0) { flash('empty'); return; }
-    replaceTasks(next);
-    flash('copied');
+    try {
+      const result = await copyToNextWeekApi(selectedWeek);
+      if (result.copied === 0 && result.skippedDuplicates === 0 && result.skippedLimit === 0) { flash('empty'); return; }
+      const refreshed = await fetchTasks(childId ?? undefined);
+      replaceTasks(refreshed.tasks as never);
+      flash('copied');
+    } catch { flash('empty'); }
   }
 
   const monthLabel = `${MONTHS[viewMonth]} ${viewYear}`;
@@ -166,7 +184,8 @@ export default function PlanTasks() {
                 type="checkbox"
                 className="plan-switch-input"
                 checked={autoCopy}
-                onChange={(e) => setAutoCopy(e.target.checked)}
+                disabled={autoCopyBusy}
+                onChange={(e) => toggleAutoCopy(e.target.checked)}
               />
             </label>
           </section>

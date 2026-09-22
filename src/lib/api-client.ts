@@ -193,3 +193,31 @@ export async function redeemApi(childId: string, points: number, note: string) {
     }),
   );
 }
+
+// ---- workspace & weekly copy (Phase 4) ----
+
+export async function fetchWorkspace() {
+  return json<{ autoCopyEnabled: boolean; plan: string; trialEndsAt: string | null }>(
+    await fetch('/api/workspace', { cache: 'no-store' }),
+  );
+}
+
+export async function updateAutoCopy(enabled: boolean) {
+  return json<{ autoCopyEnabled: boolean }>(
+    await fetch('/api/workspace/auto-copy', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled }),
+    }),
+  );
+}
+
+export async function copyToNextWeekApi(weekStart: string) {
+  return json<{ copied: number; skippedDuplicates: number; skippedLimit: number }>(
+    await fetch('/api/tasks/copy-to-next-week', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ weekStart }),
+    }),
+  );
+}
