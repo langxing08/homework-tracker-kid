@@ -106,11 +106,11 @@ export function child2Tasks(): Task[] {
     t2(-2, 'wed-a', 'Math', 'Counting coins', 1),
     t2(-2, 'wed-b', 'Art', 'Color the rainbow', 1),
     t2(-1, 'thu-a', 'Reading', 'Read 10 minutes', 1),
-    t2(1, 'sat-a', 'PE', 'Bike ride', 1, 'pending', { type: 'class', taskTime: '10:00', scheduled: true }),
     // today: both tasks completed (star button demo-able)
     t2(todayOff, 'today-a', 'Math', 'Shapes hunt', 1),
     t2(todayOff, 'today-b', 'Reading', 'Read 10 minutes', 1),
   ];
+  if (todayOff < 5) tasks.push(t2(5, 'sat-a', 'PE', 'Bike ride', 1, 'pending', { type: 'class', taskTime: '10:00', scheduled: true }));
   return tasks;
 }
 

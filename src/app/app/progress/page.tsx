@@ -55,7 +55,8 @@ export default function Progress() {
     [tasks, today],
   );
   const starredToday = Boolean(stars[today]);
-  const canStar = !starredToday && todaySum.completed > 0;
+  const allDoneToday = todaySum.total > 0 && todaySum.completed === todaySum.total;
+  const canStar = !starredToday && allDoneToday;
 
   const cooldownLeft = lastReminder ? Math.max(0, REMINDER_COOLDOWN_MS - (now - new Date(lastReminder).getTime())) : 0;
   const remindedRecently = cooldownLeft > 0;
@@ -169,12 +170,12 @@ export default function Progress() {
             </>
           )}
           <div className="pg-actions">
-            {todaySum.completed < todaySum.total && (
+            {!allDoneToday && (
               <button type="button" className="pg-action-btn pg-remind-btn" onClick={remindChild} disabled={remindedRecently}>
                 {remindedRecently ? 'Reminder sent ✓' : '🔔 Remind'}
               </button>
             )}
-            {todaySum.completed > 0 && (
+            {allDoneToday && (
               <button
                 type="button"
                 className={`pg-action-btn ${starredToday ? 'pg-starred' : 'pg-star-btn'}`}
