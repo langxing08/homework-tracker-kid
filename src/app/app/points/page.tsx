@@ -98,9 +98,9 @@ export default function Points() {
                         onChange={(e) => setNote(e.target.value)}
                         placeholder="Describe the reward" />
             </div>
-            <div className="state">
-              Before balance {balance} · After balance {Math.max(0, balance - (Number(amount) || 0))}
-            </div>
+            {amount && !error && (
+              <p className="redeem-preview">New balance: {balance - (Number(amount) || 0)} pts</p>
+            )}
             {error && <p className="form-error" role="alert">{error}</p>}
             <div className="redeem-dialog-actions">
               <button className="btn btn-outline" type="button" onClick={() => setDialogOpen(false)}>Cancel</button>
