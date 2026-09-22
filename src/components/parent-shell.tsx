@@ -1,7 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { useWorkspace } from '@/lib/children';
+import { logout } from '@/lib/api-client';
 
 const NAV = [
   { href: '/app/tasks', label: 'Tasks' },
@@ -14,8 +17,20 @@ function isCurrent(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/** Redirects to /login when the parent session is absent (client-side guard;
+ *  the API remains the authoritative check). */
+function useAuthGate() {
+  const { authenticated, loading } = useWorkspace();
+  const router = useRouter();
+  useEffect(() => {
+    if (!loading && authenticated === false) router.replace('/login');
+  }, [loading, authenticated, router]);
+}
+
 export function ParentShell({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  useAuthGate();
   return (
     <div className="app-shell">
       <a className="skip" href="#app-content">Skip to content</a>
@@ -27,7 +42,7 @@ export function ParentShell({ children, action }: { children: React.ReactNode; a
               <Link key={item.href} href={item.href} aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}>{item.label}</Link>
             ))}
           </nav>
-          {action ? <div className="app-nav-actions">{action}</div> : null}
+          {action ? <div className="app-nav-actions">{action}</div> : <button type="button" className="btn-ghost" onClick={() => { void logout().then(() => router.replace('/')); }}>Sign out</button>}
         </div>
       </header>
       <nav className="app-tabbar" aria-label="Parent navigation">

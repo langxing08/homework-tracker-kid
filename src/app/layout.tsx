@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { DM_Sans, Newsreader } from 'next/font/google';
 import './globals.css';
+import { WorkspaceProvider } from '@/lib/children';
 
 // Self-hosted at build time: served from our own domain, no runtime
 // dependency on fonts.googleapis.com (unreachable in some regions and
@@ -28,7 +29,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <>
       {/* html/body live here so the font variables cascade everywhere */}
       <html lang="en" className={`${dmSans.variable} ${newsreader.variable}`}>
-        <body>{children}</body>
+        <body>
+          <WorkspaceProvider>{children}</WorkspaceProvider>
+        </body>
       </html>
     </>
   );

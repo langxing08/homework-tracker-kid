@@ -1,39 +1,71 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { addTask as appendTask, deleteTask, loadTasks, saveTasks, updateTask as patchTask } from './tasks-repository';
-import { ACTIVE_CHILD_EVENT, activeChild } from './children';
-import type { Task, TaskType } from './tasks';
-
 /**
- * Task state for one child.
- *  - without argument: follows the ACTIVE child (parent app pages); switches live.
- *  - with childId: pinned to that child (child-facing page).
+ * Task state for one child, backed by the API (Phase 2).
+ *  - without argument: follows the ACTIVE child (parent app pages).
+ *  - with childId: pinned to that child.
  */
+
+import { useCallback, useEffect, useState } from 'react';
+import { ACTIVE_CHILD_EVENT, useWorkspace } from './children';
+import { createTaskApi, deleteTaskApi, fetchTasks, updateTaskApi, type ApiTask, type NewTaskPayload } from './api-client';
+import type { Task } from './tasks';
+
+type ApiTaskOrTask = ApiTask & Task;
+
 export function useTasks(fixedChildId?: string) {
+  const { active, loading: wsLoading } = useWorkspace();
   const [childId, setChildId] = useState<string | null>(fixedChildId ?? null);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [ready, setReady] = useState(false);
 
-  useEffect(() => {
-    function load() {
-      const id = fixedChildId ?? activeChild(window.localStorage).id;
-      setChildId(id);
-      setTasks(loadTasks(window.localStorage, id));
+  const id = fixedChildId ?? active?.id ?? null;
+
+  const load = useCallback(async (cid?: string) => {
+    const target = cid ?? null;
+    if (!target) { setTasks([]); return; }
+    try {
+      const { tasks } = await fetchTasks(target);
+      setTasks(tasks as ApiTaskOrTask[]);
+    } catch {
+      setTasks([]);
     }
-    load();
+  }, []);
+
+  useEffect(() => {
+    if (wsLoading) return;
+    if (!id) { setReady(true); setTasks([]); setChildId(null); return; }
+    setChildId(id);
+    void load(id);
     setReady(true);
     if (fixedChildId) return;
-    window.addEventListener(ACTIVE_CHILD_EVENT, load);
-    return () => window.removeEventListener(ACTIVE_CHILD_EVENT, load);
-  }, [fixedChildId]);
+    function onChange() { void load(id ?? undefined); }
+    window.addEventListener(ACTIVE_CHILD_EVENT, onChange);
+    return () => window.removeEventListener(ACTIVE_CHILD_EVENT, onChange);
+  }, [id, wsLoading, fixedChildId, load]);
 
-  function save(next: Task[]) { setTasks(next); if (childId) saveTasks(window.localStorage, childId, next); }
-  function addTask(input: Omit<Task, 'id' | 'status'>) { const task: Task = { ...input, id: `task-${Date.now()}`, status: 'pending' }; save(appendTask(tasks, task)); return task; }
-  function updateTask(id: string, patch: Partial<Omit<Task, 'id'>>) { save(patchTask(tasks, id, patch)); }
-  function removeTask(id: string) { save(deleteTask(tasks, id)); }
-  function replaceTasks(next: Task[]) { save(next); }
-  return { tasks, ready: ready && childId !== null, addTask, updateTask, removeTask, replaceTasks, childId };
+  const addTask = useCallback(async (input: Omit<NewTaskPayload, 'childId'> & { childId?: string }) => {
+    const cid = input.childId ?? childId;
+    if (!cid) return null;
+    const payload: NewTaskPayload = { ...input, childId: cid } as NewTaskPayload;
+    const { task } = await createTaskApi(payload);
+    setTasks((prev) => [...prev, task as ApiTaskOrTask]);
+    return task as ApiTaskOrTask;
+  }, [childId]);
+
+  const updateTask = useCallback(async (taskId: string, patch: Partial<NewTaskPayload>) => {
+    const { task } = await updateTaskApi(taskId, patch);
+    setTasks((prev) => prev.map((t) => t.id === taskId ? (task as ApiTaskOrTask) : t));
+  }, []);
+
+  const removeTask = useCallback(async (taskId: string) => {
+    await deleteTaskApi(taskId);
+    setTasks((prev) => prev.filter((t) => t.id !== taskId));
+  }, []);
+
+  const replaceTasks = useCallback((next: Task[]) => { setTasks(next); }, []);
+
+  return { tasks, ready: ready && childId !== null && !wsLoading, addTask, updateTask, removeTask, replaceTasks, childId };
 }
 
-export type NewTaskInput = { type: TaskType; subject: string; title: string; taskDate: string; taskTime?: string; endTime?: string; points: number; scheduled?: boolean };
+export type NewTaskInput = NewTaskPayload;

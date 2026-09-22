@@ -2,36 +2,27 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ACTIVE_CHILD_EVENT, ensureFamilyStore, readFamily, setActiveChild } from '@/lib/children';
+import { ACTIVE_CHILD_EVENT, useWorkspace } from '@/lib/children';
 
 /** Header pill: switches the active child. Real switch — all pages follow via ACTIVE_CHILD_EVENT. */
 export function ChildSwitcher() {
-  const [list, setList] = useState<{ id: string; nickname: string; avatar: string }[]>([]);
-  const [active, setActive] = useState<{ id: string; nickname: string; avatar: string } | null>(null);
+  const { children: list, active, setActive, authenticated, loading } = useWorkspace();
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
-    function load() {
-      const store = readFamily(window.localStorage) ?? ensureFamilyStore(window.localStorage);
-      if (!store) return;
-      setList(store.list);
-      setActive(store.list.find((c) => c.id === store.activeId) ?? store.list[0]);
-    }
-    load();
-    window.addEventListener(ACTIVE_CHILD_EVENT, load);
-    window.addEventListener('storage', load);
-    return () => {
-      window.removeEventListener(ACTIVE_CHILD_EVENT, load);
-      window.removeEventListener('storage', load);
-    };
-  }, []);
+    function onChange() { router.refresh(); }
+    window.addEventListener(ACTIVE_CHILD_EVENT, onChange);
+    return () => window.removeEventListener(ACTIVE_CHILD_EVENT, onChange);
+  }, [router]);
 
+  if (loading) return null;
+  if (authenticated === false) return null;
   // single-child families have nothing to switch — hide the pill entirely
   if (!active || list.length < 2) return null;
 
   function pick(id: string) {
-    setActiveChild(window.localStorage, id);
+    setActive(id);
     setOpen(false);
     router.refresh();
   }

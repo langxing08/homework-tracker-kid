@@ -3,11 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ParentShell } from '@/components/parent-shell';
-import { loadPlan, type Plan } from '@/lib/plan';
-import {
-  ACTIVE_CHILD_EVENT, CHILD_EMOJI, CHILD_LIMITS, addChild, ensureFamilyStore, readFamily,
-  removeChild, updateChild, type Child,
-} from '@/lib/children';
+import { CHILD_EMOJI, useWorkspace, type Child } from '@/lib/children';
+import { fetchEntryUrl, regenerateEntryUrl, regeneratePin } from '@/lib/api-client';
 
 type DialogState =
   | { mode: 'closed' }
@@ -16,32 +13,22 @@ type DialogState =
   | { mode: 'delete'; child: Child };
 
 export default function Settings() {
-  const [list, setList] = useState<Child[]>([]);
-  const [plan, setPlan] = useState<Plan>('plus');
+  const { children: list, active, addChild, editChild, removeChild, loading } = useWorkspace();
   const [copied, setCopied] = useState(false);
   const [dialog, setDialog] = useState<DialogState>({ mode: 'closed' });
   const [nickname, setNickname] = useState('');
   const [avatar, setAvatar] = useState('🌟');
   const [formError, setFormError] = useState('');
   const [entryUrl, setEntryUrl] = useState('');
+  const [pinBusy, setPinBusy] = useState<string | null>(null);
 
   useEffect(() => {
-    setPlan(loadPlan());
-    setEntryUrl(`${window.location.origin}/child`);
-    ensureFamilyStore(window.localStorage);
-    function load() {
-      const store = readFamily(window.localStorage);
-      if (!store) return;
-      setList(store.list);
-    }
-    load();
-    window.addEventListener(ACTIVE_CHILD_EVENT, load);
-    return () => window.removeEventListener(ACTIVE_CHILD_EVENT, load);
+    void fetchEntryUrl().then((r) => setEntryUrl(r.entryUrl ?? '')).catch(() => setEntryUrl(''));
   }, []);
 
   useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(false), 1500); return () => clearTimeout(t); }, [copied]);
 
-  const limit = CHILD_LIMITS[plan];
+  const limit = 2; // trial/Basic until Phase 5; server enforces the real limit
   const atLimit = list.length >= limit;
 
   function openEdit(child: Child) {
@@ -58,13 +45,13 @@ export default function Settings() {
     setDialog({ mode: 'add' });
   }
 
-  function saveDialog() {
+  async function saveDialog() {
     const name = nickname.trim();
     if (!name) { setFormError('Give your child a nickname.'); return; }
     if (dialog.mode === 'edit') {
-      updateChild(window.localStorage, dialog.child.id, { nickname: name, avatar });
+      await editChild(dialog.child.id, { nickname: name, avatar });
     } else if (dialog.mode === 'add') {
-      const child = addChild(window.localStorage, plan, name, avatar);
+      const child = await addChild(name, avatar);
       if (!child) { setFormError(`Plan limit reached (${limit}).`); return; }
     }
     setDialog({ mode: 'closed' });
@@ -75,9 +62,28 @@ export default function Settings() {
     if (child) setDialog({ mode: 'delete', child });
   }
 
-  function confirmDelete() {
-    if (dialog.mode === 'delete' && dialog.child) removeChild(window.localStorage, dialog.child.id);
+  async function confirmDelete() {
+    if (dialog.mode === 'delete' && dialog.child) await removeChild(dialog.child.id);
     setDialog({ mode: 'closed' });
+  }
+
+  async function newPin(id: string) {
+    setPinBusy(id);
+    try {
+      const { pin } = await regeneratePin(id);
+      window.dispatchEvent(new Event('ht:active-child'));
+      // simplest refresh: reload the page to re-fetch children with the new PIN
+      window.location.reload();
+      void pin;
+    } catch { /* ignore */ }
+    setPinBusy(null);
+  }
+
+  async function newLink() {
+    try {
+      const { entryUrl } = await regenerateEntryUrl();
+      setEntryUrl(entryUrl);
+    } catch { /* ignore */ }
   }
 
   function copyLink() {
@@ -96,10 +102,10 @@ export default function Settings() {
   const planRow = useMemo(() => (
     <div className="set-plan-row">
       <span className="set-plan-label">Current plan:</span>
-      <strong className="set-plan-name">{plan === 'free' ? 'Free' : plan === 'basic' ? 'Basic' : 'Plus'}</strong>
-      {plan !== 'plus' && <Link className="set-upgrade-btn" href="/#pricing">Upgrade</Link>}
+      <strong className="set-plan-name">Free trial</strong>
+      <Link className="set-upgrade-btn" href="/#pricing">Upgrade</Link>
     </div>
-  ), [plan]);
+  ), []);
 
   return (
     <ParentShell>
@@ -133,10 +139,11 @@ export default function Settings() {
       {/* ---------- CHILD SIGN-IN ---------- */}
       <section className="app-card set-card" aria-label="Child sign-in">
         <h2>Child sign-in</h2>
-        <p className="set-sub">Copy the link to your child’s device. They sign in with their own PIN.</p>
+        <p className="set-sub">Copy the link to your child’s device. Each child signs in with their own PIN.</p>
         <div className="set-link-row">
-          <input className="set-link-input" readOnly value={entryUrl || '…'} aria-label="Family sign-in link" onFocus={(e) => e.currentTarget.select()} />
+          <input className="set-link-input" readOnly value={entryUrl || 'Generating…'} aria-label="Family sign-in link" onFocus={(e) => e.currentTarget.select()} />
           <button type="button" className={`set-copy-btn ${copied ? 'is-done' : ''}`} onClick={copyLink}>{copied ? 'Copied ✓' : 'Copy link'}</button>
+          <button type="button" className="set-copy-btn" onClick={() => void newLink()}>New link</button>
         </div>
         <ul className="set-pin-list">
           {list.map((c) => (
@@ -144,7 +151,10 @@ export default function Settings() {
               <span className="set-pin-avatar" aria-hidden="true">{c.avatar}</span>
               <span className="set-pin-name">{c.nickname}</span>
               <span className="set-pin-label">PIN</span>
-              <strong className="set-pin-num">{c.pin}</strong>
+              <strong className="set-pin-num">{c.pin || '—'}</strong>
+              <button type="button" className="set-text-btn" disabled={pinBusy === c.id} onClick={() => void newPin(c.id)}>
+                {pinBusy === c.id ? '…' : 'New PIN'}
+              </button>
             </li>
           ))}
         </ul>
@@ -168,7 +178,7 @@ export default function Settings() {
                 <p className="set-delete-warn">All of {dialog.child.nickname}’s tasks, progress and points will be deleted. This can’t be undone.</p>
                 <div className="redeem-dialog-actions">
                   <button className="btn btn-outline" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>Cancel</button>
-                  <button className="btn btn-danger" type="button" onClick={confirmDelete}>Delete</button>
+                  <button className="btn btn-danger" type="button" onClick={() => void confirmDelete()}>Delete</button>
                 </div>
               </>
             ) : (
@@ -193,7 +203,7 @@ export default function Settings() {
             {formError && <p className="form-error" role="alert">{formError}</p>}
             <div className="redeem-dialog-actions">
               <button className="btn btn-outline" type="button" onClick={() => setDialog({ mode: 'closed' })}>Cancel</button>
-              <button className="btn btn-primary" type="button" onClick={saveDialog}>{dialog.mode === 'edit' ? 'Save' : 'Add child'}</button>
+              <button className="btn btn-primary" type="button" onClick={() => void saveDialog()}>{dialog.mode === 'edit' ? 'Save' : 'Add child'}</button>
             </div>
             </>
             )}

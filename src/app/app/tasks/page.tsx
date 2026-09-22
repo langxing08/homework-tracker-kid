@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { addDays, applyCopyWeek, dateOnly, weekStartOf } from '@/lib/copy-week';
-import type { Task } from '@/lib/tasks';
+import type { Task, TaskPriority } from '@/lib/tasks';
 import { useTasks } from '@/lib/use-tasks';
 import { TaskForm } from '@/components/plan-task-form';
 import { ParentShell } from '@/components/parent-shell';
@@ -73,8 +73,9 @@ export default function PlanTasks() {
   }
 
   function saveTask(payload: Omit<Task, 'id' | 'status'>) {
-    if (editingId) updateTask(editingId, payload);
-    else addTask(payload);
+    const withDefaults = { priority: 'normal', ...payload } as Omit<Task, 'id' | 'status'> & { priority: TaskPriority };
+    if (editingId) updateTask(editingId, withDefaults);
+    else addTask(withDefaults);
     setAdding(false);
     setEditingId(null);
     setSelectedDay(payload.taskDate.slice(0, 10));
