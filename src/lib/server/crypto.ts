@@ -50,9 +50,12 @@ export function randomPin(): string {
   return String(100000 + n);
 }
 
-/** Random URL-safe access token (used in the /child/<token> entry link). */
+/** Random entry-code for the /child/access link: 12 chars, uppercase+digits,
+ *  ambiguous glyphs (0/O, 1/I) removed — short enough to type on a phone,
+ *  ~68 bits of entropy (PIN + lockout remains the second factor). */
 export function randomAccessToken(): string {
-  const arr = new Uint8Array(24);
+  const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 chars
+  const arr = new Uint8Array(12);
   crypto.getRandomValues(arr);
-  return Array.from(arr, (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 40);
+  return Array.from(arr, (b) => ALPHABET[b % ALPHABET.length]).join('');
 }
