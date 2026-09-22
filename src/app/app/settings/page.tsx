@@ -13,7 +13,7 @@ type DialogState =
   | { mode: 'delete'; child: Child };
 
 export default function Settings() {
-  const { children: list, active, addChild, editChild, removeChild, loading } = useWorkspace();
+  const { children: list, active, addChild, editChild, removeChild, loading, refresh } = useWorkspace();
   const [copied, setCopied] = useState(false);
   const [dialog, setDialog] = useState<DialogState>({ mode: 'closed' });
   const [nickname, setNickname] = useState('');
@@ -71,10 +71,9 @@ export default function Settings() {
     setPinBusy(id);
     try {
       const { pin } = await regeneratePin(id);
+      // update in place — no reload, other children's PINs untouched
+      await refresh();
       window.dispatchEvent(new Event('ht:active-child'));
-      // simplest refresh: reload the page to re-fetch children with the new PIN
-      window.location.reload();
-      void pin;
     } catch { /* ignore */ }
     setPinBusy(null);
   }

@@ -42,17 +42,17 @@ export function WorkspaceProvider({ children: _children }: { children: React.Rea
       const me = await fetchMe();
       setAuthenticated(me.authenticated);
       if (!me.authenticated) { setList([]); setActiveId(null); return; }
-      // first sign-in: the default child has no PIN yet — assign one
-      const pins = await ensurePins().catch(() => null);
       const { children } = await fetchChildren();
-      const mapped: Child[] = children.map((c) => ({ id: c.id, nickname: c.nickname, avatar: c.avatar, pin: c.pin }));
+      // one-time bootstrap: only when a child has no PIN yet (Phase 1 backfill)
+      if (children.some((c) => !c.pin)) await ensurePins().catch(() => null);
+      const fresh = children.some((c) => !c.pin) ? await fetchChildren() : { children };
+      const mapped: Child[] = fresh.children.map((c) => ({ id: c.id, nickname: c.nickname, avatar: c.avatar, pin: c.pin }));
       setList(mapped);
       setActiveId((prev) => {
         const stored = typeof window !== 'undefined' ? window.localStorage.getItem(ACTIVE_KEY) : null;
         const pick = mapped.find((c) => c.id === (prev ?? stored))?.id ?? mapped[0]?.id ?? null;
         return pick;
       });
-      void pins;
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) setAuthenticated(false);
     } finally {

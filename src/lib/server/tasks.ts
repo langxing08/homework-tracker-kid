@@ -242,49 +242,38 @@ export async function deleteTask(
   return { ok: true };
 }
 
-/** Child-side status toggle: only pending <-> completed, only the child's own tasks. */
-export async function setTaskStatus(
+/** Child-side completion: one-way only (PRD 91), only the child's own tasks. */
+export async function completeChildTask(
   db: D1Database,
   workspaceId: string,
   childId: string,
   taskId: string,
-  status: 'pending' | 'completed',
 ): Promise<TaskDto> {
   const row = await db
     .prepare(`SELECT * FROM task WHERE id = ?1 AND parent_workspace_id = ?2 AND child_id = ?3`)
     .bind(taskId, workspaceId, childId)
     .first<TaskRow>();
   if (!row) throw new Error('not_found');
-  if (status === 'completed') {
-    const pts = PRIORITY_POINTS[row.priority as TaskPriority] ?? 1;
-    await db
+  if (row.status === 'completed') {
+    // already completed — idempotent no-op
+    return toDto(row, workspaceToday('UTC'));
+  }
+  const pts = PRIORITY_POINTS[row.priority as TaskPriority] ?? 1;
+  await db.batch([
+    db
       .prepare(
         `UPDATE task SET status = 'completed', completed_at = ?1, updated_at = ?1
          WHERE id = ?2`,
       )
-      .bind(new Date().toISOString(), taskId)
-      .run();
-    // point ledger entry (idempotent on task completion)
-    await db
+      .bind(new Date().toISOString(), taskId),
+    db
       .prepare(
         `INSERT INTO point_ledger (id, parent_workspace_id, child_id, source_task_id, amount, reason, created_at)
          SELECT ?1, ?2, ?3, ?4, ?5, 'task_completed', ?6
          WHERE NOT EXISTS (SELECT 1 FROM point_ledger WHERE source_task_id = ?4 AND reason = 'task_completed')`,
       )
-      .bind(crypto.randomUUID(), workspaceId, childId, taskId, pts, new Date().toISOString())
-      .run();
-  } else {
-    await db
-      .prepare(
-        `UPDATE task SET status = 'pending', completed_at = NULL, updated_at = ?1 WHERE id = ?2`,
-      )
-      .bind(new Date().toISOString(), taskId)
-      .run();
-    await db
-      .prepare(`DELETE FROM point_ledger WHERE source_task_id = ?1 AND reason = 'task_completed'`)
-      .bind(taskId)
-      .run();
-  }
+      .bind(crypto.randomUUID(), workspaceId, childId, taskId, pts, new Date().toISOString()),
+  ]);
   const fresh = await db.prepare(`SELECT * FROM task WHERE id = ?1`).bind(taskId).first<TaskRow>();
   return toDto(fresh!, workspaceToday('UTC'));
 }

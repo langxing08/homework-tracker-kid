@@ -28,6 +28,7 @@
 | 7 | 孩子入口 | 随机链接 + 共享 PIN + 孩子选择器 | **每家庭一条随机不可猜测链接 + 每孩不同 PIN**。输对哪个孩子的 PIN 即进入该孩子身份——PIN 即切换，孩子端**不设**切换器 |
 | 8 | 删除孩子确认 | 输入确认文字 | 确认弹窗即可（前端已实现） |
 | 9 | 订阅页 | 独立 `/app/subscription` | Settings 页一行 `Current plan: <档>`（不显示价格）+ Pricing 在营销首页 `/pricing` tab 切换器。不建独立订阅页 |
+| 10 | 任务模板 | 仅 Plus，最多 20 个 | **不做**。Plus 卖点 = 5 孩 / 全历史 / 每孩每日 30 任务。若日后恢复，基于现有复制逻辑实现 |
 
 **保持 PRD 原样的关键规则**（勿改动）：积分幂等（`child_id + week_start + reason` 查重）、送花每孩每天 1 次不可补送、连续天数实时计算周一清零、逾期后完成不计原日期全完成、周日 15:00 America/Los_Angeles 自动复制（去重键 `child_id + subject + title + new_task_date`）、已完成/逾期任务只读、7×24 试用一次、PayPal 月/年价格不可变（Basic $9.90/$99，Plus $19.90/$199）。
 
@@ -78,7 +79,7 @@ POST /api/child/logout
 
 - PRD 第 8 节 schema 基本可用，但 Child 需要独立 `pin_hash`（偏差 #7：每孩一个 PIN，不再共享）
 - `PointLedger.reason` 的 `task_completed` 需带优先级积分（+1/2/3）
-- Task 去掉前端不采集的 `duration_minutes`、`source_type`（可留列不填）
+- Task 去掉前端不采集的 `duration_minutes`、`source_type`（可留列不填）；**无任务模板表**（偏差 #10）
 
 ---
 
