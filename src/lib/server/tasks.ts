@@ -107,6 +107,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^\d{2}:\d{2}$/;
 
 function validInput(input: TaskInput): TaskOpError | null {
+  if (input.type !== 'homework' && input.type !== 'class') return 'invalid_input';
   if (!input.title?.trim()) return 'invalid_input';
   if (input.title.length > 20) return 'title_too_long';
   if (input.description && input.description.length > 50) return 'description_too_long';
