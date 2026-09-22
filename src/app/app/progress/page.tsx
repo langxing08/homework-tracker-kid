@@ -1,14 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ParentShell } from '@/components/parent-shell';
 import { ChildSwitcher } from '@/components/child-switcher';
 import { useTasks } from '@/lib/use-tasks';
 import { dateOnly, addDays, weekStartOf } from '@/lib/copy-week';
-import {
-  daySummary, fmtDayLabel, fmtWeekLabel, historyWeeks, loadPlan, loadReminder, loadStars,
-  saveReminder, saveStars, streakDays, weekSummaries, REMINDER_COOLDOWN_MS, type Plan,
-} from '@/lib/progress';
+import { fmtDayLabel, fmtWeekLabel, loadReminder, saveReminder, REMINDER_COOLDOWN_MS } from '@/lib/progress';
+import { fetchProgress, giveStarApi, type ApiProgress } from '@/lib/api-client';
 
 const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -16,17 +14,34 @@ export default function Progress() {
   const { tasks, ready, childId } = useTasks();
   const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const thisWeekStart = useMemo(() => weekStartOf(today), [today]);
-  const [plan, setPlan] = useState<Plan>('plus');
-  const [stars, setStars] = useState<Record<string, string>>({});
+  const [plan, setPlan] = useState<'free' | 'basic' | 'plus'>('basic'); // trial = Basic until Phase 5
+  const [progress, setProgress] = useState<ApiProgress | null>(null);
+  const [viewWeek, setViewWeek] = useState<string | null>(null); // null = current week
   const [lastReminder, setLastReminder] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const [viewWeek, setViewWeek] = useState<string | null>(null); // null = current week
   const [selectedDay, setSelectedDay] = useState<string>(today);
   const [toast, setToast] = useState<string | null>(null);
 
+  const loadProgress = useCallback(async (cid: string, week?: string) => {
+    try { setProgress(await fetchProgress(cid, week)); } catch { setProgress(null); }
+  }, []);
+
   useEffect(() => {
-    setPlan(loadPlan());
-    setStars(loadStars());
+    if (childId) void loadProgress(childId, viewWeek ?? undefined);
+  }, [childId, viewWeek, loadProgress]);
+
+  function shiftWeek(delta: number) {
+    const base = viewWeek ?? thisWeekStart;
+    const next = addDays(base, delta * 7);
+    if (delta < 0 && next < oldestWeek) return;
+    if (delta > 0 && next > thisWeekStart) return;
+    setViewWeek(next === thisWeekStart ? null : next);
+    const idx = week.days.findIndex((d) => d.date === selectedDay);
+    const keep = idx >= 0 ? idx : (next > base ? 6 : 0);
+    setSelectedDay(addDays(next, Math.min(keep, 6)));
+  }
+
+  useEffect(() => {
     setLastReminder(loadReminder()?.lastSent ?? null);
     const t = setInterval(() => setNow(Date.now()), 30_000);
     return () => clearInterval(t);
@@ -38,16 +53,21 @@ export default function Progress() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  const weekStart = viewWeek ?? thisWeekStart;
-  const week = useMemo(() => weekSummaries(tasks, weekStart, today), [tasks, weekStart, today]);
-  const todaySum = useMemo(() => daySummary(tasks, today, today), [tasks, today]);
+  // derived locally from live tasks (same shapes as before); stars/streak from API
+  const stars = progress?.stars ?? {};
+  const week = useMemo(() => {
+    const days = (progress?.week.days ?? []).map((d) => ({ ...d }));
+    if (days.length === 7) return { weekStart: progress!.week.weekStart, days };
+    return { weekStart: thisWeekStart, days: Array.from({ length: 7 }, (_, i) => ({ date: addDays(thisWeekStart, i), total: 0, completed: 0, status: 'none' as const })) };
+  }, [progress, thisWeekStart]);
+  const todaySum = useMemo(() => week.days.find((d) => d.date === today) ?? { date: today, total: 0, completed: 0, status: 'none' as const }, [week, today]);
   const todayTasks = useMemo(
     () => [...tasks.filter((t) => dateOnly(t.taskDate) === today)]
       .sort((a, b) => Number(a.status === 'completed') - Number(b.status === 'completed')),
     [tasks, today],
   );
-  // streak this week: consecutive all-done (or empty) days counted back from today, within the current week
-  const streakThisWeek = useMemo(() => Math.min(streakDays(tasks, today), 7), [tasks, today]);
+  const streakDays = progress?.streakDays ?? 0;
+  const streakThisWeek = Math.min(streakDays, 7);
   const attentionTasks = useMemo(
     () => tasks
       .filter((t) => t.status !== 'completed' && dateOnly(t.taskDate) < today)
@@ -56,36 +76,44 @@ export default function Progress() {
   );
   const starredToday = Boolean(stars[today]);
   const allDoneToday = todaySum.total > 0 && todaySum.completed === todaySum.total;
-  const canStar = !starredToday && allDoneToday;
+  const canStar = progress ? progress.canGiveStarToday : !starredToday && allDoneToday;
 
   const cooldownLeft = lastReminder ? Math.max(0, REMINDER_COOLDOWN_MS - (now - new Date(lastReminder).getTime())) : 0;
   const remindedRecently = cooldownLeft > 0;
 
-  const selectedSummary = useMemo(() => daySummary(tasks, selectedDay, today), [tasks, selectedDay, today]);
+  const selectedSummary = useMemo(() => week.days.find((d) => d.date === selectedDay) ?? { date: selectedDay, total: 0, completed: 0, status: 'none' as const }, [week, selectedDay]);
   const selectedTasks = useMemo(
     () => [...tasks.filter((t) => dateOnly(t.taskDate) === selectedDay)]
       .sort((a, b) => Number(a.status === 'completed') - Number(b.status === 'completed')),
     [tasks, selectedDay],
   );
 
+  const historyWeeksCount = plan === 'free' ? 1 : plan === 'basic' ? 4 : 52;
   const oldestWeek = useMemo(
-    () => addDays(thisWeekStart, -7 * (historyWeeks(plan) - 1)),
-    [plan, thisWeekStart],
+    () => addDays(thisWeekStart, -7 * (historyWeeksCount - 1)),
+    [historyWeeksCount, thisWeekStart],
   );
 
   const planBadge = plan === 'free' ? 'Free · 7 days' : plan === 'basic' ? 'Basic · 4 weeks' : '';
-  const planHint = plan === 'free'
-    ? 'Free plan shows 7 days of history. Upgrade to see more.'
-    : plan === 'basic'
-      ? 'Basic includes 4 weeks of history.'
-      : '';
+  const planHint = progress?.historyLimited
+    ? 'Your plan shows limited history. Upgrade to see more.'
+    : plan === 'free'
+      ? 'Free plan shows 7 days of history. Upgrade to see more.'
+      : plan === 'basic'
+        ? 'Basic includes 4 weeks of history.'
+        : '';
 
-  function giveStar() {
+  async function giveStar() {
+    if (!childId) return;
     if (!canStar) { setToast('Star already sent today'); return; }
-    const next = { ...stars, [today]: new Date().toISOString() };
-    setStars(next);
-    saveStars(next);
-    setToast('Star sent ⭐');
+    try {
+      await giveStarApi(childId);
+      await loadProgress(childId);
+      setToast('Star sent ⭐');
+    } catch (e) {
+      const code = e instanceof Error ? e.message : '';
+      setToast(code === 'not_all_done_today' ? 'Finish today\u2019s tasks first' : 'Star already sent today');
+    }
   }
 
   function remindChild() {
@@ -94,26 +122,7 @@ export default function Progress() {
     setLastReminder(state.lastSent);
     saveReminder(state);
     setNow(Date.now());
-    try {
-      const key = 'homework-tracker:reminder-queue:v1';
-      const all = JSON.parse(window.localStorage.getItem(key) ?? '{}');
-      const queue = all[childId ?? ''] ?? [];
-      queue.push({ at: state.lastSent, pendingTask: todayTasks.find((t) => t.status !== 'completed')?.title ?? 'your tasks' });
-      all[childId ?? ''] = queue.slice(-20);
-      window.localStorage.setItem(key, JSON.stringify(all));
-    } catch { /* ignore */ }
     setToast('Reminder sent 🔔');
-  }
-
-  function shiftWeek(delta: number) {
-    const next = addDays(weekStart, delta * 7);
-    if (delta < 0 && next < oldestWeek) return;
-    if (delta > 0 && next > thisWeekStart) return;
-    setViewWeek(next === thisWeekStart ? null : next);
-    // keep the same weekday selected while flipping weeks
-    const idx = Number(selectedDay.slice(8)) ? week.days.findIndex((d) => d.date === selectedDay) : 0;
-    const keep = idx >= 0 ? idx : (next > weekStart ? 6 : 0);
-    setSelectedDay(addDays(next, Math.min(keep, 6)));
   }
 
   function dueLabel(iso: string) {
@@ -121,7 +130,7 @@ export default function Progress() {
     return `due ${fmtDayLabel(iso)}`;
   }
 
-  const isCurrentWeek = weekStart === thisWeekStart;
+  const isCurrentWeek = week.weekStart === thisWeekStart;
 
   return (
     <ParentShell>
@@ -191,9 +200,9 @@ export default function Progress() {
         {/* ---------- WEEKLY ---------- */}
         <section className="app-card pg-weekcard" aria-label="Weekly progress">
           <h2 className="pg-weekcard-title">Weekly</h2>
-          <p className="pg-stat-text">{week.completed} of {week.total} tasks completed</p>
-          <div className="pg-mini-bar" role="progressbar" aria-valuenow={week.completed} aria-valuemax={week.total}>
-            <span style={{ width: `${week.total ? (week.completed / week.total) * 100 : 0}%` }} />
+          <p className="pg-stat-text">{week.days.reduce((s, d) => s + d.completed, 0)} of {week.days.reduce((s, d) => s + d.total, 0)} tasks completed</p>
+          <div className="pg-mini-bar" role="progressbar" aria-valuenow={week.days.reduce((s, d) => s + d.completed, 0)} aria-valuemax={week.days.reduce((s, d) => s + d.total, 0)}>
+            <span style={{ width: `${week.days.reduce((s, d) => s + d.total, 0) ? (week.days.reduce((s, d) => s + d.completed, 0) / week.days.reduce((s, d) => s + d.total, 0)) * 100 : 0}%` }} />
           </div>
           <p className="pg-stat-text">{streakThisWeek} {streakThisWeek === 1 ? 'day' : 'days'} streak this week</p>
           <div className="pg-segments" aria-hidden="true">
@@ -201,8 +210,8 @@ export default function Progress() {
           </div>
           <div className="pg-week-head">
             <div className="pg-week-nav">
-              <button type="button" className="pg-nav-arrow" aria-label="Previous week" onClick={() => shiftWeek(-1)} disabled={weekStart <= oldestWeek}>‹</button>
-              <span className="pg-week-label">Week of {fmtWeekLabel(weekStart)}</span>
+              <button type="button" className="pg-nav-arrow" aria-label="Previous week" onClick={() => shiftWeek(-1)} disabled={week.weekStart <= oldestWeek}>‹</button>
+              <span className="pg-week-label">Week of {fmtWeekLabel(week.weekStart)}</span>
               <button type="button" className="pg-nav-arrow" aria-label="Next week" onClick={() => shiftWeek(1)} disabled={isCurrentWeek}>›</button>
             </div>
             <span className="pg-plan-badge">{planBadge}</span>
@@ -227,6 +236,7 @@ export default function Progress() {
                     d.status === 'partial' ? 'is-partial' : '',
                     d.status === 'none' ? 'is-none' : '',
                     d.date > today ? 'is-future' : '',
+                    starred ? 'is-starred' : '',
                   ].filter(Boolean).join(' ')}
                   onClick={() => setSelectedDay(d.date)}
                 >

@@ -1,10 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { today, weekEnd, weekStart } from '@/lib/mock-data';
 import { groupChildTasks, progressPercent, taskCounts, type Task } from '@/lib/tasks';
-import { earnLedger, flatLedger, loadRedemptions } from '@/lib/points-ledger';
-import { loadStars } from '@/lib/progress';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -29,27 +26,26 @@ export default function ChildTasks() {
   const [view, setView] = useState<'today'|'week'>('today');
   const [busy, setBusy] = useState<string | null>(null);
   const [celebrate, setCelebrate] = useState<{ title: string; points: number } | null>(null);
-  const [redemptions, setRedemptions] = useState<import('@/lib/points-ledger').LedgerEntry[]>([]);
-  const [stars, setStars] = useState<Record<string, string>>({});
+  const [balance, setBalance] = useState(0);
   const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const weekStartStr = useMemo(() => {
+    const d = new Date(`${todayStr}T00:00:00Z`);
+    const dow = d.getUTCDay();
+    return new Date(d.setUTCDate(d.getUTCDate() + (dow === 0 ? -6 : 1 - dow))).toISOString().slice(0, 10);
+  }, [todayStr]);
+  const weekEndStr = useMemo(() => new Date(new Date(`${weekStartStr}T00:00:00Z`).getTime() + 6 * 86400000).toISOString().slice(0, 10), [weekStartStr]);
 
   useEffect(() => {
     fetch('/api/child/tasks', { cache: 'no-store' }).then(async (r) => {
       if (r.status === 401) { setAuthed(false); return; }
-      const d = (await r.json()) as { child: ChildMe; tasks: Task[] };
-      setMe(d.child); setTasks(d.tasks); setAuthed(true);
+      const d = (await r.json()) as { child: ChildMe; tasks: Task[]; balance: number };
+      setMe(d.child); setTasks(d.tasks); setBalance(d.balance ?? 0); setAuthed(true);
     }).catch(() => setAuthed(false));
-    setRedemptions(loadRedemptions(window.localStorage));
-    setStars(loadStars(me?.id));
-  }, [me?.id]);
+  }, []);
 
   useEffect(() => { if (!celebrate) return; const timer = window.setTimeout(() => setCelebrate(null), 2400); return () => window.clearTimeout(timer); }, [celebrate]);
 
-  const balance = useMemo(
-    () => flatLedger(earnLedger(tasks, stars, todayStr), redemptions).balance,
-    [tasks, stars, redemptions, todayStr],
-  );
-  const groups = useMemo(() => groupChildTasks(tasks, today, weekStart, weekEnd), [tasks]);
+  const groups = useMemo(() => groupChildTasks(tasks, todayStr, weekStartStr, weekEndStr), [tasks]);
   const weekDays = useMemo(() => {
     const byDate = new Map<string, Task[]>();
     groups.thisWeek.forEach((task) => {
@@ -73,6 +69,7 @@ export default function ChildTasks() {
         const d = (await res.json()) as { task: Task };
         setTasks((prev) => prev.map((t) => t.id === id ? d.task : t));
         setCelebrate({ title: d.task.title, points: d.task.points });
+        setBalance((b) => b + d.task.points);
       }
     } finally {
       setBusy(null);

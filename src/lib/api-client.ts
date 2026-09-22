@@ -148,3 +148,48 @@ export async function updateTaskApi(id: string, patch: Partial<NewTaskPayload>) 
 export async function deleteTaskApi(id: string) {
   return json<{ ok: true }>(await fetch(`/api/tasks/${id}`, { method: 'DELETE' }));
 }
+
+// ---- progress & points (Phase 3) ----
+
+export interface ApiDaySummary { date: string; total: number; completed: number; status: 'none' | 'partial' | 'done' | 'future' }
+export interface ApiProgress {
+  childId: string;
+  week: { weekStart: string; days: ApiDaySummary[] };
+  completed: number;
+  total: number;
+  streakDays: number;
+  stars: Record<string, string>;
+  historyWeeks: string[];
+  canGiveStarToday: boolean;
+  historyLimited: boolean;
+}
+
+export async function fetchProgress(childId: string, week?: string) {
+  const qs = new URLSearchParams({ childId });
+  if (week) qs.set('week', week);
+  return json<ApiProgress>(await fetch(`/api/progress?${qs}`, { cache: 'no-store' }));
+}
+
+export async function giveStarApi(childId: string) {
+  return json<{ starDate: string; ledgerEntry: { kind: string; points: number } }>(
+    await fetch(`/api/children/${childId}/give-star`, { method: 'POST' }),
+  );
+}
+
+export interface ApiLedgerEntry { id: string; date: string; kind: 'task' | 'star' | 'streak' | 'weekly' | 'redeem'; points: number; note: string }
+
+export async function fetchPoints(childId: string) {
+  return json<{ childId: string; balance: number; rows: ApiLedgerEntry[] }>(
+    await fetch(`/api/children/${childId}/points`, { cache: 'no-store' }),
+  );
+}
+
+export async function redeemApi(childId: string, points: number, note: string) {
+  return json<{ balance: number; entry: ApiLedgerEntry }>(
+    await fetch(`/api/children/${childId}/redeem`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ points, note }),
+    }),
+  );
+}

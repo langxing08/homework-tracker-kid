@@ -1,13 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ParentShell } from '@/components/parent-shell';
 import { ChildSwitcher } from '@/components/child-switcher';
 import { useTasks } from '@/lib/use-tasks';
-import {
-  earnLedger, flatLedger, ledgerKindLabel, loadRedemptions, saveRedemptions,
-  loadStarsSafe, type LedgerEntry,
-} from '@/lib/points-ledger';
+import { fetchPoints, redeemApi, type ApiLedgerEntry } from '@/lib/api-client';
 import { fmtDayLabel } from '@/lib/progress';
 
 const KIND_ICON: Record<string, string> = {
@@ -18,40 +15,56 @@ const KIND_ICON: Record<string, string> = {
   redeem: '🎁',
 };
 
+const KIND_LABEL: Record<string, string> = {
+  task: 'Task completed',
+  star: 'Star from parent',
+  streak: '3-day streak bonus',
+  weekly: 'Weekly all-done bonus',
+  redeem: 'Redeemed by parent',
+};
+
 export default function Points() {
-  const { tasks, ready } = useTasks();
-  const [redemptions, setRedemptions] = useState<LedgerEntry[]>([]);
-  const [stars, setStars] = useState<Record<string, string>>({});
+  const { ready, childId } = useTasks();
+  const [rows, setRows] = useState<ApiLedgerEntry[]>([]);
+  const [balance, setBalance] = useState<number | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [amount, setAmount] = useState('');
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
-  const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
-  useEffect(() => {
-    setRedemptions(loadRedemptions(window.localStorage));
-    setStars(loadStarsSafe());
+  const today = new Date().toISOString().slice(0, 10);
+
+  const load = useCallback(async (cid: string) => {
+    try {
+      const d = await fetchPoints(cid);
+      setRows(d.rows);
+      setBalance(d.balance);
+    } catch { /* keep last */ }
   }, []);
 
-  const earn = useMemo(() => earnLedger(tasks, stars, today), [tasks, stars, today]);
-  const { rows, balance } = useMemo(() => flatLedger(earn, redemptions), [earn, redemptions]);
+  useEffect(() => {
+    if (childId) void load(childId);
+  }, [childId, load]);
 
-  function confirmRedeem() {
+  async function confirmRedeem() {
+    if (!childId) return;
     const n = Number(amount);
     if (!Number.isInteger(n) || n <= 0) { setError('Enter a whole number of 1 or more.'); return; }
-    if (n > balance) { setError(`Not enough points. Balance is ${balance}.`); return; }
-    const entry: LedgerEntry = {
-      id: `redeem-${Date.now()}`,
-      date: today,
-      kind: 'redeem',
-      points: -n,
-      note: note.trim().slice(0, 100),
-    };
-    const next = [...redemptions, entry];
-    setRedemptions(next);
-    saveRedemptions(window.localStorage, next);
-    setDialogOpen(false);
-    setAmount(''); setNote(''); setError('');
+    if (balance !== null && n > balance) { setError(`Not enough points. Balance is ${balance}.`); return; }
+    setBusy(true);
+    try {
+      const d = await redeemApi(childId, n, note);
+      setBalance(d.balance);
+      setDialogOpen(false);
+      setAmount(''); setNote(''); setError('');
+      await load(childId);
+    } catch (e) {
+      const code = e instanceof Error ? e.message : '';
+      setError(code === 'insufficient_balance' ? `Not enough points. Balance is ${balance}.` : 'Something went wrong. Try again.');
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -62,7 +75,7 @@ export default function Points() {
       <section className="app-card points-balance-card">
         <div>
           <h2>Current balance</h2>
-          <strong className="points-balance">{ready ? balance : '—'} pts</strong>
+          <strong className="points-balance">{ready && balance !== null ? balance : '—'} pts</strong>
         </div>
         <button className="btn btn-primary" type="button" onClick={() => setDialogOpen(true)}>Redeem points</button>
       </section>
@@ -72,7 +85,7 @@ export default function Points() {
         {rows.length === 0 ? <div className="state">No point activity yet.</div> : rows.map((e) => (
           <div className="task-row" key={e.id}>
             <div className="task-meta">
-              <strong><span className="pts-icon" aria-hidden="true">{KIND_ICON[e.kind]}</span> {ledgerKindLabel(e.kind)}</strong>
+              <strong><span className="pts-icon" aria-hidden="true">{KIND_ICON[e.kind]}</span> {KIND_LABEL[e.kind] ?? e.kind}</strong>
               <small>{e.date === today ? 'Today' : fmtDayLabel(e.date)}{e.note ? ` · ${e.note}` : ''}</small>
             </div>
             <strong className={e.points > 0 ? 'pts-earn' : 'pts-spend'}>{e.points > 0 ? `+${e.points}` : e.points}</strong>
@@ -99,12 +112,12 @@ export default function Points() {
                         placeholder="Describe the reward" />
             </div>
             {amount && !error && (
-              <p className="redeem-preview">New balance: {balance - (Number(amount) || 0)} pts</p>
+              <p className="redeem-preview">New balance: {(balance ?? 0) - (Number(amount) || 0)} pts</p>
             )}
             {error && <p className="form-error" role="alert">{error}</p>}
             <div className="redeem-dialog-actions">
               <button className="btn btn-outline" type="button" onClick={() => setDialogOpen(false)}>Cancel</button>
-              <button className="btn btn-primary" type="button" onClick={confirmRedeem}>Confirm</button>
+              <button className="btn btn-primary" type="button" onClick={confirmRedeem} disabled={busy}>Confirm</button>
             </div>
           </div>
         </div>
