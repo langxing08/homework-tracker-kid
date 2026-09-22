@@ -337,8 +337,7 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .pin-submit { width: min(260px, 100%); font-size: 18px; min-height: 52px; }
 
 /* ---- child entry: QR dialog + type-in code (settings) ---- */
-.set-qr-card { text-align: center; }
-.set-qr-wrap { display: grid; place-items: center; padding: 18px; background: #fff; border: 1px solid var(--lilac-border); border-radius: 16px; margin: 8px 0 4px; }
-.set-link-type-hint { margin: 12px 0 0; color: var(--lilac-muted); font-size: 14px; }
-.set-entry-code { display: inline-block; margin-left: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; letter-spacing: 0.14em; color: var(--lilac-ink); background: #f4f0fc; border: 1px solid var(--lilac-border); border-radius: 8px; padding: 4px 10px; user-select: all; }
+
+
+
 

@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { QRCodeSVG } from 'qrcode.react';
 import { ParentShell } from '@/components/parent-shell';
 import { CHILD_EMOJI, useWorkspace, type Child } from '@/lib/children';
 import { fetchEntryUrl, regenerateEntryUrl, regeneratePin } from '@/lib/api-client';
@@ -22,7 +21,6 @@ export default function Settings() {
   const [formError, setFormError] = useState('');
   const [entryUrl, setEntryUrl] = useState('');
   const [pinBusy, setPinBusy] = useState<string | null>(null);
-  const [showQr, setShowQr] = useState(false);
 
   useEffect(() => {
     void fetchEntryUrl().then((r) => setEntryUrl(r.entryUrl ?? '')).catch(() => setEntryUrl(''));
@@ -94,15 +92,11 @@ export default function Settings() {
   }
 
   useEffect(() => {
-    if (dialog.mode === 'closed' && !showQr) return;
-    function onKey(e: KeyboardEvent) { if (e.key === 'Escape') { setDialog({ mode: 'closed' }); setShowQr(false); } }
+    if (dialog.mode === 'closed') return;
+    function onKey(e: KeyboardEvent) { if (e.key === 'Escape') setDialog({ mode: 'closed' }); }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [dialog.mode, showQr]);
-
-  const entryCode = useMemo(() => {
-    try { return new URL(entryUrl).searchParams.get('token') ?? ''; } catch { return ''; }
-  }, [entryUrl]);
+  }, [dialog.mode]);
 
   const planRow = useMemo(() => (
     <div className="set-plan-row">
@@ -148,13 +142,8 @@ export default function Settings() {
         <div className="set-link-row">
           <input className="set-link-input" readOnly value={entryUrl || 'Generating…'} aria-label="Family sign-in link" onFocus={(e) => e.currentTarget.select()} />
           <button type="button" className={`set-copy-btn ${copied ? 'is-done' : ''}`} onClick={copyLink}>{copied ? 'Copied ✓' : 'Copy link'}</button>
-          <button type="button" className="set-copy-btn" onClick={() => setShowQr(true)}>QR code</button>
           <button type="button" className="set-copy-btn" onClick={() => void newLink()}>New link</button>
         </div>
-        <p className="set-link-type-hint">
-          On another device, scan the QR code — or open homework-kid.online/child and enter the code:
-          <strong className="set-entry-code">{entryCode || '…'}</strong>
-        </p>
         <ul className="set-pin-list">
           {list.map((c) => (
             <li key={c.id} className="set-pin-row">
@@ -217,22 +206,6 @@ export default function Settings() {
             </div>
             </>
             )}
-          </div>
-        </div>
-      )}
-      {/* ---------- QR CODE DIALOG ---------- */}
-      {showQr && entryUrl && (
-        <div className="redeem-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-title"
-             onClick={(e) => { if (e.target === e.currentTarget) setShowQr(false); }}>
-          <div className="redeem-dialog-card set-qr-card">
-            <h2 id="qr-title">Scan to sign in</h2>
-            <p className="set-sub">Point your child’s device camera at this code.</p>
-            <div className="set-qr-wrap">
-              <QRCodeSVG value={entryUrl} size={220} level="M" />
-            </div>
-            <div className="redeem-dialog-actions">
-              <button className="btn btn-primary" type="button" autoFocus onClick={() => setShowQr(false)}>Done</button>
-            </div>
           </div>
         </div>
       )}
