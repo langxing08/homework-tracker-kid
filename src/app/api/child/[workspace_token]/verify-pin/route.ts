@@ -40,7 +40,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ wor
   const result = await verifyPin(db, workspace_token, body.pin);
   if (!result.ok) {
     const status = result.error === 'invalid_token' ? 404 : result.error === 'locked' ? 429 : 401;
-    return NextResponse.json({ error: result.error }, { status });
+    return NextResponse.json(
+      { error: result.error, attemptsLeft: result.attemptsLeft, lockedUntil: result.lockedUntil },
+      { status },
+    );
   }
 
   const session = await createChildSession(db, result.workspaceId, result.child.id);

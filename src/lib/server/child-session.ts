@@ -57,6 +57,10 @@ async function workspaceByToken(db: D1Database, token: string): Promise<Workspac
 
 export type VerifyPinError = 'invalid_token' | 'no_children' | 'wrong_pin' | 'locked';
 
+export type VerifyPinResult =
+  | { ok: true; workspaceId: string; child: ChildProfile }
+  | { ok: false; error: VerifyPinError; attemptsLeft?: number; lockedUntil?: string };
+
 /**
  * Verify a 6-digit PIN against every child in the workspace reached by the
  * entry token. Whichever child's PIN matches defines the session identity
@@ -66,7 +70,7 @@ export async function verifyPin(
   db: D1Database,
   token: string,
   pin: string,
-): Promise<{ ok: true; workspaceId: string; child: ChildProfile } | { ok: false; error: VerifyPinError }> {
+): Promise<VerifyPinResult> {
   if (!/^\d{6}$/.test(pin)) return { ok: false, error: 'wrong_pin' };
   const secret = await getSessionSecret();
   if (!secret) return { ok: false, error: 'invalid_token' };
@@ -120,7 +124,8 @@ export async function verifyPin(
     )
     .bind(attempts, lockUntil, ws.id)
     .run();
-  return { ok: false, error: locked ? 'locked' : 'wrong_pin' };
+  if (locked) return { ok: false, error: 'locked', lockedUntil: lockUntil ?? undefined };
+  return { ok: false, error: 'wrong_pin', attemptsLeft: PIN_MAX_ATTEMPTS - attempts };
 }
 
 export async function createChildSession(

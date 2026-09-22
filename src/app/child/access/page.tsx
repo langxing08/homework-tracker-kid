@@ -22,17 +22,29 @@ export default function ChildAccessPage() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!token || pin.length !== 6) { setError('Enter your 6-digit PIN.'); return; }
-    setBusy(true); setError('');
+    setError('');
+    if (!token) { setError('This link is missing its code. Ask your parent for a fresh link.'); return; }
+    if (pin.length !== 6) { setError('Enter all 6 digits of your PIN.'); return; }
+    setBusy(true);
     try {
       const res = await fetch(`/api/child/${encodeURIComponent(token)}/verify-pin`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ pin }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      const data = (await res.json().catch(() => ({}))) as { error?: string; attemptsLeft?: number };
       if (!res.ok) {
-        setError(data.error === 'locked' ? 'Too many tries. Wait 10 minutes.' : (data.error === 'wrong_pin' ? 'Wrong PIN. Try again.' : 'Something went wrong.'));
+        if (data.error === 'locked') {
+          setError('Too many tries. Wait 10 minutes, then ask your parent if you forgot your PIN.');
+        } else if (data.error === 'wrong_pin' && typeof data.attemptsLeft === 'number') {
+          setError(`That PIN isn't right. ${data.attemptsLeft} ${data.attemptsLeft === 1 ? 'try' : 'tries'} left.`);
+        } else if (data.error === 'wrong_pin') {
+          setError("That PIN isn't right. Try again.");
+        } else if (data.error === 'invalid_token') {
+          setError('This link is old or invalid. Ask your parent for a fresh link.');
+        } else {
+          setError('Something went wrong. Try again.');
+        }
         return;
       }
       // redirect into the child space — cookie already set
