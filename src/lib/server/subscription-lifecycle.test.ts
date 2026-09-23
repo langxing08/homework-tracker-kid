@@ -101,4 +101,17 @@ describe('processWebhook lifecycle states', () => {
     expect(w?.sql).not.toMatch(/SET tier=/i);
     expect(w?.sql).not.toMatch(/status=/i);
   });
+
+  it('REFUNDED is observed without tier change (manual handling by design)', async () => {
+    const db = fakeDb();
+    const ev = { id: 'WH-RF1', event_type: 'PAYMENT.SALE.REFUNDED', resource: { id: '9UG96174FN137594C' } } as WebhookEvent;
+    expect(await processWebhook(db, ev)).toBe('refund_observed');
+    expect(db.writes.some((w: { sql: string }) => /UPDATE subscription/i.test(w.sql))).toBe(false);
+  });
+
+  it('CHECKOUT.ORDER.APPROVED without order id returns no_order', async () => {
+    const db = fakeDb();
+    const ev = { id: 'WH-O1', event_type: 'CHECKOUT.ORDER.APPROVED', resource: {} } as WebhookEvent;
+    expect(await processWebhook(db, ev)).toBe('no_order');
+  });
 });
