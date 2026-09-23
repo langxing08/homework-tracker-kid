@@ -259,9 +259,9 @@ export async function checkoutApi(body: { plan: 'basic' | 'plus'; billing: 'mont
   );
 }
 
-export async function upgradeApi() {
+export async function upgradeApi(billing: 'monthly' | 'annual') {
   return json<{ approveUrl: string | null; topUpUrl: string | null; topUpMonths: number; topUpAmount: string }>(
-    await fetch('/api/subscription/upgrade', { method: 'POST' }),
+    await fetch('/api/subscription/upgrade', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ billing }) }),
   );
 }
 

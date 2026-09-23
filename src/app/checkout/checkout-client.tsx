@@ -19,7 +19,7 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
     if (!topupDone) return;
     void (async () => {
       try {
-        const r = await upgradeApi();
+        const r = await upgradeApi('annual');
         if (r.approveUrl) window.location.href = r.approveUrl;
       } catch {
         /* user can retry via button */
@@ -31,7 +31,7 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
     setBusy(true); setError('');
     try {
       const isUpgrade = sub?.tier === 'basic' && isPlus;
-      const r = isUpgrade ? await upgradeApi() : await checkoutApi({ plan: isPlus ? 'plus' : 'basic', billing: billing as 'monthly' | 'annual' });
+      const r = isUpgrade ? await upgradeApi(billing as 'monthly' | 'annual') : await checkoutApi({ plan: isPlus ? 'plus' : 'basic', billing: billing as 'monthly' | 'annual' });
       // Annual upgrade returns TWO links: pay the top-up FIRST, then revise consent.
       const topUpUrl = 'topUpUrl' in r ? r.topUpUrl : null;
       if (topUpUrl) { window.location.href = topUpUrl; return; }

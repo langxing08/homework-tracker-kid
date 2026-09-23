@@ -5,9 +5,13 @@ import { getSubscriptionRow, annualTopUp } from '@/lib/server/subscription';
 import { reviseSubscription, createTopUpOrder, paypalConfigured } from '@/lib/server/paypal';
 
 /**
- * POST /api/subscription/upgrade — basic → plus (design/12 D1).
- * Monthly: revise only, no charge this cycle, next cycle at Plus price.
- * Annual: revise + one-time top-up order (remaining whole months × $10, floored).
+ * POST /api/subscription/upgrade — body { billing: 'monthly' | 'annual' } (design/12 D1).
+ * Supported transitions (target tier is always Plus):
+ *   basic-monthly -> plus-monthly   : revise only, no charge this cycle
+ *   basic-monthly -> plus-annual    : NOT supported via revise (billing cycle change) — 409
+ *   basic-annual  -> plus-annual    : revise + one-time top-up (remaining whole months × $10, floored)
+ *   basic-annual  -> plus-monthly   : NOT supported via revise — 409
+ * Free users must use /api/subscription/checkout.
  * Optimistic tier grant for 24h (D4), confirmed by BILLING.SUBSCRIPTION.UPDATED webhook.
  */
 export async function POST(req: NextRequest) {
@@ -17,25 +21,40 @@ export async function POST(req: NextRequest) {
   if (!ctx) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   if (!paypalConfigured()) return NextResponse.json({ error: 'paypal_not_configured' }, { status: 503 });
 
+  const body = (await req.json().catch(() => ({}))) as { billing?: string };
+  const targetBilling = body?.billing === 'annual' ? 'annual' : body?.billing === 'monthly' ? 'monthly' : null;
+  if (!targetBilling) {
+    return NextResponse.json({ error: 'invalid_input', hint: "billing must be 'monthly' or 'annual'" }, { status: 400 });
+  }
+
   const row = await getSubscriptionRow(db, ctx.workspaceId);
   if (!row?.paypal_subscription_id) {
     return NextResponse.json({ error: 'no_subscription', hint: 'use /api/subscription/checkout' }, { status: 409 });
   }
-  if (row.tier === 'plus') return NextResponse.json({ error: 'already_plus' }, { status: 409 });
+  if (row.tier === 'plus') {
+    return NextResponse.json({ error: 'already_plus' }, { status: 409 });
+  }
   if (row.status === 'cancel_at_period_end') {
     return NextResponse.json({ error: 'subscription_cancelling', hint: 'subscription ends at period end; re-subscribe after it expires' }, { status: 409 });
   }
+  if (row.plan !== targetBilling) {
+    // PayPal revise cannot change the billing cycle frequency; switching monthly<->annual
+    // requires cancel + new checkout. Don't silently do the wrong thing.
+    return NextResponse.json(
+      { error: 'billing_cycle_change_unsupported', hint: 'cycle switch (monthly <-> annual) is not supported by upgrade; cancel and re-subscribe, or contact support' },
+      { status: 409 },
+    );
+  }
 
-  const isAnnual = row.plan === 'annual'; // DB stores 'monthly'|'annual' (CHECK constraint)
-  const newPlan = isAnnual ? 'plus-annual' : 'plus-monthly';
+  const newPlan = targetBilling === 'annual' ? 'plus-annual' : 'plus-monthly';
 
   const revise = await reviseSubscription(row.paypal_subscription_id, newPlan);
   if (!revise.ok) return NextResponse.json({ error: revise.error }, { status: 502 });
 
-  // top-up order for annual (may be $0 → skip)
+  // annual: one-time top-up for remaining whole months (floor), floored fraction is free
   let topUp = { months: 0, amountUsd: '0.00' };
   let topUpUrl: string | null = null;
-  if (isAnnual && row.current_period_end) {
+  if (targetBilling === 'annual' && row.current_period_end) {
     topUp = annualTopUp(row.current_period_end);
     if (topUp.months > 0) {
       const order = await createTopUpOrder(ctx.workspaceId, topUp.amountUsd);
@@ -55,6 +74,6 @@ export async function POST(req: NextRequest) {
     topUpUrl,                          // annual top-up payment (null when $0 or monthly)
     topUpMonths: topUp.months,
     topUpAmount: topUp.amountUsd,
-    freeDays: isAnnual ? 'Fractional month left is on us' : null,
+    freeDays: targetBilling === 'annual' ? 'Fractional month left is on us' : null,
   });
 }
