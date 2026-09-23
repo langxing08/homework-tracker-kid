@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
 
   // existing active paid subscription? use the upgrade endpoint instead
   const row = await getSubscriptionRow(db, ctx.workspaceId);
-  if (row?.paypal_subscription_id && row.status === 'active') {
+  if (row?.paypal_subscription_id && (row.status === 'active' || row.status === 'cancel_at_period_end')) {
     return NextResponse.json({ error: 'already_subscribed', hint: 'use /api/subscription/upgrade' }, { status: 409 });
   }
 

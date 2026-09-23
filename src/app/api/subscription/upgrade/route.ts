@@ -22,6 +22,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'no_subscription', hint: 'use /api/subscription/checkout' }, { status: 409 });
   }
   if (row.tier === 'plus') return NextResponse.json({ error: 'already_plus' }, { status: 409 });
+  if (row.status === 'cancel_at_period_end') {
+    return NextResponse.json({ error: 'subscription_cancelling', hint: 'subscription ends at period end; re-subscribe after it expires' }, { status: 409 });
+  }
 
   const isAnnual = row.plan === 'annual'; // DB stores 'monthly'|'annual' (CHECK constraint)
   const newPlan = isAnnual ? 'plus-annual' : 'plus-monthly';
