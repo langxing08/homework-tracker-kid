@@ -22,6 +22,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
   }
 
-  const outcome = await processWebhook(db, event);
+  let outcome: string;
+  try {
+    outcome = await processWebhook(db, event);
+  } catch (e) {
+    // release the idempotency key so PayPal's retry can reprocess (design/12 D2)
+    await db.prepare(`DELETE FROM webhook_event WHERE id = ?1`).bind(event.id).run().catch(() => {});
+    console.error('webhook processing failed', event.id, event.event_type, e);
+    return NextResponse.json({ error: 'processing_failed' }, { status: 500 });
+  }
   return NextResponse.json({ received: true, outcome });
 }

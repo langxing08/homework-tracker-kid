@@ -116,6 +116,7 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
       if (!ws) return 'no_workspace';
       const planKey = r.plan_id ? planKeyOfId(r.plan_id) : null;
       const tier = planKey?.startsWith('plus') ? 'plus' : 'basic';
+      const billing = planKey?.endsWith('annual') ? 'annual' : 'monthly'; // CHECK constraint: monthly|annual
       const periodEnd = r.billing_info?.next_billing_time ?? null;
       // replace any previous row for the workspace (resubscribe flow)
       await db
@@ -127,7 +128,7 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
              plan=?3, status='active', tier=?4, paypal_subscription_id=?5,
              current_period_start=?6, current_period_end=?7, updated_at=?8`,
         )
-        .bind(crypto.randomUUID(), ws, planKey ?? 'monthly', tier, subId, r.start_time ?? new Date().toISOString(), periodEnd, new Date().toISOString())
+        .bind(crypto.randomUUID(), ws, billing, tier, subId, r.start_time ?? new Date().toISOString(), periodEnd, new Date().toISOString())
         .run();
       return `activated tier=${tier} ws=${ws.slice(0, 8)}`;
     }
@@ -141,7 +142,7 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
       if (!tier) return 'unknown_plan';
       await db
         .prepare(`UPDATE subscription SET tier=?2, plan=?3, status='active', current_period_end=COALESCE(?4, current_period_end), pending_upgrade_tier=NULL, pending_upgrade_expires=NULL, updated_at=?5 WHERE parent_workspace_id=?1`)
-        .bind(ws, tier, planKey, r.billing_info?.next_billing_time ?? null, new Date().toISOString())
+        .bind(ws, tier, planKey?.endsWith('annual') ? 'annual' : 'monthly', r.billing_info?.next_billing_time ?? null, new Date().toISOString())
         .run();
       return `updated tier=${tier}`;
     }
