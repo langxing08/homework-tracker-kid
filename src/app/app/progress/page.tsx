@@ -96,10 +96,14 @@ export default function Progress() {
   );
 
   const planBadge = plan === 'free' ? 'Free · 7 days' : plan === 'basic' ? 'Basic · 4 weeks' : '';
-  const planHint = progress?.historyLimited
-    ? 'Your plan shows limited history. Upgrade to see more.'
+  // Upgrade hint only at the wall: when the current view IS the oldest visible week
+  // (previous-week arrow disabled). historyLimited covers older data existing beyond the window.
+  const atOldestWeek = week?.weekStart != null && week.weekStart <= String(oldestWeek);
+  const showUpgradeHint = atOldestWeek || !!progress?.historyLimited;
+  const upgradeHint = progress?.historyLimited
+    ? 'Older history is beyond your plan window.'
     : plan === 'free'
-      ? 'Free plan shows 7 days of history. Upgrade to see more.'
+      ? 'Free plan shows 7 days of history.'
       : plan === 'basic'
         ? 'Basic includes 4 weeks of history.'
         : '';
@@ -278,7 +282,7 @@ export default function Progress() {
               </>
             )}
           </div>
-          {planHint && <p className="pg-plan-hint">{planHint} <Link href="/#pricing">Upgrade →</Link></p>}
+          {showUpgradeHint && <p className="pg-plan-hint">{upgradeHint} <Link href="/#pricing">Upgrade →</Link></p>}
         </section>
       </div>}
       {toast && <div className="pg-toast" role="status">{toast}</div>}
