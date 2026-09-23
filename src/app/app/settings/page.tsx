@@ -59,7 +59,7 @@ export default function Settings() {
       if (!child) {
         setFormError(
           sub?.tier === 'plus'
-            ? <>All {limit} child slots are in use — need more? <a href={`mailto:${SUPPORT_EMAIL}`}>Contact support</a> and we&apos;ll work something out.</>
+            ? <>All {limit} child slots are in use — need more? Email {SUPPORT_EMAIL}.</>
             : <>Upgrade — <Link href="/#pricing">Plus supports up to 5 children →</Link></>
         );
         return;
@@ -142,7 +142,7 @@ export default function Settings() {
         <div className="set-add-row">
           {atLimit ? (
             sub?.tier === 'plus' ? (
-              <span className="set-add-upgrade">All 5 slots in use — <a href={`mailto:${SUPPORT_EMAIL}`}>contact support</a> for more</span>
+              <span className="set-add-upgrade">All 5 slots in use — email {SUPPORT_EMAIL} for more</span>
             ) : (
               <Link className="set-add-upgrade" href="/#pricing">Upgrade — Plus supports up to 5 children →</Link>
             )
