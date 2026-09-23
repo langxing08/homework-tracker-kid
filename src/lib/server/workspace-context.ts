@@ -20,16 +20,36 @@ export interface WorkspaceContext {
   autoCopyEnabled: boolean;
   plan: Plan;
   trialEndsAt: string;
+  /** Trial expired and no active subscription — every write endpoint must 403. */
+  readOnly: boolean;
 }
 
 /**
- * Current plan derivation. Until subscriptions land (Phase 5):
+ * Current plan derivation:
+ *  - active subscription (incl. cancel_at_period_end within period) -> that tier
  *  - trial active -> basic
- *  - trial expired, no subscription -> free (read-only enforcement comes later)
+ *  - trial expired, no subscription -> free = READ-ONLY (owner rule 2026-09-23: no permanent free tier)
  */
 export function planOf(trialEndsAt: string, subscriptionTier: string | null, subscriptionActive: boolean): Plan {
   if (subscriptionActive && (subscriptionTier === 'basic' || subscriptionTier === 'plus')) return subscriptionTier;
   return Date.parse(trialEndsAt) > Date.now() ? 'basic' : 'free';
+}
+
+/** Read-only lookup for child-session routes (no parent cookie). Mirrors getWorkspaceContext's JOIN. */
+export async function isWorkspaceReadOnly(db: D1Database, workspaceId: string): Promise<boolean> {
+  const ws = await db
+    .prepare(
+      `SELECT w.trial_ends_at, s.tier AS sub_tier, s.status AS sub_status
+       FROM parent_workspace w
+       LEFT JOIN subscription s ON s.parent_workspace_id = w.id
+         AND s.status IN ('active', 'cancel_at_period_end')
+         AND (s.current_period_end IS NULL OR s.current_period_end > ?2)
+       WHERE w.id = ?1`,
+    )
+    .bind(workspaceId, new Date().toISOString())
+    .first<{ trial_ends_at: string; sub_tier: string | null; sub_status: string | null }>();
+  if (!ws) return true;
+  return planOf(ws.trial_ends_at, ws.sub_tier, ws.sub_status !== null) === 'free';
 }
 
 export async function getWorkspaceContext(cookieHeader: string | null): Promise<WorkspaceContext | null> {
@@ -60,5 +80,6 @@ export async function getWorkspaceContext(cookieHeader: string | null): Promise<
     autoCopyEnabled: ws.auto_copy_enabled === 1,
     plan,
     trialEndsAt: ws.trial_ends_at,
+    readOnly: plan === 'free',
   };
 }

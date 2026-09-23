@@ -8,6 +8,7 @@ export async function PATCH(req: NextRequest) {
   if (!db) return NextResponse.json({ error: 'db_unavailable' }, { status: 500 });
   const ctx = await getWorkspaceContext(req.headers.get('cookie'));
   if (!ctx) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  if (ctx.readOnly) return NextResponse.json({ error: 'read_only' }, { status: 403 });
 
   const body = (await req.json().catch(() => null)) as { enabled?: boolean } | null;
   if (!body || typeof body.enabled !== 'boolean') {

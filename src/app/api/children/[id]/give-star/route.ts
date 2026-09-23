@@ -9,6 +9,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (!db) return NextResponse.json({ error: 'db_unavailable' }, { status: 500 });
   const ctx = await getWorkspaceContext(req.headers.get('cookie'));
   if (!ctx) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  if (ctx.readOnly) return NextResponse.json({ error: 'read_only' }, { status: 403 });
 
   const { id } = await params;
   const result = await giveStar(db, ctx.workspaceId, ctx.timezone, id);

@@ -20,6 +20,7 @@ export async function POST(req: NextRequest) {
   if (!db) return NextResponse.json({ error: 'db_unavailable' }, { status: 500 });
   const ctx = await getWorkspaceContext(req.headers.get('cookie'));
   if (!ctx) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  if (ctx.readOnly) return NextResponse.json({ error: 'read_only' }, { status: 403 });
 
   const body = (await req.json().catch(() => null)) as TaskInput | null;
   if (!body) return NextResponse.json({ error: 'invalid_input' }, { status: 400 });
