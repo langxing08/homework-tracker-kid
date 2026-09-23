@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { addDays, dateOnly, weekStartOf } from '@/lib/copy-week';
 import type { Task, TaskPriority } from '@/lib/tasks';
@@ -49,6 +51,7 @@ export default function PlanTasks() {
   const [autoCopy, setAutoCopy] = useState(false);
   const [autoCopyBusy, setAutoCopyBusy] = useState(false);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'empty' | 'limit'>('idle');
+  const [limitBanner, setLimitBanner] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -89,8 +92,10 @@ export default function PlanTasks() {
 
   function saveTask(payload: Omit<Task, 'id' | 'status'>) {
     const withDefaults = { priority: 'normal', ...payload } as Omit<Task, 'id' | 'status'> & { priority: TaskPriority };
-    if (editingId) updateTask(editingId, withDefaults);
-    else addTask(withDefaults);
+    if (editingId) void updateTask(editingId, withDefaults).catch(() => {});
+    else void addTask(withDefaults).catch((e: unknown) => {
+      if (e instanceof Error && e.message === 'daily_limit_reached') setLimitBanner(true);
+    });
     setAdding(false);
     setEditingId(null);
     setSelectedDay(payload.taskDate.slice(0, 10));
@@ -171,6 +176,12 @@ export default function PlanTasks() {
           </section>
 
           <section className="app-card plan-copy-card" aria-label="Copy tasks to next week">
+            {limitBanner && (
+              <p className="form-error" role="alert" style={{ marginBottom: 12 }}>
+                Daily task limit reached.{' '}
+                <Link href="/#pricing">Upgrade for more daily tasks →</Link>
+              </p>
+            )}
             <button
               type="button"
               className={`plan-copy-btn ${copyState === 'copied' ? 'is-copied' : ''} ${copyState === 'empty' ? 'is-empty' : ''}`}

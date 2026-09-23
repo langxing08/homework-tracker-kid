@@ -57,8 +57,8 @@ export default function Settings() {
       if (!child) {
         setFormError(
           sub?.tier === 'plus'
-            ? `Plan limit reached (${limit}).`
-            : `Plan limit reached (${limit}). Upgrade to add ${sub?.tier === 'basic' ? 'up to 5' : 'more'} children.`
+            ? `All ${limit} child slots are in use.`
+            : `Good news — your family is growing! ${sub?.tier === 'basic' ? 'Plus' : 'Basic or Plus'} supports ${sub?.tier === 'basic' ? 'up to 5 children' : 'more children'} and more history.`
         );
         return;
       }
