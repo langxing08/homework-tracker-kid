@@ -1,5 +1,7 @@
 'use client';
 
+const SUPPORT_EMAIL = 'support@homework-kid.online';
+
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ParentShell } from '@/components/parent-shell';
@@ -18,7 +20,7 @@ export default function Settings() {
   const [dialog, setDialog] = useState<DialogState>({ mode: 'closed' });
   const [nickname, setNickname] = useState('');
   const [avatar, setAvatar] = useState('🌟');
-  const [formError, setFormError] = useState('');
+  const [formError, setFormError] = useState<React.ReactNode>('');
   const [entryUrl, setEntryUrl] = useState('');
   const [pinBusy, setPinBusy] = useState<string | null>(null);
   const [sub, setSub] = useState<SubscriptionInfo | null>(null);
@@ -57,8 +59,8 @@ export default function Settings() {
       if (!child) {
         setFormError(
           sub?.tier === 'plus'
-            ? `All ${limit} child slots are in use.`
-            : `Good news — your family is growing! ${sub?.tier === 'basic' ? 'Plus' : 'Basic or Plus'} supports ${sub?.tier === 'basic' ? 'up to 5 children' : 'more children'} and more history.`
+            ? <>All {limit} child slots are in use — need more? <a href={`mailto:${SUPPORT_EMAIL}`}>Contact support</a> and we&apos;ll work something out.</>
+            : <>Upgrade — <Link href="/#pricing">Plus supports up to 5 children →</Link></>
         );
         return;
       }
@@ -140,9 +142,9 @@ export default function Settings() {
         <div className="set-add-row">
           {atLimit ? (
             sub?.tier === 'plus' ? (
-              <span className="set-add-upgrade">All 5 child slots in use</span>
+              <span className="set-add-upgrade">All 5 slots in use — <a href={`mailto:${SUPPORT_EMAIL}`}>contact support</a> for more</span>
             ) : (
-              <Link className="set-add-upgrade" href="/#pricing">Upgrade to add more →</Link>
+              <Link className="set-add-upgrade" href="/#pricing">Upgrade — Plus supports up to 5 children →</Link>
             )
           ) : (
             <button type="button" className="set-add-btn" onClick={openAdd}>+ Add child</button>
