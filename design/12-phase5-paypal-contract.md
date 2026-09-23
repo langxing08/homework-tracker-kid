@@ -21,12 +21,14 @@
 6. 定价页文案：`Upgrades take effect immediately. Your next billing date stays the same.`
 
 ### 年付 Basic → Plus（立即生效 + 一次性补差价）
-1. 按**剩余整月数 × $10/月**（不足一月按一月计）算一次性差价
-   - 例：年付 Basic 还剩 7 个月 20 天 → 8 个月 → $80
+1. 按**剩余整月数 × $10/月**计算一次性差价，**向下取整**（不足一月的零头不算钱）
+   - 例：年付 Basic 还剩 7 个月 20 天 → 7 个月 → $70（那 20 天白送）
+   - 例：还剩 11 天 → $0（免费升级到年末，来年续 $199）
 2. 收款走 PayPal one-time Order（独立于订阅），续费日不变
 3. 同时 revise 订阅到 plus-annual（同样一次用户点头，approve 链接确认下一周期 $199）
 4. webhook 确认后 tier=plus 立即生效
-5. 粗粒度（整月）是有意为之：按天折算复杂度不值，整月对用户直觉也更友好
+5. 向下取整是有意的 Owner 决策（2026-09-23）：让用户明确感到占便宜，降低升级决策摩擦
+6. 补差为 $0 时跳过 Order，仅 revise；升级页文案明示 `You save the last N days` 类让利感知
 
 ### Plus → Basic / 月付↔年付切换
 维持 PRD 原案：
@@ -81,7 +83,7 @@ Basic 添加第 3 个孩子 → 403 `upgrade_required`；前端捕获后弹升�
 
 - sandbox 新订 basic-monthly → ACTIVATED → tier=basic
 - revise 升 plus → 点头 → UPDATED → tier=plus，本周期无新扣款；下周期 $19.90（sandbox 模拟）
-- 年付升级补差 Order 金额 = 剩余整月×$10
+- 年付升级补差 Order 金额 = 剩余整月（向下取整）×$10；剩余不足整月时为 $0（仅 revise）
 - cancel → cancel_at_period_end；EXPIRED → tier=free
 - 伪造 webhook（无签名/错签名）→ 400
 - 重复 event id → 幂等不重复记账
