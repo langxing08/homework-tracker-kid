@@ -87,11 +87,11 @@ vi.mock('./paypal', async (importOriginal) => {
 });
 
 describe('cycle-switch webhooks', () => {
-  it('ACTIVATED of the new annual cancels old monthly and records pending (no tier change yet)', async () => {
+  it('ACTIVATED of the new annual cancels old monthly and records pending (no tier change for same-tier switch)', async () => {
     const db = fakeDb({ [NEW]: WS });
     const ev = {
       id: 'WH-SW1', event_type: 'BILLING.SUBSCRIPTION.ACTIVATED',
-      resource: { id: NEW, custom_id: WS, plan_id: 'P-PLUS-A', start_time: '2026-10-15T00:00:00Z' },
+      resource: { id: NEW, custom_id: WS, plan_id: 'P-BASIC-A', start_time: '2026-10-15T00:00:00Z' },
     } as WebhookEvent;
     const out = await processWebhook(db, ev);
     expect(out).toMatch(/switch_pending cancel_old=ok/);
