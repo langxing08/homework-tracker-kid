@@ -19,6 +19,7 @@ export interface WorkspaceContext {
   timezone: string;
   autoCopyEnabled: boolean;
   plan: Plan;
+  trialEndsAt: string;
 }
 
 /**
@@ -57,5 +58,6 @@ export async function getWorkspaceContext(cookieHeader: string | null): Promise<
     timezone: ws.timezone,
     autoCopyEnabled: ws.auto_copy_enabled === 1,
     plan,
+    trialEndsAt: ws.trial_ends_at,
   };
 }

@@ -1,0 +1,220 @@
+/**
+ * Subscription service (design/12): entitlement derivation, upgrade math,
+ * webhook state machine. All writes idempotent by PayPal event id.
+ */
+
+import { planKeyOfId, getSubscription, type PlanKey } from './paypal';
+
+export type Tier = 'free' | 'basic' | 'plus';
+
+interface SubRow {
+  id: string;
+  parent_workspace_id: string;
+  provider: string;
+  plan: string | null;
+  status: string;
+  tier: string;
+  paypal_subscription_id: string | null;
+  current_period_start: string | null;
+  current_period_end: string | null;
+  pending_upgrade_tier: string | null;
+  pending_upgrade_expires: string | null;
+}
+
+const TIER_RANK: Record<string, number> = { free: 0, basic: 1, plus: 2 };
+
+/** Effective workspace tier = max(active/cancel_at_period_end subs, trial, optimistic pending upgrade). */
+export async function effectiveTier(db: D1Database, workspaceId: string, trialEndsAt: string): Promise<Tier> {
+  let tier: Tier = Date.parse(trialEndsAt) > Date.now() ? 'basic' : 'free';
+  const { results } = await db
+    .prepare(`SELECT status, tier, pending_upgrade_tier, pending_upgrade_expires FROM subscription WHERE parent_workspace_id = ?1`)
+    .bind(workspaceId)
+    .all<{ status: string; tier: string; pending_upgrade_tier: string | null; pending_upgrade_expires: string | null }>();
+  for (const row of results ?? []) {
+    let rowTier: string | null = null;
+    if (row.status === 'active' || row.status === 'cancel_at_period_end' || row.status === 'trialing') rowTier = row.tier;
+    // optimistic upgrade window (design/12 D4): pending_upgrade within 24h
+    if (row.pending_upgrade_tier && row.pending_upgrade_expires && Date.parse(row.pending_upgrade_expires) > Date.now()) {
+      rowTier = rowTier && TIER_RANK[rowTier] > TIER_RANK[row.pending_upgrade_tier] ? rowTier : row.pending_upgrade_tier;
+    }
+    if (rowTier && TIER_RANK[rowTier] > TIER_RANK[tier]) tier = rowTier as Tier;
+  }
+  return tier;
+}
+
+export async function getSubscriptionRow(db: D1Database, workspaceId: string): Promise<SubRow | null> {
+  return db
+    .prepare(`SELECT * FROM subscription WHERE parent_workspace_id = ?1 AND status IN ('active','cancel_at_period_end','trialing') ORDER BY created_at DESC LIMIT 1`)
+    .bind(workspaceId)
+    .first<SubRow>();
+}
+
+/**
+ * Annual upgrade top-up (design/12 D1, owner decision 2026-09-23):
+ * remaining WHOLE months (floor) × $10. Fractional month is free — the user
+ * should feel they're getting a deal.
+ */
+export function annualTopUp(periodEnd: string, now = new Date()): { months: number; amountUsd: string } {
+  const end = Date.parse(periodEnd);
+  const msLeft = end - now.getTime();
+  if (msLeft <= 0) return { months: 0, amountUsd: '0.00' };
+  const daysLeft = msLeft / 86_400_000;
+  const months = Math.floor(daysLeft / 30.436875); // average month length; floor
+  const amount = months * 10;
+  return { months, amountUsd: amount.toFixed(2) };
+}
+
+export interface WebhookEvent {
+  id: string;
+  event_type: string;
+  resource?: {
+    id?: string;
+    custom_id?: string;
+    plan_id?: string;
+    status?: string;
+    start_time?: string;
+    billing_info?: { next_billing_time?: string; last_payment?: { time?: string } };
+  };
+}
+
+async function seenEvent(db: D1Database, eventId: string): Promise<boolean> {
+  const res = await db
+    .prepare(`INSERT INTO webhook_event (id, received_at) VALUES (?1, ?2)`)
+    .bind(eventId, new Date().toISOString())
+    .run()
+    .catch(() => null);
+  return res === null; // insert failed => already exists
+}
+
+async function workspaceBySubscription(db: D1Database, subscriptionId: string): Promise<string | null> {
+  const row = await db
+    .prepare(`SELECT parent_workspace_id FROM subscription WHERE paypal_subscription_id = ?1`)
+    .bind(subscriptionId)
+    .first<{ parent_workspace_id: string }>();
+  return row?.parent_workspace_id ?? null;
+}
+
+async function clearPendingUpgrade(db: D1Database, workspaceId: string) {
+  await db
+    .prepare(`UPDATE subscription SET pending_upgrade_tier = NULL, pending_upgrade_expires = NULL WHERE parent_workspace_id = ?1`)
+    .bind(workspaceId)
+    .run();
+}
+
+/** Process a verified webhook event. Returns a short outcome string for logging. */
+export async function processWebhook(db: D1Database, event: WebhookEvent): Promise<string> {
+  if (!event?.id || !event.event_type) return 'ignored';
+  if (await seenEvent(db, event.id)) return 'duplicate';
+
+  const r = event.resource ?? {};
+  const subId = r.id ?? null;
+
+  switch (event.event_type) {
+    case 'BILLING.SUBSCRIPTION.ACTIVATED': {
+      // new subscription: custom_id carries workspace id from createSubscription
+      const ws = r.custom_id ?? (subId ? await workspaceBySubscription(db, subId) : null);
+      if (!ws) return 'no_workspace';
+      const planKey = r.plan_id ? planKeyOfId(r.plan_id) : null;
+      const tier = planKey?.startsWith('plus') ? 'plus' : 'basic';
+      const periodEnd = r.billing_info?.next_billing_time ?? null;
+      // replace any previous row for the workspace (resubscribe flow)
+      await db
+        .prepare(
+          `INSERT INTO subscription (id, parent_workspace_id, provider, plan, status, tier, paypal_subscription_id,
+             current_period_start, current_period_end, trial_started_at, trial_ends_at, created_at, updated_at)
+           VALUES (?1, ?2, 'paypal', ?3, 'active', ?4, ?5, ?6, ?7, ?6, ?7, ?8, ?8)
+           ON CONFLICT(parent_workspace_id) DO UPDATE SET
+             plan=?3, status='active', tier=?4, paypal_subscription_id=?5,
+             current_period_start=?6, current_period_end=?7, updated_at=?8`,
+        )
+        .bind(crypto.randomUUID(), ws, planKey ?? 'monthly', tier, subId, r.start_time ?? new Date().toISOString(), periodEnd, new Date().toISOString())
+        .run();
+      return `activated tier=${tier} ws=${ws.slice(0, 8)}`;
+    }
+
+    case 'BILLING.SUBSCRIPTION.UPDATED': {
+      // upgrade confirmed (revise re-consent done)
+      const ws = subId ? await workspaceBySubscription(db, subId) : null;
+      if (!ws) return 'no_workspace';
+      const planKey = r.plan_id ? planKeyOfId(r.plan_id) : null;
+      const tier = planKey?.startsWith('plus') ? 'plus' : planKey ? 'basic' : null;
+      if (!tier) return 'unknown_plan';
+      await db
+        .prepare(`UPDATE subscription SET tier=?2, plan=?3, status='active', current_period_end=COALESCE(?4, current_period_end), pending_upgrade_tier=NULL, pending_upgrade_expires=NULL, updated_at=?5 WHERE parent_workspace_id=?1`)
+        .bind(ws, tier, planKey, r.billing_info?.next_billing_time ?? null, new Date().toISOString())
+        .run();
+      return `updated tier=${tier}`;
+    }
+
+    case 'BILLING.SUBSCRIPTION.RENEWED': {
+      const ws = subId ? await workspaceBySubscription(db, subId) : null;
+      if (!ws) return 'no_workspace';
+      await db
+        .prepare(`UPDATE subscription SET status='active', current_period_start=?2, current_period_end=?3, updated_at=?4 WHERE parent_workspace_id=?1`)
+        .bind(ws, r.billing_info?.last_payment?.time ?? new Date().toISOString(), r.billing_info?.next_billing_time ?? null, new Date().toISOString())
+        .run();
+      return 'renewed';
+    }
+
+    case 'BILLING.SUBSCRIPTION.CANCELLED': {
+      const ws = subId ? await workspaceBySubscription(db, subId) : null;
+      if (!ws) return 'no_workspace';
+      await db
+        .prepare(`UPDATE subscription SET status='cancel_at_period_end', pending_upgrade_tier=NULL, pending_upgrade_expires=NULL, updated_at=?2 WHERE parent_workspace_id=?1`)
+        .bind(ws, new Date().toISOString())
+        .run();
+      return 'cancelled';
+    }
+
+    case 'BILLING.SUBSCRIPTION.EXPIRED': {
+      const ws = subId ? await workspaceBySubscription(db, subId) : null;
+      if (!ws) return 'no_workspace';
+      await db
+        .prepare(`UPDATE subscription SET status='expired', updated_at=?2 WHERE parent_workspace_id=?1`)
+        .bind(ws, new Date().toISOString())
+        .run();
+      await clearPendingUpgrade(db, ws);
+      return 'expired';
+    }
+
+    case 'BILLING.SUBSCRIPTION.PAYMENT.FAILED': {
+      const ws = subId ? await workspaceBySubscription(db, subId) : null;
+      if (!ws) return 'no_workspace';
+      // PayPal suspends after threshold retries; mark for observation only
+      await db.prepare(`UPDATE subscription SET updated_at=?2 WHERE parent_workspace_id=?1`).bind(ws, new Date().toISOString()).run();
+      return 'payment_failed';
+    }
+
+    case 'PAYMENT.SALE.COMPLETED': {
+      // annual top-up accounting only (subscription charges are tracked via RENEWED)
+      return 'sale_completed';
+    }
+
+    case 'PAYMENT.SALE.REFUNDED': {
+      return 'refund_observed';
+    }
+
+    default:
+      return 'unhandled';
+  }
+}
+
+/** Live reconciliation fallback (design/12 D4): query PayPal for ground truth. */
+export async function reconcileFromPayPal(db: D1Database, workspaceId: string): Promise<Tier | null> {
+  const row = await getSubscriptionRow(db, workspaceId);
+  if (!row?.paypal_subscription_id) return null;
+  const r = await getSubscription(row.paypal_subscription_id);
+  if (!r.ok || !r.data) return null;
+  const planKey = planKeyOfId(r.data.plan_id);
+  const status = r.data.status === 'ACTIVE' ? 'active'
+    : r.data.status === 'CANCELLED' ? 'cancel_at_period_end'
+    : r.data.status === 'EXPIRED' || r.data.status === 'SUSPENDED' ? 'expired'
+    : null;
+  if (!status || !planKey) return null;
+  const tier = planKey.startsWith('plus') ? 'plus' : 'basic';
+  await db
+    .prepare(`UPDATE subscription SET status=?2, tier=?3, plan=?4, current_period_end=COALESCE(?5, current_period_end), updated_at=?6 WHERE parent_workspace_id=?1`)
+    .bind(workspaceId, status, tier, planKey, r.data.billing_info?.next_billing_time ?? null, new Date().toISOString())
+    .run();
+  return tier;
+}

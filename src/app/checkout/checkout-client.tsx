@@ -1,0 +1,60 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { checkoutApi, fetchSubscription, upgradeApi, type SubscriptionInfo } from '@/lib/api-client';
+
+export default function CheckoutClient({ plan, billing }: { plan: string; billing: string }) {
+  const isPlus = plan === 'plus';
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [sub, setSub] = useState<SubscriptionInfo | null>(null);
+
+  useEffect(() => {
+    void fetchSubscription().then(setSub).catch(() => setSub(null));
+  }, []);
+
+  async function pay() {
+    setBusy(true); setError('');
+    try {
+      const isUpgrade = sub?.tier === 'basic' && isPlus;
+      const r = isUpgrade ? await upgradeApi() : await checkoutApi({ plan: isPlus ? 'plus' : 'basic', billing: billing as 'monthly' | 'annual' });
+      const topUpUrl = 'topUpUrl' in r ? r.topUpUrl : null;
+      if (r.approveUrl || topUpUrl) { window.location.href = r.approveUrl ?? topUpUrl!; return; }
+      setError('No payment link returned. Please try again.');
+    } catch (e) {
+      setError(e instanceof Error && e.message === 'paypal_not_configured'
+        ? 'Payments are not connected yet.'
+        : 'Something went wrong. Please try again.');
+    } finally { setBusy(false); }
+  }
+
+  const price = isPlus
+    ? billing === 'annual' ? '$199/year' : '$19.90/month'
+    : billing === 'annual' ? '$99/year' : '$9.90/month';
+  const isUpgrade = sub?.tier === 'basic' && isPlus;
+
+  return (
+    <main className="legal"><article>
+      <p className="kicker">Parent checkout</p>
+      <h1>{isPlus ? 'Plus plan' : 'Basic plan'}</h1>
+      <div className="app-card">
+        <h2>{price}</h2>
+        <p className="muted">
+          {isUpgrade
+            ? 'Upgrading from Basic: Plus starts today. Your next billing date stays the same.'
+            : 'The 7-day free trial does not automatically charge you. Paid plans renew automatically only after an active purchase and explicit confirmation.'}
+        </p>
+        {isUpgrade && sub?.plan === 'basic-annual' && (
+          <p className="muted">Any leftover partial month before your renewal date is on us.</p>
+        )}
+        <button className="btn btn-primary" type="button" disabled={busy} onClick={() => void pay()}>
+          {busy ? 'Connecting…' : isUpgrade ? 'Upgrade to Plus' : `Continue with PayPal — ${price}`}
+        </button>
+        {error && <p className="form-error" role="alert">{error}</p>}
+      </div>
+      <p className="muted" style={{ marginTop: 16 }}>Secure payment via PayPal. Cancel anytime — you keep access until the end of your billing period.</p>
+      <Link className="btn btn-outline" style={{ marginTop: 20 }} href="/#pricing">Back to plans</Link>
+    </article></main>
+  );
+}

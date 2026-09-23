@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ParentShell } from '@/components/parent-shell';
 import { CHILD_EMOJI, useWorkspace, type Child } from '@/lib/children';
-import { fetchEntryUrl, regenerateEntryUrl, regeneratePin } from '@/lib/api-client';
+import { fetchEntryUrl, regenerateEntryUrl, regeneratePin, fetchSubscription, type SubscriptionInfo } from '@/lib/api-client';
 
 type DialogState =
   | { mode: 'closed' }
@@ -21,9 +21,11 @@ export default function Settings() {
   const [formError, setFormError] = useState('');
   const [entryUrl, setEntryUrl] = useState('');
   const [pinBusy, setPinBusy] = useState<string | null>(null);
+  const [sub, setSub] = useState<SubscriptionInfo | null>(null);
 
   useEffect(() => {
     void fetchEntryUrl().then((r) => setEntryUrl(r.entryUrl ?? '')).catch(() => setEntryUrl(''));
+    void fetchSubscription().then(setSub).catch(() => setSub(null));
   }, []);
 
   useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(false), 1500); return () => clearTimeout(t); }, [copied]);
@@ -101,10 +103,13 @@ export default function Settings() {
   const planRow = useMemo(() => (
     <div className="set-plan-row">
       <span className="set-plan-label">Current plan:</span>
-      <strong className="set-plan-name">Free trial</strong>
-      <Link className="set-upgrade-btn" href="/#pricing">Upgrade</Link>
+      <strong className="set-plan-name">
+        {sub ? (sub.tier === 'plus' ? 'Plus' : sub.tier === 'basic' ? 'Basic' : 'Free') : '…'}
+        {sub?.status === 'cancel_at_period_end' ? ' (ends ' + (sub.currentPeriodEnd ?? '').slice(0, 10) + ')' : ''}
+      </strong>
+      {sub?.tier !== 'plus' && <Link className="set-upgrade-btn" href="/#pricing">Upgrade</Link>}
     </div>
-  ), []);
+  ), [sub]);
 
   return (
     <ParentShell>

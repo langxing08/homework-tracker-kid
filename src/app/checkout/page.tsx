@@ -1,3 +1,10 @@
-import Link from 'next/link';
-export default function Checkout({searchParams}:{searchParams:Promise<{plan?:string}>}){return <CheckoutContent searchParams={searchParams}/>}
-async function CheckoutContent({searchParams}:{searchParams:Promise<{plan?:string}>}){const {plan}=await searchParams;const isPlus=plan==='plus';return <main className="legal"><article><p className="kicker">Parent checkout</p><h1>{isPlus?'Plus plan':'Basic plan'}</h1><p className="muted">This is a checkout UI placeholder. No payment is processed and no subscription is created.</p><div className="app-card"><h2>{isPlus?'$19.90/month or $199/year':'$9.90/month or $99/year'}</h2><p>Taxes appear at checkout. The 7-day free trial does not automatically charge you. Paid plans renew automatically only after an active purchase and explicit confirmation.</p></div><div className="state" style={{marginTop:20}}>PayPal subscription, cancellation, refund and webhook verification are not connected yet.</div><Link className="btn btn-outline" style={{marginTop:20}} href="/#pricing">Back to plans</Link></article></main>}
+import CheckoutClient from './checkout-client';
+
+export default function Checkout({ searchParams }: { searchParams: Promise<{ plan?: string; billing?: string }> }) {
+  return <CheckoutContent searchParams={searchParams} />;
+}
+
+async function CheckoutContent({ searchParams }: { searchParams: Promise<{ plan?: string; billing?: string }> }) {
+  const { plan = 'basic', billing = 'monthly' } = await searchParams;
+  return <CheckoutClient plan={plan === 'plus' ? 'plus' : 'basic'} billing={billing === 'annual' ? 'annual' : 'monthly'} />;
+}

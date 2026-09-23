@@ -233,3 +233,40 @@ export async function remindApi(childId: string) {
     await fetch(`/api/children/${childId}/remind`, { method: 'POST' }),
   );
 }
+
+// ---- subscription (Phase 5, design/12) ----
+
+export interface SubscriptionInfo {
+  tier: 'free' | 'basic' | 'plus';
+  status: string;
+  plan: string | null;
+  currentPeriodEnd: string | null;
+  trialEndsAt: string | null;
+  paypalConfigured: boolean;
+}
+
+export async function fetchSubscription() {
+  return json<SubscriptionInfo>(await fetch('/api/subscription'));
+}
+
+export async function checkoutApi(body: { plan: 'basic' | 'plus'; billing: 'monthly' | 'annual' }) {
+  return json<{ subscriptionId: string; approveUrl: string | null }>(
+    await fetch('/api/subscription/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  );
+}
+
+export async function upgradeApi() {
+  return json<{ approveUrl: string | null; topUpUrl: string | null; topUpMonths: number; topUpAmount: string }>(
+    await fetch('/api/subscription/upgrade', { method: 'POST' }),
+  );
+}
+
+export async function cancelSubscriptionApi() {
+  return json<{ ok: true; already?: boolean }>(
+    await fetch('/api/subscription/cancel', { method: 'POST' }),
+  );
+}
