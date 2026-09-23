@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { PRIORITY_POINTS, type Task, type TaskPriority, type TaskType } from '@/lib/tasks';
 import { DAILY_TASK_LIMITS, loadPlan } from '@/lib/progress';
@@ -29,7 +30,7 @@ export function TaskForm({
   const [timeText, setTimeText] = useState(task?.taskTime ?? '');
   const [priority, setPriority] = useState<TaskPriority>(task?.priority ?? 'medium');
   const [note, setNote] = useState(task?.description ?? '');
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | React.ReactNode>('');
   const [dailyLimit, setDailyLimit] = useState(30);
 
   useEffect(() => { setDailyLimit(DAILY_TASK_LIMITS[loadPlan()]); }, []);
@@ -73,7 +74,7 @@ export function TaskForm({
     const editingOtherDay = task ? task.taskDate.slice(0, 10) !== iso : false;
     if (!task || editingOtherDay) {
       if (dayCount >= dailyLimit) {
-        setError(`Daily limit reached: ${dailyLimit} tasks per child per day on your plan.`);
+        setError(<>Daily limit reached: {dailyLimit} tasks per child per day on your plan. <Link href="/#pricing">Upgrade →</Link></>);
         return;
       }
     }

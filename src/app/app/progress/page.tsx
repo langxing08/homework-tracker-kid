@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ParentShell } from '@/components/parent-shell';
 import { ChildSwitcher } from '@/components/child-switcher';
@@ -277,7 +278,7 @@ export default function Progress() {
               </>
             )}
           </div>
-          {planHint && <p className="pg-plan-hint">{planHint} <a href="/app/subscription">Upgrade →</a></p>}
+          {planHint && <p className="pg-plan-hint">{planHint} <Link href="/#pricing">Upgrade →</Link></p>}
         </section>
       </div>}
       {toast && <div className="pg-toast" role="status">{toast}</div>}

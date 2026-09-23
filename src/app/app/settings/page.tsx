@@ -102,7 +102,7 @@ export default function Settings() {
     <div className="set-plan-row">
       <span className="set-plan-label">Current plan:</span>
       <strong className="set-plan-name">Free trial</strong>
-      <Link className="set-upgrade-btn" href="/app/subscription">Upgrade</Link>
+      <Link className="set-upgrade-btn" href="/#pricing">Upgrade</Link>
     </div>
   ), []);
 
@@ -127,7 +127,7 @@ export default function Settings() {
         </ul>
         <div className="set-add-row">
           {atLimit ? (
-            <Link className="set-add-upgrade" href="/app/subscription">Upgrade to add more →</Link>
+            <Link className="set-add-upgrade" href="/#pricing">Upgrade to add more →</Link>
           ) : (
             <button type="button" className="set-add-btn" onClick={openAdd}>+ Add child</button>
           )}

@@ -11,7 +11,6 @@ const NAV = [
   { href: '/app/progress', label: 'Progress' },
   { href: '/app/points', label: 'Points' },
   { href: '/app/settings', label: 'Settings' },
-  { href: '/app/subscription', label: 'Subscription' },
 ];
 
 function isCurrent(pathname: string, href: string) {

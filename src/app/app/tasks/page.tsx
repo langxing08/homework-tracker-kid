@@ -48,7 +48,7 @@ export default function PlanTasks() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [autoCopy, setAutoCopy] = useState(false);
   const [autoCopyBusy, setAutoCopyBusy] = useState(false);
-  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'empty'>('idle');
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'empty' | 'limit'>('idle');
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -101,7 +101,7 @@ export default function PlanTasks() {
     }
   }
 
-  function flash(state: 'copied' | 'empty') {
+  function flash(state: 'copied' | 'empty' | 'limit') {
     setCopyState(state);
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setCopyState('idle'), 1500);
@@ -113,6 +113,7 @@ export default function PlanTasks() {
     try {
       const result = await copyToNextWeekApi(selectedWeek);
       if (result.copied === 0 && result.skippedDuplicates === 0 && result.skippedLimit === 0) { flash('empty'); return; }
+      if (result.skippedLimit > 0) { flash('limit'); return; }
       const refreshed = await fetchTasks(childId ?? undefined);
       replaceTasks(refreshed.tasks as never);
       flash('copied');
@@ -175,7 +176,7 @@ export default function PlanTasks() {
               className={`plan-copy-btn ${copyState === 'copied' ? 'is-copied' : ''} ${copyState === 'empty' ? 'is-empty' : ''}`}
               onClick={copyNow}
             >
-              {copyState === 'copied' ? 'Copied ✓' : copyState === 'empty' ? 'No tasks to copy' : 'Copy to next week'}
+              {copyState === 'copied' ? 'Copied ✓' : copyState === 'empty' ? 'No tasks to copy' : copyState === 'limit' ? 'Daily limit hit — some skipped. Upgrade →' : 'Copy to next week'}
             </button>
             <div className="plan-copy-divider" />
             <label className="plan-switch-row">
