@@ -3,7 +3,7 @@
  * webhook state machine. All writes idempotent by PayPal event id.
  */
 
-import { planKeyOfId, getSubscription, type PlanKey } from './paypal';
+import { planKeyOfId, getSubscription, captureOrder, type PlanKey } from './paypal';
 
 export type Tier = 'free' | 'basic' | 'plus';
 
@@ -74,6 +74,7 @@ export interface WebhookEvent {
     status?: string;
     start_time?: string;
     billing_info?: { next_billing_time?: string; last_payment?: { time?: string } };
+    purchase_units?: { custom_id?: string }[];
   };
 }
 
@@ -189,6 +190,14 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
     case 'PAYMENT.SALE.COMPLETED': {
       // annual top-up accounting only (subscription charges are tracked via RENEWED)
       return 'sale_completed';
+    }
+
+    case 'CHECKOUT.ORDER.APPROVED': {
+      // buyer approved the annual top-up order — capture funds now (design/12 D1)
+      const orderId = r.id;
+      if (!orderId) return 'no_order';
+      const cap = await captureOrder(orderId);
+      return cap.ok ? `topup_captured status=${cap.status}` : 'topup_capture_failed';
     }
 
     case 'PAYMENT.SALE.REFUNDED': {

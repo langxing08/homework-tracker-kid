@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
   }
   if (row.tier === 'plus') return NextResponse.json({ error: 'already_plus' }, { status: 409 });
 
-  const isAnnual = row.plan === 'basic-annual';
+  const isAnnual = row.plan === 'annual'; // DB stores 'monthly'|'annual' (CHECK constraint)
   const newPlan = isAnnual ? 'plus-annual' : 'plus-monthly';
 
   const revise = await reviseSubscription(row.paypal_subscription_id, newPlan);

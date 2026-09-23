@@ -126,6 +126,13 @@ export async function createTopUpOrder(workspaceId: string, amountUsd: string) {
   return { ok: true as const, orderId: r.data.id, approveUrl: approve };
 }
 
+/** Capture an approved top-up order (server-side, funds actually move here). */
+export async function captureOrder(orderId: string) {
+  const r = await pp<{ id: string; status: string }>('POST', `/v2/checkout/orders/${orderId}/capture`, {});
+  if (!r.ok || !r.data) return { ok: false as const, error: 'paypal_error' };
+  return { ok: true as const, status: r.data.status };
+}
+
 /** Verify webhook signature per PayPal spec. */
 export async function verifyWebhookSignature(headers: Headers, rawBody: string): Promise<boolean> {
   const webhookId = process.env.PAYPAL_WEBHOOK_ID;
