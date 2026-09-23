@@ -21,14 +21,20 @@ export default {
     const secret = env.CRON_SECRET;
     if (!secret) return;
     const origin = env.APP_ORIGIN ?? 'https://homework-kid.online';
-    const req = new Request(`${origin}/api/internal/copy-week-cron`, {
-      headers: { authorization: `Bearer ${secret}` },
-    });
+    // Sunday 15:00 PT copy-week; every day: cycle-switch reconciliation (design/14)
+    const jobs = [
+      `${origin}/api/internal/copy-week-cron`,
+      `${origin}/api/internal/switch-reconcile`,
+    ];
     ctx.waitUntil(
-      handler.fetch(req, env as unknown as Record<string, unknown>, ctx as unknown as ExecutionContext)
-        .then(async (res: Response) => {
-          console.log(`[cron ${controller.cron ?? ''}] status=${res.status}`, await res.text().catch(() => ''));
-        }),
+      Promise.all(
+        jobs.map((url) =>
+          handler.fetch(new Request(url, { headers: { authorization: `Bearer ${secret}` } }), env as unknown as Record<string, unknown>, ctx as unknown as ExecutionContext)
+            .then(async (res: Response) => {
+              console.log(`[cron ${controller.cron ?? ''}] ${url.split('/').pop()} status=${res.status}`, await res.text().catch(() => ''));
+            }),
+        ),
+      ),
     );
   },
 } as ExportedHandler<ScheduledEnv>;

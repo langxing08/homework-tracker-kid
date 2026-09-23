@@ -266,6 +266,12 @@ export async function upgradeApi(billing: 'monthly' | 'annual') {
   );
 }
 
+export async function switchApi(plan: 'basic' | 'plus') {
+  return json<{ approveUrl: string; startsOn: string; chargedToday: string }>(
+    await fetch('/api/subscription/switch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan }) }),
+  );
+}
+
 export async function cancelSubscriptionApi() {
   return json<{ ok: true; already?: boolean }>(
     await fetch('/api/subscription/cancel', { method: 'POST' }),

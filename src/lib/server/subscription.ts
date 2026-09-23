@@ -19,6 +19,7 @@ interface SubRow {
   current_period_end: string | null;
   pending_upgrade_tier: string | null;
   pending_upgrade_expires: string | null;
+  pending_annual_subscription_id: string | null;
 }
 
 const TIER_RANK: Record<string, number> = { free: 0, basic: 1, plus: 2 };
@@ -118,6 +119,30 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
       const planKey = r.plan_id ? planKeyOfId(r.plan_id) : null;
       const tier = planKey?.startsWith('plus') ? 'plus' : 'basic';
       const billing = planKey?.endsWith('annual') ? 'annual' : 'monthly'; // CHECK constraint: monthly|annual
+      // cycle-switch (design/14): a future-start annual was approved; on ACTIVATED
+      // (fires at approval with $0 charged) cancel the old monthly subscription
+      // and keep OLD tier/period until the annual's first charge (RENEWED/SCHEDULED).
+      const existing = await db
+        .prepare(`SELECT id, paypal_subscription_id, tier, plan, current_period_end, pending_annual_subscription_id FROM subscription WHERE parent_workspace_id = ?1`)
+        .bind(ws)
+        .first<{ id: string; paypal_subscription_id: string | null; tier: string; plan: string; current_period_end: string | null; pending_annual_subscription_id: string | null }>();
+      if (existing && subId && existing.paypal_subscription_id && existing.paypal_subscription_id !== subId
+          && billing === 'annual' && existing.paypal_subscription_id !== existing.pending_annual_subscription_id) {
+        // this is the NEW annual arriving for a workspace with an old subscription:
+        // only act if it matches the recorded pending switch (or no record but old sub is monthly)
+        const isPendingSwitch = existing.pending_annual_subscription_id === subId;
+        const isMonthlyResub = existing.plan === 'monthly';
+        if (isPendingSwitch || isMonthlyResub) {
+          const { cancelSubscription } = await import('./paypal');
+          const cancel = await cancelSubscription(existing.paypal_subscription_id, 'Switched to annual billing');
+          // don't take the annual row yet: record its id; tier switch happens on first charge (RENEWED)
+          await db
+            .prepare(`UPDATE subscription SET pending_annual_subscription_id=?2, updated_at=?3 WHERE parent_workspace_id=?1`)
+            .bind(ws, subId, new Date().toISOString())
+            .run();
+          return `switch_pending cancel_old=${cancel.ok ? 'ok' : 'FAILED'} new=${subId}`;
+        }
+      }
       const periodEnd = r.billing_info?.next_billing_time ?? null;
       // replace any previous row for the workspace (resubscribe flow)
       await db
@@ -151,6 +176,21 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
     case 'BILLING.SUBSCRIPTION.RENEWED': {
       const ws = subId ? await workspaceBySubscription(db, subId) : null;
       if (!ws) return 'no_workspace';
+      // First charge of a pending cycle-switch annual: promote it to THE subscription.
+      // Money moved (RENEWED) — now tier/plan switch (money-first, design/14).
+      const row = await db
+        .prepare(`SELECT paypal_subscription_id, pending_annual_subscription_id, plan FROM subscription WHERE parent_workspace_id = ?1`)
+        .bind(ws)
+        .first<{ paypal_subscription_id: string | null; pending_annual_subscription_id: string | null; plan: string }>();
+      if (row && subId && row.pending_annual_subscription_id === subId && row.paypal_subscription_id !== subId) {
+        const planKey = r.plan_id ? planKeyOfId(r.plan_id) : null;
+        const tier = planKey?.startsWith('plus') ? 'plus' : 'basic';
+        await db
+          .prepare(`UPDATE subscription SET paypal_subscription_id=?2, plan='annual', tier=?3, status='active', pending_annual_subscription_id=NULL, current_period_start=?4, current_period_end=?5, updated_at=?6 WHERE parent_workspace_id=?1`)
+          .bind(ws, subId, tier, r.billing_info?.last_payment?.time ?? new Date().toISOString(), r.billing_info?.next_billing_time ?? null, new Date().toISOString())
+          .run();
+        return 'switch_completed';
+      }
       await db
         .prepare(`UPDATE subscription SET status='active', current_period_start=?2, current_period_end=?3, updated_at=?4 WHERE parent_workspace_id=?1`)
         .bind(ws, r.billing_info?.last_payment?.time ?? new Date().toISOString(), r.billing_info?.next_billing_time ?? null, new Date().toISOString())
@@ -161,6 +201,19 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
     case 'BILLING.SUBSCRIPTION.CANCELLED': {
       const ws = subId ? await workspaceBySubscription(db, subId) : null;
       if (!ws) return 'no_workspace';
+      // We cancelled the old monthly ourselves as part of a cycle switch: don't
+      // downgrade — the pending annual takes over on its first charge.
+      const pending = (await db
+        .prepare(`SELECT pending_annual_subscription_id FROM subscription WHERE parent_workspace_id = ?1`)
+        .bind(ws)
+        .first<{ pending_annual_subscription_id: string | null }>())?.pending_annual_subscription_id ?? null;
+      if (pending && pending !== subId) {
+        await db
+          .prepare(`UPDATE subscription SET status='cancel_at_period_end', updated_at=?2 WHERE parent_workspace_id=?1`)
+          .bind(ws, new Date().toISOString())
+          .run();
+        return 'cancelled_switch_old';
+      }
       await db
         .prepare(`UPDATE subscription SET status='cancel_at_period_end', pending_upgrade_tier=NULL, pending_upgrade_expires=NULL, updated_at=?2 WHERE parent_workspace_id=?1`)
         .bind(ws, new Date().toISOString())
@@ -171,6 +224,13 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
     case 'BILLING.SUBSCRIPTION.EXPIRED': {
       const ws = subId ? await workspaceBySubscription(db, subId) : null;
       if (!ws) return 'no_workspace';
+      // old monthly expiring after a cycle switch: the pending annual is taking over —
+      // keep entitlements (status stays; the annual's RENEWED will flip plan/tier).
+      const pending = (await db
+        .prepare(`SELECT pending_annual_subscription_id FROM subscription WHERE parent_workspace_id = ?1`)
+        .bind(ws)
+        .first<{ pending_annual_subscription_id: string | null }>())?.pending_annual_subscription_id ?? null;
+      if (pending && pending !== subId) return 'expired_switch_old_ignored';
       await db
         .prepare(`UPDATE subscription SET status='expired', updated_at=?2 WHERE parent_workspace_id=?1`)
         .bind(ws, new Date().toISOString())

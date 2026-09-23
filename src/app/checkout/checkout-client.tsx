@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { checkoutApi, fetchSubscription, upgradeApi, type SubscriptionInfo } from '@/lib/api-client';
+import { checkoutApi, fetchSubscription, upgradeApi, switchApi, type SubscriptionInfo } from '@/lib/api-client';
 
 export default function CheckoutClient({ plan, billing, topupDone }: { plan: string; billing: string; topupDone?: boolean }) {
   const isPlus = plan === 'plus';
@@ -30,6 +30,12 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
   async function pay() {
     setBusy(true); setError('');
     try {
+      // cycle switch: current monthly subscriber choosing any annual plan (design/14) —
+      // $0 today, annual starts when the current month ends
+      if (sub?.plan === 'monthly' && billing === 'annual') {
+        const r = await switchApi(isPlus ? 'plus' : 'basic');
+        if (r.approveUrl) { window.location.href = r.approveUrl; return; }
+      }
       const isUpgrade = sub?.tier === 'basic' && isPlus;
       const r = isUpgrade ? await upgradeApi(billing as 'monthly' | 'annual') : await checkoutApi({ plan: isPlus ? 'plus' : 'basic', billing: billing as 'monthly' | 'annual' });
       // Annual upgrade returns TWO links: pay the top-up FIRST, then revise consent.
@@ -40,6 +46,8 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
     } catch (e) {
       setError(e instanceof Error && e.message === 'paypal_not_configured'
         ? 'Payments are not connected yet.'
+        : e instanceof Error && e.message === 'switch_pending'
+        ? 'Your switch to annual is already in progress.'
         : 'Something went wrong. Please try again.');
     } finally { setBusy(false); }
   }
@@ -49,6 +57,7 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
     : billing === 'annual' ? '$99/year' : '$9.90/month';
   const isUpgrade = sub?.tier === 'basic' && isPlus;
   const isAnnualUpgrade = isUpgrade && sub?.plan === 'annual';
+  const isCycleSwitch = sub?.plan === 'monthly' && billing === 'annual';
 
   return (
     <main className="legal"><article>
@@ -57,7 +66,9 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
       <div className="app-card">
         <h2>{price}</h2>
         <p className="muted">
-          {isUpgrade
+          {isCycleSwitch
+            ? 'Switch to annual billing: $0 today — your annual plan starts when your current month ends, no double charge.'
+            : isUpgrade
             ? 'Upgrading from Basic: Plus starts today. Your next billing date stays the same.'
             : 'The 7-day free trial does not automatically charge you. Paid plans renew automatically only after an active purchase and explicit confirmation.'}
         </p>
@@ -68,7 +79,7 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
           <p className="muted" role="status">Top-up received. Finishing your upgrade…</p>
         )}
         <button className="btn btn-primary" type="button" disabled={busy} onClick={() => void pay()}>
-          {busy ? 'Connecting…' : isUpgrade ? 'Upgrade to Plus' : `Continue with PayPal — ${price}`}
+          {busy ? 'Connecting…' : isCycleSwitch ? `Switch to annual — $0 today` : isUpgrade ? 'Upgrade to Plus' : `Continue with PayPal — ${price}`}
         </button>
         {error && <p className="form-error" role="alert">{error}</p>}
       </div>

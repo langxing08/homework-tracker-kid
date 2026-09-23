@@ -82,13 +82,16 @@ export async function cancelSubscription(id: string, reason: string) {
   return pp<unknown>('POST', `/v1/billing/subscriptions/${id}/cancel`, { reason });
 }
 
-/** Create a new subscription; returns approve link for user consent. */
-export async function createSubscription(planKey: PlanKey, customId: string) {
+/** Create a new subscription; returns approve link for user consent.
+ * startTime (ISO): defer first charge until this date (cycle-switch flow,
+ * verified in sandbox 2026-09-23: approval charges $0, first charge on start_time). */
+export async function createSubscription(planKey: PlanKey, customId: string, startTime?: string) {
   const plan_id = planIdOf(planKey);
   if (!plan_id) return { ok: false as const, error: 'plan_not_configured' };
   const r = await pp<{ id: string; links: { href: string; rel: string }[] }>('POST', '/v1/billing/subscriptions', {
     plan_id,
     custom_id: customId, // workspace id — matched in webhook
+    ...(startTime ? { start_time: startTime } : {}),
     application_context: {
       brand_name: 'Homework Tracker',
       locale: 'en-US',
