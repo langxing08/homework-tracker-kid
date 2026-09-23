@@ -135,12 +135,24 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
         if (isPendingSwitch || isMonthlyResub) {
           const { cancelSubscription } = await import('./paypal');
           const cancel = await cancelSubscription(existing.paypal_subscription_id, 'Switched to annual billing');
-          // don't take the annual row yet: record its id; tier switch happens on first charge (RENEWED)
+          // don't take the annual row yet: record its id; plan flip happens on first charge (RENEWED)
           await db
             .prepare(`UPDATE subscription SET pending_annual_subscription_id=?2, updated_at=?3 WHERE parent_workspace_id=?1`)
             .bind(ws, subId, new Date().toISOString())
             .run();
-          return `switch_pending cancel_old=${cancel.ok ? 'ok' : 'FAILED'} new=${subId}`;
+          // tier upgrade within a switch (basic-monthly -> plus-annual) takes effect NOW:
+          // the user approved the switch, and the current month is already paid (same
+          // generosity as the plus-monthly revise path: rest of the cycle is free).
+          // The annual billing itself still flips on first charge (RENEWED, money-first).
+          let tierUp = false;
+          if (tier === 'plus' && existing.tier === 'basic') {
+            tierUp = true;
+            await db
+              .prepare(`UPDATE subscription SET tier='plus', updated_at=?2 WHERE parent_workspace_id=?1`)
+              .bind(ws, new Date().toISOString())
+              .run();
+          }
+          return `switch_pending cancel_old=${cancel.ok ? 'ok' : 'FAILED'} new=${subId}${tierUp ? ' tier_up=now' : ''}`;
         }
       }
       const periodEnd = r.billing_info?.next_billing_time ?? null;

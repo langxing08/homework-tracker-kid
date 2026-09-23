@@ -67,7 +67,9 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
         <h2>{price}</h2>
         <p className="muted">
           {isCycleSwitch
-            ? 'Switch to annual billing: $0 today — your annual plan starts when your current month ends, no double charge.'
+            ? isUpgrade
+              ? 'Upgrade to Plus today — the rest of your current month is free. Annual billing starts when your month ends, no double charge.'
+              : 'Switch to annual billing: $0 today — your annual plan starts when your current month ends, no double charge.'
             : isUpgrade
             ? 'Upgrading from Basic: Plus starts today. Your next billing date stays the same.'
             : 'The 7-day free trial does not automatically charge you. Paid plans renew automatically only after an active purchase and explicit confirmation.'}
@@ -79,7 +81,7 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
           <p className="muted" role="status">Top-up received. Finishing your upgrade…</p>
         )}
         <button className="btn btn-primary" type="button" disabled={busy} onClick={() => void pay()}>
-          {busy ? 'Connecting…' : isCycleSwitch ? `Switch to annual — $0 today` : isUpgrade ? 'Upgrade to Plus' : `Continue with PayPal — ${price}`}
+          {busy ? 'Connecting…' : isCycleSwitch ? (isUpgrade ? 'Upgrade to Plus annual — $0 today' : 'Switch to annual — $0 today') : isUpgrade ? 'Upgrade to Plus' : `Continue with PayPal — ${price}`}
         </button>
         {error && <p className="form-error" role="alert">{error}</p>}
       </div>

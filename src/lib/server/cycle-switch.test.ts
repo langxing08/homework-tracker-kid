@@ -60,6 +60,8 @@ function fakeDb(subToWs: Record<string, string>, row?: Row) {
         current = { ...current, paypal_subscription_id: params[1] as string, plan: 'annual', tier: params[2] as string, pending_annual_subscription_id: null, status: 'active' };
       } else if (/SET status='cancel_at_period_end'/i.test(sql)) {
         current = { ...current, status: 'cancel_at_period_end' };
+      } else if (/SET tier='plus'/i.test(sql)) {
+        current = { ...current, tier: 'plus' };
       } else if (/SET pending_annual_subscription_id=NULL/i.test(sql)) {
         current = { ...current, pending_annual_subscription_id: null };
       }
@@ -132,6 +134,20 @@ describe('cycle-switch webhooks', () => {
     } as WebhookEvent;
     expect(await processWebhook(db, ev)).toBe('expired_switch_old_ignored');
     expect(db.row().status).toBe('active');
+  });
+
+  it('ACTIVATED of a plus-annual switch from basic-monthly grants plus tier immediately (rest of month free)', async () => {
+    const db = fakeDb({ [NEW]: WS });
+    const ev = {
+      id: 'WH-SW6', event_type: 'BILLING.SUBSCRIPTION.ACTIVATED',
+      resource: { id: NEW, custom_id: WS, plan_id: 'P-PLUS-A', start_time: '2026-10-15T00:00:00Z' },
+    } as WebhookEvent;
+    const out = await processWebhook(db, ev);
+    expect(out).toMatch(/tier_up=now/);
+    expect(db.row().tier).toBe('plus');          // plus effective immediately
+    expect(db.row().plan).toBe('monthly');        // billing still flips on first charge
+    expect(db.row().paypal_subscription_id).toBe(OLD);
+    expect(db.row().pending_annual_subscription_id).toBe(NEW);
   });
 
   it('unrelated ACTIVATED (fresh subscribe, no old row) still does the normal upsert', async () => {
