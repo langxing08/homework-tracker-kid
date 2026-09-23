@@ -45,9 +45,10 @@ export async function getWorkspaceContext(cookieHeader: string | null): Promise<
        FROM parent_workspace w
        LEFT JOIN subscription s ON s.parent_workspace_id = w.id
          AND s.status IN ('active', 'cancel_at_period_end')
+         AND (s.current_period_end IS NULL OR s.current_period_end > ?2)
        WHERE w.parent_id = ?1`,
     )
-    .bind(account.id)
+    .bind(account.id, new Date().toISOString())
     .first<{ id: string; timezone: string; auto_copy_enabled: number; trial_ends_at: string; deleted_at: string | null; sub_tier: string | null; sub_status: string | null }>();
   if (!ws || ws.deleted_at) return null;
 
