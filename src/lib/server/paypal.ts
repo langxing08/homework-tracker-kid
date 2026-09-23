@@ -120,6 +120,12 @@ export async function createTopUpOrder(workspaceId: string, amountUsd: string) {
       amount: { currency_code: 'USD', value: amountUsd },
       description: 'Plus upgrade top-up (remaining months)',
     }],
+    application_context: {
+      brand_name: 'Homework Tracker',
+      user_action: 'PAY_NOW',
+      return_url: `${process.env.APP_ORIGIN}/checkout?plan=plus&billing=annual&topup=done`,
+      cancel_url: `${process.env.APP_ORIGIN}/checkout?plan=plus&billing=annual`,
+    },
   });
   if (!r.ok || !r.data) return { ok: false as const, error: 'paypal_error' };
   const approve = r.data.links?.find((l) => l.rel === 'approve')?.href ?? null;

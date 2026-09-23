@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { checkoutApi, fetchSubscription, upgradeApi, type SubscriptionInfo } from '@/lib/api-client';
 
-export default function CheckoutClient({ plan, billing }: { plan: string; billing: string }) {
+export default function CheckoutClient({ plan, billing, topupDone }: { plan: string; billing: string; topupDone?: boolean }) {
   const isPlus = plan === 'plus';
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -14,13 +14,28 @@ export default function CheckoutClient({ plan, billing }: { plan: string; billin
     void fetchSubscription().then(setSub).catch(() => setSub(null));
   }, []);
 
+  // Annual upgrade step 2: top-up paid — now complete the plan change (revise consent).
+  useEffect(() => {
+    if (!topupDone) return;
+    void (async () => {
+      try {
+        const r = await upgradeApi();
+        if (r.approveUrl) window.location.href = r.approveUrl;
+      } catch {
+        /* user can retry via button */
+      }
+    })();
+  }, [topupDone]);
+
   async function pay() {
     setBusy(true); setError('');
     try {
       const isUpgrade = sub?.tier === 'basic' && isPlus;
       const r = isUpgrade ? await upgradeApi() : await checkoutApi({ plan: isPlus ? 'plus' : 'basic', billing: billing as 'monthly' | 'annual' });
+      // Annual upgrade returns TWO links: pay the top-up FIRST, then revise consent.
       const topUpUrl = 'topUpUrl' in r ? r.topUpUrl : null;
-      if (r.approveUrl || topUpUrl) { window.location.href = r.approveUrl ?? topUpUrl!; return; }
+      if (topUpUrl) { window.location.href = topUpUrl; return; }
+      if (r.approveUrl) { window.location.href = r.approveUrl; return; }
       setError('No payment link returned. Please try again.');
     } catch (e) {
       setError(e instanceof Error && e.message === 'paypal_not_configured'
@@ -33,6 +48,7 @@ export default function CheckoutClient({ plan, billing }: { plan: string; billin
     ? billing === 'annual' ? '$199/year' : '$19.90/month'
     : billing === 'annual' ? '$99/year' : '$9.90/month';
   const isUpgrade = sub?.tier === 'basic' && isPlus;
+  const isAnnualUpgrade = isUpgrade && sub?.plan === 'annual';
 
   return (
     <main className="legal"><article>
@@ -45,8 +61,11 @@ export default function CheckoutClient({ plan, billing }: { plan: string; billin
             ? 'Upgrading from Basic: Plus starts today. Your next billing date stays the same.'
             : 'The 7-day free trial does not automatically charge you. Paid plans renew automatically only after an active purchase and explicit confirmation.'}
         </p>
-        {isUpgrade && sub?.plan === 'basic-annual' && (
-          <p className="muted">Any leftover partial month before your renewal date is on us.</p>
+        {isAnnualUpgrade && (
+          <p className="muted">You&apos;ll pay a one-time top-up for your remaining whole months — any leftover partial month is on us.</p>
+        )}
+        {topupDone && (
+          <p className="muted" role="status">Top-up received. Finishing your upgrade…</p>
         )}
         <button className="btn btn-primary" type="button" disabled={busy} onClick={() => void pay()}>
           {busy ? 'Connecting…' : isUpgrade ? 'Upgrade to Plus' : `Continue with PayPal — ${price}`}
