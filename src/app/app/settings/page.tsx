@@ -12,7 +12,8 @@ type DialogState =
   | { mode: 'closed' }
   | { mode: 'edit'; child: Child }
   | { mode: 'add' }
-  | { mode: 'delete'; child: Child };
+  | { mode: 'delete'; child: Child }
+  | { mode: 'limit' };
 
 export default function Settings() {
   const { children: list, active, addChild, editChild, removeChild, loading, refresh } = useWorkspace();
@@ -43,6 +44,7 @@ export default function Settings() {
   }
 
   function openAdd() {
+    if (atLimit) { setDialog({ mode: 'limit' }); return; }
     setNickname('');
     setAvatar(CHILD_EMOJI.includes('🐳') ? '🐳' : CHILD_EMOJI[0]);
     setFormError('');
@@ -140,15 +142,7 @@ export default function Settings() {
           ))}
         </ul>
         <div className="set-add-row">
-          {atLimit ? (
-            sub?.tier === 'plus' ? (
-              <span className="set-add-upgrade">All 5 slots in use — email {SUPPORT_EMAIL} for more</span>
-            ) : (
-              <Link className="set-add-upgrade" href="/#pricing">Upgrade — Plus supports up to 5 children →</Link>
-            )
-          ) : (
-            <button type="button" className="set-add-btn" onClick={openAdd}>+ Add child</button>
-          )}
+          <button type="button" className="set-add-btn" onClick={openAdd}>+ Add child</button>
         </div>
 
       </section>
@@ -196,6 +190,19 @@ export default function Settings() {
                 <div className="redeem-dialog-actions">
                   <button className="btn btn-outline" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>Cancel</button>
                   <button className="btn btn-danger" type="button" onClick={() => void confirmDelete()}>Delete</button>
+                </div>
+              </>
+            ) : dialog.mode === 'limit' ? (
+              <>
+                <h2 id="child-dialog-title">Child slots full</h2>
+                <p className="set-delete-warn">
+                  {sub?.tier === 'plus'
+                    ? <>All 5 child slots are in use. Need more? Email {SUPPORT_EMAIL} and we&apos;ll find a solution for your family.</>
+                    : <>All {limit} child {limit === 1 ? 'slot is' : 'slots are'} in use on {sub?.tier === 'basic' ? 'Basic' : 'Free'}. Upgrade — Plus supports up to 5 children.</>}
+                </p>
+                <div className="redeem-dialog-actions">
+                  <button className="btn btn-outline" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>Close</button>
+                  {sub?.tier !== 'plus' && <Link className="btn btn-primary" href="/#pricing" onClick={() => setDialog({ mode: 'closed' })}>Upgrade →</Link>}
                 </div>
               </>
             ) : (
