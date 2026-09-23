@@ -30,7 +30,7 @@ export default function Settings() {
 
   useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(false), 1500); return () => clearTimeout(t); }, [copied]);
 
-  const limit = 2; // trial/Basic until Phase 5; server enforces the real limit
+  const limit = sub?.tier === 'plus' ? 5 : sub?.tier === 'basic' ? 2 : 1; // free=1, basic=2, plus=5 (server enforces)
   const atLimit = list.length >= limit;
 
   function openEdit(child: Child) {
@@ -54,7 +54,14 @@ export default function Settings() {
       await editChild(dialog.child.id, { nickname: name, avatar });
     } else if (dialog.mode === 'add') {
       const child = await addChild(name, avatar);
-      if (!child) { setFormError(`Plan limit reached (${limit}).`); return; }
+      if (!child) {
+        setFormError(
+          sub?.tier === 'plus'
+            ? `Plan limit reached (${limit}).`
+            : `Plan limit reached (${limit}). Upgrade to add ${sub?.tier === 'basic' ? 'up to 5' : 'more'} children.`
+        );
+        return;
+      }
     }
     setDialog({ mode: 'closed' });
   }
@@ -132,7 +139,11 @@ export default function Settings() {
         </ul>
         <div className="set-add-row">
           {atLimit ? (
-            <Link className="set-add-upgrade" href="/#pricing">Upgrade to add more →</Link>
+            sub?.tier === 'plus' ? (
+              <span className="set-add-upgrade">All 5 child slots in use</span>
+            ) : (
+              <Link className="set-add-upgrade" href="/#pricing">Upgrade to add more →</Link>
+            )
           ) : (
             <button type="button" className="set-add-btn" onClick={openAdd}>+ Add child</button>
           )}
