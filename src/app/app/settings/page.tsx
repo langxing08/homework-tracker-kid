@@ -198,7 +198,7 @@ export default function Settings() {
                 <h2 id="child-dialog-title">{sub?.readOnly ? 'Subscription expired' : 'Child slots full'}</h2>
                 <p className="set-delete-warn">
                   {sub?.readOnly
-                    ? <>Your free trial or subscription has ended — everything is read-only now. Subscribe to keep adding children and tasks.</>
+                    ? <>Your free trial or subscription has ended. Subscribe to keep adding children.</>
                     : sub?.tier === 'plus'
                     ? <>All 5 child slots are in use. Need more? Email {SUPPORT_EMAIL} and we&apos;ll find a solution for your family.</>
                     : <>All {limit} child {limit === 1 ? 'slot is' : 'slots are'} in use on {sub?.tier === 'basic' ? 'Basic' : 'Free'}. Upgrade — Plus supports up to 5 children.</>}

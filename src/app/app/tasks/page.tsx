@@ -186,7 +186,7 @@ export default function PlanTasks() {
             )}
             {readOnlyBanner && (
               <p className="form-error" role="alert" style={{ marginBottom: 12 }}>
-                Your trial or subscription has ended — tasks are read-only.{' '}
+                Your trial or subscription has ended.{' '}
                 <Link href="/#pricing">Subscribe to keep planning →</Link>
               </p>
             )}

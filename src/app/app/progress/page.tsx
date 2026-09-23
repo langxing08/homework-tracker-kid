@@ -116,7 +116,7 @@ export default function Progress() {
       setToast('Star sent ⭐');
     } catch (e) {
       const code = e instanceof Error ? e.message : '';
-      if (code === 'read_only') { setToast('Read-only — subscribe to keep rewarding ⭐'); setTimeout(() => { window.location.href = '/#pricing'; }, 1200); return; }
+      if (code === 'read_only') { setToast('subscribe to keep rewarding ⭐'); setTimeout(() => { window.location.href = '/#pricing'; }, 1200); return; }
       setToast(code === 'not_all_done_today' ? 'Finish today\u2019s tasks first' : 'Star already sent today');
     }
   }
