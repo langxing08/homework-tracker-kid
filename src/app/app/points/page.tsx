@@ -61,6 +61,7 @@ export default function Points() {
       await load(childId);
     } catch (e) {
       const code = e instanceof Error ? e.message : '';
+      if (code === 'read_only') { setError('Your subscription has ended — redeeming is paused. Subscribe to keep the rewards going.'); return; }
       setError(code === 'insufficient_balance' ? `Not enough points. Balance is ${balance}.` : 'Something went wrong. Try again.');
     } finally {
       setBusy(false);

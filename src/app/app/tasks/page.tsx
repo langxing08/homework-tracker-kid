@@ -52,6 +52,7 @@ export default function PlanTasks() {
   const [autoCopyBusy, setAutoCopyBusy] = useState(false);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'empty' | 'limit'>('idle');
   const [limitBanner, setLimitBanner] = useState(false);
+  const [readOnlyBanner, setReadOnlyBanner] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -95,6 +96,7 @@ export default function PlanTasks() {
     if (editingId) void updateTask(editingId, withDefaults).catch(() => {});
     else void addTask(withDefaults).catch((e: unknown) => {
       if (e instanceof Error && e.message === 'daily_limit_reached') setLimitBanner(true);
+      if (e instanceof Error && e.message === 'read_only') setReadOnlyBanner(true);
     });
     setAdding(false);
     setEditingId(null);
@@ -180,6 +182,12 @@ export default function PlanTasks() {
               <p className="form-error" role="alert" style={{ marginBottom: 12 }}>
                 Daily task limit reached.{' '}
                 <Link href="/#pricing">Upgrade for more daily tasks →</Link>
+              </p>
+            )}
+            {readOnlyBanner && (
+              <p className="form-error" role="alert" style={{ marginBottom: 12 }}>
+                Your trial or subscription has ended — tasks are read-only.{' '}
+                <Link href="/#pricing">Subscribe to keep planning →</Link>
               </p>
             )}
             <button

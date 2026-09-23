@@ -26,6 +26,7 @@ export async function GET(req: NextRequest) {
     plan: row?.plan ?? null,
     currentPeriodEnd: row?.current_period_end ?? ctx.trialEndsAt ?? null,
     trialEndsAt: ctx.trialEndsAt ?? null,
+    readOnly: ctx.readOnly,
     paypalConfigured: paypalConfigured(),
   });
 }

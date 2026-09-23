@@ -45,6 +45,7 @@ export default function Settings() {
 
   function openAdd() {
     if (atLimit) { setDialog({ mode: 'limit' }); return; }
+    if (sub?.readOnly) { setDialog({ mode: 'limit' }); return; }
     setNickname('');
     setAvatar(CHILD_EMOJI.includes('🐳') ? '🐳' : CHILD_EMOJI[0]);
     setFormError('');
@@ -194,15 +195,17 @@ export default function Settings() {
               </>
             ) : dialog.mode === 'limit' ? (
               <>
-                <h2 id="child-dialog-title">Child slots full</h2>
+                <h2 id="child-dialog-title">{sub?.readOnly ? 'Subscription expired' : 'Child slots full'}</h2>
                 <p className="set-delete-warn">
-                  {sub?.tier === 'plus'
+                  {sub?.readOnly
+                    ? <>Your free trial or subscription has ended — everything is read-only now. Subscribe to keep adding children and tasks.</>
+                    : sub?.tier === 'plus'
                     ? <>All 5 child slots are in use. Need more? Email {SUPPORT_EMAIL} and we&apos;ll find a solution for your family.</>
                     : <>All {limit} child {limit === 1 ? 'slot is' : 'slots are'} in use on {sub?.tier === 'basic' ? 'Basic' : 'Free'}. Upgrade — Plus supports up to 5 children.</>}
                 </p>
                 <div className="redeem-dialog-actions">
                   <button className="btn btn-outline" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>Close</button>
-                  {sub?.tier !== 'plus' && <Link className="btn btn-primary" href="/#pricing" onClick={() => setDialog({ mode: 'closed' })}>Upgrade →</Link>}
+                  {(sub?.readOnly || sub?.tier !== 'plus') && <Link className="btn btn-primary" href="/#pricing" onClick={() => setDialog({ mode: 'closed' })}>{sub?.readOnly ? 'Subscribe →' : 'Upgrade →'}</Link>}
                 </div>
               </>
             ) : (

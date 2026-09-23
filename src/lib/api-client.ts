@@ -242,6 +242,7 @@ export interface SubscriptionInfo {
   plan: string | null;
   currentPeriodEnd: string | null;
   trialEndsAt: string | null;
+  readOnly: boolean;
   paypalConfigured: boolean;
 }
 
