@@ -95,17 +95,16 @@ export default function Progress() {
     [historyWeeksCount, thisWeekStart],
   );
 
-  const planBadge = plan === 'free' ? 'Free · 7 days' : plan === 'basic' ? 'Basic · 4 weeks' : '';
   // Upgrade hint only at the wall: when the current view IS the oldest visible week
   // (previous-week arrow disabled). historyLimited covers older data existing beyond the window.
   const atOldestWeek = week?.weekStart != null && week.weekStart <= String(oldestWeek);
   const showUpgradeHint = atOldestWeek || !!progress?.historyLimited;
   const upgradeHint = progress?.historyLimited
-    ? 'Older history is beyond your plan window.'
+    ? 'You have older history beyond your plan window.'
     : plan === 'free'
-      ? 'Free plan shows 7 days of history.'
+      ? 'Free shows the last 7 days.'
       : plan === 'basic'
-        ? 'Basic includes 4 weeks of history.'
+        ? 'Basic includes the last 4 weeks.'
         : '';
 
   async function giveStar() {
@@ -224,7 +223,6 @@ export default function Progress() {
               <span className="pg-week-label">Week of {fmtWeekLabel(week.weekStart)}</span>
               <button type="button" className="pg-nav-arrow" aria-label="Next week" onClick={() => shiftWeek(1)} disabled={isCurrentWeek}>›</button>
             </div>
-            <span className="pg-plan-badge">{planBadge}</span>
           </div>
           <div className="pg-week-strip" role="listbox" aria-label="Days">
             {week.days.map((d, i) => {
@@ -282,7 +280,11 @@ export default function Progress() {
               </>
             )}
           </div>
-          {showUpgradeHint && <p className="pg-plan-hint">{upgradeHint} <Link href="/#pricing">Upgrade →</Link></p>}
+          {showUpgradeHint && (
+            <p className="pg-plan-hint">
+              {upgradeHint} <Link href="/#pricing">Upgrade to unlock more history →</Link>
+            </p>
+          )}
         </section>
       </div>}
       {toast && <div className="pg-toast" role="status">{toast}</div>}
