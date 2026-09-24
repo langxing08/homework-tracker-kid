@@ -58,6 +58,9 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
   const isUpgrade = sub?.tier === 'basic' && isPlus;
   const isAnnualUpgrade = isUpgrade && sub?.plan === 'annual';
   const isCycleSwitch = sub?.plan === 'monthly' && billing === 'annual';
+  const renewDate = sub?.currentPeriodEnd
+    ? new Date(sub.currentPeriodEnd).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+    : 'when your current month ends';
 
   return (
     <main className="legal"><article>
@@ -68,10 +71,10 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
         <p className="muted">
           {isCycleSwitch
             ? isUpgrade
-              ? 'Upgrade to Plus today — the rest of your current month is free. Annual billing starts when your month ends, no double charge.'
-              : 'Switch to annual billing: $0 today — your annual plan starts when your current month ends, no double charge.'
+              ? `Plus benefits start today — your remaining paid days carry over. Annual billing ($199/year) starts on ${renewDate}, when the first charge happens. No double charge.`
+              : `Your current month keeps running as-is. Annual billing ($99/year) starts on ${renewDate}, when the first charge happens. No double charge.`
             : isUpgrade
-            ? 'Upgrading from Basic: Plus starts today. Your next billing date stays the same.'
+            ? 'Upgrading from Basic: Plus starts today, covered by your current month. Your next billing date stays the same — from then you are charged the Plus rate ($19.90/month).'
             : 'The 7-day free trial does not automatically charge you. Paid plans renew automatically only after an active purchase and explicit confirmation.'}
         </p>
         {isAnnualUpgrade && (
@@ -81,7 +84,7 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
           <p className="muted" role="status">Top-up received. Finishing your upgrade…</p>
         )}
         <button className="btn btn-primary" type="button" disabled={busy} onClick={() => void pay()}>
-          {busy ? 'Connecting…' : isCycleSwitch ? (isUpgrade ? 'Upgrade to Plus annual — $0 today' : 'Switch to annual — $0 today') : isUpgrade ? 'Upgrade to Plus' : `Continue with PayPal — ${price}`}
+          {busy ? 'Connecting…' : isCycleSwitch ? (isUpgrade ? 'Upgrade to Plus' : 'Switch to annual') : isUpgrade ? 'Upgrade to Plus' : `Continue with PayPal — ${price}`}
         </button>
         {error && <p className="form-error" role="alert">{error}</p>}
       </div>
