@@ -212,7 +212,7 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
         // first charge landed; now cancel future renewals server-side. The sub
         // is ACTIVE here so the cancel is legal; best-effort — if PayPal already
         // processed a cancel (raced CANCELLED webhook) a 4xx is expected and fine.
-        const { cancelSubscription } = await import('@/lib/server/paypal');
+        const { cancelSubscription } = await import('./paypal');
         if (subId) await cancelSubscription(subId, 'One-period purchase (automatic payments off at checkout)').catch(() => {});
         await db
           .prepare(`UPDATE subscription SET status='cancel_at_period_end', updated_at=?2 WHERE parent_workspace_id=?1`)
