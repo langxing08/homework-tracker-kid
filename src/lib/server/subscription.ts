@@ -187,6 +187,15 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
               .bind(ws, new Date().toISOString())
               .run();
           }
+          await recordSubHistory(db, ws, {
+            paypalSubscriptionId: subId,
+            tier: tier === 'plus' ? 'plus' : existing.tier,
+            plan: 'annual',
+            status: 'switched',
+            periodStart: null,
+            periodEnd: r.billing_info?.next_billing_time ?? null,
+            note: tierUp ? 'Upgraded to Plus now — annual billing starts ' + (r.billing_info?.next_billing_time ?? 'at period end') : 'Switched to annual billing (starts at period end)',
+          });
           return `switch_pending cancel_old=${cancel.ok ? 'ok' : 'FAILED'} new=${subId}${tierUp ? ' tier_up=now' : ''}`;
         }
       }
