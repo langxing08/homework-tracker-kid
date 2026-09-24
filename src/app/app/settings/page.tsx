@@ -243,7 +243,7 @@ const planRow = useMemo(() => (
               <>
                 <h2 id="child-dialog-title">Turn off auto-renew?</h2>
                 <p className="set-delete-warn" style={{ fontSize: 14 }}>
-                  If you cancel, kids stop earning points and rewards, streaks pause — and no new tasks can be added after {fmtDate(sub?.currentPeriodEnd)}. Do you still want to cancel?
+                  If you turn it off, kids stop earning points and rewards, streaks pause — and no new tasks can be added after {fmtDate(sub?.currentPeriodEnd)}. Do you still want to turn it off?
                 </p>
                 {cancelError && <p className="form-error" role="alert">{cancelError}</p>}
                 <div className="redeem-dialog-actions">
