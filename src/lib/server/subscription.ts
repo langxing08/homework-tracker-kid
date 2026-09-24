@@ -268,6 +268,14 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
     case 'BILLING.SUBSCRIPTION.CANCELLED': {
       const ws = subId ? await workspaceBySubscription(db, subId) : null;
       if (!ws) return 'no_workspace';
+      // refund path already downgraded this workspace — a later CANCELLED (our
+      // own refund-cancel racing, or the buyer cancelling in PayPal) must NOT
+      // restore entitlements (design/08 §4.5: no state drift after refund).
+      const refundRow = await db
+        .prepare(`SELECT status FROM refund WHERE workspace_id = ?1 AND status IN ('pending','completed')`)
+        .bind(ws)
+        .first<{ status: string }>();
+      if (refundRow) return 'cancelled_after_refund_ignored';
       // We cancelled the old monthly ourselves as part of a cycle switch: don't
       // downgrade — the pending annual takes over on its first charge.
       const pending = (await db
@@ -338,7 +346,32 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
     }
 
     case 'PAYMENT.SALE.REFUNDED': {
-      return 'refund_observed';
+      // a refund landed (possibly our own executeRefund call whose response was
+      // lost) — finalize the ledger row and downgrade if this closes the sub.
+      const saleId = (r as { sale_id?: string }).sale_id ?? null;
+      const refundId = r.id ?? null;
+      if (!saleId || !refundId) return 'refund_observed';
+      const row = await db
+        .prepare(`SELECT r.id AS refund_row_id, r.workspace_id, r.status FROM refund r WHERE r.sale_id = ?1`)
+        .bind(saleId)
+        .first<{ refund_row_id: string; workspace_id: string; status: string }>();
+      if (!row) return 'refund_observed';
+      if (row.status === 'completed') return 'refund_already_final';
+      await db
+        .prepare(`UPDATE refund SET status='completed', updated_at=?2 WHERE id=?1`)
+        .bind(row.refund_row_id, new Date().toISOString())
+        .run();
+      const { recordSubHistory } = await import('./subscription');
+      const sub = await db
+        .prepare(`SELECT paypal_subscription_id FROM subscription WHERE parent_workspace_id = ?1`)
+        .bind(row.workspace_id)
+        .first<{ paypal_subscription_id: string | null }>();
+      await db
+        .prepare(`UPDATE subscription SET status='expired', tier='free', pending_annual_subscription_id=NULL, pending_upgrade_tier=NULL, pending_upgrade_expires=NULL, updated_at=?2 WHERE parent_workspace_id=?1`)
+        .bind(row.workspace_id, new Date().toISOString())
+        .run();
+      await recordSubHistory(db, row.workspace_id, { paypalSubscriptionId: sub?.paypal_subscription_id ?? null, tier: 'free', plan: null, status: 'expired', note: 'Refund completed — account downgraded' });
+      return 'refund_finalized';
     }
 
     default:
