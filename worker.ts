@@ -18,23 +18,45 @@ export default {
     handler.fetch(request, env, ctx),
 
   async scheduled(controller: { cron?: string }, env: ScheduledEnv, ctx: { waitUntil: (p: Promise<unknown>) => void }) {
+    console.log(`[cron ${controller.cron ?? ''}] scheduled handler entered`);
     const secret = env.CRON_SECRET;
-    if (!secret) return;
+    if (!secret) { console.log('[cron] no CRON_SECRET — aborting'); return; }
     const origin = env.APP_ORIGIN ?? 'https://homework-kid.online';
     // Sunday 15:00 PT copy-week; every day: cycle-switch reconciliation (design/14)
     const jobs = [
-      `${origin}/api/internal/copy-week-cron`,
-      `${origin}/api/internal/switch-reconcile`,
-    ];
+      ['copy-week', `${origin}/api/internal/copy-week-cron`],
+      ['switch-reconcile', `${origin}/api/internal/switch-reconcile`],
+    ] as const;
     ctx.waitUntil(
       Promise.all(
-        jobs.map((url) =>
-          handler.fetch(new Request(url, { headers: { authorization: `Bearer ${secret}` } }), env as unknown as Record<string, unknown>, ctx as unknown as ExecutionContext)
-            .then(async (res: Response) => {
-              console.log(`[cron ${controller.cron ?? ''}] ${url.split('/').pop()} status=${res.status}`, await res.text().catch(() => ''));
-            }),
-        ),
-      ),
+        jobs.map(async ([job, url]) => {
+          const t0 = Date.now();
+          try {
+            const res = await handler.fetch(new Request(url, { headers: { authorization: `Bearer ${secret}` } }), env as unknown as Record<string, unknown>, ctx as unknown as ExecutionContext);
+            const body = await res.text().catch(() => '');
+            console.log(`[cron ${controller.cron ?? ''}] ${job} status=${res.status} ${body}`);
+            return [job, `status=${res.status} ${body.slice(0, 500)}`, Date.now() - t0] as const;
+          } catch (e) {
+            console.log(`[cron ${controller.cron ?? ''}] ${job} ERROR ${String(e)}`);
+            return [job, `ERROR ${String(e).slice(0, 500)}`, Date.now() - t0] as const;
+          }
+        }),
+      ).then(async (results) => {
+        // persist an audit row per job (money-related crons must be verifiable)
+        try {
+          const db = (env as { DB?: D1Database }).DB ?? null;
+          if (db) {
+            const now = new Date().toISOString();
+            for (const [job, outcome, ms] of results) {
+              await db
+                .prepare('INSERT INTO cron_run (job, ran_at, outcome, duration_ms) VALUES (?1, ?2, ?3, ?4)')
+                .bind(job, now, outcome, ms)
+                .run()
+                .catch(() => {});
+            }
+          }
+        } catch { /* logging must never break the cron */ }
+      }),
     );
   },
 } as ExportedHandler<ScheduledEnv>;
