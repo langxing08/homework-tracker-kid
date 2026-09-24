@@ -243,7 +243,7 @@ const planRow = useMemo(() => (
               <>
                 <h2 id="child-dialog-title">Turn off auto-renew?</h2>
                 <p className="set-delete-warn" style={{ fontSize: 14 }}>
-                  Kids keep earning points and rewards while your plan is active. Turn it off and the app becomes read-only on {fmtDate(sub?.currentPeriodEnd)}.
+                  When your plan ends on {fmtDate(sub?.currentPeriodEnd)}, kids stop earning points and rewards — and you can't add tasks anymore.
                 </p>
                 {cancelError && <p className="form-error" role="alert">{cancelError}</p>}
                 <div className="redeem-dialog-actions">
