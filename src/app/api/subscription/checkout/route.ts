@@ -32,15 +32,12 @@ export async function POST(req: NextRequest) {
   if (!r.ok) return NextResponse.json({ error: r.error }, { status: 502 });
 
   if (!autoRenew) {
-    // one-period purchase: cancel at period end immediately after creation.
-    // PayPal subscriptions can't be created as "single charge"; cancelling an
-    // APPROVAL_PENDING sub marks it cancel-at-period-end once activated, so the
-    // first charge still happens and nothing renews afterwards.
-    const { cancelSubscription } = await import('@/lib/server/paypal');
-    const c = await cancelSubscription(r.subscriptionId, 'One-period purchase (auto-renew off at checkout)');
-    if (!c.ok) return NextResponse.json({ error: 'paypal_error', hint: 'one-period cancel failed' }, { status: 502 });
-    // record intent so ACTIVATED marks the row cancel_at_period_end even if the
-    // CANCELLED webhook races ahead of it
+    // one-period purchase: PayPal does NOT allow cancelling a subscription in
+    // APPROVAL_PENDING state (404 RESOURCE_NOT_FOUND, verified in sandbox
+    // 2026-09-24). So we only record the intent here; the ACTIVATED webhook
+    // handler performs the actual cancel-at-period-end right after the first
+    // charge lands. one_period_purchase also makes the flow robust if the
+    // CANCELLED webhook races ahead.
     await db
       .prepare(`INSERT INTO one_period_purchase (workspace_id, subscription_id, created_at) VALUES (?1, ?2, ?3)
                 ON CONFLICT(subscription_id) DO NOTHING`)
