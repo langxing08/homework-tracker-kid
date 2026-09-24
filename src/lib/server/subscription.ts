@@ -367,7 +367,8 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
         .bind(row.workspace_id)
         .first<{ paypal_subscription_id: string | null }>();
       await db
-        .prepare(`UPDATE subscription SET status='expired', tier='free', pending_annual_subscription_id=NULL, pending_upgrade_tier=NULL, pending_upgrade_expires=NULL, updated_at=?2 WHERE parent_workspace_id=?1`)
+        .prepare(`UPDATE subscription SET status='expired', pending_annual_subscription_id=NULL, pending_upgrade_tier=NULL, pending_upgrade_expires=NULL, updated_at=?2 WHERE parent_workspace_id=?1`)
+        // tier CHECK constraint forbids 'free' — derived, not stored
         .bind(row.workspace_id, new Date().toISOString())
         .run();
       await recordSubHistory(db, row.workspace_id, { paypalSubscriptionId: sub?.paypal_subscription_id ?? null, tier: 'free', plan: null, status: 'expired', note: 'Refund completed — account downgraded' });

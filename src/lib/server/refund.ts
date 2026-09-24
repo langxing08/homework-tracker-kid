@@ -135,7 +135,9 @@ export async function executeRefund(
 
   // immediate downgrade to free/read-only (not at period end)
   await db
-    .prepare(`UPDATE subscription SET status='expired', tier='free', pending_annual_subscription_id=NULL, pending_upgrade_tier=NULL, pending_upgrade_expires=NULL, updated_at=?2 WHERE parent_workspace_id=?1`)
+    .prepare(`UPDATE subscription SET status='expired', pending_annual_subscription_id=NULL, pending_upgrade_tier=NULL, pending_upgrade_expires=NULL, updated_at=?2 WHERE parent_workspace_id=?1`)
+    // NOTE: tier has a CHECK(tier IN ('basic','plus')) — 'free' is derived from
+    // status='expired' + trial end, never stored (would violate the constraint).
     .bind(workspaceId, new Date().toISOString())
     .run();
 

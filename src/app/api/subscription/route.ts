@@ -14,8 +14,14 @@ export async function GET(req: NextRequest) {
   const row = await getSubscriptionRow(db, ctx.workspaceId);
   let tier = await effectiveTier(db, ctx.workspaceId, ctx.trialEndsAt ?? new Date(0).toISOString());
 
-  // webhook-missed fallback: live check (only when a paypal subscription exists)
-  if (row?.paypal_subscription_id && paypalConfigured()) {
+  // webhook-missed fallback: live check (only when a paypal subscription exists).
+  // Skipped after a refund: PayPal-side CANCELLED would otherwise re-map to
+  // cancel_at_period_end and resurrect entitlements (design/08 §4.5).
+  const refunded = row ? await db
+    .prepare(`SELECT 1 AS x FROM refund WHERE workspace_id = ?1 AND status IN ('pending','completed')`)
+    .bind(ctx.workspaceId)
+    .first<{ x: number }>() : null;
+  if (!refunded && row?.paypal_subscription_id && paypalConfigured()) {
     const live = await reconcileFromPayPal(db, ctx.workspaceId).catch(() => null);
     if (live && live !== tier) tier = live;
   }
