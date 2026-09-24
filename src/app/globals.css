@@ -283,6 +283,13 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .set-plan-name { font-size: 15px; font-weight: 700; color: var(--hearth-ink); }
 .set-plan-price { font-size: 13px; color: var(--hearth-muted); }
 .set-upgrade-btn { margin-left: auto; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--hearth-primary); color: #fff; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; }
+
+.set-sub-note { margin: 8px 0 0; font-size: 14px; color: var(--muted, #8a7a72); }
+.set-autorenew-link { margin-top: 14px; background: none; border: none; padding: 0; font-size: 14px; color: var(--hearth-primary); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.set-resubscribe-btn { margin-top: 14px; min-height: 46px; padding: 0 24px; border-radius: 999px; background: var(--hearth-primary); color: #fff; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; }
+@media (max-width: 800px) {
+  .set-resubscribe-btn { width: 100%; justify-content: center; }
+}
 .pg-child-backdrop { position: fixed; inset: 0; z-index: 30; background: transparent; border: 0; cursor: default; }
 .pg-child-menu a { color: var(--hearth-primary); font-weight: 700; }
 @media (max-width: 640px) {

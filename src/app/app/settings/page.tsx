@@ -127,11 +127,18 @@ export default function Settings() {
     return () => window.removeEventListener('keydown', onKey);
   }, [dialog.mode]);
 
-  const planRow = useMemo(() => (
+  function fmtDate(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const d = new Date(iso.length === 10 ? `${iso}T00:00:00` : iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+const planRow = useMemo(() => (
     <div className="set-plan-row">
       <span className="set-plan-label">Current plan:</span>
       <strong className="set-plan-name">
-        {sub ? (sub.tier === 'plus' ? 'Plus' : sub.tier === 'basic' ? 'Basic' : 'Free') : '…'}
+        {sub ? (sub.tier === 'plus' ? 'Plus' : sub.tier === 'basic' ? 'Basic' : 'Free') : '…'}{sub?.plan === 'monthly' ? ' (monthly)' : sub?.plan === 'annual' ? ' (yearly)' : ''}
       </strong>
       {sub?.tier !== 'plus' && <Link className="set-upgrade-btn" href="/#pricing">Upgrade</Link>}
     </div>
@@ -189,69 +196,30 @@ export default function Settings() {
       {/* ---------- SUBSCRIPTION ---------- */}
       <section className="app-card set-card" aria-label="Subscription">
         <h2>Subscription</h2>
-        {sub && sub.tier === 'free' ? (
+        {sub && (sub.tier === 'free' || sub.status === 'trialing') ? (
           <>
             {planRow}
-            <p className="muted" style={{ marginTop: 8, fontSize: 14 }}>
-              Free trial{sub.trialEndsAt ? ` ends ${sub.trialEndsAt.slice(0, 10)}` : ''}. Subscribe to keep the app running after the trial.
-            </p>
+            {sub.trialEndsAt && (
+              <p className="set-sub-note">
+                Free trial ends {fmtDate(sub.trialEndsAt)}.
+              </p>
+            )}
+          </>
+        ) : sub?.status === 'cancel_at_period_end' ? (
+          <>
+            {planRow}
+            <p className="set-sub-note">Expires {fmtDate(sub.currentPeriodEnd)} — no further charges.</p>
+            <Link className="set-resubscribe-btn" href="/#pricing">Resubscribe →</Link>
           </>
         ) : (
           <>
             {planRow}
-            <div className="set-sub-meta" style={{ marginTop: 8, fontSize: 14, display: 'grid', gap: 4 }}>
-              <span>
-                {sub?.plan === 'annual' ? 'Billed annually' : 'Billed monthly'}
-                {sub?.periodStart ? ` · Subscribed since ${sub.periodStart.slice(0, 10)}` : ''}
-              </span>
-              <span>
-                {sub?.status === 'cancel_at_period_end'
-                  ? `Expires ${sub?.currentPeriodEnd?.slice(0, 10) ?? ''} — no further charges`
-                  : `Next charge ${sub?.currentPeriodEnd?.slice(0, 10) ?? ''}`}
-              </span>
-            </div>
-            <div className="set-autorenew-row" style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 14 }}>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={sub?.status !== 'cancel_at_period_end'}
-                disabled={sub?.status === 'expired' || sub?.status === 'cancel_at_period_end'}
-                onClick={() => setDialog({ mode: 'cancel-sub' })}
-                style={{
-                  width: 44, height: 24, borderRadius: 12, border: 'none', cursor: 'pointer', position: 'relative',
-                  background: sub?.status === 'cancel_at_period_end' ? '#cccccc' : 'var(--hearth-primary, #e85d75)',
-                  transition: 'background .2s',
-                }}
-              >
-                <span style={{
-                  position: 'absolute', top: 2, left: sub?.status === 'cancel_at_period_end' ? 2 : 22,
-                  width: 20, height: 20, borderRadius: '50%', background: '#fff', transition: 'left .2s',
-                }} />
-              </button>
-              <span style={{ fontSize: 14 }}>Automatic payments {sub?.status === 'cancel_at_period_end' ? 'off' : 'on'}</span>
-            </div>
-            {sub?.status === 'cancel_at_period_end' && (
-              <p className="muted" style={{ marginTop: 8, fontSize: 13 }}>
-                To subscribe again, choose a plan after it ends.
-              </p>
+            {sub?.currentPeriodEnd && (
+              <p className="set-sub-note">Auto-renews on {fmtDate(sub.currentPeriodEnd)}.</p>
             )}
-            {Array.isArray(sub?.history) && sub.history.length > 0 && (
-              <div className="set-sub-history" style={{ marginTop: 16 }}>
-                <h3 style={{ fontSize: 14, marginBottom: 6 }}>History</h3>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 6 }}>
-                  {sub.history.map((h) => (
-                    <li key={h.id} className="muted" style={{ fontSize: 13, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                      <span>{h.createdAt.slice(0, 10)}</span>
-                      <span>
-                        {h.tier === 'plus' ? 'Plus' : 'Basic'}{h.plan ? ` (${h.plan})` : ''}
-                        {' — '}{h.note}
-                        {h.periodEnd ? ` · until ${h.periodEnd.slice(0, 10)}` : ''}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <button type="button" className="set-autorenew-link" onClick={() => setDialog({ mode: 'cancel-sub' })}>
+              Turn off auto-renew
+            </button>
           </>
         )}
       </section>
@@ -273,18 +241,18 @@ export default function Settings() {
               </>
             ) : dialog.mode === 'cancel-sub' ? (
               <>
-                <h2 id="child-dialog-title">Turn off automatic payments?</h2>
+                <h2 id="child-dialog-title">Turn off auto-renew?</h2>
                 <p className="set-delete-warn" style={{ fontSize: 14 }}>
-                  Your plan renews on {(sub?.currentPeriodEnd ?? '').slice(0, 10)} and nothing changes today.<br />
+                  Your plan renews on {fmtDate(sub?.currentPeriodEnd)} and nothing changes today.<br />
                   Turn it off and your access ends that day — the app becomes read-only and kids stop earning points and rewards.
                 </p>
                 {cancelError && <p className="form-error" role="alert">{cancelError}</p>}
                 <div className="redeem-dialog-actions">
                   <button className="btn btn-outline" type="button" onClick={() => void confirmCancelAutoRenew()} disabled={cancelBusy}>
-                    Confirm
+                    Turn off auto-renew
                   </button>
                   <button className="btn btn-primary" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>
-                    Cancel
+                    Keep auto-renewing
                   </button>
                 </div>
               </>
