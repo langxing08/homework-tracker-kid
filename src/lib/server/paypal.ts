@@ -155,12 +155,14 @@ export async function getSale(saleId: string) {
   return pp<PpSale>('GET', `/v1/payments/sale/${saleId}`);
 }
 
-/** Refund a captured sale transaction, in full or in part. */
-export async function refundSale(saleId: string, amount?: { value: string; currency_code?: string }) {
-  return pp<{ id: string; status: string; amount?: { value: string } }>(
+/** Refund a captured sale transaction, in full or in part.
+ * NOTE: v1 refund uses `amount.total` (not v2's `value`) — verified sandbox
+ * 2026-09-24: {value} → VALIDATION_ERROR, {total} → 201. */
+export async function refundSale(saleId: string, amount?: { total: string; currency_code?: string }) {
+  return pp<{ id: string; state: string; amount?: { total: string } }>(
     'POST',
     `/v1/payments/sale/${saleId}/refund`,
-    amount ? { amount: { value: amount.value, currency_code: amount.currency_code ?? 'USD' } } : {},
+    amount ? { amount: { total: amount.total, currency: amount.currency_code ?? 'USD' } } : {},
   );
 }
 

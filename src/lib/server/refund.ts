@@ -107,7 +107,9 @@ export async function executeRefund(
   const fee = sale?.ok && sale.data?.transaction_fee?.value ? Number(sale.data.transaction_fee.value) : q.fee;
   const refundAmount = Math.max(0, q.paid - fee - q.daysUsed * q.dailyRate);
 
-  // insert pending row; UNIQUE(workspace_id) rejects double-submit (once per lifetime)
+  // insert pending row; UNIQUE(workspace_id) rejects double-submit (once per lifetime).
+  // A previously FAILED attempt doesn't count — clear it so the user can retry.
+  await db.prepare(`DELETE FROM refund WHERE workspace_id = ?1 AND status = 'failed'`).bind(workspaceId).run().catch(() => {});
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
   try {
@@ -121,7 +123,7 @@ export async function executeRefund(
   }
 
   // refund the sale
-  const rr = await refundSale(q.saleId, { value: money(refundAmount) });
+  const rr = await refundSale(q.saleId, { total: money(refundAmount) });
   if (!rr.ok) {
     await db.prepare(`UPDATE refund SET status='failed', updated_at=?2 WHERE id=?1`).bind(id, new Date().toISOString()).run().catch(() => {});
     return { ok: false, error: 'paypal_error' };

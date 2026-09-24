@@ -7,9 +7,9 @@ const SALE: { fee: string } = { fee: '0.74' };
 vi.mock('./paypal', () => ({
   listSubscriptionTransactions: vi.fn(async () => ({ ok: true, status: 200, data: { transactions: TXS } })),
   getSale: vi.fn(async () => ({ ok: true, status: 200, data: { id: 'S1', amount: { value: '9.90' }, transaction_fee: { value: SALE.fee }, status: 'completed' } })),
-  refundSale: vi.fn(async (_id: string, amt?: { value: string }) => {
-    LAST_REFUND.amount = amt?.value ?? 'full';
-    return { ok: true, status: 201, data: { id: 'R1', status: 'COMPLETED' } };
+  refundSale: vi.fn(async (_id: string, amt?: { total: string }) => {
+    LAST_REFUND.amount = amt?.total ?? 'full';
+    return { ok: true, status: 201, data: { id: 'R1', state: 'completed' } };
   }),
   cancelSubscription: vi.fn(async () => ({ ok: true, status: 204, data: null })),
 }));
