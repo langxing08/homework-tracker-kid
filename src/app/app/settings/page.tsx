@@ -6,14 +6,15 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ParentShell } from '@/components/parent-shell';
 import { CHILD_EMOJI, useWorkspace, type Child } from '@/lib/children';
-import { fetchEntryUrl, regenerateEntryUrl, regeneratePin, fetchSubscription, type SubscriptionInfo } from '@/lib/api-client';
+import { fetchEntryUrl, regenerateEntryUrl, regeneratePin, fetchSubscription, cancelSubscriptionApi, type SubscriptionInfo } from '@/lib/api-client';
 
 type DialogState =
   | { mode: 'closed' }
   | { mode: 'edit'; child: Child }
   | { mode: 'add' }
   | { mode: 'delete'; child: Child }
-  | { mode: 'limit' };
+  | { mode: 'limit' }
+  | { mode: 'cancel-sub' };
 
 export default function Settings() {
   const { children: list, active, addChild, editChild, removeChild, loading, refresh } = useWorkspace();
@@ -25,6 +26,20 @@ export default function Settings() {
   const [entryUrl, setEntryUrl] = useState('');
   const [pinBusy, setPinBusy] = useState<string | null>(null);
   const [sub, setSub] = useState<SubscriptionInfo | null>(null);
+  const [cancelBusy, setCancelBusy] = useState(false);
+  const [cancelError, setCancelError] = useState('');
+
+  async function confirmCancelAutoRenew() {
+    setCancelBusy(true); setCancelError('');
+    try {
+      await cancelSubscriptionApi();
+      const fresh = await fetchSubscription();
+      setSub(fresh);
+      setDialog({ mode: 'closed' });
+    } catch {
+      setCancelError('Could not cancel right now. Please try again, or manage it in your PayPal account.');
+    } finally { setCancelBusy(false); }
+  }
 
   useEffect(() => {
     void fetchEntryUrl().then((r) => setEntryUrl(r.entryUrl ?? '')).catch(() => setEntryUrl(''));
@@ -176,6 +191,16 @@ export default function Settings() {
       <section className="app-card set-card" aria-label="Subscription">
         <h2>Subscription</h2>
         {planRow}
+        {sub && sub.tier !== 'free' && sub.status !== 'cancel_at_period_end' && sub.status !== 'expired' && (
+          <button type="button" className="set-text-btn" style={{ marginTop: 8 }} onClick={() => setDialog({ mode: 'cancel-sub' })}>
+            Cancel auto-renew
+          </button>
+        )}
+        {sub?.status === 'cancel_at_period_end' && (
+          <p className="muted" style={{ marginTop: 8, fontSize: 14 }}>
+            Auto-renew is off. You keep access until {(sub.currentPeriodEnd ?? '').slice(0, 10)} — no further charges. To subscribe again, choose a plan after it ends.
+          </p>
+        )}
       </section>
 
       {/* ---------- EDIT / ADD / DELETE DIALOG ---------- */}
@@ -191,6 +216,20 @@ export default function Settings() {
                 <div className="redeem-dialog-actions">
                   <button className="btn btn-outline" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>Cancel</button>
                   <button className="btn btn-danger" type="button" onClick={() => void confirmDelete()}>Delete</button>
+                </div>
+              </>
+            ) : dialog.mode === 'cancel-sub' ? (
+              <>
+                <h2 id="child-dialog-title">Turn off auto-renew?</h2>
+                <p className="set-delete-warn">
+                  Your plan stays active until {(sub?.currentPeriodEnd ?? '').slice(0, 10)} — no service interruption. After that date you will not be charged again, and the app becomes read-only until you subscribe again.
+                </p>
+                {cancelError && <p className="form-error" role="alert">{cancelError}</p>}
+                <div className="redeem-dialog-actions">
+                  <button className="btn btn-outline" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>Keep auto-renew</button>
+                  <button className="btn btn-danger" type="button" disabled={cancelBusy} onClick={() => void confirmCancelAutoRenew()}>
+                    {cancelBusy ? 'Turning off…' : 'Turn off auto-renew'}
+                  </button>
                 </div>
               </>
             ) : dialog.mode === 'limit' ? (
