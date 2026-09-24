@@ -243,7 +243,7 @@ const planRow = useMemo(() => (
               <>
                 <h2 id="child-dialog-title">Turn off auto-renew?</h2>
                 <p className="set-delete-warn" style={{ fontSize: 14 }}>
-                  When your plan ends on {fmtDate(sub?.currentPeriodEnd)}, kids stop earning points and rewards — and you can't add tasks anymore.
+                  If you cancel, kids stop earning points and rewards, streaks pause — and no new tasks can be added. Do you still want to cancel?
                 </p>
                 {cancelError && <p className="form-error" role="alert">{cancelError}</p>}
                 <div className="redeem-dialog-actions">
