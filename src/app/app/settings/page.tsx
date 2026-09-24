@@ -243,16 +243,15 @@ const planRow = useMemo(() => (
               <>
                 <h2 id="child-dialog-title">Turn off auto-renew?</h2>
                 <p className="set-delete-warn" style={{ fontSize: 14 }}>
-                  Your plan renews on {fmtDate(sub?.currentPeriodEnd)} and nothing changes today.<br />
-                  Turn it off and your access ends that day — the app becomes read-only and kids stop earning points and rewards.
+                  Kids keep earning points and rewards while your plan is active. Turn it off and the app becomes read-only on {fmtDate(sub?.currentPeriodEnd)}.
                 </p>
                 {cancelError && <p className="form-error" role="alert">{cancelError}</p>}
                 <div className="redeem-dialog-actions">
                   <button className="btn btn-outline" type="button" onClick={() => void confirmCancelAutoRenew()} disabled={cancelBusy}>
-                    Turn off auto-renew
+                    Turn off
                   </button>
                   <button className="btn btn-primary" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>
-                    Keep auto-renewing
+                    Keep it on
                   </button>
                 </div>
               </>
