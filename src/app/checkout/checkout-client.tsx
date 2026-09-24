@@ -89,7 +89,7 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
           <label className="autorenew-row" style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '12px 0' }}>
             <input type="checkbox" checked={autoRenew} onChange={(e) => setAutoRenew(e.target.checked)} style={{ marginTop: 3 }} />
             <span style={{ fontSize: 14 }}>
-              Auto-renew at the end of each billing period.
+              Automatic payments — renew at the end of each billing period.
               {!autoRenew && <span className="muted"> One-time purchase — access until {renewDate !== 'when your current month ends' ? renewDate : 'the period ends'}, no further charges.</span>}
             </span>
           </label>

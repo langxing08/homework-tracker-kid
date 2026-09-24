@@ -228,7 +228,7 @@ export default function Settings() {
                   width: 20, height: 20, borderRadius: '50%', background: '#fff', transition: 'left .2s',
                 }} />
               </button>
-              <span style={{ fontSize: 14 }}>Automatic renewal {sub?.status === 'cancel_at_period_end' ? 'off' : 'on'}</span>
+              <span style={{ fontSize: 14 }}>Automatic payments {sub?.status === 'cancel_at_period_end' ? 'off' : 'on'}</span>
             </div>
             {sub?.status === 'cancel_at_period_end' && (
               <p className="muted" style={{ marginTop: 8, fontSize: 13 }}>
@@ -273,17 +273,18 @@ export default function Settings() {
               </>
             ) : dialog.mode === 'cancel-sub' ? (
               <>
-                <h2 id="child-dialog-title">Turn off automatic renewal?</h2>
-                <p className="set-delete-warn">
-                  Your plan stays active until {(sub?.currentPeriodEnd ?? '').slice(0, 10)} — no service interruption. After that date you will not be charged again, and the app becomes read-only until you subscribe again.
+                <h2 id="child-dialog-title">Turn off automatic payments?</h2>
+                <p className="set-delete-warn" style={{ fontSize: 14 }}>
+                  Your plan renews on {(sub?.currentPeriodEnd ?? '').slice(0, 10)} and nothing changes today.<br />
+                  Turn it off and your access ends that day — the app becomes read-only and kids stop earning points and rewards.
                 </p>
                 {cancelError && <p className="form-error" role="alert">{cancelError}</p>}
                 <div className="redeem-dialog-actions">
                   <button className="btn btn-outline" type="button" onClick={() => void confirmCancelAutoRenew()} disabled={cancelBusy}>
-                    Cancel auto-renew
+                    Confirm
                   </button>
                   <button className="btn btn-primary" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>
-                    {cancelBusy ? 'Turning off…' : 'Keep auto-renewing'}
+                    Cancel
                   </button>
                 </div>
               </>

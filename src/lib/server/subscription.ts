@@ -213,7 +213,7 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
           .prepare(`UPDATE subscription SET status='cancel_at_period_end', updated_at=?2 WHERE parent_workspace_id=?1`)
           .bind(ws, new Date().toISOString())
           .run();
-        await recordSubHistory(db, ws, { paypalSubscriptionId: subId, tier, plan: billing, status: 'cancel_at_period_end', periodStart: r.start_time ?? null, periodEnd, note: 'Subscribed (one period, auto-renew off)' });
+        await recordSubHistory(db, ws, { paypalSubscriptionId: subId, tier, plan: billing, status: 'cancel_at_period_end', periodStart: r.start_time ?? null, periodEnd, note: 'Subscribed (one period, automatic payments off)' });
         return `activated tier=${tier} ws=${ws.slice(0, 8)} one_period`;
       }
       await recordSubHistory(db, ws, { paypalSubscriptionId: subId, tier, plan: billing, status: 'active', periodStart: r.start_time ?? null, periodEnd, note: 'Subscribed' });
@@ -284,7 +284,7 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
         .prepare(`SELECT tier, plan, current_period_end FROM subscription WHERE parent_workspace_id = ?1`)
         .bind(ws)
         .first<{ tier: string; plan: string; current_period_end: string | null }>();
-      await recordSubHistory(db, ws, { paypalSubscriptionId: subId, tier: cur?.tier ?? 'basic', plan: cur?.plan ?? null, status: 'cancel_at_period_end', periodEnd: cur?.current_period_end ?? null, note: 'Auto-renew turned off' });
+      await recordSubHistory(db, ws, { paypalSubscriptionId: subId, tier: cur?.tier ?? 'basic', plan: cur?.plan ?? null, status: 'cancel_at_period_end', periodEnd: cur?.current_period_end ?? null, note: 'Automatic payments turned off' });
       return 'cancelled';
     }
 
