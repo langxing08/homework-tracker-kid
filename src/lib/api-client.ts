@@ -290,3 +290,21 @@ export async function cancelSubscriptionApi() {
     await fetch('/api/subscription/cancel', { method: 'POST' }),
   );
 }
+
+export interface RefundQuoteInfo {
+  eligible: boolean;
+  reason?: 'no_subscription' | 'not_first_charge' | 'window_expired' | 'already_refunded' | 'paypal_error';
+  refundAmount?: string;
+  paid?: string;
+  daysUsed?: number;
+}
+
+export async function refundQuoteApi() {
+  return json<RefundQuoteInfo>(await fetch('/api/subscription/refund'));
+}
+
+export async function refundExecuteApi() {
+  return json<{ ok: true; refundAmount: string } | { error: string }>(
+    await fetch('/api/subscription/refund', { method: 'POST' }),
+  );
+}

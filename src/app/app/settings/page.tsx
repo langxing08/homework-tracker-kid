@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ParentShell } from '@/components/parent-shell';
 import { CHILD_EMOJI, useWorkspace, type Child } from '@/lib/children';
-import { fetchEntryUrl, regenerateEntryUrl, regeneratePin, fetchSubscription, cancelSubscriptionApi, type SubscriptionInfo } from '@/lib/api-client';
+import { fetchEntryUrl, regenerateEntryUrl, regeneratePin, fetchSubscription, cancelSubscriptionApi, refundQuoteApi, refundExecuteApi, type SubscriptionInfo, type RefundQuoteInfo } from '@/lib/api-client';
 
 type DialogState =
   | { mode: 'closed' }
@@ -14,7 +14,8 @@ type DialogState =
   | { mode: 'add' }
   | { mode: 'delete'; child: Child }
   | { mode: 'limit' }
-  | { mode: 'cancel-sub' };
+  | { mode: 'cancel-sub' }
+  | { mode: 'refund' };
 
 export default function Settings() {
   const { children: list, active, addChild, editChild, removeChild, loading, refresh } = useWorkspace();
@@ -28,6 +29,23 @@ export default function Settings() {
   const [sub, setSub] = useState<SubscriptionInfo | null>(null);
   const [cancelBusy, setCancelBusy] = useState(false);
   const [cancelError, setCancelError] = useState('');
+  const [refundQuote, setRefundQuote] = useState<RefundQuoteInfo | null>(null);
+  const [refundBusy, setRefundBusy] = useState(false);
+  const [refundError, setRefundError] = useState('');
+  const [refunded, setRefunded] = useState<string | null>(null);
+
+  async function confirmRefund() {
+    setRefundBusy(true); setRefundError('');
+    try {
+      const r = await refundExecuteApi();
+      if (!('ok' in r)) throw new Error(r.error);
+      setRefunded(r.refundAmount);
+      const fresh = await fetchSubscription();
+      setSub(fresh);
+    } catch {
+      setRefundError('Could not process the refund right now. Please try again or email support.');
+    } finally { setRefundBusy(false); }
+  }
 
   async function confirmCancelAutoRenew() {
     setCancelBusy(true); setCancelError('');
@@ -45,6 +63,15 @@ export default function Settings() {
     void fetchEntryUrl().then((r) => setEntryUrl(r.entryUrl ?? '')).catch(() => setEntryUrl(''));
     void fetchSubscription().then(setSub).catch(() => setSub(null));
   }, []);
+
+  // refund eligibility only matters for a fresh paid subscription (design/08 §4)
+  useEffect(() => {
+    if (sub && sub.tier !== 'free' && sub.status !== 'trialing' && sub.status !== 'cancel_at_period_end' && sub.status !== 'expired') {
+      void refundQuoteApi().then(setRefundQuote).catch(() => setRefundQuote(null));
+    } else {
+      setRefundQuote(null);
+    }
+  }, [sub?.tier, sub?.status]);
 
   useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(false), 1500); return () => clearTimeout(t); }, [copied]);
 
@@ -211,6 +238,20 @@ const planRow = useMemo(() => (
             <p className="set-sub-note">Expires {fmtDate(sub.currentPeriodEnd)} — no further charges.</p>
             <Link className="set-resubscribe-btn" href="/#pricing">Resubscribe →</Link>
           </>
+        ) : refundQuote?.eligible ? (
+          <>
+            {planRow}
+            {sub?.currentPeriodEnd && (
+              <p className="set-sub-note">Auto-renews on {fmtDate(sub.currentPeriodEnd)}.</p>
+            )}
+            {refunded ? (
+              <p className="set-sub-note">Refund of ${refunded} issued. Your account is now on the free plan.</p>
+            ) : (
+              <button type="button" className="set-autorenew-link" onClick={() => setDialog({ mode: 'refund' })}>
+                Request a refund
+              </button>
+            )}
+          </>
         ) : (
           <>
             {planRow}
@@ -252,6 +293,24 @@ const planRow = useMemo(() => (
                   </button>
                   <button className="btn btn-primary" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>
                     Keep it on
+                  </button>
+                </div>
+              </>
+            ) : dialog.mode === 'refund' ? (
+              <>
+                <h2 id="child-dialog-title">Request a refund</h2>
+                <p className="set-delete-warn" style={{ fontSize: 14 }}>
+                  You paid ${refundQuote?.paid ?? '—'} {refundQuote?.daysUsed ? `and used ${refundQuote.daysUsed} day${refundQuote.daysUsed === 1 ? '' : 's'}` : 'today'}.
+                  Refund: <strong>${refundQuote?.refundAmount ?? '—'}</strong> back to your original payment method.<br />
+                  Your subscription ends immediately — the app becomes read-only. This one-time refund is available within 7 days of your first payment.
+                </p>
+                {refundError && <p className="form-error" role="alert">{refundError}</p>}
+                <div className="redeem-dialog-actions">
+                  <button className="btn btn-outline" type="button" onClick={() => void confirmRefund()} disabled={refundBusy}>
+                    {refundBusy ? 'Refunding…' : 'Confirm refund'}
+                  </button>
+                  <button className="btn btn-primary" type="button" autoFocus onClick={() => setDialog({ mode: 'closed' })}>
+                    Keep my plan
                   </button>
                 </div>
               </>

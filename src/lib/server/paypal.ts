@@ -142,6 +142,44 @@ export async function captureOrder(orderId: string) {
   return { ok: true as const, status: r.data.status };
 }
 
+export interface PpSale {
+  id: string;
+  amount: { currency_code: string; value: string };
+  transaction_fee?: { currency_code: string; value: string };
+  status: string;
+  create_time: string;
+}
+
+/** Sale (charge) details incl. the real processing fee. */
+export async function getSale(saleId: string) {
+  return pp<PpSale>('GET', `/v1/payments/sale/${saleId}`);
+}
+
+/** Refund a captured sale transaction, in full or in part. */
+export async function refundSale(saleId: string, amount?: { value: string; currency_code?: string }) {
+  return pp<{ id: string; status: string; amount?: { value: string } }>(
+    'POST',
+    `/v1/payments/sale/${saleId}/refund`,
+    amount ? { amount: { value: amount.value, currency_code: amount.currency_code ?? 'USD' } } : {},
+  );
+}
+
+/** Transactions (charges) of a subscription, newest first. */
+export async function listSubscriptionTransactions(subscriptionId: string) {
+  return pp<{ transactions: PpSubTransaction[]; total_items?: number }>(
+    'GET',
+    `/v1/billing/subscriptions/${subscriptionId}/transactions`,
+  );
+}
+
+export interface PpSubTransaction {
+  id: string;
+  status: string; // COMPLETED
+  amount: { currency_code: string; value: string };
+  time: string;
+  payer_email?: string;
+}
+
 /** Verify webhook signature per PayPal spec. */
 export async function verifyWebhookSignature(headers: Headers, rawBody: string): Promise<boolean> {
   const webhookId = process.env.PAYPAL_WEBHOOK_ID;
