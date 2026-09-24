@@ -168,6 +168,18 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
         )
         .bind(crypto.randomUUID(), ws, billing, tier, subId, r.start_time ?? new Date().toISOString(), periodEnd, new Date().toISOString())
         .run();
+      // one-period purchase (auto-renew off at checkout): we already cancelled the
+      // sub server-side right after creation; reflect it regardless of webhook order
+      const onePeriod = subId
+        ? await db.prepare(`SELECT 1 AS x FROM one_period_purchase WHERE subscription_id = ?1`).bind(subId).first<{ x: number }>()
+        : null;
+      if (onePeriod) {
+        await db
+          .prepare(`UPDATE subscription SET status='cancel_at_period_end', updated_at=?2 WHERE parent_workspace_id=?1`)
+          .bind(ws, new Date().toISOString())
+          .run();
+        return `activated tier=${tier} ws=${ws.slice(0, 8)} one_period`;
+      }
       return `activated tier=${tier} ws=${ws.slice(0, 8)}`;
     }
 

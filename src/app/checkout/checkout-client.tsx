@@ -9,6 +9,7 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [sub, setSub] = useState<SubscriptionInfo | null>(null);
+  const [autoRenew, setAutoRenew] = useState(true);
 
   useEffect(() => {
     void fetchSubscription().then(setSub).catch(() => setSub(null));
@@ -37,7 +38,8 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
         if (r.approveUrl) { window.location.href = r.approveUrl; return; }
       }
       const isUpgrade = sub?.tier === 'basic' && isPlus;
-      const r = isUpgrade ? await upgradeApi(billing as 'monthly' | 'annual') : await checkoutApi({ plan: isPlus ? 'plus' : 'basic', billing: billing as 'monthly' | 'annual' });
+      const isNewPurchase = !isCycleSwitch && !isUpgrade;
+      const r = isUpgrade ? await upgradeApi(billing as 'monthly' | 'annual') : await checkoutApi({ plan: isPlus ? 'plus' : 'basic', billing: billing as 'monthly' | 'annual', ...(isNewPurchase ? { autoRenew } : {}) });
       // Annual upgrade returns TWO links: pay the top-up FIRST, then revise consent.
       const topUpUrl = 'topUpUrl' in r ? r.topUpUrl : null;
       if (topUpUrl) { window.location.href = topUpUrl; return; }
@@ -82,6 +84,15 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
         )}
         {topupDone && (
           <p className="muted" role="status">Top-up received. Finishing your upgrade…</p>
+        )}
+        {!isCycleSwitch && !isUpgrade && (
+          <label className="autorenew-row" style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '12px 0' }}>
+            <input type="checkbox" checked={autoRenew} onChange={(e) => setAutoRenew(e.target.checked)} style={{ marginTop: 3 }} />
+            <span style={{ fontSize: 14 }}>
+              Auto-renew at the end of each billing period.
+              {!autoRenew && <span className="muted"> One-time purchase — access until {renewDate !== 'when your current month ends' ? renewDate : 'the period ends'}, no further charges.</span>}
+            </span>
+          </label>
         )}
         <button className="btn btn-primary" type="button" disabled={busy} onClick={() => void pay()}>
           {busy ? 'Connecting…' : isCycleSwitch ? (isUpgrade ? 'Upgrade to Plus' : 'Switch to annual') : isUpgrade ? 'Upgrade to Plus' : `Continue with PayPal — ${price}`}

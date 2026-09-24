@@ -150,6 +150,26 @@ describe('cycle-switch webhooks', () => {
     expect(db.row().pending_annual_subscription_id).toBe(NEW);
   });
 
+  it('ACTIVATED of a one-period purchase marks cancel_at_period_end', async () => {
+    const db = fakeDb({});
+    // simulate the checkout-time intent row
+    const origPrepare = db.prepare.bind(db);
+    db.prepare = (sql: string) => {
+      const stmt = origPrepare(sql);
+      if (/FROM one_period_purchase/i.test(sql)) {
+        return { bind: () => ({ first: async () => ({ x: 1 }) }), first: async () => ({ x: 1 }), all: async () => ({ results: [] }), run: async () => ({ success: true }) };
+      }
+      return stmt;
+    };
+    const ev = {
+      id: 'WH-OP1', event_type: 'BILLING.SUBSCRIPTION.ACTIVATED',
+      resource: { id: 'I-ONE-PERIOD', custom_id: WS, plan_id: 'P-BASIC-M', start_time: '2026-09-24T00:00:00Z' },
+    } as WebhookEvent;
+    const out = await processWebhook(db, ev);
+    expect(out).toMatch(/one_period/);
+    expect(db.row().status).toBe('cancel_at_period_end');
+  });
+
   it('unrelated ACTIVATED (fresh subscribe, no old row) still does the normal upsert', async () => {
     const db = fakeDb({});
     const ev = {

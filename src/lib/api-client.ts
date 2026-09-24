@@ -250,8 +250,8 @@ export async function fetchSubscription() {
   return json<SubscriptionInfo>(await fetch('/api/subscription'));
 }
 
-export async function checkoutApi(body: { plan: 'basic' | 'plus'; billing: 'monthly' | 'annual' }) {
-  return json<{ subscriptionId: string; approveUrl: string | null }>(
+export async function checkoutApi(body: { plan: 'basic' | 'plus'; billing: 'monthly' | 'annual'; autoRenew?: boolean }) {
+  return json<{ subscriptionId: string; approveUrl: string | null; autoRenew: boolean }>(
     await fetch('/api/subscription/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
