@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { periodDaysOf, wholeDaysUsed, money, quoteRefund, executeRefund, REFUND_WINDOW_DAYS } from './refund';
 
 // ---- paypal client stubs ----
-const TXS: { id: string; status: string; amount: { value: string }; time: string }[] = [];
+const TXS: { id: string; status: string; amount_with_breakdown?: { gross_amount: { value: string }; fee_amount?: { value: string } }; amount?: { value: string }; time: string }[] = [];
 const SALE: { fee: string } = { fee: '0.74' };
 vi.mock('./paypal', () => ({
   listSubscriptionTransactions: vi.fn(async () => ({ ok: true, status: 200, data: { transactions: TXS } })),

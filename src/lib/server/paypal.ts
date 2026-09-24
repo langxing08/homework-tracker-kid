@@ -164,18 +164,25 @@ export async function refundSale(saleId: string, amount?: { value: string; curre
   );
 }
 
-/** Transactions (charges) of a subscription, newest first. */
-export async function listSubscriptionTransactions(subscriptionId: string) {
+/** Transactions (charges) of a subscription in a window, newest first.
+ * start_time/end_time are REQUIRED by PayPal (verified sandbox 2026-09-24). */
+export async function listSubscriptionTransactions(subscriptionId: string, startTime: string, endTime: string) {
+  const q = `start_time=${encodeURIComponent(startTime)}&end_time=${encodeURIComponent(endTime)}`;
   return pp<{ transactions: PpSubTransaction[]; total_items?: number }>(
     'GET',
-    `/v1/billing/subscriptions/${subscriptionId}/transactions`,
+    `/v1/billing/subscriptions/${subscriptionId}/transactions?${q}`,
   );
 }
 
 export interface PpSubTransaction {
   id: string;
   status: string; // COMPLETED
-  amount: { currency_code: string; value: string };
+  amount?: { currency_code: string; value: string }; // absent when breakdown present
+  amount_with_breakdown?: {
+    gross_amount: { currency_code: string; value: string };
+    fee_amount?: { currency_code: string; value: string };
+    net_amount?: { currency_code: string; value: string };
+  };
   time: string;
   payer_email?: string;
 }

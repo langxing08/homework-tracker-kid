@@ -55,7 +55,12 @@ export async function quoteRefund(db: D1Database, workspaceId: string, nowOverri
     .first<{ x: number }>();
   if (used) return { eligible: false, reason: 'already_refunded' };
 
-  const txr = await listSubscriptionTransactions(sub.paypal_subscription_id);
+  const txr = await listSubscriptionTransactions(
+    sub.paypal_subscription_id,
+    // window: subscription creation → now + 1d margin (PayPal requires both bounds)
+    subStartAnchor(sub) ?? new Date(Date.now() - 40 * 86_400_000).toISOString(),
+    new Date(Date.now() + 86_400_000).toISOString(),
+  );
   if (!txr.ok || !txr.data?.transactions?.length) return { eligible: false, reason: 'paypal_error' };
   // transactions are newest-first: last element = FIRST charge
   const txs = txr.data.transactions.filter((t) => t.status === 'COMPLETED');
@@ -71,11 +76,15 @@ export async function quoteRefund(db: D1Database, workspaceId: string, nowOverri
     sub.current_period_start ?? first.time,
     sub.current_period_end ?? new Date(Date.parse(first.time) + 30 * DAY_MS).toISOString(),
   );
-  const paid = Number(first.amount.value);
-  const fee = 0; // real fee read at execution from sale details (API quote has none)
+  const paid = Number(first.amount_with_breakdown?.gross_amount?.value ?? first.amount?.value);
+  const fee = Number(first.amount_with_breakdown?.fee_amount?.value ?? 0); // real fee from breakdown
   const dailyRate = paid / periodDays;
   const refundAmount = Math.max(0, paid - fee - daysUsed * dailyRate);
   return { eligible: true, saleId: first.id, paid, fee, daysUsed, periodDays, dailyRate, refundAmount };
+}
+
+function subStartAnchor(sub: { current_period_start: string | null }): string | null {
+  return sub.current_period_start ?? null;
 }
 
 /** Execute the refund: read real fee from the sale, refund, cancel, downgrade, record. */
@@ -92,10 +101,10 @@ export async function executeRefund(
     .bind(workspaceId)
     .first<{ paypal_subscription_id: string }>())!.paypal_subscription_id;
 
-  // real fee: PayPal includes transaction_fee on the sale resource (v1 payments/sale)
+  // real fee already read from the transaction breakdown; sale details as fallback
   const { getSale } = await import('./paypal');
-  const sale = await getSale(q.saleId);
-  const fee = sale.ok && sale.data?.transaction_fee?.value ? Number(sale.data.transaction_fee.value) : q.fee;
+  const sale = await getSale(q.saleId).catch(() => null);
+  const fee = sale?.ok && sale.data?.transaction_fee?.value ? Number(sale.data.transaction_fee.value) : q.fee;
   const refundAmount = Math.max(0, q.paid - fee - q.daysUsed * q.dailyRate);
 
   // insert pending row; UNIQUE(workspace_id) rejects double-submit (once per lifetime)
