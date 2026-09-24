@@ -236,14 +236,27 @@ export async function remindApi(childId: string) {
 
 // ---- subscription (Phase 5, design/12) ----
 
+export interface SubscriptionHistoryItem {
+  id: number;
+  tier: string;
+  plan: string | null;
+  status: string;
+  periodStart: string | null;
+  periodEnd: string | null;
+  note: string | null;
+  createdAt: string;
+}
+
 export interface SubscriptionInfo {
   tier: 'free' | 'basic' | 'plus';
   status: string;
   plan: string | null;
+  periodStart: string | null;
   currentPeriodEnd: string | null;
   trialEndsAt: string | null;
   readOnly: boolean;
   paypalConfigured: boolean;
+  history?: SubscriptionHistoryItem[];
 }
 
 export async function fetchSubscription() {

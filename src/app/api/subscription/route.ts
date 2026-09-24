@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/server/db';
 import { getWorkspaceContext } from '@/lib/server/workspace-context';
-import { effectiveTier, getSubscriptionRow, reconcileFromPayPal, annualTopUp } from '@/lib/server/subscription';
+import { effectiveTier, getSubscriptionRow, getSubscriptionHistory, reconcileFromPayPal, annualTopUp } from '@/lib/server/subscription';
 import { paypalConfigured } from '@/lib/server/paypal';
 
 /** GET /api/subscription — tier, status, period end. Reconciles from PayPal as fallback (design/12 D4). */
@@ -24,9 +24,11 @@ export async function GET(req: NextRequest) {
     tier,
     status: row?.status ?? 'trialing',
     plan: row?.plan ?? null,
+    periodStart: row?.current_period_start ?? null,
     currentPeriodEnd: row?.current_period_end ?? ctx.trialEndsAt ?? null,
     trialEndsAt: ctx.trialEndsAt ?? null,
     readOnly: ctx.readOnly,
     paypalConfigured: paypalConfigured(),
+    history: await getSubscriptionHistory(db, ctx.workspaceId),
   });
 }
