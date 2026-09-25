@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { groupChildTasks, progressPercent, taskCounts, type Task } from '@/lib/tasks';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 function formatTaskDate(value: string) {
@@ -28,6 +28,8 @@ export default function ChildTasks() {
   const [celebrate, setCelebrate] = useState<{ title: string; points: number } | null>(null);
   const [balance, setBalance] = useState(0);
   const [locked, setLocked] = useState(false);
+  const balanceRef = useRef(0);
+  const suppressStar = useRef(0);
   const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const weekStartStr = useMemo(() => {
     const d = new Date(`${todayStr}T00:00:00Z`);
@@ -39,8 +41,10 @@ export default function ChildTasks() {
   useEffect(() => {
     fetch('/api/child/tasks', { cache: 'no-store' }).then(async (r) => {
       if (r.status === 401) { setAuthed(false); return; }
-      const d = (await r.json()) as { child: ChildMe; tasks: Task[]; balance: number };
-      setMe(d.child); setTasks(d.tasks); setBalance(d.balance ?? 0); setAuthed(true);
+      const d = (await r.json()) as { child: ChildMe; tasks: Task[]; balance: number; locked?: boolean };
+      setMe(d.child); setTasks(d.tasks); setBalance(d.balance ?? 0); balanceRef.current = d.balance ?? 0;
+      if (typeof d.locked === 'boolean') setLocked(d.locked);
+      setAuthed(true);
     }).catch(() => setAuthed(false));
   }, []);
 
@@ -71,6 +75,8 @@ export default function ChildTasks() {
         setTasks((prev) => prev.map((t) => t.id === id ? d.task : t));
         setCelebrate({ title: d.task.title, points: d.task.points });
         setBalance((b) => b + d.task.points);
+        balanceRef.current += d.task.points;
+        suppressStar.current = Date.now();
       } else if (res.status === 403) {
         setLocked(true);
       }
@@ -81,7 +87,10 @@ export default function ChildTasks() {
 
   useEffect(() => { if (authed === false) router.replace('/child/access'); }, [authed, router]);
 
-  // reminder polling: every 30s + on focus (design/11)
+  // reminder polling: every 30s + on focus (design/11);
+  // same cycle also refreshes tasks + balance + lock state so parent-side
+  // changes (new tasks, give-star, redeem, subscription lock) reach an open
+  // child page within 30s.
   const [reminder, setReminder] = useState<{ id: string; message: string } | null>(null);
   useEffect(() => {
     if (authed !== true) return;
@@ -92,6 +101,19 @@ export default function ChildTasks() {
         if (r.status === 401) return;
         const d = (await r.json()) as { reminders: { id: string; message: string }[] };
         if (alive) setReminder(d.reminders?.[0] ?? null);
+      } catch { /* offline */ }
+      try {
+        const r = await fetch('/api/child/tasks', { cache: 'no-store' });
+        if (!r.ok || !alive) return;
+        const d = (await r.json()) as { tasks: Task[]; balance: number; locked?: boolean };
+        const prevBalance = balanceRef.current;
+        setTasks(d.tasks);
+        setBalance(d.balance ?? 0);
+        balanceRef.current = d.balance ?? 0;
+        if (typeof d.locked === 'boolean') setLocked(d.locked);
+        if (d.balance > prevBalance && Date.now() - suppressStar.current > 3000) {
+          setCelebrate({ title: 'You got a star from your parent! 🌟', points: d.balance - prevBalance });
+        }
       } catch { /* offline */ }
     }
     void poll();

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ParentShell } from '@/components/parent-shell';
 import { ChildSwitcher } from '@/components/child-switcher';
 import { useTasks } from '@/lib/use-tasks';
@@ -22,6 +22,10 @@ export default function Progress() {
   const [now, setNow] = useState(() => Date.now());
   const [selectedDay, setSelectedDay] = useState<string>(today);
   const [toast, setToast] = useState<string | null>(null);
+  const childIdRef = useRef<string | null>(null);
+  const viewWeekRef = useRef<string | null>(null);
+  childIdRef.current = childId;
+  viewWeekRef.current = viewWeek;
 
   const loadProgress = useCallback(async (cid: string, week?: string) => {
     try { setProgress(await fetchProgress(cid, week)); } catch { setProgress(null); }
@@ -44,8 +48,17 @@ export default function Progress() {
 
   useEffect(() => {
     setLastReminder(loadReminder()?.lastSent ?? null);
-    const t = setInterval(() => setNow(Date.now()), 30_000);
-    return () => clearInterval(t);
+    const t = setInterval(() => {
+      setNow(Date.now());
+      if (childIdRef.current && !document.hidden) {
+        void loadProgress(childIdRef.current, viewWeekRef.current ?? undefined);
+      }
+    }, 30_000);
+    function onFocus() {
+      if (childIdRef.current) void loadProgress(childIdRef.current, viewWeekRef.current ?? undefined);
+    }
+    window.addEventListener('focus', onFocus);
+    return () => { clearInterval(t); window.removeEventListener('focus', onFocus); };
   }, []);
 
   useEffect(() => {

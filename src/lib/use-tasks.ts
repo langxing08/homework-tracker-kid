@@ -44,6 +44,19 @@ export function useTasks(fixedChildId?: string) {
     return () => window.removeEventListener(ACTIVE_CHILD_EVENT, onChange);
   }, [id, wsLoading, fixedChildId, load]);
 
+  // live sync: refetch every 30s + on focus, so a child completing tasks
+  // shows up on the open parent page within 30s (dual-endpoint visibility spec).
+  useEffect(() => {
+    if (!id) return;
+    function refetch() {
+      if (document.hidden) return;
+      void load(id ?? undefined);
+    }
+    const t = setInterval(refetch, 30_000);
+    window.addEventListener('focus', refetch);
+    return () => { clearInterval(t); window.removeEventListener('focus', refetch); };
+  }, [id, load]);
+
   const addTask = useCallback(async (input: Omit<NewTaskPayload, 'childId'> & { childId?: string }) => {
     const cid = input.childId ?? childId;
     if (!cid) return null;
