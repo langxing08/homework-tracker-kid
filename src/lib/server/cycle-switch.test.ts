@@ -56,8 +56,8 @@ function fakeDb(subToWs: Record<string, string>, row?: Row) {
       }
       writes.push({ sql, params });
       // naive apply for assertions
-      if (/SET paypal_subscription_id=\?2, plan='annual'/i.test(sql)) {
-        current = { ...current, paypal_subscription_id: params[1] as string, plan: 'annual', tier: params[2] as string, pending_annual_subscription_id: null, status: 'active' };
+      if (/SET paypal_subscription_id=\?2, plan=\?7/i.test(sql)) {
+        current = { ...current, paypal_subscription_id: params[1] as string, plan: params[6] as string, tier: params[2] as string, pending_annual_subscription_id: null, status: 'active' };
       } else if (/SET status='cancel_at_period_end'/i.test(sql)) {
         current = { ...current, status: 'cancel_at_period_end' };
       } else if (/SET tier='plus'/i.test(sql)) {

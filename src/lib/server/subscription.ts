@@ -158,9 +158,16 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
       // (fires at approval with $0 charged) cancel the old monthly subscription
       // and keep OLD tier/period until the annual's first charge (RENEWED/SCHEDULED).
       const existing = await db
-        .prepare(`SELECT id, paypal_subscription_id, tier, plan, current_period_end, pending_annual_subscription_id FROM subscription WHERE parent_workspace_id = ?1`)
+        .prepare(`SELECT id, paypal_subscription_id, tier, plan, status, current_period_end, pending_annual_subscription_id FROM subscription WHERE parent_workspace_id = ?1`)
         .bind(ws)
-        .first<{ id: string; paypal_subscription_id: string | null; tier: string; plan: string; current_period_end: string | null; pending_annual_subscription_id: string | null }>();
+        .first<{ id: string; paypal_subscription_id: string | null; tier: string; plan: string; status: string; current_period_end: string | null; pending_annual_subscription_id: string | null }>();
+      // resubscribe (design: capd + pending pointer set by /api/subscription/resubscribe):
+      // approval of the future-start replacement. Keep entitlements/period exactly as-is
+      // (already cancel_at_period_end); RENEWED (first charge on start date) flips the row.
+      if (existing && subId && existing.status === 'cancel_at_period_end' && existing.pending_annual_subscription_id === subId) {
+        await recordSubHistory(db, ws, { paypalSubscriptionId: subId, tier: existing.tier, plan: existing.plan, status: 'active', periodStart: null, periodEnd: existing.current_period_end, note: 'Automatic payments back on — next charge ' + (existing.current_period_end ?? 'at period end') });
+        return `resub_pending new=${subId}`;
+      }
       if (existing && subId && existing.paypal_subscription_id && existing.paypal_subscription_id !== subId
           && billing === 'annual' && existing.paypal_subscription_id !== existing.pending_annual_subscription_id) {
         // this is the NEW annual arriving for a workspace with an old subscription:
@@ -260,11 +267,12 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
       if (row && subId && row.pending_annual_subscription_id === subId && row.paypal_subscription_id !== subId) {
         const planKey = r.plan_id ? planKeyOfId(r.plan_id) : null;
         const tier = planKey?.startsWith('plus') ? 'plus' : 'basic';
+        const billing = planKey?.endsWith('annual') ? 'annual' : 'monthly';
         await db
-          .prepare(`UPDATE subscription SET paypal_subscription_id=?2, plan='annual', tier=?3, status='active', pending_annual_subscription_id=NULL, current_period_start=?4, current_period_end=?5, updated_at=?6 WHERE parent_workspace_id=?1`)
-          .bind(ws, subId, tier, r.billing_info?.last_payment?.time ?? new Date().toISOString(), r.billing_info?.next_billing_time ?? null, new Date().toISOString())
+          .prepare(`UPDATE subscription SET paypal_subscription_id=?2, plan=?7, tier=?3, status='active', pending_annual_subscription_id=NULL, current_period_start=?4, current_period_end=?5, updated_at=?6 WHERE parent_workspace_id=?1`)
+          .bind(ws, subId, tier, r.billing_info?.last_payment?.time ?? new Date().toISOString(), r.billing_info?.next_billing_time ?? null, new Date().toISOString(), billing)
           .run();
-        await recordSubHistory(db, ws, { paypalSubscriptionId: subId, tier, plan: 'annual', status: 'active', periodStart: r.billing_info?.last_payment?.time ?? null, periodEnd: r.billing_info?.next_billing_time ?? null, note: 'Annual plan started (first charge received)' });
+        await recordSubHistory(db, ws, { paypalSubscriptionId: subId, tier, plan: billing, status: 'active', periodStart: r.billing_info?.last_payment?.time ?? null, periodEnd: r.billing_info?.next_billing_time ?? null, note: billing === 'annual' ? 'Annual plan started (first charge received)' : 'Subscription renewed (first charge received)' });
         return 'switch_completed';
       }
       await db
