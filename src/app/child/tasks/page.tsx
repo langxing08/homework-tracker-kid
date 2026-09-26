@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { groupChildTasks, progressPercent, taskCounts, type Task } from '@/lib/tasks';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { ptToday } from '@/lib/tz';
 
 function formatTaskDate(value: string) {
   return new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
@@ -30,7 +31,7 @@ export default function ChildTasks() {
   const [locked, setLocked] = useState(false);
   const balanceRef = useRef(0);
   const suppressStar = useRef(0);
-  const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const todayStr = useMemo(() => ptToday(), []);
   const weekStartStr = useMemo(() => {
     const d = new Date(`${todayStr}T00:00:00Z`);
     const dow = d.getUTCDay();

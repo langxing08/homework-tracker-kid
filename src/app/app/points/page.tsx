@@ -6,6 +6,7 @@ import { ChildSwitcher } from '@/components/child-switcher';
 import { useTasks } from '@/lib/use-tasks';
 import { fetchPoints, redeemApi, type ApiLedgerEntry } from '@/lib/api-client';
 import { fmtDayLabel } from '@/lib/progress';
+import { ptToday } from '@/lib/tz';
 
 const KIND_ICON: Record<string, string> = {
   task: '✓',
@@ -33,7 +34,7 @@ export default function Points() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = ptToday();
 
   const load = useCallback(async (cid: string) => {
     try {

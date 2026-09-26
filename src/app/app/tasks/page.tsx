@@ -10,6 +10,7 @@ import { copyToNextWeekApi, fetchTasks, fetchWorkspace, updateAutoCopy } from '@
 import { TaskForm } from '@/components/plan-task-form';
 import { ParentShell } from '@/components/parent-shell';
 import { ChildSwitcher } from '@/components/child-switcher';
+import { ptToday } from '@/lib/tz';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -42,7 +43,7 @@ function maxPlannableDate(today: string) {
 
 export default function PlanTasks() {
   const { tasks, ready, replaceTasks, removeTask, updateTask, addTask, childId } = useTasks();
-  const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const today = useMemo(() => ptToday(), []);
   const [selectedDay, setSelectedDay] = useState(today);
   const [viewYear, setViewYear] = useState(() => Number(today.slice(0, 4)));
   const [viewMonth, setViewMonth] = useState(() => Number(today.slice(5, 7)) - 1);

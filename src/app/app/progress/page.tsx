@@ -8,12 +8,13 @@ import { useTasks } from '@/lib/use-tasks';
 import { dateOnly, addDays, weekStartOf } from '@/lib/copy-week';
 import { fmtDayLabel, fmtWeekLabel, loadReminder, REMINDER_COOLDOWN_MS } from '@/lib/progress';
 import { fetchProgress, giveStarApi, remindApi, type ApiProgress } from '@/lib/api-client';
+import { ptToday } from '@/lib/tz';
 
 const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 export default function Progress() {
   const { tasks, ready, childId } = useTasks();
-  const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const today = useMemo(() => ptToday(), []);
   const thisWeekStart = useMemo(() => weekStartOf(today), [today]);
   const [plan, setPlan] = useState<'free' | 'basic' | 'plus'>('basic'); // trial = Basic until Phase 5
   const [progress, setProgress] = useState<ApiProgress | null>(null);
