@@ -50,10 +50,10 @@ describe('refund math', () => {
     expect(periodDaysOf('bad', 'bad')).toBe(30);
     expect(periodDaysOf('2026-10-24T10:00:00Z', '2026-09-24T10:00:00Z')).toBe(30);
   });
-  it('wholeDaysUsed: floor, same-day = 0', () => {
-    expect(wholeDaysUsed('2026-09-26T09:00:00Z', NOW)).toBe(0);
-    expect(wholeDaysUsed('2026-09-24T10:00:00Z', NOW)).toBe(2);
-    expect(wholeDaysUsed('2026-09-19T10:00:00Z', NOW)).toBe(7);
+  it('wholeDaysUsed: floor + 1, same-day = 1 (no free day)', () => {
+    expect(wholeDaysUsed('2026-09-26T09:00:00Z', NOW)).toBe(1);
+    expect(wholeDaysUsed('2026-09-24T10:00:00Z', NOW)).toBe(3);
+    expect(wholeDaysUsed('2026-09-19T10:00:00Z', NOW)).toBe(8);
   });
   it('money rounds to cents', () => {
     expect(money(9.156)).toBe('9.16');
@@ -62,7 +62,7 @@ describe('refund math', () => {
 });
 
 describe('quoteRefund eligibility', () => {
-  it('basic monthly $9.90, 2 days used → 9.90 − fee(0 in quote) − 2×0.33', async () => {
+  it('basic monthly $9.90, 2 elapsed days → days_used=3 → 9.90 − fee(0 in quote) − 3×0.33', async () => {
     TXS.length = 0;
     TXS.push({ id: 'S1', status: 'COMPLETED', amount: { value: '9.90' }, time: '2026-09-24T10:00:00Z' });
     const db = fakeDb({ paypal_subscription_id: 'I-1', status: 'active', current_period_start: '2026-09-24T10:00:00Z', current_period_end: '2026-10-24T10:00:00Z' });
@@ -71,8 +71,9 @@ describe('quoteRefund eligibility', () => {
     if (q.eligible) {
       expect(q.paid).toBe(9.9);
       expect(q.periodDays).toBe(30);
+      expect(q.daysUsed).toBe(3); // floor(2)+1 — day of purchase counts as used
       expect(q.dailyRate).toBeCloseTo(0.33, 2);
-      expect(q.refundAmount).toBeCloseTo(9.9 - 0 - 2 * 0.33, 2); // 9.24
+      expect(q.refundAmount).toBeCloseTo(9.9 - 0 - 3 * 0.33, 2); // 8.91
     }
   });
   it('rejected after 7 days (window)', async () => {
@@ -109,10 +110,10 @@ describe('executeRefund', () => {
     const r = await executeRefund(db, 'ws1', NOW);
     expect(r.ok).toBe(true);
     if (r.ok) {
-      // 9.90 − 0.74 (real fee from sale) − 2×0.33 = 8.50
-      expect(r.refundAmount).toBeCloseTo(8.5, 2);
+      // 9.90 − 0.74 (real fee from sale) − 3×0.33 = 8.17 (day of purchase counts as used)
+      expect(r.refundAmount).toBeCloseTo(8.17, 2);
     }
-    expect(LAST_REFUND.amount).toBe('8.50');
+    expect(LAST_REFUND.amount).toBe('8.17');
     const downgrade = db.writes.find((w: { sql: string }) => /SET status='expired'/.test(w.sql));
     expect(downgrade).toBeTruthy();
     expect(db.writes.find((w: { sql: string }) => /INSERT INTO refund/.test(w.sql))).toBeTruthy();

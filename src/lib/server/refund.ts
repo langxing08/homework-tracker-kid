@@ -30,11 +30,12 @@ export function periodDaysOf(startIso: string, endIso: string): number {
   return Math.max(1, Math.round((e - s) / DAY_MS));
 }
 
-/** Whole elapsed days since first charge, minimum 0 (same-day refund). */
+/** Whole elapsed days since first charge, minimum 1 — a same-day refund still
+ *  counts as one used day (owner rule: no free day on immediate refunds). */
 export function wholeDaysUsed(firstChargeIso: string, now = Date.now()): number {
   const t = Date.parse(firstChargeIso);
-  if (!isFinite(t)) return 0;
-  return Math.max(0, Math.floor((now - t) / DAY_MS));
+  if (!isFinite(t)) return 1;
+  return Math.max(1, Math.floor((now - t) / DAY_MS) + 1);
 }
 
 export function money(n: number): string {
@@ -69,7 +70,7 @@ export async function quoteRefund(db: D1Database, workspaceId: string, nowOverri
   if (txs.length > 1) return { eligible: false, reason: 'not_first_charge' };
 
   const daysUsed = wholeDaysUsed(first.time, nowOverride ?? Date.now());
-  if (daysUsed > REFUND_WINDOW_DAYS) return { eligible: false, reason: 'window_expired' };
+  if (daysUsed - 1 >= REFUND_WINDOW_DAYS) return { eligible: false, reason: 'window_expired' }; // window counts elapsed days; daysUsed is elapsed+1
 
   // period: current billing period from D1 (charged period), fall back to plan default
   const periodDays = periodDaysOf(
