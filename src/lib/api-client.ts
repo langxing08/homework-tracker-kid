@@ -34,7 +34,7 @@ export class ApiError extends Error {
 // ---- auth ----
 
 export async function fetchMe() {
-  return json<{ authenticated: boolean; account: { email: string | null } | null }>(
+  return json<{ authenticated: boolean; account: { email: string | null; displayName?: string | null } | null }>(
     await fetch('/api/auth/me', { cache: 'no-store' }),
   );
 }
