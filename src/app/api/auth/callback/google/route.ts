@@ -1,3 +1,4 @@
+import { publicOrigin } from '@/lib/server/origin';
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/server/db';
 import {
@@ -40,7 +41,7 @@ export async function GET(req: NextRequest) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
   const secret = process.env.SESSION_SECRET;
-  const origin = process.env.APP_ORIGIN ?? url.origin;
+  const origin = publicOrigin(url.origin);
 
   if (!clientId || !clientSecret || !secret) {
     return redirectToError(origin, 'auth_not_configured');

@@ -1,3 +1,4 @@
+import { publicOrigin } from '@/lib/server/origin';
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/server/db';
 import { getWorkspaceContext } from '@/lib/server/workspace-context';
@@ -31,7 +32,7 @@ export async function GET(req: NextRequest) {
     .bind(ctx.workspaceId)
     .first<{ child_access_token_encrypted: string | null }>();
   const token = ws?.child_access_token_encrypted ? await decryptString(ws.child_access_token_encrypted, secret) : null;
-  const origin = process.env.APP_ORIGIN ?? req.nextUrl.origin;
+  const origin = publicOrigin(req.nextUrl.origin);
   return NextResponse.json({ entryUrl: token ? `${origin}/child/access?token=${token}` : null });
 }
 
@@ -79,6 +80,6 @@ export async function POST(req: NextRequest) {
     .bind(new Date().toISOString(), ctx.workspaceId)
     .run();
 
-  const origin = process.env.APP_ORIGIN ?? req.nextUrl.origin;
+  const origin = publicOrigin(req.nextUrl.origin);
   return NextResponse.json({ entryUrl: `${origin}/child/access?token=${token}` });
 }

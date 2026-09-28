@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { randomToken, signState } from '@/lib/server/auth';
+import { publicOrigin } from '@/lib/server/origin';
 
 
 const GOOGLE_AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
@@ -11,7 +12,10 @@ const GOOGLE_AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 export async function GET(req: NextRequest) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const secret = process.env.SESSION_SECRET;
-  const origin = process.env.APP_ORIGIN ?? req.nextUrl.origin;
+  // APP_ORIGIN pins the production origin (needed on the custom domain); preview hosts
+  // (workers.dev alias/version URLs) fall back to the request origin so their Google
+  // redirect_uri matches the host actually being used.
+  const origin = publicOrigin(req.nextUrl.origin);
 
   if (!clientId || !secret) {
     return NextResponse.json({ error: 'auth_not_configured' }, { status: 500 });

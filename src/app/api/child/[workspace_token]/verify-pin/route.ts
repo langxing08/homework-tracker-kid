@@ -1,3 +1,4 @@
+import { publicOrigin } from '@/lib/server/origin';
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/server/db';
 import { sha256Hex } from '@/lib/server/auth';
@@ -47,7 +48,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ wor
   }
 
   const session = await createChildSession(db, result.workspaceId, result.child.id);
-  const secure = (process.env.APP_ORIGIN ?? req.nextUrl.origin).startsWith('https');
+  const secure = publicOrigin(req.nextUrl.origin).startsWith('https');
   const res = NextResponse.json({ child: result.child });
   res.headers.append('Set-Cookie', childSessionCookie(session.token, secure));
   return res;
