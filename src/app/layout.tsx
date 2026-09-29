@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { DM_Sans, Newsreader } from 'next/font/google';
 import './globals.css';
 import { WorkspaceProvider } from '@/lib/children';
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <html lang="en" className={`${dmSans.variable} ${newsreader.variable}`}>
         <body>
           <WorkspaceProvider>{children}</WorkspaceProvider>
+          <Script defer data-domain="homework-kid.online" src="https://plausible.shipsolo.io/js/script.js" strategy="afterInteractive" />
         </body>
       </html>
     </>
