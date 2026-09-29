@@ -169,9 +169,14 @@ export async function processWebhook(db: D1Database, event: WebhookEvent): Promi
         return `resub_pending new=${subId}`;
       }
       if (existing && subId && existing.paypal_subscription_id && existing.paypal_subscription_id !== subId
-          && billing === 'annual' && existing.paypal_subscription_id !== existing.pending_annual_subscription_id) {
+          && billing === 'annual' && existing.paypal_subscription_id !== existing.pending_annual_subscription_id
+          && existing.status !== 'expired') {
         // this is the NEW annual arriving for a workspace with an old subscription:
         // only act if it matches the recorded pending switch (or no record but old sub is monthly)
+        // EXCLUDED: status='expired' (refund/expiry residue). An expired row buying annual
+        // is a FRESH purchase — the plan residue ('monthly') must NOT be read as a switch
+        // signal, or the new sub gets parked as pending and the paid money never activates
+        // (no RENEWED fires for an immediate first charge; weekly cron won't heal it).
         const isPendingSwitch = existing.pending_annual_subscription_id === subId;
         const isMonthlyResub = existing.plan === 'monthly';
         if (isPendingSwitch || isMonthlyResub) {

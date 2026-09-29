@@ -111,3 +111,42 @@ describe('resubscribe flow', () => {
     expect(await processWebhook(db as never, e)).toBe('duplicate');
   });
 });
+
+describe('fresh annual purchase after refund/expiry (P1 regression, 2026-09-28)', () => {
+  // state left by refund: status='expired', plan='monthly' residue, no pending pointer.
+  // A brand-new annual ACTIVATED must NOT be misread as a cycle switch — it must
+  // activate immediately (money already charged at approval).
+  const EXPIRED_ROW: Row = {
+    paypal_subscription_id: OLD, plan: 'monthly', tier: 'basic',
+    status: 'expired', pending_annual_subscription_id: null,
+  };
+  const NEWANNUAL = 'I-NEW-ANNUAL-99';
+
+  it('ACTIVATED of fresh annual on expired row activates immediately (no switch_pending parking)', async () => {
+    const db = fakeDb({ [NEWANNUAL]: 'ws-fresh' }, EXPIRED_ROW);
+    const out = await processWebhook(db as never, ev('WH-F1', 'BILLING.SUBSCRIPTION.ACTIVATED', {
+      id: NEWANNUAL, custom_id: 'ws-fresh', plan_id: 'P-BASIC-A',
+      billing_info: { next_billing_time: '2027-09-28T10:00:00Z' },
+      start_time: '2026-09-28T10:00:00Z',
+    }));
+    // must be the normal activation path, not switch_pending
+    expect(out).toContain('activated');
+    expect(out).not.toContain('switch_pending');
+    // the row was rewritten as the new active annual subscription (INSERT ... ON CONFLICT upsert)
+    expect(db.writes.some((w) => /INSERT INTO subscription/i.test(w.sql) && /ON CONFLICT\(parent_workspace_id\)/i.test(w.sql))).toBe(true);
+    // no attempt to cancel the (long dead) old subscription
+    expect(db.writes.some((w) => /cancelSubscription/i.test(w.sql))).toBe(false);
+  });
+
+  it('sanity: active monthly row still takes the switch path (guard not over-broad)', async () => {
+    const db = fakeDb({ [NEWANNUAL]: 'ws-switch' }, {
+      paypal_subscription_id: OLD, plan: 'monthly', tier: 'basic',
+      status: 'active', pending_annual_subscription_id: null,
+    });
+    const out = await processWebhook(db as never, ev('WH-F2', 'BILLING.SUBSCRIPTION.ACTIVATED', {
+      id: NEWANNUAL, custom_id: 'ws-switch', plan_id: 'P-BASIC-A',
+      billing_info: { next_billing_time: '2026-10-24T10:00:00Z' },
+    }));
+    expect(out).toContain('switch_pending');
+  });
+});
