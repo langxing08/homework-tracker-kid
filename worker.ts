@@ -13,9 +13,22 @@ interface ScheduledEnv {
   APP_ORIGIN?: string;
 }
 
+// Canonical hosts for SEO: apex (and staging preview host). www (+ any other
+// custom domain) 301s to apex so search engines index a single host.
+const CANONICAL_HOSTS = new Set(['homework-kid.online', 'staging-homework-tracker-for-kids.dennis-donght.workers.dev']);
+const CANONICAL_ORIGIN = 'https://homework-kid.online';
+
 export default {
-  fetch: (request: Request, env: Record<string, unknown>, ctx: ExecutionContext) =>
-    handler.fetch(request, env, ctx),
+  fetch: (request: Request, env: Record<string, unknown>, ctx: ExecutionContext) => {
+    // www -> apex 301 (path + query preserved). Workers routes bypass Page
+    // Rules, so the redirect must live here. Staging host is exempt (its
+    // noindex header keeps it out of the index anyway).
+    const url = new URL(request.url);
+    if (url.protocol === 'https:' && !CANONICAL_HOSTS.has(url.hostname)) {
+      return Response.redirect(`${CANONICAL_ORIGIN}${url.pathname}${url.search}`, 301);
+    }
+    return handler.fetch(request, env, ctx);
+  },
 
   async scheduled(controller: { cron?: string }, env: ScheduledEnv, ctx: { waitUntil: (p: Promise<unknown>) => void }) {
     console.log(`[cron ${controller.cron ?? ''}] scheduled handler entered`);
