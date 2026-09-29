@@ -13,8 +13,9 @@ import { consentState } from './consent-banner';
  * When the env vars are unset (e.g. before the IDs exist), nothing loads.
  */
 
-const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID;
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
+// Public IDs (visible in the client bundle by design — not secrets)
+const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? 'G-XQ00TDYZMH';
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? 'ypvizpzor6';
 
 declare global {
   interface Window {
