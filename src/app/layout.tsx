@@ -3,6 +3,8 @@ import Script from 'next/script';
 import { DM_Sans, Newsreader } from 'next/font/google';
 import './globals.css';
 import { WorkspaceProvider } from '@/lib/children';
+import ConsentBanner from '@/components/consent-banner';
+import OptionalAnalytics from '@/components/optional-analytics';
 
 // Self-hosted at build time: served from our own domain, no runtime
 // dependency on fonts.googleapis.com (unreachable in some regions and
@@ -48,6 +50,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <html lang="en" className={`${dmSans.variable} ${newsreader.variable}`}>
         <body>
           <WorkspaceProvider>{children}</WorkspaceProvider>
+          <ConsentBanner/>
+          <OptionalAnalytics/>
           <Script defer data-domain="homework-kid.online" src="https://plausible.shipsolo.io/js/script.js" strategy="afterInteractive" />
         </body>
       </html>
