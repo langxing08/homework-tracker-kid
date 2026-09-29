@@ -5,11 +5,11 @@ import Link from 'next/link';
 import { logout } from '@/lib/api-client';
 
 const NAV: [string, string][] = [
-  ['/guides', 'Guides'],
   ['#how', 'How it works'],
   ['#features', 'Features'],
   ['#pricing', 'Pricing'],
   ['#faq', 'FAQ'],
+  ['/guides', 'Guides'],
 ];
 
 /** Letter avatar circle derived from the display name (or email) initial. */
