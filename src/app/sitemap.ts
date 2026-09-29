@@ -6,6 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const pages: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency']]> = [
     ['/', 'weekly'],
+    ['/login', 'yearly'],
+    ['/signup', 'yearly'],
     ['/privacy', 'yearly'],
     ['/terms', 'yearly'],
     ['/refunds', 'yearly'],
