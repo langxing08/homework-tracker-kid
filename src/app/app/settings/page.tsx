@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ParentShell } from '@/components/parent-shell';
 import { CHILD_EMOJI, useWorkspace, type Child } from '@/lib/children';
-import { fetchEntryUrl, regenerateEntryUrl, regeneratePin, fetchSubscription, cancelSubscriptionApi, refundQuoteApi, refundExecuteApi, type SubscriptionInfo, type RefundQuoteInfo } from '@/lib/api-client';
+import { fetchEntryUrl, regenerateEntryUrl, regeneratePin, fetchSubscription, cancelSubscriptionApi, resubscribeApi, refundQuoteApi, refundExecuteApi, type SubscriptionInfo, type RefundQuoteInfo } from '@/lib/api-client';
 
 type DialogState =
   | { mode: 'closed' }
@@ -21,6 +21,18 @@ export default function Settings() {
   const { children: list, active, addChild, editChild, removeChild, loading, refresh } = useWorkspace();
   const [copied, setCopied] = useState(false);
   const [dialog, setDialog] = useState<DialogState>({ mode: 'closed' });
+  const [resubBusy, setResubBusy] = useState(false);
+  const [resubError, setResubError] = useState(false);
+
+  async function resubscribe() {
+    if (resubBusy) return;
+    setResubBusy(true); setResubError(false);
+    try {
+      const r = await resubscribeApi();
+      if ('approveUrl' in r && r.approveUrl) { window.location.href = r.approveUrl; return; }
+      setResubError(true); setResubBusy(false);
+    } catch { setResubError(true); setResubBusy(false); }
+  }
   const [nickname, setNickname] = useState('');
   const [avatar, setAvatar] = useState('🌟');
   const [formError, setFormError] = useState<React.ReactNode>('');
@@ -143,8 +155,7 @@ export default function Settings() {
 
   function copyLink() {
     const url = entryUrl || 'https://homework-kid.online/child';
-    navigator.clipboard?.writeText(url).catch(() => { /* clipboard unavailable */ });
-    setCopied(true);
+    navigator.clipboard?.writeText(url).then(() => setCopied(true)).catch(() => { /* clipboard unavailable — no false "Copied" */ });
   }
 
   useEffect(() => {
@@ -236,7 +247,8 @@ const planRow = useMemo(() => (
           <>
             {planRow}
             <p className="set-sub-note">Expires {fmtDate(sub.currentPeriodEnd)} — no further charges.</p>
-            <Link className="set-resubscribe-btn" href="/#pricing">Resubscribe →</Link>
+            <button type="button" className="set-resubscribe-btn" onClick={() => void resubscribe()} disabled={resubBusy}>{resubBusy ? 'Resubscribing…' : 'Resubscribe →'}</button>
+            {resubError && <p className="set-sub-note">Something went wrong. Please try again.</p>}
           </>
         ) : refundQuote?.eligible ? (
           <>

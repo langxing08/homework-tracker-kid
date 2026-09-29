@@ -291,6 +291,12 @@ export async function cancelSubscriptionApi() {
   );
 }
 
+export async function resubscribeApi() {
+  return json<{ approveUrl: string; startsOn: string } | { error: string; hint?: string }>(
+    await fetch('/api/subscription/resubscribe', { method: 'POST' }),
+  );
+}
+
 export interface RefundQuoteInfo {
   eligible: boolean;
   reason?: 'no_subscription' | 'not_first_charge' | 'window_expired' | 'already_refunded' | 'paypal_error';

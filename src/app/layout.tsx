@@ -20,6 +20,8 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://homework-kid.online'),
+  alternates: { canonical: '/' },
   title: 'Homework Tracker for Parents | Plan Schoolwork and Track Progress',
   description: 'Organize weekly schoolwork, track progress, and connect completed tasks with parent-set rewards. Homework Tracker helps families keep homework clear across phones, computers, and iPad.',
 };
