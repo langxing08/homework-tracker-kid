@@ -401,7 +401,7 @@ export default function AfterSchoolRoutineContent() {
           for exactly this — the week&apos;s homework and routine in one glance,
           so your child checks where they are instead of asking you. If you
           would like that kind of visibility in your house,{" "}
-          <Link href="/signup">start a free trial here</Link> — it takes about
+          <a href="/api/auth/google/login?redirectTo=%2Fapp%2Fprogress">start a free trial here</a> — it takes about
           two minutes to set up your first week.
         </p>
       </section>

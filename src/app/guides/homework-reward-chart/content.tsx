@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 /**
  * Body content for /guides/homework-reward-chart.
  * The H1, header, and related-guides footer are rendered by GuideArticle
@@ -287,7 +285,7 @@ export function RewardChartContent() {
         </p>
         <p>
           If you want to run the system in this guide without maintaining it by hand,{' '}
-          <Link href="/signup">you can create a free account here</Link> — set up your first
+          <a href="/api/auth/google/login?redirectTo=%2Fapp%2Fprogress">you can create a free account here</a> — set up your first
           chart in about ten minutes, and phase it out whenever the habit holds on its own.
         </p>
       </section>

@@ -180,7 +180,7 @@ export function GuideContent() {
         That&rsquo;s exactly why we built <strong>Homework Tracker</strong>. You set the week&rsquo;s assignments and tasks from your phone or laptop, then look at a <strong>week-view</strong> that shows what&rsquo;s done and what&rsquo;s still open &mdash; the visibility half of the handoff. Your child gets their own simple, controlled space (an iPad browser works great) where <strong>they</strong> check things off, earning points toward rewards you define. They own the doing; you keep the view. Plans run $9.90/month for Basic or $19.90/month for Plus, and the 7-day free trial doesn&rsquo;t auto-charge &mdash; if it&rsquo;s not making your evenings calmer, it costs you nothing to find out.
       </p>
       <p>
-        <a href="/signup">Start your free trial &rarr;</a>
+        <a href="/api/auth/google/login?redirectTo=%2Fapp%2Fprogress">Start your free trial &rarr;</a>
       </p>
       <p>
         However you track &mdash; portal, planner, doc, or app &mdash; the formula from this guide is the same: one shared system, a Sunday review, and responsibility that shifts to your kid a step at a time.

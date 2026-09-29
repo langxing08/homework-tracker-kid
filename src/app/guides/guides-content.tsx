@@ -24,7 +24,10 @@ export function GuidesIndex() {
       <header className="site-header">
         <div className="container nav">
           <Link className="brand" href="/">Homework Tracker</Link>
-          <Link className="btn btn-outline" href="/signup">Start free trial</Link>
+          <a
+            className="btn btn-outline"
+            href={`/api/auth/google/login?redirectTo=${encodeURIComponent('/app/progress')}`}
+          >Start free trial</a>
         </div>
       </header>
       <main className="legal">
