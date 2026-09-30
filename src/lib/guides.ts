@@ -18,9 +18,9 @@ export type Guide = {
 export const GUIDES: Guide[] = [
   {
     slug: 'track-child-homework',
-    title: 'How to Keep Track of Your Child\u2019s Homework (Without Nagging)',
-    h1: 'How to Keep Track of Your Child\u2019s Homework Without Becoming the Homework Police',
-    description: 'Four ways parents track homework \u2014 school portal, paper planner, shared doc, dedicated tracker \u2014 compared honestly, plus the 10-minute Sunday review that keeps them all working.',
+    title: 'How to Keep Track of Your Child’s Homework (Without Nagging)',
+    h1: 'How to Keep Track of Your Child’s Homework Without Becoming the Homework Police',
+    description: 'Four ways parents track homework — school portal, paper planner, shared doc, dedicated tracker — compared honestly, plus the 10-minute Sunday review that keeps them all working.',
     cluster: 'tracking',
     published: '2026-09-29',
     updated: '2026-09-29',
@@ -28,7 +28,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'homework-reward-chart',
     title: 'Homework Reward Chart for Kids: How to Make One That Works',
-    h1: 'Homework Reward Charts That Actually Work: A Parent\u2019s Step-by-Step Guide',
+    h1: 'Homework Reward Charts That Actually Work: A Parent’s Step-by-Step Guide',
     description: 'Why most homework reward charts die by week two, how to set behaviors, points and rewards by age, and when to move from paper chart to digital tracker.',
     cluster: 'rewards',
     published: '2026-09-29',
@@ -38,10 +38,27 @@ export const GUIDES: Guide[] = [
     slug: 'after-school-homework-routine',
     title: 'After-School Homework Routine: A Step-by-Step Guide for Elementary Kids',
     h1: 'The After-School Homework Routine: A Step-by-Step Playbook for Elementary Parents',
-    description: 'A decompression window, snack \u2192 reset \u2192 homework \u2192 free time, and sample schedules for K\u20132, 3\u20135 and busy activity nights \u2014 with troubleshooting for meltdowns and late starts.',
+    description: 'A decompression window, snack → reset → homework → free time, and sample schedules for K\u20132, 3\u20135 and busy activity nights — with troubleshooting for meltdowns and late starts.',
     cluster: 'routine',
     published: '2026-09-29',
     updated: '2026-09-29',
+  },  {
+    slug: 'token-economy-for-kids',
+    title: 'Token Economy for Kids: The Science Behind Points & Rewards',
+    h1: 'Token Economy for Kids: What 50 Years of Research Says About Points and Rewards',
+    description: 'What behavioral science actually says about token economies for kids — what works, what’s oversold, and how to run one at home for homework without bribing your child.',
+    cluster: 'rewards',
+    published: '2026-09-30',
+    updated: '2026-09-30',
+  },
+  {
+    slug: 'weekly-homework-schedule-template',
+    title: 'Weekly Homework Schedule Template for Elementary Kids (Free)',
+    h1: 'Weekly Homework Schedule Template for Elementary Kids — and How to Use It',
+    description: 'A free weekly homework schedule template for K\u20135 kids, with filled-in examples for each grade band, plus the three rules that make any schedule stick past week one.',
+    cluster: 'routine',
+    published: '2026-09-30',
+    updated: '2026-09-30',
   },
 ];
 
