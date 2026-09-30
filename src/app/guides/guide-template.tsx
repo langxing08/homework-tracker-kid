@@ -18,6 +18,13 @@ export function guideMetadata(guide: Guide): Metadata {
       url: `/guides/${guide.slug}`,
       publishedTime: `${guide.published}T09:00:00Z`,
       modifiedTime: `${guide.updated}T09:00:00Z`,
+      images: [{ url: `/og/${guide.slug}.png`, width: 1200, height: 630, alt: guide.h1 }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: guide.title,
+      description: guide.description,
+      images: [`/og/${guide.slug}.png`],
     },
   };
 }
