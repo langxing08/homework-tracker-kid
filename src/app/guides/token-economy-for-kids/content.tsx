@@ -106,7 +106,7 @@ export function GuideContent() {
           behavior-management systems on record. It has a long track record in
           structured settings &mdash; classrooms, residential programs, and
           clinics &mdash; and it became a standard component of behavioral
-          interventions for ADHD, where immediate, concrete feedback suits how
+          interventions for <a href="/guides/adhd-homework-guide">ADHD</a>, where immediate, concrete feedback suits how
           affected children respond to consequences. Classroom token systems,
           often run as group contingencies, remain a mainstream tool in school
           psychology.

@@ -20,7 +20,8 @@ export function RewardChartContent() {
         build habits. The problem is that most charts are set up in ten minutes with no thought to
         ratio, difficulty, or exit plan. This guide covers the full design: choosing behaviors,
         pricing points and rewards fairly, matching rewards to age, paper versus digital, and — the
-        part almost everyone skips — phasing the chart out once homework stops being a battle.
+        part almost everyone skips — phasing the chart out once homework stops being{" "}
+        <a href="/guides/how-to-motivate-child-homework">a nightly battle</a>.
       </p>
 
       <section>
