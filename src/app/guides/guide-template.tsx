@@ -32,6 +32,14 @@ export function guideMetadata(guide: Guide): Metadata {
 export function articleJsonLd(guide: Guide, faqs?: [string, string][]): object {
   const graph: object[] = [
     {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: ORIGIN },
+        { '@type': 'ListItem', position: 2, name: 'Guides', item: `${ORIGIN}/guides` },
+        { '@type': 'ListItem', position: 3, name: guide.h1, item: `${ORIGIN}/guides/${guide.slug}` },
+      ],
+    },
+    {
       '@type': 'Article',
       headline: guide.h1,
       description: guide.description,
