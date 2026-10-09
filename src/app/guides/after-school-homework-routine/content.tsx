@@ -170,7 +170,8 @@ export default function AfterSchoolRoutineContent() {
           routine. Your child works <em>because</em> play comes after,
           automatically and every time. Guard it: if homework regularly bleeds
           into free time, your kid learns that finishing slowly just means more
-          work, and motivation quietly dies. The content is up to them; the only
+          work, and{" "}
+          <a href="/guides/how-to-motivate-child-homework">motivation quietly dies</a>. The content is up to them; the only
           rule is that free time cannot be revoked retroactively for homework
           finished badly or slowly.
         </p>

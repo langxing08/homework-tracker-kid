@@ -339,7 +339,9 @@ export function GuideContent() {
           systems like this get stronger with age. If nothing has budged,
           reread the section on skill gaps, anxiety, and attention before
           you tighten anything, and consider bringing in a professional
-          perspective. Either way, the nightly battle was never a fact of
+          perspective. (If attention is the theme in your house, our{" "}
+          <a href="/guides/adhd-homework-guide">ADHD and homework guide</a>{" "}
+          goes deeper on routines and faster-feedback charts.) Either way, the nightly battle was never a fact of
           childhood. It was a system, and systems can be replaced.
         </p>
       </section>

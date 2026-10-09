@@ -306,7 +306,10 @@ export function GuideContent() {
           working memory: assignments, the evening&rsquo;s blocks, and
           tomorrow&rsquo;s packed-bag checklist live where eyes can find
           them. For elementary ages, one whiteboard beats a planner &mdash;
-          it cannot be lost in a desk. For middle schoolers, a planner
+          it cannot be lost in a desk. A{" "}
+          <a href="/guides/weekly-homework-schedule-template">weekly grid on the wall</a>{" "}
+          works even better: the whole week visible at once offloads working
+          memory. For middle schoolers, a planner
           checked at the same point in the routine every day builds a habit
           that transfers.
         </p>
