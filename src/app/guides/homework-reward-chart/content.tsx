@@ -15,7 +15,8 @@ export function RewardChartContent() {
       </p>
       <p>
         The problem usually is not the child or the idea. Reward charts are one of the
-        well-supported tools in behavior research — regular, visible feedback genuinely helps kids
+        well-supported tools in behavior research — the home version of what psychologists call a{" "}
+        <a href="/guides/token-economy-for-kids">token economy</a> — regular, visible feedback genuinely helps kids
         build habits. The problem is that most charts are set up in ten minutes with no thought to
         ratio, difficulty, or exit plan. This guide covers the full design: choosing behaviors,
         pricing points and rewards fairly, matching rewards to age, paper versus digital, and — the

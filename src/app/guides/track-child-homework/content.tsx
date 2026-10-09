@@ -31,7 +31,7 @@ export function GuideContent() {
   return (
     <>
       <p>
-        Use one shared system &mdash; a school portal, paper planner, shared doc, or dedicated tracker &mdash; that your child helps update, then check it on a schedule instead of asking daily. Add a 10-minute Sunday review and a short nightly check-in, and you stay informed from the system instead of interrogating. This guide compares the four methods, walks through the weekly review, and shows how to hand off responsibility without losing visibility.
+        Use one shared system &mdash; a school portal, paper planner, shared doc, or dedicated tracker &mdash; that your child helps update, then check it on a schedule instead of asking daily. Add a 10-minute Sunday review and a short nightly check-in, and you stay informed from the system instead of interrogating. (If the review itself is new to your family, our <a href="/guides/after-school-homework-routine">after-school routine guide</a> shows how to anchor it; and if you want checking things off to feel worth doing, the <a href="/guides/homework-reward-chart">reward chart guide</a> covers the incentive side.) This guide compares the four methods, walks through the weekly review, and shows how to hand off responsibility without losing visibility.
       </p>
 
       <h2>Why parents lose track of homework (and why it&rsquo;s not your fault)</h2>

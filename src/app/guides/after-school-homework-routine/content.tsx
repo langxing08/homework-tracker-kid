@@ -180,14 +180,17 @@ export default function AfterSchoolRoutineContent() {
           makes it a routine; the exact times can flex. And{" "}
           <strong>the routine owns the transitions, not you</strong>: your job
           is to point at the schedule or the timer, not to become it — which is
-          where a tracker earns its keep.
+          where a <a href="/guides/track-child-homework">shared homework tracker</a> earns its keep.
         </p>
       </section>
 
       <section>
         <h2>Sample Schedules for K–2, 3–5, and Busy Activity Nights</h2>
         <p>
-          These are templates, not prescriptions: shift everything earlier or
+          To plan the whole week on one page instead, our{" "}
+          <a href="/guides/weekly-homework-schedule-template">weekly homework schedule template</a>{" "}
+          gives you a blank grid plus filled-in examples. These sample schedules are templates, not
+          prescriptions: shift everything earlier or
           later to fit your pickup and commute, and keep the sequence intact.
         </p>
         <h3>K–2 (kindergarten through second grade)</h3>
