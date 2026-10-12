@@ -149,7 +149,9 @@ export default function AfterSchoolRoutineContent() {
           typical. Stay nearby but disengage — you are the safety net, not the
           coworker. If an assignment runs long, break it with a two-minute
           stretch. Mark each item done as it finishes; that small physical act
-          is disproportionately motivating. When the list is finished, stop — do
+          is disproportionately motivating — and if you want to build on it, a{" "}
+          <a href="/guides/homework-reward-chart">points-and-rewards chart</a>{" "}
+          formalizes exactly that feedback. When the list is finished, stop — do
           not pile on extra worksheets. Ending on time is what makes
           tomorrow&apos;s start possible.
         </p>

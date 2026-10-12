@@ -292,7 +292,10 @@ export function GuideContent() {
         <p>
           The tool market for ADHD families is enormous, and most of it
           aims at your hope rather than your child&rsquo;s wiring. A short
-          list earns a place on the homework table.
+          list earns a place on the homework table. (For a full comparison of
+          tracking methods &mdash; portal, planner, doc, tracker &mdash; see our{" "}
+          <a href="/guides/track-child-homework">homework tracking guide</a>;
+          here we keep only what suits ADHD wiring.)
         </p>
         <p>
           <strong>A visual timer</strong> is the first purchase. Time

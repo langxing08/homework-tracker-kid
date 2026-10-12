@@ -175,7 +175,9 @@ export function GuideContent() {
         <h3>A checklist your child owns</h3>
         <p>
           Your child writes the list, marks the points, and checks the boxes.
-          You do not. This is the cheapest transfer of ownership in parenting,
+          You do not. (The medium matters less than the ownership — our{" "}
+          <a href="/guides/track-child-homework">tracking methods comparison</a>{" "}
+          covers the options, from portal to dedicated tracker.) This is the cheapest transfer of ownership in parenting,
           and it changes what the document <em>is</em>: when you check the
           boxes, it is a report about your kid; when they check the boxes, it
           is a record they are keeping. Same paper, different psychology.

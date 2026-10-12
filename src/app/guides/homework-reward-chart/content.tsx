@@ -194,8 +194,9 @@ export function RewardChartContent() {
         </table>
         <p>
           A practical middle path: start printable for the first two weeks — wall visibility is
-          unbeatable for launching a habit — then move to a digital tracker once the routine exists
-          and the bottleneck shifts to keeping scoring consistent.
+          unbeatable for launching a habit — then move to a digital tracker once the{" "}
+          <a href="/guides/after-school-homework-routine">after-school routine</a>{" "}
+          exists and the bottleneck shifts to keeping scoring consistent.
         </p>
       </section>
 

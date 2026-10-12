@@ -301,7 +301,8 @@ export function GuideContent() {
           <strong>Digital trackers</strong> shine from about age 8 and with
           multiple children: math is never disputed, nothing is lost, reminders
           keep delivery consistent, and history shows which behaviors are
-          actually sticking before the Sunday review. In Homework Tracker, the
+          actually sticking before the Sunday review. (For a comparison of tracking mediums — paper, portals, apps — see the{" "}
+          <a href="/guides/track-child-homework">homework tracking guide</a>.) In Homework Tracker, the
           whole system runs from the parent workspace &mdash; you define the
           point-earning tasks and price the reward menu, your child checks off
           work and watches the balance grow, and no child needs an account of
