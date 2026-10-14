@@ -36,5 +36,18 @@
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
 		"binding": "IMAGES"
+	},
+	"observability": {
+		// Workers Logs: retain invocation logs + console output for querying
+		// in the dashboard. Log discipline (mvp-launch-gate-checklist Gate0):
+		// request_id / route / status / duration / non-sensitive error types
+		// only — never PII.
+		"enabled": true,
+		"head_sampling_rate": 1,
+		"logs": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+			"invocation_logs": true
+		}
 	}
 }
