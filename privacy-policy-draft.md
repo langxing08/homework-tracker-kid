@@ -67,7 +67,7 @@ The final provider names, cookie identifiers, retention periods, international t
 
 ## 5. Sharing and Service Providers
 
-- **Infrastructure and email:** Cloudflare Pages/Workers for hosting, edge processing, and the application API; Cloudflare D1 for the application database; Cloudflare R2 for encrypted backups/archives; Workers Logs/Observability for operational logs, diagnostics, and basic error monitoring; Cloudflare Email Service for transactional email; and Cloudflare Email Routing for receiving and forwarding `support@homework-kid.online`, `privacy@homework-kid.online`, and `billing@homework-kid.online` to `dennis.donght@outlook.com`. The destination inbox is provided by Microsoft Outlook and is included because support, privacy, and billing communications may contain personal information.
+- **Infrastructure and email:** Cloudflare Pages/Workers for hosting, edge processing, and the application API; Cloudflare D1 for the application database, including D1's built-in Time Travel point-in-time recovery (a rolling restore window of up to 30 days used for database recovery); Workers Logs/Observability for operational logs, diagnostics, and basic error monitoring; and Cloudflare Email Routing for receiving and forwarding `support@homework-kid.online`, `privacy@homework-kid.online`, and `billing@homework-kid.online` to `dennis.donght@outlook.com`. The Service does not currently send automated outbound system emails; if outbound emails are added, the provider will be named in this Policy before they are used. The destination inbox is provided by Microsoft Outlook and is included because support, privacy, and billing communications may contain personal information.
 - **Static delivery:** Cloudflare CDN/cache. Fonts and icons are planned to be served from the application’s own assets (local fonts and SVGs) rather than an additional third-party provider.
 - **Authentication and payments:** Google OAuth for authentication and PayPal for subscriptions, automatic renewals, subscription status, and refunds.
 - **Optional analytics:** Google Analytics 4 on public and parent-facing pages only, and Microsoft Clarity only on approved authenticated parent pages after valid analytics consent. Neither is loaded in the child area.
@@ -82,9 +82,9 @@ The Service is offered globally. Providers may process information in countries 
 - Child sessions: idle timeout of 30 minutes and maximum lifetime of 7 days.
 - Access tokens: maximum lifetime of 30 days; regeneration revokes the old token, PIN, and sessions.
 - Main database deletion: intended to occur promptly after an approved child or account deletion request.
-- Ordinary backups: retained for no more than 30 days, then overwritten or deleted according to the backup process.
+- Database recovery: Cloudflare D1's built-in Time Travel maintains a rolling restore window of up to 30 days; restore points older than 30 days roll off automatically and are not retained elsewhere.
 - Payment, tax, accounting, fraud-prevention, consent, and transaction records may be retained longer where required or reasonably necessary.
-- Clarity/GA4 records are controlled by the relevant provider retention settings; final periods will be stated before launch.
+- Google Analytics 4 retains user-level event data for 14 months under the property's retention setting; Microsoft Clarity retains session recordings for up to 30 days and aggregated/behavior data for up to 9 months. These periods are set in the providers' consoles and will be re-verified against console values before production launch.
 
 Parents can delete an individual child or the entire account (including the internal workspace) through the account settings flow. Account deletion is intended to be irreversible. To request privacy assistance, contact `privacy@homework-kid.online`.
 
