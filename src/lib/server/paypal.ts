@@ -1,39 +1,93 @@
 /**
  * PayPal REST client (design/12): token caching, plan ids, subscription ops,
  * webhook signature verification. Runs on Workers fetch.
+ *
+ * Environment routing (owner directive 2026-10-15): production domain
+ * homework-kid.online uses LIVE PayPal; the staging preview
+ * (staging-homework-tracker-for-kids.dennis-donght.workers.dev) stays on
+ * SANDBOX. Preview and production are versions of the SAME worker sharing one
+ * secret set, so the discriminator is the request HOST — no manual switch.
+ * Non-request scopes (cron internal fetch, build, tests) resolve to live,
+ * which is the production money path.
+ *
+ * Secrets (per env): PAYPAL_{LIVE,SANDBOX}_CLIENT_ID / _CLIENT_SECRET /
+ * _WEBHOOK_ID / _PLAN_BASIC_MONTHLY / _PLAN_BASIC_ANNUAL /
+ * _PLAN_PLUS_MONTHLY / _PLAN_PLUS_ANNUAL.
  */
 
-const API_BASE = process.env.PAYPAL_ENV === 'live'
-  ? 'https://api-m.paypal.com'
-  : 'https://api-m.sandbox.paypal.com';
+export type PpEnv = 'live' | 'sandbox';
 
-interface TokenCache { token: string; expiresAt: number; }
-let cached: TokenCache | null = null;
+const API_BASES: Record<PpEnv, string> = {
+  live: 'https://api-m.paypal.com',
+  sandbox: 'https://api-m.sandbox.paypal.com',
+};
 
-export function paypalConfigured(): boolean {
-  return !!(process.env.PAYPAL_ENV && process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET && process.env.PAYPAL_WEBHOOK_ID);
+interface Creds {
+  id?: string;
+  secret?: string;
+  webhookId?: string;
+  plans: Partial<Record<PlanKey, string>>;
 }
 
-export async function ppToken(): Promise<string | null> {
-  if (cached && cached.expiresAt > Date.now() + 30_000) return cached.token;
-  const id = process.env.PAYPAL_CLIENT_ID;
-  const sec = process.env.PAYPAL_CLIENT_SECRET;
-  if (!id || !sec) return null;
-  const res = await fetch(`${API_BASE}/v1/oauth2/token`, {
+function credsOf(env: PpEnv): Creds {
+  const p = env === 'live' ? 'PAYPAL_LIVE_' : 'PAYPAL_SANDBOX_';
+  return {
+    id: process.env[`${p}CLIENT_ID`],
+    secret: process.env[`${p}CLIENT_SECRET`],
+    webhookId: process.env[`${p}WEBHOOK_ID`],
+    plans: {
+      'basic-monthly': process.env[`${p}PLAN_BASIC_MONTHLY`],
+      'basic-annual': process.env[`${p}PLAN_BASIC_ANNUAL`],
+      'plus-monthly': process.env[`${p}PLAN_PLUS_MONTHLY`],
+      'plus-annual': process.env[`${p}PLAN_PLUS_ANNUAL`],
+    },
+  };
+}
+
+/** Host-based env resolution; see file header. */
+export async function currentPaypalEnv(): Promise<PpEnv> {
+  try {
+    const { headers } = await import('next/headers');
+    const host = ((await headers()).get('host') ?? '').toLowerCase();
+    if (host.endsWith('.workers.dev')) return 'sandbox';
+    return 'live'; // homework-kid.online and any unknown host → money path
+  } catch {
+    return 'live'; // no request scope (cron/build/test)
+  }
+}
+
+interface TokenCache { token: string; expiresAt: number; }
+const cached: Partial<Record<PpEnv, TokenCache>> = {};
+
+export function paypalConfigured(): boolean {
+  return (['live', 'sandbox'] as PpEnv[]).some((env) => {
+    const c = credsOf(env);
+    return !!(c.id && c.secret && c.webhookId);
+  });
+}
+
+export async function ppToken(env?: PpEnv): Promise<string | null> {
+  const e = env ?? (await currentPaypalEnv());
+  const hit = cached[e];
+  if (hit && hit.expiresAt > Date.now() + 30_000) return hit.token;
+  const c = credsOf(e);
+  if (!c.id || !c.secret) return null;
+  const res = await fetch(`${API_BASES[e]}/v1/oauth2/token`, {
     method: 'POST',
-    headers: { authorization: `Basic ${btoa(`${id}:${sec}`)}`, 'content-type': 'application/x-www-form-urlencoded' },
+    headers: { authorization: `Basic ${btoa(`${c.id}:${c.secret}`)}`, 'content-type': 'application/x-www-form-urlencoded' },
     body: 'grant_type=client_credentials',
   });
   if (!res.ok) return null;
   const j = (await res.json()) as { access_token: string; expires_in: number };
-  cached = { token: j.access_token, expiresAt: Date.now() + j.expires_in * 1000 };
-  return cached.token;
+  cached[e] = { token: j.access_token, expiresAt: Date.now() + j.expires_in * 1000 };
+  return j.access_token;
 }
 
 async function pp<T>(method: string, path: string, body?: unknown): Promise<{ ok: boolean; status: number; data: T | null }> {
-  const token = await ppToken();
+  const env = await currentPaypalEnv();
+  const token = await ppToken(env);
   if (!token) return { ok: false, status: 500, data: null };
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(`${API_BASES[env]}${path}`, {
     method,
     headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -44,18 +98,17 @@ async function pp<T>(method: string, path: string, body?: unknown): Promise<{ ok
 
 export type PlanKey = 'basic-monthly' | 'basic-annual' | 'plus-monthly' | 'plus-annual';
 
-export function planIdOf(key: PlanKey): string | undefined {
-  return {
-    'basic-monthly': process.env.PAYPAL_PLAN_BASIC_MONTHLY,
-    'basic-annual': process.env.PAYPAL_PLAN_BASIC_ANNUAL,
-    'plus-monthly': process.env.PAYPAL_PLAN_PLUS_MONTHLY,
-    'plus-annual': process.env.PAYPAL_PLAN_PLUS_ANNUAL,
-  }[key];
+export function planIdOf(key: PlanKey, env?: PpEnv): string | undefined {
+  return credsOf(env ?? 'live').plans[key];
 }
 
+/** Map a PayPal plan id back to a plan key. Live and sandbox plan ids are
+ * distinct; check both so webhooks/reconcile resolve regardless of origin. */
 export function planKeyOfId(id: string): PlanKey | null {
-  for (const key of ['basic-monthly', 'basic-annual', 'plus-monthly', 'plus-annual'] as PlanKey[]) {
-    if (planIdOf(key) === id) return key;
+  for (const env of ['live', 'sandbox'] as PpEnv[]) {
+    for (const key of ['basic-monthly', 'basic-annual', 'plus-monthly', 'plus-annual'] as PlanKey[]) {
+      if (credsOf(env).plans[key] === id) return key;
+    }
   }
   return null;
 }
@@ -86,7 +139,8 @@ export async function cancelSubscription(id: string, reason: string) {
  * startTime (ISO): defer first charge until this date (cycle-switch flow,
  * verified in sandbox 2026-09-23: approval charges $0, first charge on start_time). */
 export async function createSubscription(planKey: PlanKey, customId: string, startTime?: string) {
-  const plan_id = planIdOf(planKey);
+  const env = await currentPaypalEnv();
+  const plan_id = credsOf(env).plans[planKey];
   if (!plan_id) return { ok: false as const, error: 'plan_not_configured' };
   const r = await pp<{ id: string; links: { href: string; rel: string }[] }>('POST', '/v1/billing/subscriptions', {
     plan_id,
@@ -106,7 +160,8 @@ export async function createSubscription(planKey: PlanKey, customId: string, sta
 
 /** Revise (upgrade) an existing subscription to a new plan under the same product. */
 export async function reviseSubscription(subscriptionId: string, newPlanKey: PlanKey) {
-  const plan_id = planIdOf(newPlanKey);
+  const env = await currentPaypalEnv();
+  const plan_id = credsOf(env).plans[newPlanKey];
   if (!plan_id) return { ok: false as const, error: 'plan_not_configured' };
   const r = await pp<{ links: { href: string; rel: string }[] }>('POST', `/v1/billing/subscriptions/${subscriptionId}/revise`, { plan_id });
   if (!r.ok || !r.data) return { ok: false as const, error: 'paypal_error' };
@@ -162,7 +217,7 @@ export async function refundSale(saleId: string, amount?: { total: string; curre
   return pp<{ id: string; state: string; amount?: { total: string } }>(
     'POST',
     `/v1/payments/sale/${saleId}/refund`,
-    amount ? { amount: { total: amount.total, currency: amount.currency_code ?? 'USD' } } : {},
+    amount ? { amount: { total: amount.total, currency_code: amount.currency_code ?? 'USD' } } : {},
   );
 }
 
@@ -189,13 +244,16 @@ export interface PpSubTransaction {
   payer_email?: string;
 }
 
-/** Verify webhook signature per PayPal spec. */
+/** Verify webhook signature per PayPal spec. The webhook id must match the
+ * env the event was registered in — resolved from the receiving host:
+ * live events arrive on homework-kid.online, sandbox events on staging. */
 export async function verifyWebhookSignature(headers: Headers, rawBody: string): Promise<boolean> {
-  const webhookId = process.env.PAYPAL_WEBHOOK_ID;
+  const env = await currentPaypalEnv();
+  const webhookId = credsOf(env).webhookId;
   if (!webhookId) return false;
-  const token = await ppToken();
+  const token = await ppToken(env);
   if (!token) return false;
-  const res = await fetch(`${API_BASE}/v1/notifications/verify-webhook-signature`, {
+  const res = await fetch(`${API_BASES[env]}/v1/notifications/verify-webhook-signature`, {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
     body: JSON.stringify({

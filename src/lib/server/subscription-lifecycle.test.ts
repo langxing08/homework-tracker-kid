@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { processWebhook, type WebhookEvent } from './subscription';
 
 // planKeyOfId maps env plan ids -> keys; provide deterministic test ids
-process.env.PAYPAL_PLAN_BASIC_MONTHLY = 'P-BASIC-M';
-process.env.PAYPAL_PLAN_BASIC_ANNUAL = 'P-BASIC-A';
-process.env.PAYPAL_PLAN_PLUS_MONTHLY = 'P-PLUS-M';
-process.env.PAYPAL_PLAN_PLUS_ANNUAL = 'P-PLUS-A';
+process.env.PAYPAL_LIVE_PLAN_BASIC_MONTHLY = 'P-BASIC-M';
+process.env.PAYPAL_LIVE_PLAN_BASIC_ANNUAL = 'P-BASIC-A';
+process.env.PAYPAL_LIVE_PLAN_PLUS_MONTHLY = 'P-PLUS-M';
+process.env.PAYPAL_LIVE_PLAN_PLUS_ANNUAL = 'P-PLUS-A';
 
 /**
  * Webhook state-machine cases for RENEWED / UPDATED / CANCELLED / EXPIRED / PAYMENT.FAILED.

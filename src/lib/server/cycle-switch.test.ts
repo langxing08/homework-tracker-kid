@@ -1,10 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 import { processWebhook, type WebhookEvent } from './subscription';
 
-process.env.PAYPAL_PLAN_BASIC_MONTHLY = 'P-BASIC-M';
-process.env.PAYPAL_PLAN_BASIC_ANNUAL = 'P-BASIC-A';
-process.env.PAYPAL_PLAN_PLUS_MONTHLY = 'P-PLUS-M';
-process.env.PAYPAL_PLAN_PLUS_ANNUAL = 'P-PLUS-A';
+process.env.PAYPAL_LIVE_PLAN_BASIC_MONTHLY = 'P-BASIC-M';
+process.env.PAYPAL_LIVE_PLAN_BASIC_ANNUAL = 'P-BASIC-A';
+process.env.PAYPAL_LIVE_PLAN_PLUS_MONTHLY = 'P-PLUS-M';
+process.env.PAYPAL_LIVE_PLAN_PLUS_ANNUAL = 'P-PLUS-A';
 
 /**
  * Cycle-switch state machine (design/14): monthly sub + pending annual id.
