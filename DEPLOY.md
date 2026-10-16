@@ -27,3 +27,13 @@ Owner: Dennis Dong。仓库：`/root/projects/homework-tracker-for-kids`，生�
    - 禁止：在预览环境跑删除数据、订阅/退款等支付类破坏性流程（如需测试环境隔离，先向 Owner 提议）
 
 5. Google 登录在预览环境可用（OAuth 回调按请求域名自动推导，staging 回调地址已注册）。
+
+## PayPal 环境路由（2026-10-16 起，commit 6db79ee）
+
+生产 `homework-kid.online` 用 **live** 凭据与 `api-m.paypal.com`；预览 `*.workers.dev` 用 **sandbox** 凭据与沙箱 endpoints。路由按请求主机名判定（`src/lib/server/paypal.ts` 的 `currentPaypalEnv`），**无手工开关、无 PAYPAL_ENV 变量**。Secrets 双套并存：`PAYPAL_LIVE_*` 与 `PAYPAL_SANDBOX_*`（CLIENT_ID / CLIENT_SECRET / WEBHOOK_ID / PLAN_*）。
+
+- live webhook：`5GE11690DE4437214` → `https://homework-kid.online/api/paypal/webhook`（9 事件类型）
+- sandbox webhook：`38300734NG320730V` → staging `/api/paypal/webhook`
+- 已知限制：PayPal 沙箱的 simulate-event 不投递到 staging 别名子域（2026-10-16 探针验证），沙箱 webhook 回调腿在 staging 无法 E2E；沙箱 UI/checkout 流程不受影响。
+- 换 secrets 用 `wrangler versions secret put`（本 Worker 走 versions 模式）。
+

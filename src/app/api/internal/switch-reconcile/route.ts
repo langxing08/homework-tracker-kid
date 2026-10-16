@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/server/db';
-import { cancelSubscription, getSubscription, paypalConfigured } from '@/lib/server/paypal';
+import { cancelSubscription, getSubscription, paypalConfigured, currentPaypalEnv } from '@/lib/server/paypal';
 
 /**
  * GET /api/internal/switch-reconcile — daily guard for the cycle-switch flow (design/14).
@@ -23,6 +23,8 @@ export async function GET(req: NextRequest) {
   const db = await getDb();
   if (!db) return NextResponse.json({ error: 'db_unavailable' }, { status: 500 });
   if (!paypalConfigured()) return NextResponse.json({ skipped: true, reason: 'paypal_not_configured' });
+  // ops observability: which PayPal env this deployment/host resolves to
+  const paypal_env = await currentPaypalEnv();
 
   const { results } = await db
     .prepare(
@@ -70,5 +72,5 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  return NextResponse.json({ checked: results?.length ?? 0, acted });
+  return NextResponse.json({ checked: results?.length ?? 0, acted, paypal_env });
 }
