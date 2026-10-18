@@ -14,7 +14,7 @@ import { consentState } from './consent-banner';
  */
 
 // Public IDs (visible in the client bundle by design — not secrets)
-const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? 'G-XQ00TDYZMH';
+const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? 'G-50SDR7T7GD';
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? 'ypvizpzor6';
 
 declare global {
