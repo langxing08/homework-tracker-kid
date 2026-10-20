@@ -44,6 +44,19 @@ export function GuidesIndex() {
               </Link>
             ))}
           </div>
+          <h2 style={{ marginTop: 42 }}>Free printable tools</h2>
+          <div className="guides-list">
+            <Link href="/tools/reward-chart-generator" className="guide-card">
+              <span className="kicker">Chart maker</span>
+              <h2>Homework Reward Chart Generator</h2>
+              <p className="muted">Pick behaviors, days, stars or points, and rewards — print a chart that works, with three built-in templates.</p>
+            </Link>
+            <Link href="/tools/homework-contract-generator" className="guide-card">
+              <span className="kicker">Contract maker</span>
+              <h2>Homework Contract Generator</h2>
+              <p className="muted">Kid clauses, parent clauses, rewards, consequences, signatures — including a New Semester Reset Pack.</p>
+            </Link>
+          </div>
         </article>
       </main>
     </>
