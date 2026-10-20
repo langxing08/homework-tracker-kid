@@ -71,9 +71,10 @@ export function relatedGuides(current: Guide): Guide[] {
 
 export function GuideArticle({ guide, children }: { guide: Guide; children?: ReactNode }) {
   const related = relatedGuides(guide);
+  const faqs = guide.faq.map((f) => [f.q, f.a] as [string, string]);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(guide)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(guide, faqs)) }} />
       <header className="site-header">
         <div className="container nav">
           <Link className="brand" href="/">Homework Tracker</Link>

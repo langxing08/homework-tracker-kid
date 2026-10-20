@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "next build",
+    "build": "npm run guides:registry && next build",
+    "guides:registry": "node scripts/build-guides-registry.mjs",
     "dev": "next dev",
     "start": "next start",
     "lint": "eslint .",
@@ -12,15 +13,20 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "deploy": "node scripts/build-guides-registry.mjs && node scripts/generate-og.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "deploy:preview": "bash scripts/deploy-preview.sh",
-    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "upload": "node scripts/build-guides-registry.mjs && opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "og": "node scripts/generate-og.mjs",
+    "indexnow": "node scripts/indexnow-submit.mjs",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
+    "gray-matter": "^4.0.3",
     "next": "^15.5.0",
+    "next-mdx-remote": "^6.0.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.20.6",

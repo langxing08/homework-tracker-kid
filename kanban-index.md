@@ -14,10 +14,15 @@
 | 卡 | 内容 | 角色 | 状态 |
 |---|---|---|---|
 | Google OAuth Publish | 已完成：2026-10-14 发布正式版 In production，品牌三项+徽标已配 | 墨帅 | done |
-| PayPal 切 live 终局批 | 小额真实冒烟（含年付退款）+ webhook 告警上生产 + 凭据轮换 + 清 2 个 e2e 号 | 墨枢 | 等前置 |
-| SEO 内容批 #4/#5/#6 | 商业词等 GSC 排名信号；#4 等 11 月底 90 天数据 | 墨引 | 等数据 |
-| 外链投放清单 | 内链到上限，下一杠杆外链（目录/PH/Reddit），先列清单过目 | 墨引 | 待老板点头 |
-| 合规 Gate1/3 | 税务咨询材料包 + 跨境数据台账补全 | 墨盾 | ready |
+| PayPal 切 live 终局批 | ✅ 2026-10-16 done（t_a5f7648b 墨枢，墨帅核验通过）：live product/4 plans/webhook + 主机名路由（prod=live/staging=sandbox）+ live 验签 E2E + sendAlert 上生产；剩 Owner 真实扣款冒烟（$9.90 月付+年付退款） | 墨枢 | done |
+| SEO 内容批 #4/#5/#6 | ✅ 已收口（2026-10-20）：Owner 10-19 定调内容产能每天 2 篇级，「等 GSC 信号」判据作废——#5/#6 并入新词库卡 t_1eb894d4 首批，#4 仍等 #2 攒满 90 天数据（11 月底） | 墨引 | 已并入 t_1eb894d4 |
+| SEO 词库 500+ 与 8 周批次 | ✅ done（t_1eb894d4，墨帅核验通过：547 词逐行清点一致、16 簇、8 周 86 件、蚕食基准表固化）；首批 10 篇大纲已提取 moyin-batch1-outlines-v1.md 待老板过目，过目即开批 1（10/21-10/25） | 墨引 | done（等老板过目批 1 大纲） |
+| 外链投放清单 | 清单 v1 已交付过目（t_7097d287 done）；10-15 提交五件套已给老板，老板自行提交中——平台名回报后建 backlinks.md 台账；PH 素材包待老板点单 | 墨引 | 执行中 |
+| 合规 Gate1/3 | 材料包+台账已交付（t_fe95befa done）；隐私修正已上生产（t_66099f90，随 7faae62b）；剩 Gate1 老板预约咨询 | 墨盾 | 执行中 |
+| GA4 换新衡量 ID | 代码/台账/staging 就绪（a2d1126）；G-50SDR7T7GD 经 Google 实测 404 不存在，等老板从 GA4 Admin 数据流抄正确 ID 回传 | 墨界 | blocked |
+| SEO 内链加固批 | 首页 7/7+11 缺失边+signup 信任链，staging 就绪（t_6435b031，commit 1cc995f，墨帅核验通过）；随 GA4 卡同批发版 | 墨引 | done |
+| SEO 新页机会分析 | 含 §5 竞品 gap 章修订版（t_806e67b7 done，墨帅核验：10 站实查+gap 矩阵合格；tattoo 引用双文档清零，其中 3 处墨帅补修——角色自报失实已记录）；最大机会=reward chart generator；批 1 大纲待老板过目 | 墨引 | done |
+| 内容管线上程化 | guides 数据驱动渲染（content/guides/*.mdx → 注册表+静态路由）+ og 模板自动生成 + sitemap 自动收录 + IndexNow 挂钩部署（t_b534e9b0 墨界）；7 篇平迁 SEO 零损（meta/URL/schema diff 验证）；staging 全链路演示通过；生产随下个发版批走 npm run deploy | 墨界 | done |
 | wrangler observability | 可选加固：日志留存 | 墨枢 | 低优先级 |
 
 ## 二、已完成归档索引（不重建卡，查证按路径）
@@ -52,8 +57,10 @@
 - 已有：`mvp-legal-compliance.md`、`privacy-policy-draft.md`、`cookie-policy-draft.md`、`homework-tracker-for-kids-mvp-legal-handoff.md`
 - 上线闸门总清单（含未完成项）：`mvp-launch-gate-checklist.md`（状态 NEEDS_REVIEW）
 - Gate1 咨询材料包 + Gate3 六服务数据流台账（2026-10-14，卡 t_fe95befa 墨盾，墨帅核验通过）：`modun-gate1-consultation-pack-v0.md` / `modun-gate3-dataflow-ledger-v0.md` —— 七问材料包待老板预约会计师/律师咨询；台账含 3 个 P1（R2 备份声明不符 / 事务邮件服务商未定 / GA4 保留期待设）+ Privacy Policy 供应商披露英文建议稿（待确认项关闭后另卡更新法律页）
+- 隐私政策诚实性修正（2026-10-14 Owner 批，卡 t_66099f90 墨盾，墨帅核验通过，commit 937af8b）：删 R2/事务邮件表述→D1 Time Travel 30 天 + 无出站系统邮件；GA4 保留期定稿 14 个月；**已随 PayPal live 批 7faae62b 上生产（2026-10-16 墨帅复验 /privacy 新文案已渲染）**
 
 ## 三、老板侧待办（无法代办，随卡跟踪）
 1. ~~Google OAuth Publish~~ ✅ 2026-10-14 已发布正式版（t_6b695233 done）；随手抽查：无痕+非测试名单 Google 账号登录一次
-2. GSC 手动「请求编入索引」（7 篇 guides，可选加速）
-3. PayPal live 前的税务/律师咨询拍板（Gate 1，材料包已备好：modun-gate1-consultation-pack-v0.md）
+2. GA4 Admin → Data Settings → Data Retention 设 14 个月（隐私政策已按 14 个月定稿 2026-10-14 批；设完回记台账）
+3. GSC 手动「请求编入索引」（7 篇 guides，可选加速）
+4. PayPal live 前的税务/律师咨询拍板（Gate 1，材料包已备好：modun-gate1-consultation-pack-v0.md）

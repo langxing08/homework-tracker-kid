@@ -1,16 +1,11 @@
+// AUTO-GENERATED from content/guides/homework-reward-chart.mdx — edit that file instead.
 import type { Metadata } from 'next';
-import { guideMetadata, GuideArticle } from '../guide-template';
-import { guideBySlug } from '@/lib/guides';
-import { RewardChartContent } from './content';
+import { GuideView, guideViewMetadata } from '../guide-view';
 
-const guide = guideBySlug('homework-reward-chart')!;
+const slug = 'homework-reward-chart';
 
-export const metadata: Metadata = guideMetadata(guide);
+export const metadata: Metadata = guideViewMetadata(slug);
 
 export default function Page() {
-  return (
-    <GuideArticle guide={guide}>
-      <RewardChartContent />
-    </GuideArticle>
-  );
+  return <GuideView slug={slug} />;
 }

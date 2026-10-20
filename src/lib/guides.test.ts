@@ -1,0 +1,84 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import { GUIDES, guideBySlug, guideBody } from './guides';
+
+const CONTENT_DIR = path.join(process.cwd(), 'content', 'guides');
+const EXPECTED_SLUGS = [
+  'track-child-homework',
+  'homework-reward-chart',
+  'after-school-homework-routine',
+  'token-economy-for-kids',
+  'adhd-homework-guide',
+  'how-to-motivate-child-homework',
+  'weekly-homework-schedule-template',
+];
+
+describe('content pipeline: content/guides/*.mdx', () => {
+  it('every file in content/guides is registered in GUIDES', () => {
+    const files = readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.mdx')).map((f) => f.replace(/\.mdx$/, '')).sort();
+    const registered = GUIDES.map((g) => g.slug).sort();
+    expect(registered).toEqual(files);
+  });
+
+  it('contains the 7 migrated guides with stable order', () => {
+    expect(GUIDES.slice(0, EXPECTED_SLUGS.length).map((g) => g.slug)).toEqual(EXPECTED_SLUGS);
+  });
+
+  it('slugs are unique', () => {
+    expect(new Set(GUIDES.map((g) => g.slug)).size).toBe(GUIDES.length);
+  });
+
+  for (const g of GUIDES) {
+    it(`${g.slug}: required metadata present and well-formed`, () => {
+      expect(g.title.length).toBeGreaterThan(10);
+      expect(g.h1.length).toBeGreaterThan(10);
+      expect(g.description.length).toBeGreaterThan(50);
+      expect(['tracking', 'rewards', 'routine', 'commercial']).toContain(g.cluster);
+      expect(g.published).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(g.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(g.ogTitle.length).toBeGreaterThan(5);
+      expect(g.ogSubtitle.length).toBeGreaterThan(5);
+    });
+
+    it(`${g.slug}: body is non-empty markdown with headings`, () => {
+      const body = guideBody(g.slug);
+      expect(body.trim().length).toBeGreaterThan(500);
+      expect(body).toMatch(/^## /m);
+    });
+
+    it(`${g.slug}: og image exists at public/og/<slug>.png`, () => {
+      expect(existsSync(path.join(process.cwd(), 'public', 'og', `${g.slug}.png`))).toBe(true);
+    });
+
+    it(`${g.slug}: faq entries (if any) have question and answer`, () => {
+      for (const f of g.faq) {
+        expect(f.q.length).toBeGreaterThan(10);
+        expect(f.a.length).toBeGreaterThan(40);
+      }
+    });
+  }
+
+  it('guideBySlug round-trips', () => {
+    for (const g of GUIDES) {
+      expect(guideBySlug(g.slug)?.slug).toBe(g.slug);
+    }
+    expect(guideBySlug('no-such-guide')).toBeUndefined();
+  });
+
+  it('mdx source files carry valid frontmatter delimiters', () => {
+    for (const f of readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.mdx'))) {
+      const raw = readFileSync(path.join(CONTENT_DIR, f), 'utf8');
+      expect(raw.startsWith('---\n'), f).toBe(true);
+      expect(raw.indexOf('---', 4)).toBeGreaterThan(4);
+    }
+  });
+
+  it('guides-data.generated.ts is fresh (rerun npm run guides:registry if this fails)', async () => {
+    const { execFileSync } = await import('node:child_process');
+    const before = readFileSync(path.join(process.cwd(), 'src', 'lib', 'guides-data.generated.ts'), 'utf8');
+    execFileSync('node', [path.join(process.cwd(), 'scripts', 'build-guides-registry.mjs')], { stdio: 'pipe' });
+    const after = readFileSync(path.join(process.cwd(), 'src', 'lib', 'guides-data.generated.ts'), 'utf8');
+    expect(after).toBe(before);
+  });
+});

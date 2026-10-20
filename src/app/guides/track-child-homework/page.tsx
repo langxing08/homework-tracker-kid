@@ -1,17 +1,11 @@
+// AUTO-GENERATED from content/guides/track-child-homework.mdx — edit that file instead.
 import type { Metadata } from 'next';
-import { guideMetadata, GuideArticle, articleJsonLd } from '../guide-template';
-import { guideBySlug } from '@/lib/guides';
-import { GuideContent, FAQS } from './content';
+import { GuideView, guideViewMetadata } from '../guide-view';
 
-const guide = guideBySlug('track-child-homework')!;
+const slug = 'track-child-homework';
 
-export const metadata: Metadata = guideMetadata(guide);
+export const metadata: Metadata = guideViewMetadata(slug);
 
 export default function Page() {
-  return (
-    <GuideArticle guide={guide}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(guide, FAQS)) }} />
-      <GuideContent />
-    </GuideArticle>
-  );
+  return <GuideView slug={slug} />;
 }

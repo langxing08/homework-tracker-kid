@@ -62,3 +62,9 @@ __pycache__/
 .wrangler
 .dev.vars*
 !.dev.vars.example
+
+# indexnow submission state (scripts/indexnow-submit.mjs)
+.indexnow-state.json
+
+# og generator check renders (scripts/generate-og.mjs --check)
+/scripts/og-assets/check/
