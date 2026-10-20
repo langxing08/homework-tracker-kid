@@ -4,6 +4,8 @@
  * (see ../guide-template.tsx). This component supplies the article body.
  * FAQS is consumed by page.tsx for the FAQPage JSON-LD schema.
  */
+import Link from 'next/link';
+
 export const FAQS: [string, string][] = [
   [
     "Is my child with ADHD just being lazy about homework?",
@@ -197,7 +199,11 @@ export function GuideContent() {
           points earned the moment a block is finished, a small privilege that
           same evening, progress on a chart your child can watch move today.
           You are not bribing &mdash; you are moving the finish line to where
-          your child can actually see it.
+          your child can actually see it. (For the bigger picture &mdash;
+          autonomy, competence, and why pressure backfires &mdash; our guide
+          to{" "}
+          <a href="/guides/how-to-motivate-child-homework">motivating kids to do homework</a>{" "}
+          goes deeper.)
         </p>
         <p>
           The behavioral science here is deep. Token economies &mdash; systems
@@ -332,10 +338,9 @@ export function GuideContent() {
           moving part spends you.
         </p>
         <p>
-          If you would rather not build the tracking by hand, Homework
-          Tracker&rsquo;s week view and built-in points give your child a
-          visual of the whole week with same-day point feedback, all managed
-          from{" "}
+          If you would rather not build the tracking by hand,{" "}
+          <Link href="/">Homework Tracker&rsquo;s week view</Link> and built-in points give your child a
+          visual of the whole week with same-day point feedback, all managed from{" "}
           <a href="/api/auth/google/login?redirectTo=%2Fapp%2Fprogress">
             your parent workspace
           </a>{" "}

@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export const FAQS: [string, string][] = [
   [
     "What age is a weekly homework schedule template for?",
@@ -388,7 +390,10 @@ export function GuideContent() {
           kid. When they check the box, it is a record they are keeping.
           Same grid, completely different psychology. Your job shrinks to one
           question at the end of each session: &ldquo;Did everything get
-          checked honestly?&rdquo;
+          checked honestly?&rdquo; (Why ownership moves the needle this much
+          &mdash; and what to pair it with &mdash; is the heart of our guide
+          to{" "}
+          <a href="/guides/how-to-motivate-child-homework">motivating kids to do homework</a>.)
         </p>
         <h3>Rule 3: Ten minutes together on Sunday to plan the week</h3>
         <p>
@@ -420,6 +425,10 @@ export function GuideContent() {
           until week three. If Monday specifically keeps failing, look at
           the Sunday side &mdash; late weekends make Monday starts brutal,
           and the fix is an earlier Sunday bedtime, not a stricter schedule.
+          And if week two brings more than fading novelty &mdash; real
+          trouble sitting down and sustaining focus &mdash; the{" "}
+          <a href="/guides/adhd-homework-guide">ADHD homework guide</a>{" "}
+          covers schedules and routines built for that wiring.
         </p>
         <h3>Homework loads swing wildly</h3>
         <p>
@@ -492,11 +501,15 @@ export function GuideContent() {
         </p>
         <p>
           If you reach that point, the weekly view in{" "}
-          <a href="/api/auth/google/login?redirectTo=%2Fapp%2Fprogress">Homework Tracker</a>{" "}
+          <Link href="/">Homework Tracker</Link>{" "}
           mirrors this exact grid &mdash; days, subjects, and points your
           child checks off themselves, visible to you from your parent
           workspace &mdash; so the paper system your family already learned
-          transfers over without starting from scratch.
+          transfers over without starting from scratch. You can{" "}
+          <a href="/api/auth/google/login?redirectTo=%2Fapp%2Fprogress">
+            start a free trial here
+          </a>
+          .
         </p>
       </section>
 

@@ -4,6 +4,8 @@
  * (see ../guide-template.tsx). This component supplies the article body.
  * FAQS is consumed by page.tsx for the FAQPage JSON-LD schema.
  */
+import Link from 'next/link';
+
 export const FAQS: [string, string][] = [
   [
     "Is a token economy the same as bribery?",
@@ -226,7 +228,10 @@ export function GuideContent() {
           <a href="/guides/homework-reward-chart">
             homework reward chart guide
           </a>{" "}
-          is the hands-on companion to this article.
+          is the hands-on companion to this article. And if the Sunday review
+          needs a landing grid for the week&rsquo;s assignments, our free{" "}
+          <a href="/guides/weekly-homework-schedule-template">weekly homework schedule template</a>{" "}
+          is built to print.
         </p>
       </section>
 
@@ -302,7 +307,7 @@ export function GuideContent() {
           multiple children: math is never disputed, nothing is lost, reminders
           keep delivery consistent, and history shows which behaviors are
           actually sticking before the Sunday review. (For a comparison of tracking mediums — paper, portals, apps — see the{" "}
-          <a href="/guides/track-child-homework">homework tracking guide</a>.) In Homework Tracker, the
+          <a href="/guides/track-child-homework">homework tracking guide</a>.) In <Link href="/">Homework Tracker</Link>, the
           whole system runs from the parent workspace &mdash; you define the
           point-earning tasks and price the reward menu, your child checks off
           work and watches the balance grow, and no child needs an account of
@@ -357,6 +362,9 @@ export function GuideContent() {
           reward effortful behaviors they are avoiding, keep the tokens modest,
           pair them with specific praise, and fade them once the habit holds.
           Used that way, tokens scaffold motivation instead of replacing it.
+          (The fuller picture &mdash; autonomy, competence, and why pressure
+          backfires &mdash; is in our guide to{" "}
+          <a href="/guides/how-to-motivate-child-homework">motivating kids to do homework</a>.)
         </p>
         <h3>What happens when we stop the tokens?</h3>
         <p>

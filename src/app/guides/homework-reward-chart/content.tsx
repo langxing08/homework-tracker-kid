@@ -3,6 +3,8 @@
  * The H1, header, and related-guides footer are rendered by GuideArticle
  * (see ../guide-template.tsx). This component supplies the article body.
  */
+import Link from 'next/link';
+
 export function RewardChartContent() {
   return (
     <>
@@ -97,7 +99,10 @@ export function RewardChartContent() {
           Five minutes on Sunday: count the week&apos;s points, hand out the weekly reward if it
           was earned, and adjust. Behavior that has become automatic drops off the chart; a new
           challenge takes its place. A chart that never changes is a chart that has quietly stopped
-          teaching.
+          teaching. Slotting the week&rsquo;s homework into a grid before the review makes all of
+          this faster &mdash; our free{" "}
+          <a href="/guides/weekly-homework-schedule-template">weekly homework schedule template</a>{" "}
+          is built for exactly that.
         </p>
       </section>
 
@@ -280,8 +285,8 @@ export function RewardChartContent() {
         <p>
           Paper charts are a great starting point, but once your system has multiple behaviors,
           multiple kids, and daily plus weekly reward tiers, keeping the math fair becomes a second
-          job — and inconsistent math, as we saw, is what kills charts. That is the problem the{' '}
-          <strong>Homework Tracker</strong> points system solves: your child checks off their own
+          job — and inconsistent math, as we saw, is what kills charts. That is the problem the{" "}
+          <Link href="/">Homework Tracker</Link> points system solves: your child checks off their own
           tasks, points are totaled automatically and never disputed, rewards are priced in
           advance, and the history view shows which behaviors are sticking before the Sunday
           review.

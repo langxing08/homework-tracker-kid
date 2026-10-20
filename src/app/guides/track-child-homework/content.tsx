@@ -3,6 +3,8 @@
  * Body only — rendered as children of <GuideArticle> in guide-template.tsx.
  * FAQS is exported so the page can feed articleJsonLd for FAQPage schema.
  */
+import Link from 'next/link';
+
 
 export const FAQS: [string, string][] = [
   [
@@ -42,7 +44,7 @@ export function GuideContent() {
         Add in the rhythm of family life &mdash; both parents working, activities on three weeknights, a second kid with a completely different set of assignments &mdash; and &ldquo;did you finish your reading log?&rdquo; becomes the only tracking system left. It&rsquo;s a bad one. It&rsquo;s reactive, it happens after dinner when everyone is tired, and it puts you in the role of detective.
       </p>
       <p>
-        There&rsquo;s also a developmental reality: kids aged 5 to 12 are still building what psychologists call <strong>executive function</strong> &mdash; the brain&rsquo;s planning, working memory, and self-monitoring machinery. Those skills mature gradually through childhood and well into the teen years. Expecting an eight-year-old to independently remember, sequence, and complete five assignments a week is like expecting them to reach the top shelf. They need a system, and scaffolding, not more reminders.
+        There&rsquo;s also a developmental reality: kids aged 5 to 12 are still building what psychologists call <strong>executive function</strong> &mdash; the brain&rsquo;s planning, working memory, and self-monitoring machinery. Those skills mature gradually through childhood and well into the teen years. Expecting an eight-year-old to independently remember, sequence, and complete five assignments a week is like expecting them to reach the top shelf. They need a system, and scaffolding, not more reminders. (If the daily battle is less about remembering and more about sitting down and sustaining focus, our <a href="/guides/adhd-homework-guide">ADHD homework strategies</a> guide covers routines and charts built for that wiring.)
       </p>
       <p>
         So if you&rsquo;ve been the homework police this year, that&rsquo;s not a character flaw. It&rsquo;s what happens when there&rsquo;s no system and someone has to bridge the gap. The fix isn&rsquo;t trying harder &mdash; it&rsquo;s moving the tracking out of your head and into something both of you can see.
@@ -103,7 +105,7 @@ export function GuideContent() {
       <ul>
         <li><strong>Minutes 1&ndash;3 &mdash; look back.</strong> Open the portal or tracker together and check last week: what got done, what slipped, what&rsquo;s still marked missing. Ask &ldquo;what happened there?&rdquo; with genuine curiosity, not a verdict. Most of the time there&rsquo;s a boring answer.</li>
         <li><strong>Minutes 4&ndash;7 &mdash; look ahead.</strong> Walk through the coming week: tests, projects, reading logs, the Tuesday soccer practice that eats the homework window. Write down what&rsquo;s due when, in whatever system you use.</li>
-        <li><strong>Minutes 8&ndash;10 &mdash; pick the hard thing.</strong> Agree on which assignment is the week&rsquo;s heavyweight &mdash; the book report, the studying for the math test &mdash; and when it gets a slot. Big assignments fail because they never get a calendar slot, not because the kid is lazy.</li>
+        <li><strong>Minutes 8&ndash;10 &mdash; pick the hard thing.</strong> Agree on which assignment is the week&rsquo;s heavyweight &mdash; the book report, the studying for the math test &mdash; and when it gets a slot. Big assignments fail because they never get a calendar slot, not because the kid is lazy. (Our free <a href="/guides/weekly-homework-schedule-template">weekly homework schedule template</a> gives those calendar slots a ready-made grid.)</li>
       </ul>
       <p>
         Two rules make this work. First, the kid drives the screen or the paper &mdash; you ask, they show. Second, nothing new gets assigned in the review. It&rsquo;s observation and planning, not a lecture slot. The moment it becomes a punishment, attendance drops to zero.
@@ -117,7 +119,7 @@ export function GuideContent() {
         Here&rsquo;s the tension: you want your kid to eventually manage their own homework, but if you fully step back in third grade, the missing-assignment emails start arriving. The answer isn&rsquo;t all-or-nothing. It&rsquo;s a gradual transfer, where you trade control for visibility at each step.
       </p>
       <p>
-        Self-determination theory &mdash; one of the most widely cited frameworks in motivation research &mdash; says people (including kids) engage more when they feel <strong>autonomy</strong>, <strong>competence</strong>, and <strong>relatedness</strong>. Nagging attacks all three. A system the kid runs themselves, that you can still see, supports all three. That&rsquo;s the design principle: the child owns the doing; you keep the view.
+        Self-determination theory &mdash; one of the most widely cited frameworks in motivation research &mdash; says people (including kids) engage more when they feel <strong>autonomy</strong>, <strong>competence</strong>, and <strong>relatedness</strong>. Nagging attacks all three. A system the kid runs themselves, that you can still see, supports all three. That&rsquo;s the design principle: the child owns the doing; you keep the view. (The full framework &mdash; and how to use it without rewards at all &mdash; is in our guide to <a href="/guides/how-to-motivate-child-homework">motivating kids to do homework without the nightly battle</a>.)
       </p>
       <p>A practical progression by age:</p>
       <ul>
@@ -177,7 +179,7 @@ export function GuideContent() {
         Everything in this guide works on paper. But if you chose the dedicated-tracker route &mdash; or your shared doc has sprawled into something nobody opens &mdash; a purpose-built tool tidies the whole pipeline into one place.
       </p>
       <p>
-        That&rsquo;s exactly why we built <strong>Homework Tracker</strong>. You set the week&rsquo;s assignments and tasks from your phone or laptop, then look at a <strong>week-view</strong> that shows what&rsquo;s done and what&rsquo;s still open &mdash; the visibility half of the handoff. Your child gets their own simple, controlled space (an iPad browser works great) where <strong>they</strong> check things off, earning points toward rewards you define. They own the doing; you keep the view. Plans run $9.90/month for Basic or $19.90/month for Plus, and the 7-day free trial doesn&rsquo;t auto-charge &mdash; if it&rsquo;s not making your evenings calmer, it costs you nothing to find out.
+        That&rsquo;s exactly why we built <Link href="/">Homework Tracker</Link>. You set the week&rsquo;s assignments and tasks from your phone or laptop, then look at a <strong>week-view</strong> that shows what&rsquo;s done and what&rsquo;s still open &mdash; the visibility half of the handoff. Your child gets their own simple, controlled space (an iPad browser works great) where <strong>they</strong> check things off, earning points toward rewards you define. They own the doing; you keep the view. Plans run $9.90/month for Basic or $19.90/month for Plus, and the 7-day free trial doesn&rsquo;t auto-charge &mdash; if it&rsquo;s not making your evenings calmer, it costs you nothing to find out.
       </p>
       <p>
         <a href="/api/auth/google/login?redirectTo=%2Fapp%2Fprogress">Start your free trial &rarr;</a>

@@ -361,7 +361,11 @@ export default function AfterSchoolRoutineContent() {
         <h3>The slow starter</h3>
         <p>
           Twenty minutes to find a pencil is not defiance; it is task-initiation
-          failure, and it is common. Shrink the start: &quot;Just do problem
+          failure, and it is common. And when starting is the battle every
+          single day &mdash; not just on tired days &mdash; the{" "}
+          <a href="/guides/adhd-homework-guide">ADHD homework guide</a>{" "}
+          covers task initiation and routines built for that wiring. Shrink
+          the start: &quot;Just do problem
           one, then tell me about it.&quot; Use a visible countdown timer so the
           start is announced by something other than your voice. And make sure
           the reset block did its job — half of all slow starts are really an

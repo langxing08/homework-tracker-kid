@@ -21,6 +21,14 @@ export default function AuthPlaceholder({ mode }: { mode: 'login' | 'signup' }) 
         <p className="muted" style={{ fontSize: 13, marginTop: 22 }}>
           7-day free trial. One workspace per Google account. No child accounts required.
         </p>
+        {signup && (
+          <p className="muted" style={{ fontSize: 13, marginTop: 18 }}>
+            New here? See how parents use{' '}
+            <Link href="/guides/homework-reward-chart">homework reward charts</Link> and{' '}
+            <Link href="/guides/token-economy-for-kids">token economies for kids</Link> to make
+            homework stick &mdash; free guides, no signup needed.
+          </p>
+        )}
         <Link href="/" className="btn btn-outline" style={{ marginTop: 10 }}>
           Back to home
         </Link>

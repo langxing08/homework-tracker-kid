@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export const FAQS: [string, string][] = [
   [
     "How do I motivate my child to do homework without yelling?",
@@ -186,10 +188,14 @@ export function GuideContent() {
         </p>
         <p>
           If you want that structure ready-made, the week view in{" "}
-          <a href="/api/auth/google/login?redirectTo=%2Fapp%2Fprogress">Homework Tracker</a>{" "}
+          <Link href="/">Homework Tracker</Link>{" "}
           gives you the grid, the points, and the check-offs in one place,
           visible from your parent workspace &mdash; your child never needs an
-          account of their own.
+          account of their own, and you can{" "}
+          <a href="/api/auth/google/login?redirectTo=%2Fapp%2Fprogress">
+            start your free trial here
+          </a>
+          .
         </p>
       </section>
 
