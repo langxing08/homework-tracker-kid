@@ -8,14 +8,18 @@ import { consentState } from './consent-banner';
 /**
  * Loads optional analytics after explicit consent, per the Cookie Policy:
  *  - GA4: public + parent pages (/, /login, /signup, /app/*) — never /child.
+ *  - Plausible: cookieless aggregate page-view stats, same scope as GA4 — never /child.
  *  - Microsoft Clarity: parent pages only (/app/*) — never public, never /child.
- * IDs come from NEXT_PUBLIC_GA4_ID / NEXT_PUBLIC_CLARITY_ID (build-time env).
- * When the env vars are unset (e.g. before the IDs exist), nothing loads.
+ * IDs/URLs come from NEXT_PUBLIC_GA4_ID / NEXT_PUBLIC_PLAUSIBLE_* /
+ * NEXT_PUBLIC_CLARITY_ID (build-time env). When the env vars are unset
+ * (e.g. before the IDs exist), nothing loads.
  */
 
 // Public IDs (visible in the client bundle by design — not secrets)
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? 'G-VCP3SSZTPK';
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? 'ypvizpzor6';
+const PLAUSIBLE_SCRIPT = process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL ?? 'https://plausible.shipsolo.io/js/script.js';
+const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? 'homework-kid.online';
 
 declare global {
   interface Window {
@@ -50,6 +54,9 @@ export default function OptionalAnalytics() {
     <>
       {GA4_ID && (
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" onLoad={() => loadGa4(GA4_ID)} />
+      )}
+      {PLAUSIBLE_SCRIPT && (
+        <Script defer data-domain={PLAUSIBLE_DOMAIN} src={PLAUSIBLE_SCRIPT} strategy="afterInteractive" />
       )}
       {CLARITY_ID && isParentArea && (
         <Script id="clarity-init" strategy="afterInteractive">{`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/${CLARITY_ID}";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}</Script>

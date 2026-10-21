@@ -72,7 +72,21 @@
 | 条款链接 | 条款：https://clarity.microsoft.com/terms ；隐私：https://clarity.microsoft.com/privacy ；Microsoft 隐私声明：https://privacy.microsoft.com/privacystatement |  |
 | 备注 | 项目 ID `ypvizpzor6`（env `NEXT_PUBLIC_CLARITY_ID` 可覆盖）；不得对外宣称 Microsoft 认可本产品场景 |  |
 
-### 1.6 邮件服务（事务邮件 + 收件/客服）
+### 1.6 Plausible Analytics（自托管聚合访问统计，可选同意后）
+
+| 字段 | 内容 | 证据 |
+|---|---|---|
+| 组件 | 开源自托管实例 `plausible.shipsolo.io`（Owner 自有实例，多站共用：homework-kid.online、sellfeecalculator.com）；无 cookie、无个人数据、无跨站/跨设备跟踪，仅聚合计数（页面 URL、referrer、国家、设备大类） | plausible.io/docs（CE 特性）；sellfeecalculator site.config.json 同实例 |
+| 数据 | 仅同意后的公开页+家长页聚合计数；不发 subject/email/工作区/孩子 ID/任务文本/PIN/token；**孩子端（/child）不加载** | `src/components/optional-analytics.tsx`（consent=granted 且非 /child 才渲染） |
+| 目的 | 无 cookie 的产品访问统计（与 GA4 互补） |  |
+| 处理地区 | 自托管实例所在服务器 `[待确认：Owner 告知实例部署位置]` |  |
+| 子处理方 | 无第三方子处理方（自托管，数据不经 Plausible 官方 SaaS） |  |
+| 保留期限 | 自托管默认 **12 个月**（聚合统计到期自动删除）`[待确认：Owner 在实例 Settings → data retention 核对实际值并回记；API 需 key，本机无凭据无法实读]` | Plausible CE 文档默认值 |
+| 删除方式 | 用户拒绝/撤回同意后不再采集；实例内数据到期自动删除；可整体删除站点数据 |  |
+| 条款链接 | 实例隐私口径按自托管运营者负责；开源项目文档 https://plausible.io/docs |  |
+| 备注 | 引入 `5755d12`（langxing08，9-29）原挂根 layout 无门加载、/child 命中、政策零披露 → 2026-10-21 P0 热修（卡 t_0039734d，墨帅裁决）：并入 consent gate + /child 排除 + 政策/台账披露；script URL/env `NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL`、域 `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` 可覆盖 | git log；mojie-plausible-coppa-audit-v1.md |
+
+### 1.7 邮件服务（事务邮件 + 收件/客服）
 
 | 字段 | 内容 | 证据 |
 |---|---|---|
@@ -89,6 +103,7 @@
 - **P1｜R2 备份声明与实际不符**：privacy-policy-draft §5 原含「Cloudflare R2 加密备份（≤30 天）」英文表述，但 `wrangler.jsonc` 无 R2 binding、仓库无备份脚本。**→ 已处理（2026-10-14，Owner 拍板，卡 t_66099f90）**：从隐私政策与 live 页删除 R2 表述，数据库恢复口径改为 Cloudflare D1 内建 Time Travel（30 天时点恢复，零开发、真实存在）；privacy-policy-draft / 本台账 / src/app/legal.tsx 三处已同步。
 - **P1｜事务邮件服务商未定**：隐私政策草稿原含「Cloudflare Email Service 出站事务邮件」英文表述，但代码无出站邮件实现，且 Cloudflare 无通用对外事务邮件产品。**→ 已处理（2026-10-14，Owner 拍板）**：MVP 阶段不出站系统邮件，隐私政策与 live 页已删该表述；未来接入出站邮件前先定服务商并同步政策（另开卡）。
 - **P1｜GA4 保留期设置待核对**：默认用户级数据 2 个月。**→ 已定稿 14 个月（2026-10-14，Owner 批准）**：GA4 后台由 Owner 本人在 Admin→Data Settings→Data Retention 设置；上线前复核已生效并回记实际值。
+- **P0｜Plausible 无同意门加载且命中 /child、政策零披露**（2026-10-21 mojie 审计坐实，见 mojie-plausible-coppa-audit-v1.md）：脚本 `5755d12` 起挂根 layout 全站无条件加载，/child 孩子页同样命中（COPPA 红线），且 privacy-policy-draft/legal.tsx 零披露（违反"法律页与事实一致"红线）。**→ 已处理（2026-10-21，卡 t_0039734d，墨帅红线裁决：同意门+/child 排除+政策披露）**：layout 移除无门 Script，并入 `optional-analytics` consent gate（Accept 前 0 加载）；/child 与 GA4 同口径排除；privacy-policy-draft/legal.tsx/cookies 页补 Plausible 披露段；台账加 §1.6。
 - **P2｜PayPal 合约实体与隐私通知版本**：登录账户核对适用的 PayPal 实体及对应隐私通知，替换 `[待确认]`。
 - **P2｜D1 location hint**：dashboard 确认主库位置，写入台账。
 - **P2｜Outlook 个人收件箱作客服通道**：含用户个人信息的客服邮件长期存于个人邮箱，建议定清理周期；长期可考虑迁到专用工作台。
@@ -123,6 +138,11 @@ the EU Standard Contractual Clauses).
   parent-facing pages (never in the child area). Google retains user-level
   analytics data for 14 months per the property's retention setting.
   https://policies.google.com/privacy
+- Plausible Analytics (self-hosted at plausible.shipsolo.io) — cookieless,
+  aggregated page-view statistics on public and parent-facing pages only,
+  after your consent (never in the child area); no cookies, no personal
+  data, no cross-site tracking; statistics auto-expire after 12 months
+  (self-hosted instance default).
 - PayPal — subscription payments, renewals, refunds, and disputes; PayPal
   processes payment data under its own privacy notice. [To be confirmed:
   entity per account]

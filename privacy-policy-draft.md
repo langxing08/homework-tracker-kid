@@ -57,9 +57,10 @@ We are completing a COPPA and other jurisdiction-specific assessment before laun
 
 Optional analytics are not required for core functionality and should be off until the user gives the required consent.
 
-- **Google Analytics 4:** planned for public pages and authenticated parent pages only; not loaded in the child area.
+- **Google Analytics 4:** runs on public pages and authenticated parent pages only, after valid analytics consent; not loaded in the child area.
+- **Plausible Analytics:** self-hosted at plausible.shipsolo.io; loaded on public and parent-facing pages only, after valid analytics consent; never in the child area. It collects cookieless, aggregated page-view statistics only — no cookies, no personal data, no cross-site or cross-device tracking.
 - **Microsoft Clarity:** planned only for approved, authenticated parent pages after valid analytics consent. It may provide behavior analytics, heatmaps, and session recordings. It is not loaded on public entry pages, PIN pages, child pages, or other pages on the approved exclusion list.
-- The child area does not load GA4, Clarity, advertising scripts, session recording, heatmaps, or other non-essential third-party analytics.
+- The child area does not load GA4, Plausible, Clarity, advertising scripts, session recording, heatmaps, or other non-essential third-party analytics.
 - We do not send analytics tools Google subject, email, workspace/child IDs, child nickname, task content, redemption notes, PINs, access tokens, or free text.
 - You may reject or withdraw optional analytics consent without losing core functionality. Withdrawal stops future optional collection and clears applicable client-side storage where technically available.
 
@@ -70,7 +71,7 @@ The final provider names, cookie identifiers, retention periods, international t
 - **Infrastructure and email:** Cloudflare Pages/Workers for hosting, edge processing, and the application API; Cloudflare D1 for the application database, including D1's built-in Time Travel point-in-time recovery (a rolling restore window of up to 30 days used for database recovery); Workers Logs/Observability for operational logs, diagnostics, and basic error monitoring; and Cloudflare Email Routing for receiving and forwarding `support@homework-kid.online`, `privacy@homework-kid.online`, and `billing@homework-kid.online` to `dennis.donght@outlook.com`. The Service does not currently send automated outbound system emails; if outbound emails are added, the provider will be named in this Policy before they are used. The destination inbox is provided by Microsoft Outlook and is included because support, privacy, and billing communications may contain personal information.
 - **Static delivery:** Cloudflare CDN/cache. Fonts and icons are planned to be served from the application’s own assets (local fonts and SVGs) rather than an additional third-party provider.
 - **Authentication and payments:** Google OAuth for authentication and PayPal for subscriptions, automatic renewals, subscription status, and refunds.
-- **Optional analytics:** Google Analytics 4 on public and parent-facing pages only, and Microsoft Clarity only on approved authenticated parent pages after valid analytics consent. Neither is loaded in the child area.
+- **Optional analytics:** Google Analytics 4 on public and parent-facing pages only, Plausible Analytics (self-hosted at plausible.shipsolo.io; cookieless, aggregated page-view statistics only) on public and parent-facing pages only, and Microsoft Clarity only on approved authenticated parent pages — each after valid analytics consent. None is loaded in the child area.
 
 We may also disclose information when necessary to comply with law, protect users or the Service, investigate abuse, enforce our Terms, or handle a business transfer. We do not sell personal information or share it for cross-context behavioral advertising.
 
@@ -85,6 +86,7 @@ The Service is offered globally. Providers may process information in countries 
 - Database recovery: Cloudflare D1's built-in Time Travel maintains a rolling restore window of up to 30 days; restore points older than 30 days roll off automatically and are not retained elsewhere.
 - Payment, tax, accounting, fraud-prevention, consent, and transaction records may be retained longer where required or reasonably necessary.
 - Google Analytics 4 retains user-level event data for 14 months under the property's retention setting; Microsoft Clarity retains session recordings for up to 30 days and aggregated/behavior data for up to 9 months. These periods are set in the providers' consoles and will be re-verified against console values before production launch.
+- Plausible Analytics retains aggregated statistics on the self-hosted instance (plausible.shipsolo.io) for 12 months (self-hosted default), after which they are automatically deleted; the instance owner re-verifies this in the instance settings `[待确认：Owner 在 plausible.shipsolo.io Settings 核对 data retention 实际值并回记]`.
 
 Parents can delete an individual child or the entire account (including the internal workspace) through the account settings flow. Account deletion is intended to be irreversible. To request privacy assistance, contact `privacy@homework-kid.online`.
 
