@@ -13,7 +13,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "node scripts/build-guides-registry.mjs && node scripts/generate-og.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "deploy": "node scripts/build-guides-registry.mjs && node scripts/generate-og.mjs && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare deploy",
     "deploy:preview": "bash scripts/deploy-preview.sh",
     "upload": "node scripts/build-guides-registry.mjs && opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "og": "node scripts/generate-og.mjs",
