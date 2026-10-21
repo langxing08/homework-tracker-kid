@@ -19,7 +19,7 @@
 | SEO 词库 500+ 与 8 周批次 | ✅ done（t_1eb894d4，墨帅核验通过：547 词逐行清点一致、16 簇、8 周 86 件、蚕食基准表固化）；首批 10 篇大纲已提取 moyin-batch1-outlines-v1.md 待老板过目，过目即开批 1（10/21-10/25） | 墨引 | done（等老板过目批 1 大纲） |
 | 外链投放清单 | 清单 v1 已交付过目（t_7097d287 done）；10-15 提交五件套已给老板，老板自行提交中——平台名回报后建 backlinks.md 台账；PH 素材包待老板点单 | 墨引 | 执行中 |
 | 合规 Gate1/3 | 材料包+台账已交付（t_fe95befa done）；隐私修正已上生产（t_66099f90，随 7faae62b）；剩 Gate1 老板预约咨询 | 墨盾 | 执行中 |
-| GA4 换新衡量 ID | 新 ID G-VCP3SSZTPK（10-21 Owner 重建流）；代码/台账已同步，staging 验证→上生产 | 墨界 | in progress |
+| GA4 换新衡量 ID | ✅ done（t_a4ec404b，commit 104635f+6261a83）：ID G-VCP3SSZTPK，代码/台账/两环境部署+实测矩阵全过（未同意零加载、Accept 后 gtag+dataLayer、/child 排除）；deploy 脚本补 Next 版本旗标 | 墨界 | done |
 | SEO 内链加固批 | 首页 7/7+11 缺失边+signup 信任链，staging 就绪（t_6435b031，commit 1cc995f，墨帅核验通过）；随 GA4 卡同批发版 | 墨引 | done |
 | SEO 新页机会分析 | 含 §5 竞品 gap 章修订版（t_806e67b7 done，墨帅核验：10 站实查+gap 矩阵合格；tattoo 引用双文档清零，其中 3 处墨帅补修——角色自报失实已记录）；最大机会=reward chart generator；批 1 大纲待老板过目 | 墨引 | done |
 | 内容管线工程化 | ✅ done（t_b534e9b0，墨界，墨帅核验通过）：guides 迁 MDX 数据驱动（9f2c85d），新文章=一个 mdx 文件全自动路由/og/sitemap/IndexNow；7 篇平移零损+修 JSON-LD 重复 | 墨界 | done |
