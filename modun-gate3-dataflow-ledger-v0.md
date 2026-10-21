@@ -57,7 +57,7 @@
 | 保留期限 | **定稿 14 个月**（Owner 2026-10-14 批准，用户级事件数据；后台由 Owner 本人在 Admin→Data Settings→Data Retention 设置，上线前确认生效并回记实际值） | support.google.com/analytics/answer/7667196 |
 | 删除方式 | 用户拒绝/撤回同意后不再采集；GA4 属性可整体删除；Google 侧到期自动删除 |  |
 | 条款链接 | GA 条款：https://marketingplatform.google.com/about/analytics/terms/en-US/ ；隐私：https://policies.google.com/privacy |  |
-| 备注 | 测量 ID `G-50SDR7T7GD`（2026-10-18 起新资源；旧 `G-XQ00TDYZMH` 已回收停用。代码内默认值，env `NEXT_PUBLIC_GA4_ID` 可覆盖）；仅在 consent=granted 时加载 |  |
+| 备注 | 测量 ID `G-VCP3SSZTPK`（2026-10-21 起新资源，Owner 删坏流重建；`G-50SDR7T7GD` 为坏流已弃，旧 `G-XQ00TDYZMH` 已回收停用。代码内默认值，env `NEXT_PUBLIC_GA4_ID` 可覆盖）；仅在 consent=granted 时加载 |  |
 
 ### 1.5 Microsoft Clarity（家长端热图/会话分析，可选同意后）
 
