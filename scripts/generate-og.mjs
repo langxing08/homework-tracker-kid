@@ -59,6 +59,24 @@ const TEMPLATE = {
   footSize: 24,
 };
 
+// Static non-guide pages that also get og images (footer differs from guides).
+const TOOL_PAGES = [
+  {
+    slug: 'reward-chart-generator',
+    kicker: 'Homework Tracker · Free Tool',
+    ogTitle: 'Homework Reward Chart Generator',
+    ogSubtitle: 'Behaviors × days × stars or points × rewards — live preview, print-ready, three built-in templates. Free, no signup.',
+    foot: 'homework-kid.online/tools',
+  },
+  {
+    slug: 'homework-contract-generator',
+    kicker: 'Homework Tracker · Free Tool',
+    ogTitle: 'Homework Contract Generator',
+    ogSubtitle: 'Kid clauses, parent clauses, rewards, consequences, signatures — a printable contract both sides keep. Free, no signup.',
+    foot: 'homework-kid.online/tools',
+  },
+];
+
 function guides() {
   return readdirSync(CONTENT_DIR)
     .filter((f) => f.endsWith('.mdx'))
@@ -71,6 +89,8 @@ function guides() {
 
 function html(g) {
   const t = TEMPLATE;
+  const kicker = g.kicker ?? 'Homework Tracker · Parent Guides';
+  const foot = g.foot ?? 'homework-kid.online/guides';
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   // newsreader cap-height ≈ 0.69em; shift box so cap-top lands at headTop
   const headShift = Math.round(t.headSize * 0.29);
@@ -88,23 +108,19 @@ html,body { width:1200px; height:630px; overflow:hidden; }
 .foot { position:absolute; left:${t.padX}px; top:${t.footTop}px; color:${t.subColor}; font-weight:500; font-size:${t.footSize}px; }
 </style></head><body><div class="c">
   <div class="bar"></div>
-  <div class="kicker">Homework Tracker · Parent Guides</div>
+  <div class="kicker">${esc(kicker)}</div>
   <div class="head">${esc(g.ogTitle ?? g.title)}</div>
   <div class="rule"></div>
   <div class="sub">${esc(g.ogSubtitle ?? g.description)}</div>
-  <div class="foot">homework-kid.online/guides</div>
+  <div class="foot">${esc(foot)}</div>
 </div></body></html>`;
 }
 
 async function main() {
-  const list = guides().filter((g) => !ONLY || g.slug === ONLY);
+  const list = guides()
+    .concat(TOOL_PAGES)
+    .filter((g) => !ONLY || g.slug === ONLY);
   if (!list.length) { console.error('no guides matched'); process.exit(1); }
-  for (const g of list) {
-    if (!CHECK && !FORCE && existsSync(path.join(OUT_DIR, `${g.slug}.png`))) {
-      console.log(`og exists, skipping ${g.slug} (--force to regenerate)`);
-      continue;
-    }
-  }
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   const outDir = CHECK ? path.join(ROOT, 'scripts', 'og-assets', 'check') : OUT_DIR;

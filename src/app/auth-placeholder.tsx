@@ -26,7 +26,8 @@ export default function AuthPlaceholder({ mode }: { mode: 'login' | 'signup' }) 
             New here? See how parents use{' '}
             <Link href="/guides/homework-reward-chart">homework reward charts</Link> and{' '}
             <Link href="/guides/token-economy-for-kids">token economies for kids</Link> to make
-            homework stick &mdash; free guides, no signup needed.
+            homework stick &mdash; free guides, no signup needed. Or build one right now with the free{' '}
+            <Link href="/tools/reward-chart-generator">reward chart generator</Link>.
           </p>
         )}
         <Link href="/" className="btn btn-outline" style={{ marginTop: 10 }}>

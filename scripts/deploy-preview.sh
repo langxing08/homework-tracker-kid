@@ -11,7 +11,9 @@ set -a && . /root/.hermes/profiles/moshu/.env && set +a
 # runtime) and generate og images for any guide missing one. Never blocks deploy.
 node scripts/build-guides-registry.mjs
 node scripts/generate-og.mjs || echo "WARN: og image generation skipped"
-npx opennextjs-cloudflare build
+# Next 15.5 is past the 2-year support window; pin the escape hatch until the
+# project upgrades Next. Applies to every npx resolution of opennextjs-cloudflare.
+npx opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion
 # opennextjs-cloudflare upload (NOT raw `wrangler versions upload`) runs
 # populateCache first, which copies .open-next/cache → assets/cdn-cgi/_next_cache
 # so prerendered HTML is actually served. Unrecognized flags pass through to

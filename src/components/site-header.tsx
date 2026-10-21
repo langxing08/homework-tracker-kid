@@ -10,6 +10,7 @@ const NAV: [string, string][] = [
   ['#pricing', 'Pricing'],
   ['#faq', 'FAQ'],
   ['/guides', 'Guides'],
+  ['/tools', 'Free tools'],
 ];
 
 /** Letter avatar circle derived from the display name (or email) initial. */

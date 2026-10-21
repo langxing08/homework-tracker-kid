@@ -1,0 +1,59 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { SiteHeader } from '@/components/site-header';
+import { Footer } from './tool-template';
+
+export const metadata: Metadata = {
+  title: 'Free Homework Tools for Parents — Reward Chart Maker & Contract Generator',
+  description:
+    'Free parenting tools from Homework Tracker: build a printable homework reward chart in two minutes, or generate a homework contract both you and your child sign. No account required.',
+  alternates: { canonical: '/tools' },
+};
+
+const TOOLS = [
+  {
+    href: '/tools/reward-chart-generator',
+    h: 'Homework Reward Chart Generator',
+    p: 'Pick behaviors, days, stars or points, and rewards — live preview, print-ready, three built-in templates for ages 5–12.',
+  },
+  {
+    href: '/tools/homework-contract-generator',
+    h: 'Homework Contract Generator',
+    p: 'Kid clauses, parent clauses, rewards, consequences, signatures — including a New Semester Reset Pack. Prints on one page.',
+  },
+];
+
+export default function ToolsIndex() {
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <SiteHeader />
+      <main id="main" className="tool-main no-print">
+        <header className="tool-hero">
+          <div className="container">
+            <nav className="tool-breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <span aria-current="page">Free tools</span>
+            </nav>
+            <h1>Free homework tools for parents</h1>
+            <p className="tool-intro">
+              Small, focused tools that solve one homework problem each — built by the team behind Homework Tracker, free to
+              use without an account.
+            </p>
+          </div>
+        </header>
+        <div className="container">
+          <div className="tools-grid">
+            {TOOLS.map((t) => (
+              <Link key={t.href} href={t.href} className="tool-card">
+                <h2>{t.h}</h2>
+                <p className="muted">{t.p}</p>
+                <span className="tool-card-cta">Open the tool →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

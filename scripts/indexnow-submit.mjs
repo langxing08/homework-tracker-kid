@@ -32,7 +32,7 @@ const ALL = flag('--all');
 // URL set mirrors sitemap.ts: static pages + every guide in content/guides
 function urlSet() {
   const urls = new Map();
-  for (const p of ['/', '/guides', '/login', '/signup', '/privacy', '/terms', '/refunds', '/cookies']) {
+  for (const p of ['/', '/guides', '/tools', '/tools/reward-chart-generator', '/tools/homework-contract-generator', '/login', '/signup', '/privacy', '/terms', '/refunds', '/cookies']) {
     urls.set(p, new Date().toISOString().slice(0, 10));
   }
   const dir = path.join(ROOT, 'content', 'guides');
