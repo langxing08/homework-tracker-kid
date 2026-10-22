@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/tools', 'weekly'],
     ['/tools/reward-chart-generator', 'monthly'],
     ['/tools/homework-contract-generator', 'monthly'],
+    ['/tools/routine-checklist-generator', 'monthly'],
     ['/login', 'yearly'],
     ['/signup', 'yearly'],
     ['/privacy', 'yearly'],

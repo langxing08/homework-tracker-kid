@@ -75,6 +75,13 @@ const TOOL_PAGES = [
     ogSubtitle: 'Kid clauses, parent clauses, rewards, consequences, signatures — a printable contract both sides keep. Free, no signup.',
     foot: 'homework-kid.online/tools',
   },
+  {
+    slug: 'routine-checklist-generator',
+    kicker: 'Homework Tracker · Free Tool',
+    ogTitle: 'Routine & Homework Checklist Generator',
+    ogSubtitle: 'Morning, after-school, and bedtime routines — set the times, edit the steps, pick your days, print. Free, no signup.',
+    foot: 'homework-kid.online/tools',
+  },
 ];
 
 function guides() {

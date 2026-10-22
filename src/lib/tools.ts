@@ -85,6 +85,72 @@ export const CHART_PRESETS: ChartPreset[] = [
   },
 ];
 
+// ------------------------------------------------------------------- routines
+
+export type RoutinePreset = {
+  id: string;
+  /** Tab name, e.g. "Morning Routine" */
+  name: string;
+  /** Short tag under the tab name, e.g. "School days · before school" */
+  tag: string;
+  blurb: string;
+  /** Default printed chart title */
+  title: string;
+  /** ISO weekday numbers: 1 = Monday … 7 = Sunday */
+  days: number[];
+  steps: { time: string; label: string }[];
+};
+
+export const ROUTINE_PRESETS: RoutinePreset[] = [
+  {
+    id: 'morning',
+    name: 'Morning Routine',
+    tag: 'School days · out the door',
+    blurb: 'Six steps from alarm to front door, anchored to clock times — the routine that ends the chaotic school-morning scramble.',
+    title: 'Morning Routine Checklist',
+    days: [1, 2, 3, 4, 5],
+    steps: [
+      { time: '6:45', label: 'Wake up and make the bed' },
+      { time: '7:00', label: 'Get dressed' },
+      { time: '7:15', label: 'Eat breakfast' },
+      { time: '7:35', label: 'Brush teeth and hair' },
+      { time: '7:45', label: 'Backpack check: homework, lunch, water bottle' },
+      { time: '7:55', label: 'Shoes on — out the door' },
+    ],
+  },
+  {
+    id: 'after-school',
+    name: 'After-School Routine',
+    tag: 'School days · homework built in',
+    blurb: 'The classic after-school sequence: snack and decompress first, then the homework list — hardest subject first — then the day is done.',
+    title: 'After-School Routine Checklist',
+    days: [1, 2, 3, 4, 5],
+    steps: [
+      { time: '3:30', label: 'Backpack down, shoes away, snack' },
+      { time: '3:45', label: 'Decompress time (no screens)' },
+      { time: '4:15', label: 'Check planner — write today’s homework list' },
+      { time: '4:25', label: 'Hardest subject first' },
+      { time: '4:50', label: 'Five-minute break, then finish the list' },
+      { time: '5:15', label: 'Pack backpack for tomorrow' },
+    ],
+  },
+  {
+    id: 'bedtime',
+    name: 'Bedtime Routine',
+    tag: 'Every night · lights out',
+    blurb: 'A short wind-down that ends the bedtime stall: pajamas, teeth, backpack by the door, reading, lights out — same order every night.',
+    title: 'Bedtime Routine Checklist',
+    days: [1, 2, 3, 4, 5, 6, 7],
+    steps: [
+      { time: '7:30', label: 'Pajamas on' },
+      { time: '7:40', label: 'Brush teeth, toilet, wash up' },
+      { time: '7:50', label: 'Backpack packed and by the door' },
+      { time: '8:00', label: 'Reading time (20 minutes)' },
+      { time: '8:20', label: 'Lights out' },
+    ],
+  },
+];
+
 // -------------------------------------------------------------------- contract
 
 export type ContractPreset = {
@@ -162,6 +228,26 @@ export function chartPresetIssues(p: ChartPreset): string[] {
     if (!Number.isInteger(r.cost) || r.cost < 1) issues.push(`${p.id}: ${tier} reward cost must be >= 1`);
   }
   if (p.rewards.daily.cost >= p.rewards.weekly.cost) issues.push(`${p.id}: weekly reward must cost more than daily`);
+  return issues;
+}
+
+/** Invariants every routine preset must hold (asserted in tools.test.ts). */
+export function routinePresetIssues(p: RoutinePreset): string[] {
+  const issues: string[] = [];
+  if (!p.name || !p.tag || !p.blurb || !p.title) issues.push(`${p.id}: missing name/tag/blurb/title`);
+  if (p.steps.length < 4 || p.steps.length > 8) issues.push(`${p.id}: steps must be 4-8`);
+  const TIME = /^\d{1,2}:\d{2}$/;
+  let prev = -1;
+  for (const s of p.steps) {
+    if (!s.label.trim()) issues.push(`${p.id}: empty step label`);
+    if (!TIME.test(s.time)) issues.push(`${p.id}: step time must look like h:mm (got "${s.time}")`);
+    const [h, m] = s.time.split(':').map(Number);
+    const mins = h * 60 + m;
+    if (mins < prev) issues.push(`${p.id}: step times must be non-decreasing`);
+    prev = mins;
+  }
+  if (!p.days.length || p.days.length > 7) issues.push(`${p.id}: days 1-7 required`);
+  if ([...p.days].sort().join() !== p.days.join()) issues.push(`${p.id}: days not sorted`);
   return issues;
 }
 

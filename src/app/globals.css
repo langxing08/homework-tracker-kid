@@ -406,6 +406,11 @@ fieldset.field { border: none; padding: 0; margin: 0 0 14px; }
 .behavior-num { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--hearth-bg); color: var(--hearth-muted); font-size: 13px; font-weight: 700; }
 .day-picker { display: flex; flex-wrap: wrap; gap: 8px; }
 .day-chip { min-height: 42px; padding: 0 14px; border: 1px solid var(--hearth-border); border-radius: 999px; background: #fff; color: var(--hearth-muted); font-weight: 700; font-size: 14px; cursor: pointer; }
+/* routine checklist generator: time + step rows */
+.routine-row { display: grid; grid-template-columns: 26px 78px minmax(0,1fr) 40px; gap: 8px; align-items: center; }
+.routine-row input { min-height: 44px; border: 1px solid var(--hearth-border); border-radius: 10px; padding: 8px 10px; background: #fff; color: var(--hearth-ink); min-width: 0; }
+.routine-row input.routine-time { font-variant-numeric: tabular-nums; text-align: center; }
+.row-time { display: inline-block; min-width: 42px; color: var(--hearth-primary); font-weight: 800; font-size: 12px; letter-spacing: .02em; margin-right: 6px; font-variant-numeric: tabular-nums; }
 .day-chip.on { border: 2px solid var(--hearth-primary); background: #fff8f5; color: var(--hearth-ink); }
 .stepper { list-style: none; display: grid; gap: 6px; padding: 0; margin: 0; }
 .stepper button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--hearth-border); border-radius: 10px; background: #fff; cursor: pointer; font-weight: 600; color: var(--hearth-muted); text-align: left; }
@@ -486,6 +491,8 @@ fieldset.field { border: none; padding: 0; margin: 0 0 14px; }
   .preset-tabs { grid-template-columns: 1fr; }
   .behavior-row { grid-template-columns: 24px minmax(0,1fr) 40px; }
   .behavior-row select { grid-column: 2 / 4; min-height: 40px; }
+  .routine-row { grid-template-columns: 24px 66px minmax(0,1fr) 40px; }
+  .routine-row input { min-height: 40px; }
   .reward-row { grid-template-columns: minmax(0,1fr) 76px; }
   .contract-signatures { grid-template-columns: 1fr; gap: 22px; }
   .wizard-nav { flex-direction: column-reverse; }

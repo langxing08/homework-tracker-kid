@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHART_PRESETS, CONTRACT_PRESETS, chartPresetIssues, contractPresetIssues } from './tools';
+import { CHART_PRESETS, CONTRACT_PRESETS, ROUTINE_PRESETS, chartPresetIssues, contractPresetIssues, routinePresetIssues } from './tools';
 import sitemap from '../app/sitemap';
 
 describe('reward chart presets', () => {
@@ -39,10 +39,33 @@ describe('contract presets', () => {
   });
 });
 
+describe('routine presets', () => {
+  it('has exactly three templates (morning / after-school / bedtime) with unique ids', () => {
+    expect(ROUTINE_PRESETS).toHaveLength(3);
+    expect(ROUTINE_PRESETS.map((p) => p.id)).toEqual(['morning', 'after-school', 'bedtime']);
+  });
+
+  it('every preset holds all invariants', () => {
+    for (const p of ROUTINE_PRESETS) expect(routinePresetIssues(p)).toEqual([]);
+  });
+
+  it('school-day routines run Mon–Fri, bedtime runs nightly', () => {
+    expect(ROUTINE_PRESETS[0].days).toEqual([1, 2, 3, 4, 5]);
+    expect(ROUTINE_PRESETS[1].days).toEqual([1, 2, 3, 4, 5]);
+    expect(ROUTINE_PRESETS[2].days).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  it('after-school preset includes the homework steps', () => {
+    const labels = ROUTINE_PRESETS[1].steps.map((s) => s.label).join(' ');
+    expect(labels).toMatch(/homework list/);
+    expect(labels).toMatch(/Hardest subject first/);
+  });
+});
+
 describe('tool pages are in the sitemap', () => {
-  it('sitemap lists /tools and both generators', () => {
+  it('sitemap lists /tools and all three generators', () => {
     const urls = sitemap().map((e) => e.url);
-    for (const path of ['/tools', '/tools/reward-chart-generator', '/tools/homework-contract-generator']) {
+    for (const path of ['/tools', '/tools/reward-chart-generator', '/tools/homework-contract-generator', '/tools/routine-checklist-generator']) {
       expect(urls).toContain(`https://homework-kid.online${path}`);
     }
   });

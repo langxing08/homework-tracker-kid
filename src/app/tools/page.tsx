@@ -21,6 +21,11 @@ const TOOLS = [
     h: 'Homework Contract Generator',
     p: 'Kid clauses, parent clauses, rewards, consequences, signatures — including a New Semester Reset Pack. Prints on one page.',
   },
+  {
+    href: '/tools/routine-checklist-generator',
+    h: 'Routine & Homework Checklist Generator',
+    p: 'Morning, after-school, and bedtime routines with editable times and steps — pick your days, live preview, print-ready. Three built-in templates.',
+  },
 ];
 
 export default function ToolsIndex() {
