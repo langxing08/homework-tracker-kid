@@ -23,14 +23,8 @@ const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? 'homework-k
 
 declare global {
   interface Window {
-    dataLayer?: unknown[][];
+    dataLayer?: unknown[];
   }
-}
-
-function loadGa4(id: string) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(['js', new Date()]);
-  window.dataLayer.push(['config', id, { anonymize_ip: true }]);
 }
 
 export default function OptionalAnalytics() {
@@ -53,7 +47,14 @@ export default function OptionalAnalytics() {
   return (
     <>
       {GA4_ID && (
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" onLoad={() => loadGa4(GA4_ID)} />
+        // Official GA4 snippet structure: the dataLayer/gtag shim is set up and
+        // the js/config commands are queued (as `arguments` objects, NOT arrays —
+        // gtag.js silently ignores plain arrays) synchronously BEFORE the gtag.js
+        // script element is appended, so the queue is always ready when the
+        // library starts draining it. A Next `onLoad` push proved unreliable.
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`(function(){var w=window;w.dataLayer=w.dataLayer||[];function gtag(){w.dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}',{anonymize_ip:true});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA4_ID}';document.head.appendChild(s);})()`}
+        </Script>
       )}
       {PLAUSIBLE_SCRIPT && (
         <Script defer data-domain={PLAUSIBLE_DOMAIN} src={PLAUSIBLE_SCRIPT} strategy="afterInteractive" />
