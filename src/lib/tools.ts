@@ -18,11 +18,25 @@ export type ChartPreset = {
   ages: string;
   blurb: string;
   mode: ChartMode;
+  /** Max points a single behavior can earn in this age band (the "points scale"). */
+  scale: number;
   /** ISO weekday numbers: 1 = Monday … 7 = Sunday */
   days: number[];
   behaviors: { label: string; points: number }[];
+  /** Extra ready-made behaviors for this age band — one-tap additions in the generator. */
+  library: { label: string; points: number }[];
   rewards: { daily: { label: string; cost: number }; weekly: { label: string; cost: number } };
 };
+
+/** Pure-CSS print skins. Same chart, different printed look — zero behavior change. */
+export type ChartTheme = { id: string; name: string; hint: string };
+
+export const CHART_THEMES: ChartTheme[] = [
+  { id: 'classic', name: 'Classic', hint: 'Warm cream' },
+  { id: 'space', name: 'Space', hint: 'Deep blue' },
+  { id: 'animals', name: 'Animals', hint: 'Forest green' },
+  { id: 'sports', name: 'Sports', hint: 'Court stripes' },
+];
 
 export const DAY_LABELS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const;
 export const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
@@ -31,16 +45,24 @@ export const dayIndex = (iso: number) => iso - 1;
 
 export const CHART_PRESETS: ChartPreset[] = [
   {
-    id: 'starter-5-7',
-    name: 'Starter Chart',
-    ages: 'Ages 5–7',
-    blurb: 'Three tiny behaviors, stars instead of points, and a reward reachable within a day — the version that survives week one.',
+    id: 'preschool-3-5',
+    name: 'Preschool Starter',
+    ages: 'Ages 3–5',
+    blurb: 'Three tiny behaviors in a preschooler’s own words, stars only, and a reward reachable tomorrow — the version that survives week one.',
     mode: 'stars',
+    scale: 2,
     days: [1, 2, 3, 4, 5],
     behaviors: [
-      { label: 'Put homework on the table after school', points: 1 },
-      { label: 'Start homework by 4:30', points: 2 },
-      { label: 'Put finished homework in the backpack', points: 1 },
+      { label: 'Get my homework folder out', points: 1 },
+      { label: 'Do 10 minutes of practice', points: 2 },
+      { label: 'Put my folder in my backpack', points: 1 },
+    ],
+    library: [
+      { label: 'Hang my backpack up', points: 1 },
+      { label: 'Put my papers in my folder', points: 1 },
+      { label: 'Put my crayons away', points: 1 },
+      { label: 'Sit for a whole story', points: 2 },
+      { label: 'Read a book with a grown-up', points: 2 },
     ],
     rewards: {
       daily: { label: 'Extra bedtime story', cost: 5 },
@@ -48,39 +70,58 @@ export const CHART_PRESETS: ChartPreset[] = [
     },
   },
   {
-    id: 'two-tier-8-9',
-    name: 'Two-Tier Chart',
-    ages: 'Ages 8–9',
-    blurb: 'Points weighted by difficulty, a same-day tier and a weekly tier — the classic setup for second and third graders.',
+    id: 'early-grades-6-8',
+    name: 'Early Grades Chart',
+    ages: 'Ages 6–8',
+    blurb: 'First real points on a small 1–3 scale — hard behaviors pay more, and the same-day reward lands within a day and a half.',
     mode: 'points',
+    scale: 3,
     days: [1, 2, 3, 4, 5],
     behaviors: [
-      { label: 'Write every assignment in the planner', points: 1 },
-      { label: 'Start homework by 4:30 without reminders', points: 3 },
-      { label: "Finish the day's list before dinner", points: 2 },
-      { label: 'Pack the backpack for tomorrow', points: 1 },
+      { label: 'Write every assignment down', points: 1 },
+      { label: 'Start homework by 4:30', points: 2 },
+      { label: 'Finish my list before dinner', points: 3 },
+      { label: 'Pack my backpack', points: 1 },
+    ],
+    library: [
+      { label: 'Do homework right after my snack', points: 2 },
+      { label: 'Read for 20 minutes', points: 1 },
+      { label: 'Study my spelling words', points: 2 },
+      { label: 'Practice math facts', points: 1 },
+      { label: 'Put homework in my backpack at night', points: 1 },
+      { label: 'Try the hard problem before asking for help', points: 3 },
     ],
     rewards: {
       daily: { label: '15 extra minutes of screen time', cost: 10 },
-      weekly: { label: 'Friend sleepover or family outing', cost: 40 },
+      weekly: { label: 'Friend sleepover or family outing', cost: 35 },
     },
   },
   {
-    id: 'independence-10-12',
+    id: 'independence-9-12',
     name: 'Independence Builder',
-    ages: 'Ages 10–12',
-    blurb: 'Rewards shift toward autonomy — later bedtimes and weekend plans — and the hardest behavior pays double.',
+    ages: 'Ages 9–12',
+    blurb: 'A grown-up 1–5 scale and rewards that shift toward autonomy — later bedtimes, weekend plans — with the hardest behavior paying most.',
     mode: 'points',
+    scale: 5,
     days: [1, 2, 3, 4, 5],
     behaviors: [
       { label: "Plan tomorrow's homework at bedtime", points: 1 },
-      { label: 'Start the hardest subject first', points: 3 },
-      { label: 'Finish all assigned work for the day', points: 2 },
+      { label: 'Start the hardest subject first', points: 4 },
+      { label: 'Finish all assigned work for the day', points: 3 },
       { label: 'Check the school portal for new assignments', points: 1 },
+      { label: 'Work 20 minutes on a long-term project', points: 2 },
+    ],
+    library: [
+      { label: 'Start homework by 4:30 without reminders', points: 3 },
+      { label: 'Study for Friday’s quiz', points: 4 },
+      { label: 'Email the teacher a question when stuck', points: 3 },
+      { label: 'Pack everything the night before', points: 1 },
+      { label: 'Finish the weekly reading log', points: 2 },
+      { label: 'Break a big project into tonight’s chunk', points: 5 },
     ],
     rewards: {
-      daily: { label: '30 minutes of earned screen time', cost: 7 },
-      weekly: { label: 'Later weekend bedtime (+30 min) or weekend plans pick', cost: 35 },
+      daily: { label: '30 minutes of earned screen time', cost: 10 },
+      weekly: { label: 'Later weekend bedtime (+30 min) or weekend plans pick', cost: 45 },
     },
   },
 ];
@@ -216,10 +257,24 @@ export function chartPresetIssues(p: ChartPreset): string[] {
   const issues: string[] = [];
   if (!p.name || !p.ages || !p.blurb) issues.push(`${p.id}: missing name/ages/blurb`);
   if (p.mode !== 'stars' && p.mode !== 'points') issues.push(`${p.id}: bad mode`);
+  if (!Number.isInteger(p.scale) || p.scale < 2 || p.scale > 5) issues.push(`${p.id}: scale must be 2-5`);
   if (p.behaviors.length < 3 || p.behaviors.length > 5) issues.push(`${p.id}: behaviors must be 3-5`);
   for (const b of p.behaviors) {
     if (!b.label.trim()) issues.push(`${p.id}: empty behavior label`);
-    if (!Number.isInteger(b.points) || b.points < 1 || b.points > 5) issues.push(`${p.id}: behavior points must be 1-5`);
+    if (!Number.isInteger(b.points) || b.points < 1 || b.points > p.scale)
+      issues.push(`${p.id}: behavior points must be 1-${p.scale}`);
+  }
+  if (p.library.length < 4) issues.push(`${p.id}: library must have >= 4 items`);
+  const seen = new Set<string>();
+  for (const b of [...p.behaviors, ...p.library]) {
+    const key = b.label.trim().toLowerCase();
+    if (seen.has(key)) issues.push(`${p.id}: duplicate behavior/library label "${b.label}"`);
+    seen.add(key);
+  }
+  for (const b of p.library) {
+    if (!b.label.trim()) issues.push(`${p.id}: empty library label`);
+    if (!Number.isInteger(b.points) || b.points < 1 || b.points > p.scale)
+      issues.push(`${p.id}: library points must be 1-${p.scale}`);
   }
   if (!p.days.length || p.days.length > 7) issues.push(`${p.id}: days 1-7 required`);
   if ([...p.days].sort().join() !== p.days.join()) issues.push(`${p.id}: days not sorted`);

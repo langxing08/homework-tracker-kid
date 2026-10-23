@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { CHART_PRESETS, CONTRACT_PRESETS, ROUTINE_PRESETS, chartPresetIssues, contractPresetIssues, routinePresetIssues } from './tools';
+import {
+  CHART_PRESETS,
+  CHART_THEMES,
+  CONTRACT_PRESETS,
+  ROUTINE_PRESETS,
+  chartPresetIssues,
+  contractPresetIssues,
+  routinePresetIssues,
+} from './tools';
 import sitemap from '../app/sitemap';
 
 describe('reward chart presets', () => {
@@ -8,18 +16,47 @@ describe('reward chart presets', () => {
     expect(new Set(CHART_PRESETS.map((p) => p.id)).size).toBe(3);
   });
 
-  it('covers the 5-7 / 8-9 / 10-12 age bands', () => {
-    expect(CHART_PRESETS.map((p) => p.ages).join('|')).toBe('Ages 5–7|Ages 8–9|Ages 10–12');
+  it('covers the preschool / 6-8 / 9-12 age bands', () => {
+    expect(CHART_PRESETS.map((p) => p.ages).join('|')).toBe('Ages 3–5|Ages 6–8|Ages 9–12');
+    expect(CHART_PRESETS.map((p) => p.id)).toEqual(['preschool-3-5', 'early-grades-6-8', 'independence-9-12']);
   });
 
   it('every preset holds all invariants', () => {
     for (const p of CHART_PRESETS) expect(chartPresetIssues(p)).toEqual([]);
   });
 
-  it('starter template uses stars, older templates use points', () => {
+  it('point scale grows with age: 2 / 3 / 5', () => {
+    expect(CHART_PRESETS.map((p) => p.scale)).toEqual([2, 3, 5]);
+    for (const p of CHART_PRESETS) {
+      for (const b of [...p.behaviors, ...p.library]) expect(b.points).toBeLessThanOrEqual(p.scale);
+    }
+  });
+
+  it('preschool uses stars, older presets use points', () => {
     expect(CHART_PRESETS[0].mode).toBe('stars');
     expect(CHART_PRESETS[1].mode).toBe('points');
     expect(CHART_PRESETS[2].mode).toBe('points');
+  });
+
+  it('every preset ships a quick-add behavior library', () => {
+    for (const p of CHART_PRESETS) {
+      expect(p.library.length).toBeGreaterThanOrEqual(4);
+      const labels = [...p.behaviors, ...p.library].map((b) => b.label.trim().toLowerCase());
+      expect(new Set(labels).size).toBe(labels.length);
+    }
+  });
+});
+
+describe('reward chart themes', () => {
+  it('offers four unique print themes with classic first (the default)', () => {
+    expect(CHART_THEMES).toHaveLength(4);
+    expect(new Set(CHART_THEMES.map((t) => t.id)).size).toBe(4);
+    expect(CHART_THEMES[0].id).toBe('classic');
+    expect(CHART_THEMES.map((t) => t.id)).toEqual(['classic', 'space', 'animals', 'sports']);
+    for (const t of CHART_THEMES) {
+      expect(t.name.trim()).toBeTruthy();
+      expect(t.hint.trim()).toBeTruthy();
+    }
   });
 });
 

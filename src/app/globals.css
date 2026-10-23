@@ -406,6 +406,11 @@ fieldset.field { border: none; padding: 0; margin: 0 0 14px; }
 .behavior-num { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--hearth-bg); color: var(--hearth-muted); font-size: 13px; font-weight: 700; }
 .day-picker { display: flex; flex-wrap: wrap; gap: 8px; }
 .day-chip { min-height: 42px; padding: 0 14px; border: 1px solid var(--hearth-border); border-radius: 999px; background: #fff; color: var(--hearth-muted); font-weight: 700; font-size: 14px; cursor: pointer; }
+/* reward chart: theme picker chips + quick-add behavior library chips */
+.theme-chip small { font-size: 11px; font-weight: 600; color: var(--hearth-muted); margin-left: 4px; }
+.library-chip { min-height: 40px; padding: 6px 12px; border: 1px dashed var(--hearth-border); border-radius: 999px; background: #fff; color: var(--hearth-muted); font-weight: 600; font-size: 13px; cursor: pointer; }
+.library-chip strong { color: var(--hearth-primary); font-weight: 800; white-space: nowrap; }
+.library-chip:hover { border-color: var(--hearth-primary); color: var(--hearth-ink); }
 /* routine checklist generator: time + step rows */
 .routine-row { display: grid; grid-template-columns: 26px 78px minmax(0,1fr) 40px; gap: 8px; align-items: center; }
 .routine-row input { min-height: 44px; border: 1px solid var(--hearth-border); border-radius: 10px; padding: 8px 10px; background: #fff; color: var(--hearth-ink); min-width: 0; }
@@ -429,19 +434,30 @@ fieldset.field { border: none; padding: 0; margin: 0 0 14px; }
 .generator-preview { display: grid; gap: 12px; position: sticky; top: 20px; min-width: 0; }
 .preview-note { color: var(--hearth-muted); font-size: 12px; margin: 0; text-align: center; }
 .print-sheet { background: #fff; border: 1px solid var(--hearth-border); border-radius: 14px; box-shadow: 0 14px 40px #6d3b2514; padding: 28px; }
+/* print themes: pure-CSS skins — classic defaults equal the original literals */
+.print-sheet { --t-accent: var(--hearth-primary); --t-head: var(--hearth-muted); --t-border: #d8cbc2; --t-tint: var(--hearth-bg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.print-sheet[data-theme='space'] { --t-accent: #3d4796; --t-head: #3d4796; --t-border: #b9bfdf; --t-tint: #eef0f9; }
+.print-sheet[data-theme='animals'] { --t-accent: #2e7d4f; --t-head: #2e7d4f; --t-border: #bed8c9; --t-tint: #edf6f0; }
+.print-sheet[data-theme='sports'] { --t-accent: #b0531c; --t-head: #b0531c; --t-border: #e3c5ae; --t-tint: #fbf1e7; }
+.print-sheet[data-theme='space'] .sheet-head::after,
+.print-sheet[data-theme='animals'] .sheet-head::after,
+.print-sheet[data-theme='sports'] .sheet-head::after { content: ''; display: block; height: 6px; border-radius: 99px; margin-top: 12px; }
+.print-sheet[data-theme='space'] .sheet-head::after { background-image: radial-gradient(#fff 1px, transparent 1.3px), radial-gradient(#fff 1px, transparent 1.3px), linear-gradient(90deg, #1e2749, #3d4796 60%, #6b74b8); background-size: 20px 6px, 20px 6px, 100% 100%; background-position: 0 1px, 10px 4px, 0 0; }
+.print-sheet[data-theme='animals'] .sheet-head::after { background-image: radial-gradient(circle at 3px 3px, var(--t-accent) 1.5px, transparent 1.8px); background-size: 12px 6px; }
+.print-sheet[data-theme='sports'] .sheet-head::after { background: repeating-linear-gradient(135deg, var(--t-accent) 0 8px, #e8b98f 8px 16px); }
 .sheet-head h2 { font: 600 30px var(--font-newsreader),serif; margin: 0; }
 .sheet-for { color: var(--hearth-muted); margin: 4px 0 18px; font-size: 15px; }
 .chart-scroll { overflow-x: auto; }
 .chart-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
-.chart-table th, .chart-table td { border: 1.5px solid #d8cbc2; padding: 10px 9px; }
-.chart-table thead th { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--hearth-muted); text-align: center; padding: 8px 4px; }
+.chart-table th, .chart-table td { border: 1.5px solid var(--t-border); padding: 10px 9px; }
+.chart-table thead th { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--t-head); text-align: center; padding: 8px 4px; }
 .chart-behavior-head { text-align: left; width: 40%; }
 .chart-total-head { width: 12%; }
 .chart-table tbody th { font-weight: 600; font-size: 13.5px; text-align: left; line-height: 1.35; vertical-align: middle; }
-.row-points { color: var(--hearth-primary); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.row-points { color: var(--t-accent); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .chart-cell { height: 34px; }
-.chart-total { background: var(--hearth-bg); }
-.sheet-rewards { margin-top: 16px; border-top: 2px solid #d8cbc2; padding-top: 12px; }
+.chart-total { background: var(--t-tint); }
+.sheet-rewards { margin-top: 16px; border-top: 2px solid var(--t-border); padding-top: 12px }
 .sheet-rewards h3 { font: 600 17px var(--font-newsreader),serif; margin: 0 0 8px; }
 .sheet-rewards p { margin: 4px 0; font-size: 14px; }
 .sheet-foot { margin-top: 12px; font-size: 13px; color: var(--hearth-muted); }
@@ -470,22 +486,28 @@ fieldset.field { border: none; padding: 0; margin: 0 0 14px; }
 .preset-ages { color: var(--hearth-primary); font-size: 15px; }
 .preset-behaviors { margin: 10px 0 0; padding: 0; list-style: none; color: var(--hearth-muted); font-size: 14px; line-height: 1.8; }
 .preset-behaviors strong { color: var(--hearth-ink); }
-/* print: strip the page, keep only the sheet */
+/* print: strip the page, keep only the sheet.
+   Chrome around the sheet is display:none (not just visibility:hidden) so the printed
+   document is exactly one sheet with no blank leading/trailing pages; the visibility
+   net stays as a safety for anything not covered by the display rules. */
 @media print {
   @page { margin: 14mm; }
   body { background: #fff; }
-  body * { visibility: hidden; }
+  body > .skip, body > .site-header, body > .footer, .consent-banner { display: none !important; }
   .no-print { display: none !important; }
+  .tool-hero, .tool-body, .preset-tabs, .preset-note { display: none !important; }
+  .tool-main, .tool-main > .generator, .generator-grid, .generator-preview { padding: 0; margin: 0; }
+  .generator-grid { display: block; }
+  .generator-preview { position: static; }
+  body * { visibility: hidden; }
   .print-sheet, .print-sheet * { visibility: visible; }
-  .print-sheet { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; border: none; border-radius: 0; box-shadow: none; }
+  .print-sheet { position: static; width: 100%; margin: 0; padding: 0; border: none; border-radius: 0; box-shadow: none; }
   /* modern browsers: collapse every branch that does not contain the sheet, so exactly one page prints */
   main.tool-main > *:not(:has(.print-sheet)) { display: none !important; }
   .generator > *:not(:has(.print-sheet)) { display: none !important; }
-  .generator-grid { display: block; }
   .generator-grid > *:not(:has(.print-sheet)) { display: none !important; }
   .generator-preview { position: static; display: block; }
   .generator-preview > *:not(.print-sheet) { display: none !important; }
-  .print-sheet { position: static; }
   .chart-cell { height: 30px; }
   .contract-sheet h3, .contract-title { page-break-after: avoid; }
   .contract-signatures { page-break-inside: avoid; }

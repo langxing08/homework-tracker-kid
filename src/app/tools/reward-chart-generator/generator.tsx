@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   CHART_PRESETS,
+  CHART_THEMES,
   DAY_LABELS,
   DAY_SHORT,
   dayIndex,
@@ -17,19 +18,21 @@ let nextId = 1;
 const toBehaviors = (rows: { label: string; points: number }[]): Behavior[] =>
   rows.map((r) => ({ id: nextId++, label: r.label, points: r.points }));
 
-const initial = CHART_PRESETS[1]; // Two-Tier (Ages 8-9) — the classic default
+const initial = CHART_PRESETS[1]; // Early Grades (Ages 6-8) — the classic default
 
 export default function RewardChartGenerator() {
   const [presetId, setPresetId] = useState(initial.id);
   const [chartTitle, setChartTitle] = useState('Homework Reward Chart');
   const [childName, setChildName] = useState('');
   const [mode, setMode] = useState<ChartMode>(initial.mode);
+  const [scaleMax, setScaleMax] = useState(initial.scale);
   const [days, setDays] = useState<number[]>(initial.days);
   const [behaviors, setBehaviors] = useState<Behavior[]>(toBehaviors(initial.behaviors));
   const [dailyReward, setDailyReward] = useState(initial.rewards.daily.label);
   const [dailyCost, setDailyCost] = useState(initial.rewards.daily.cost);
   const [weeklyReward, setWeeklyReward] = useState(initial.rewards.weekly.label);
   const [weeklyCost, setWeeklyCost] = useState(initial.rewards.weekly.cost);
+  const [theme, setTheme] = useState(CHART_THEMES[0].id);
   const [printed, setPrinted] = useState(false);
 
   const unit = mode === 'stars' ? 'star' : 'pt';
@@ -46,6 +49,7 @@ export default function RewardChartGenerator() {
     if (!p) return;
     setPresetId(p.id);
     setMode(p.mode);
+    setScaleMax(p.scale);
     setDays(p.days);
     setBehaviors(toBehaviors(p.behaviors));
     setDailyReward(p.rewards.daily.label);
@@ -59,6 +63,17 @@ export default function RewardChartGenerator() {
 
   const setBehavior = (id: number, patch: Partial<Behavior>) =>
     setBehaviors((prev) => prev.map((b) => (b.id === id ? { ...b, ...patch } : b)));
+
+  const activePreset = useMemo(() => CHART_PRESETS.find((p) => p.id === presetId) ?? initial, [presetId]);
+  const libraryItems = useMemo(
+    () =>
+      activePreset.library.filter(
+        (l) => !behaviors.some((b) => b.label.trim().toLowerCase() === l.label.toLowerCase()),
+      ),
+    [activePreset, behaviors],
+  );
+  const addFromLibrary = (label: string, points: number) =>
+    setBehaviors((prev) => (prev.length >= 8 ? prev : [...prev, { id: nextId++, label, points }]));
 
   const dailyMax = useMemo(() => behaviors.reduce((s, b) => s + b.points, 0), [behaviors]);
   const weeklyMax = dailyMax * Math.max(days.length, 1);
@@ -109,12 +124,28 @@ export default function RewardChartGenerator() {
                 onChange={(e) => setChildName(e.target.value)}
               />
             </div>
+            <fieldset className="field">
+              <legend className="field-label">Print theme</legend>
+              <div className="day-picker">
+                {CHART_THEMES.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className={`day-chip theme-chip theme-${t.id}${theme === t.id ? ' on' : ''}`}
+                    aria-pressed={theme === t.id}
+                    onClick={() => setTheme(t.id)}
+                  >
+                    {t.name} <small>{t.hint}</small>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
           </div>
 
           <div className="app-card">
             <h2>2 · Pick the behaviors</h2>
             <p className="muted" style={{ margin: '0 0 12px', fontSize: 14 }}>
-              3–5 behaviors your child controls. Points 1–5 by difficulty — the hard one pays most.
+              3–5 behaviors your child controls. Points 1–{scaleMax} by difficulty — the hard one pays most.
             </p>
             <div className="behavior-rows">
               {behaviors.map((b, i) => (
@@ -128,10 +159,10 @@ export default function RewardChartGenerator() {
                   />
                   <select
                     aria-label={`Points for behavior ${i + 1}`}
-                    value={b.points}
+                    value={Math.min(b.points, scaleMax)}
                     onChange={(e) => setBehavior(b.id, { points: Number(e.target.value) })}
                   >
-                    {[1, 2, 3, 4, 5].map((n) => (
+                    {Array.from({ length: scaleMax }, (_, n) => n + 1).map((n) => (
                       <option key={n} value={n}>
                         {n} {n === 1 ? unit : plural}
                       </option>
@@ -158,6 +189,23 @@ export default function RewardChartGenerator() {
               >
                 + Add behavior
               </button>
+            )}
+            {behaviors.length < 8 && libraryItems.length > 0 && (
+              <fieldset className="field" style={{ marginTop: 6 }}>
+                <legend className="field-label">Quick add · {activePreset.ages}</legend>
+                <div className="day-picker">
+                  {libraryItems.map((l) => (
+                    <button
+                      key={l.label}
+                      type="button"
+                      className="library-chip"
+                      onClick={() => addFromLibrary(l.label, l.points)}
+                    >
+                      + {l.label} <strong>{l.points} {l.points === 1 ? unit : plural}</strong>
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
             )}
           </div>
 
@@ -243,7 +291,7 @@ export default function RewardChartGenerator() {
 
         {/* ---------------- preview / print sheet ---------------- */}
         <div className="generator-preview">
-          <div className="print-sheet" role="img" aria-label="Reward chart preview">
+          <div className="print-sheet" data-theme={theme} role="img" aria-label="Reward chart preview">
             <div className="sheet-head">
               <h2>{chartTitle || 'Homework Reward Chart'}</h2>
               {childName.trim() ? <p className="sheet-for">for {childName.trim()}</p> : null}

@@ -11,7 +11,7 @@ export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Free homework reward chart maker: pick behaviors, days, stars or points, and rewards — preview it live and print a chart that works. No signup, ready in two minutes.',
+    'Free homework reward chart maker with age presets for preschool, 6–8 and 9–12 — pick behaviors, days, stars or points, four print themes, and rewards — preview live and print. No signup, ready in two minutes.',
   ogImage: '/og/reward-chart-generator.png',
 });
 
@@ -22,15 +22,19 @@ const FAQS: [string, string][] = [
   ],
   [
     'What ages is the reward chart generator for?',
-    'The three built-in templates cover ages 5–7 (stars, tiny behaviors), 8–9 (points with a same-day and a weekly reward tier), and 10–12 (autonomy rewards like later bedtimes). Pick the closest one and edit anything — the age ranges are a starting point, not a rule.',
+    'The three built-in presets cover preschool (ages 3–5, stars, two-point scale), ages 6–8 (first real points on a 1–3 scale), and ages 9–12 (a grown-up 1–5 scale with autonomy rewards). Each preset also ships a library of extra age-appropriate behaviors you can add with one tap. Pick the closest one and edit anything — the age bands are a starting point, not a rule.',
   ],
   [
     'Stars or points — which should I use?',
-    'Stars work better for ages 5–7: physical, countable, and the chart itself is the fun. Points work better from about age 8, because they let you price harder behaviors higher (starting on time earns 3, packing the bag earns 1) and save toward bigger rewards.',
+    'Stars work best for preschoolers: physical, countable, and the chart itself is the fun. From about age 6 most kids handle points, because points let you price harder behaviors higher (starting on time earns 2, finishing the list earns 3) and save toward bigger rewards. The presets scale the point range with age — 1–2 for ages 3–5, 1–3 for ages 6–8, 1–5 for ages 9–12 — so the math never outgrows the child.',
   ],
   [
     'How many behaviors should a homework chart have?',
     'Three to five. A chart with twelve rows is a chore for you and a blur for your child. Every behavior should be something your child controls tonight — "start homework by 4:30", not "get good grades".',
+  ],
+  [
+    'What do the print themes (Space, Animals, Sports) do?',
+    'They are pure decoration: the same chart, same behaviors and points, printed in a different skin — a starry deep-blue header for the space fan, forest green for the animal lover, court stripes for the sports kid. Themes change nothing about how the chart works, and colors are tuned to print cleanly in color or in black and white.',
   ],
   [
     'Can I use this as a printable homework chart or sticker chart?',
@@ -46,7 +50,7 @@ export default function Page() {
   return (
     <ToolPage
       h1="Homework Reward Chart Generator"
-      intro="Build a reward chart in two minutes: pick 3–5 behaviors, choose your days, decide stars or points, set the rewards — then print it or save it as a PDF. Three ready-made templates included."
+      intro="Build a reward chart in two minutes: pick an age preset (preschool, 6–8, or 9–12), choose your days and a print theme, set the rewards — then print it or save it as a PDF. Nothing to sign up for."
       jsonLd={toolJsonLd({
         path: PATH,
         name: 'Homework Reward Chart Generator',
@@ -57,8 +61,11 @@ export default function Page() {
     >
       <section className="section" id="templates">
         <div className="section-heading">
-          <h2>Three charts families actually keep</h2>
-          <p>Each template loads into the generator above with one click — change any behavior, point value, or reward before you print.</p>
+          <h2>Three age presets, one chart each</h2>
+          <p>
+            Every preset loads into the generator above with one click — behaviors written for that age, a point scale
+            that grows with it, and a library of extra behaviors you can quick-add before you print.
+          </p>
         </div>
         <div className="problem-grid">
           {CHART_PRESETS.map((p) => (
@@ -73,6 +80,9 @@ export default function Page() {
                     {b.label} <strong>· {p.mode === 'stars' ? `${b.points}★` : `${b.points} pts`}</strong>
                   </li>
                 ))}
+                <li>
+                  + {p.library.length} more behaviors in the {p.ages} quick-add library
+                </li>
               </ul>
             </div>
           ))}
