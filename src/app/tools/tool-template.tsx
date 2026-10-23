@@ -100,7 +100,7 @@ export function ToolPage(opts: {
       <a className="skip" href="#main">Skip to content</a>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(opts.jsonLd) }} />
       <SiteHeader />
-      <main id="main" className="tool-main no-print">
+      <main id="main" className="tool-main">
         <header className="tool-hero">
           <div className="container">
             <nav className="tool-breadcrumb" aria-label="Breadcrumb">
