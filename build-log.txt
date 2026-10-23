@@ -13,3 +13,10 @@
 - Production verification: sitemap 36/36 URLs, all 36 URLs HTTP 200 (sweep in prod-matrix-final.txt); PDF /downloads/weekly-homework-schedule-template.pdf 200, 106,806 bytes, valid 3-page PDF; homepage + new guides titles/og intact, JSON-LD @graph (BreadcrumbList+Article+FAQPage) present; consent gate: 0 analytics requests pre-Accept, after Accept gtag G-VCP3SSZTPK + plausible script.js load (article page and tool page).
 - Print fix verified in production for all 3 generators: filled sheet text present, routine/reward 1 page, contract 2 pages (prod-print-*.pdf in task workspace).
 - IndexNow: 36/36 URLs submitted via scripts/indexnow-submit.mjs, HTTP 200 accepted, state saved.
+
+## 2026-10-23 t_a290400a — GA4 dataLayer 命令形式热修（P0）
+- 根因：optional-analytics.tsx 用数组形式 push（['js',…]/['config',…]），gtag.js 队列只认 arguments 对象 → 库加载但零 cookie 零上报。
+- 修复 afefcac：改为官方片断结构，内联脚本先备 dataLayer+gtag shim、以 arguments 对象入队 js/config，再同步 append gtag.js（shim 必先于库就绪；弃 Next onLoad）。consent 门、/child 排除、Plausible/Clarity 零改动。
+- 门：lint 0 err（8 条存量 warning）、tsc 干净、vitest 214/214。
+- 部署：preview Version 84ff932e-ada3-45a9-b493-ecdcb31029da 验证通过 → 生产 Version c148418d-8644-4c3c-82f4-701b3e5cbf61（homework-kid.online，Owner 已批）。
+- 真浏览器实测（两环境同矩阵）：未同意 0 分析请求；Accept 后 gtag.js 加载 + google-analytics.com/g/collect?tid=G-VCP3SSZTPK（en=page_view, ep.anonymize_ip=true）；_ga=GA1.1.79869466.1792764508 + _ga_VCP3SSZTPK 生成；/child（→/child/access）当前文档 0 分析请求。证据全文见 kanban 工作区 mojie-ga4-datalayer-hotfix-v1.md。
