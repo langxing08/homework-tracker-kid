@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { GUIDES, type Guide } from '@/lib/guides';
+import { GUIDES, guideBySlug, type Guide } from '@/lib/guides';
+import styles from './hub.module.css';
 
 export function guidesMetadata(): Metadata {
   return {
@@ -11,12 +12,93 @@ export function guidesMetadata(): Metadata {
   };
 }
 
-const CLUSTER_LABEL: Record<Guide['cluster'], string> = {
-  tracking: 'Tracking',
-  rewards: 'Rewards',
-  routine: 'Routines',
-  commercial: 'Comparisons',
-};
+/**
+ * Scenario groups for the /guides hub. Every guide appears in exactly one
+ * group (enforced by a test in guides.test.ts) so the hub doubles as a
+ * complete index — no guide is reachable only from the sitemap.
+ */
+export const GUIDE_GROUPS: { id: string; title: string; blurb: string; slugs: string[] }[] = [
+  {
+    id: 'age-stage',
+    title: 'By age & stage',
+    blurb: 'What homework should look like right now — from the kindergarten packet to the edge of middle school.',
+    slugs: [
+      'kindergarten-homework-routine',
+      'homework-by-age',
+      'how-much-homework-by-grade',
+      'homework-independence',
+    ],
+  },
+  {
+    id: 'subjects',
+    title: 'By subject',
+    blurb: 'Subject-specific routines for the three assignments that cause the most friction.',
+    slugs: [
+      'reading-homework-routine',
+      'writing-homework-struggle',
+      'child-struggles-with-math-homework',
+    ],
+  },
+  {
+    id: 'routines-systems',
+    title: 'Routines & systems',
+    blurb: 'After-school schedules, weekly plans, folders, and homework stations — the structure that carries the year.',
+    slugs: [
+      'after-school-homework-routine',
+      'weekly-homework-schedule-template',
+      'homework-routine-audit',
+      'homework-routine-working-parents',
+      'homework-with-multiple-kids',
+      'homework-folder-system',
+      'homework-station-ideas',
+      'new-semester-homework-reset',
+      'new-semester-homework-schedule',
+    ],
+  },
+  {
+    id: 'problems',
+    title: 'When homework goes wrong',
+    blurb: 'Refusal, meltdowns, lying, missing work — and when it is attention or accommodation territory.',
+    slugs: [
+      'child-refuses-to-do-homework',
+      'homework-meltdown',
+      'child-lies-about-homework',
+      'child-missing-assignments',
+      'how-to-motivate-child-homework',
+      'adhd-homework-guide',
+      'homework-accommodations',
+    ],
+  },
+  {
+    id: 'tracking-rewards',
+    title: 'Tracking & rewards',
+    blurb: 'Seeing the week without nagging, and paying for effort in a way that lasts.',
+    slugs: [
+      'track-child-homework',
+      'homework-tracker-for-parents',
+      'homework-reward-chart',
+      'homework-reward-system',
+      'token-economy-for-kids',
+      'screen-time-rewards',
+      'report-card-talk-rewards',
+      'second-semester-goals-for-kids',
+    ],
+  },
+  {
+    id: 'comparisons',
+    title: 'Charts, apps & comparisons',
+    blurb: 'Honest comparisons before you commit to a tool.',
+    slugs: [
+      'printable-homework-chart-vs-app',
+      'best-homework-apps-for-parents',
+    ],
+  },
+];
+
+function shortTitle(g: Guide): string {
+  // H1s follow a "Topic: Subtitle" convention; the chip carries the topic.
+  return g.h1.includes(': ') ? g.h1.split(': ')[0] : g.h1;
+}
 
 export function GuidesIndex() {
   return (
@@ -34,17 +116,30 @@ export function GuidesIndex() {
         <article>
           <p className="kicker">Guides for parents</p>
           <h1>Homework guides for parents</h1>
-          <p className="muted">Practical, tested approaches to tracking schoolwork, motivating kids, and building routines that survive October.</p>
-          <div className="guides-list">
-            {GUIDES.map((g) => (
-              <Link key={g.slug} href={`/guides/${g.slug}`} className="guide-card">
-                <span className="kicker">{CLUSTER_LABEL[g.cluster]}</span>
-                <h2>{g.h1}</h2>
-                <p className="muted">{g.description}</p>
-              </Link>
+          <p className="muted">Practical, tested approaches to tracking schoolwork, motivating kids, and building routines that survive October. Browse by the situation you are in:</p>
+          <nav className={styles.hubToc} aria-label="Guide groups">
+            {GUIDE_GROUPS.map((grp) => (
+              <a key={grp.id} href={`#${grp.id}`}>{grp.title}</a>
             ))}
-          </div>
-          <h2 style={{ marginTop: 42 }}>Free printable tools</h2>
+            <a href="#tools">Free tools</a>
+          </nav>
+          {GUIDE_GROUPS.map((grp) => (
+            <section key={grp.id} id={grp.id} className={styles.guideGroup}>
+              <h2>{grp.title}</h2>
+              <p className="muted">{grp.blurb}</p>
+              <div className={styles.guideChips}>
+                {grp.slugs.map((slug) => {
+                  const g = guideBySlug(slug);
+                  return g ? (
+                    <Link key={slug} href={`/guides/${slug}`} className={styles.guideChip}>
+                      {shortTitle(g)}
+                    </Link>
+                  ) : null;
+                })}
+              </div>
+            </section>
+          ))}
+          <h2 id="tools" style={{ marginTop: 42 }}>Free printable tools</h2>
           <div className="guides-list">
             <Link href="/tools/reward-chart-generator" className="guide-card">
               <span className="kicker">Chart maker</span>
@@ -55,6 +150,11 @@ export function GuidesIndex() {
               <span className="kicker">Contract maker</span>
               <h2>Homework Contract Generator</h2>
               <p className="muted">Kid clauses, parent clauses, rewards, consequences, signatures — including a New Semester Reset Pack.</p>
+            </Link>
+            <Link href="/tools/routine-checklist-generator" className="guide-card">
+              <span className="kicker">Checklist maker</span>
+              <h2>Routine Checklist Generator</h2>
+              <p className="muted">Build the after-school sequence with your child — snack, reset, homework, free time — and print it for the fridge.</p>
             </Link>
           </div>
         </article>

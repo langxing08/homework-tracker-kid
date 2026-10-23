@@ -1,0 +1,56 @@
+/* Scenario-grouped chip navigation on the /guides hub (batch 3 C1 upgrade). */
+
+.hubToc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 8px;
+}
+
+.hubToc a {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--border, #d8dee6);
+  border-radius: 999px;
+  font-size: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hubToc a:hover {
+  border-color: #4a5568;
+  background: #f5f7fa;
+}
+
+.guideGroup {
+  margin-top: 34px;
+}
+
+.guideGroup h2 {
+  margin-bottom: 4px;
+}
+
+.guideChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.guideChips a {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid var(--border, #d8dee6);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.guideChip:hover {
+  border-color: #4a5568;
+  background: #f5f7fa;
+  text-decoration: none;
+}

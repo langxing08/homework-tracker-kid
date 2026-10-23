@@ -82,3 +82,17 @@ describe('content pipeline: content/guides/*.mdx', () => {
     expect(after).toBe(before);
   });
 });
+
+describe('/guides hub scenario groups (C1 upgrade)', () => {
+  it('every guide appears in exactly one hub group', async () => {
+    const { GUIDE_GROUPS } = await import('../app/guides/guides-content');
+    const seen: string[] = [];
+    for (const grp of GUIDE_GROUPS) for (const s of grp.slugs) seen.push(s);
+    const dupes = seen.filter((s, i) => seen.indexOf(s) !== i);
+    expect(dupes, `slugs in multiple groups: ${dupes.join(', ')}`).toEqual([]);
+    const missing = GUIDES.map((g) => g.slug).filter((s) => !seen.includes(s));
+    expect(missing, `guides missing from hub: ${missing.join(', ')}`).toEqual([]);
+    const ghosts = seen.filter((s) => !guideBySlug(s));
+    expect(ghosts, `hub links to unknown slugs: ${ghosts.join(', ')}`).toEqual([]);
+  });
+});
