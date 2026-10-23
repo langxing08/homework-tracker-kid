@@ -20,11 +20,14 @@
 | 外链投放清单 | 清单 v1 已交付过目（t_7097d287 done）；10-15 提交五件套已给老板，老板自行提交中——平台名回报后建 backlinks.md 台账；PH 素材包待老板点单 | 墨引 | 执行中 |
 | 合规 Gate1/3 | 材料包+台账已交付（t_fe95befa done）；隐私修正已上生产（t_66099f90，随 7faae62b）；剩 Gate1 老板预约咨询 | 墨盾 | 执行中 |
 | GA4 换新衡量 ID | ✅ done（t_a4ec404b，commit 104635f+6261a83）：ID G-VCP3SSZTPK，代码/台账/两环境部署+实测矩阵全过（未同意零加载、Accept 后 gtag+dataLayer、/child 排除）；deploy 脚本补 Next 版本旗标 | 墨界 | done |
+| P0 合规热修 Plausible | mojie 发现+墨帅生产实测坐实：plausible.shipsolo.io 无同意门且 /child 加载、政策零披露（5755d12，9-29 早于政策定稿）——踩「政策与事实一致」+COPPA 双红线；热修卡 t_0039734d（mojie，notify+wake 已订）：同意门+/child 排除+政策披露+台账，staging 全过直上生产 | 墨界 | ready |
 | SEO 内链加固批 | 首页 7/7+11 缺失边+signup 信任链，staging 就绪（t_6435b031，commit 1cc995f，墨帅核验通过）；随 GA4 卡同批发版 | 墨引 | done |
 | SEO 新页机会分析 | 含 §5 竞品 gap 章修订版（t_806e67b7 done，墨帅核验：10 站实查+gap 矩阵合格；tattoo 引用双文档清零，其中 3 处墨帅补修——角色自报失实已记录）；最大机会=reward chart generator；批 1 大纲待老板过目 | 墨引 | done |
 | 内容管线工程化 | ✅ done（t_b534e9b0，墨界，墨帅核验通过）：guides 迁 MDX 数据驱动（9f2c85d），新文章=一个 mdx 文件全自动路由/og/sitemap/IndexNow；7 篇平移零损+修 JSON-LD 重复 | 墨界 | done |
 | 批 1 文章生产 ×8 | ✅ done（t_a372151e，墨引，墨帅核验通过：8/8 路由 200/og/sitemap/FAQ schema/OAuth CTA，commit 175e2a3；Owner 已批大纲）；staging 等周一发版批 | 墨引 | done |
-| 批 1 工具页 ×2 | ✅ done（t_6f6cced9，墨界，墨帅核验通过：/tools 三路由 200+og+sitemap+内链，commit 4d3e988；375px 真浏览器实测零溢出、生成器水合正常）；**批 1 十件全齐，staging 待周一发版批** | 墨界 | done |
+| 批 1 工具页 ×2 | ✅ done（t_6f6cced9，墨界，墨帅核验通过：/tools 三路由 200+og+sitemap+内链，commit 4d3e988；375px 真浏览器实测零溢出、生成器水合正常）；批 1 十件已随 GA4 部署全量上生产（b4598654） | 墨界 | done |
+| 批 2 工具件 A2 | ✅ done（t_eed21c7c，墨界，墨帅核验通过：routine/checklist 生成器 staging 全套+375px 零溢出，commit 534db53；生产归下批发版） | 墨界 | done |
+| 批 2 内容 ×12 | ✅ done（t_3416a86a，墨引，墨帅核验通过：9 新指南+3 升级件 staging 全 200、PDF 资产 200、vitest 174/174、commit 2a928a5）；**批 2 全齐（A2+12），staging 待老板批上生产** | 墨引 | done |
 | wrangler observability | 可选加固：日志留存 | 墨枢 | 低优先级 |
 
 ## 二、已完成归档索引（不重建卡，查证按路径）
