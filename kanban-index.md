@@ -27,7 +27,12 @@
 | 批 1 文章生产 ×8 | ✅ done（t_a372151e，墨引，墨帅核验通过：8/8 路由 200/og/sitemap/FAQ schema/OAuth CTA，commit 175e2a3；Owner 已批大纲）；staging 等周一发版批 | 墨引 | done |
 | 批 1 工具页 ×2 | ✅ done（t_6f6cced9，墨界，墨帅核验通过：/tools 三路由 200+og+sitemap+内链，commit 4d3e988；375px 真浏览器实测零溢出、生成器水合正常）；批 1 十件已随 GA4 部署全量上生产（b4598654） | 墨界 | done |
 | 批 2 工具件 A2 | ✅ done（t_eed21c7c，墨界，墨帅核验通过：routine/checklist 生成器 staging 全套+375px 零溢出，commit 534db53；生产归下批发版） | 墨界 | done |
-| 批 2 内容 ×12 | ✅ done（t_3416a86a，墨引，墨帅核验通过：9 新指南+3 升级件 staging 全 200、PDF 资产 200、vitest 174/174、commit 2a928a5）；**批 2 全齐（A2+12），staging 待老板批上生产** | 墨引 | done |
+| 批 2 内容 ×12 | ✅ done（t_3416a86a，墨引，墨帅核验通过：9 新指南+3 升级件 staging 全 200、PDF 资产 200、vitest 174/174、commit 2a928a5）；**已上生产（t_c50d416c 发版批，墨帅核验：生产 36 URL 全 200+同意门保持+IndexNow 36/36，10-23）** | 墨引 | done |
+| 批 3 内容 ×12 | ✅ done（t_eb768255，墨引，墨帅核验通过：9 新指南真实 slug 逐一 200、hub 7 场景分组+Tools 区、#3 FAQ 7 条/#9 分龄章在位，commit 558f859）；staging 等 A1 v2 齐后合并发版 | 墨引 | done |
+| 批 3 工具件 A1 v2 | ✅ done（t_66517c99，墨界，墨帅核验通过：三档分龄+4 皮肤+320px 零溢出+打印白页存量 bug 修复实证（printToPDF 非空白）、FAQ 7、vitest 214/214，commit 4bd9583）；**批 3 全齐，staging 待老板批上生产** | 墨界 | done |
+| P0 热修 GA4 dataLayer | ✅ done（t_a290400a，墨界，墨帅生产实测：命令形式改官方 arguments 对象+shim 先行，gtag.js 确认消费队列（gtm.uniqueEventId 递增），修复前零 collect 静默瘫痪；afefcac→生产 c148418d，10-23）；统计自 10-23 恢复累计 | 墨界 | done |
+| 批 4 工具扩展+工程件 | ✅ done（t_59355ddb，墨界，墨帅核验通过：A2 preset×7+深链、A1 goal preset、NS-2 evergreen 倒计时、index-check 脚本实跑 PASS 并入部署流水线，commit f6c6491） | 墨界 | done |
+| 批 4 内容 ×11 | 假期簇抢 12 月峰+季节页占位+3 升级件（t_09b4ccb9 running，崩溃已自动接续） | 墨引 | running |
 | wrangler observability | 可选加固：日志留存 | 墨枢 | 低优先级 |
 
 ## 二、已完成归档索引（不重建卡，查证按路径）

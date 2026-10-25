@@ -49,10 +49,14 @@ export const GUIDE_GROUPS: { id: string; title: string; blurb: string; slugs: st
       'homework-routine-audit',
       'homework-routine-working-parents',
       'homework-with-multiple-kids',
+      'homework-two-households',
       'homework-folder-system',
       'homework-station-ideas',
       'new-semester-homework-reset',
       'new-semester-homework-schedule',
+      'winter-break-homework',
+      'back-to-school-homework-routine',
+      'summer-homework-plan',
     ],
   },
   {
@@ -91,6 +95,8 @@ export const GUIDE_GROUPS: { id: string; title: string; blurb: string; slugs: st
     slugs: [
       'printable-homework-chart-vs-app',
       'best-homework-apps-for-parents',
+      'google-sheets-homework-tracker',
+      'chore-chart-vs-homework-chart',
     ],
   },
 ];

@@ -1,0 +1,141 @@
+---
+title: "Google Sheets Homework Tracker: Build One in 15 Minutes (Free Template Walkthrough)"
+h1: "Build a Homework Tracker in Google Sheets: The 15-Minute Version"
+description: "Build a free Google Sheets homework tracker in 15 minutes — columns, checkboxes, per-child tabs, tally formulas — plus when to stop using it, honestly."
+cluster: tracking
+published: "2026-10-25"
+updated: "2026-10-25"
+ogTitle: "Google Sheets Homework Tracker"
+ogSubtitle: "Build a free homework spreadsheet in 15 minutes — columns, checkboxes, and tally formulas."
+order: 37
+faqRender: manual
+faq:
+  - q: "How do I make a homework tracker in Google Sheets?"
+    a: "Create one tab per child, with columns for Date, Subject, Assignment, Done (a checkbox), and Points. Sum the points column with =SUM(F:F), add conditional formatting so unchecked overdue items turn red, and share the file with the other caregiver. The whole build takes about fifteen minutes and costs nothing. The catch: you maintain it — kids rarely engage with a spreadsheet tab, so treat it as your tracking tool, not theirs."
+  - q: "Is a spreadsheet a good homework tracker for kids?"
+    a: "It is a good tracker for the parent, and a weak one for the child. Spreadsheets are free, flexible, and permanently customizable, which parents love — but the child sees a gray tab, not their week, and checking a cell has none of the ownership of crossing off a box on paper. The families it works best for: data-comfortable parents of older elementary kids who genuinely like the grid."
+  - q: "Excel or Google Sheets for a homework tracker?"
+    a: "Google Sheets, for one reason: live sharing between two caregivers is built in and free, and shared visibility is the main reason a family graduates beyond paper in the first place. Excel works fine if your household already lives in Microsoft 365 — the same column design applies — but for two adults who need the same view from different places, Sheets' sharing is the simpler path."
+  - q: "Can the spreadsheet tally points and rewards automatically?"
+    a: "Yes — a checkbox column plus =SUM over a points column gives you a running total without nightly arithmetic, and a simple rewards column ('30 points = late bedtime Friday') keeps the menu next to the math. What Sheets cannot do is make the tally visible to your child in a form they care about. If the points are working but the tab is not, that is the moment families usually move the same system into a shared tracker."
+  - q: "How long will a spreadsheet homework tracker last?"
+    a: "For most families, one to two school terms. It dies in one of three ways: you stop entering the week's tasks during a busy stretch, the child never engages with a screen they do not own, or a second child doubles the maintenance. Plan for that lifecycle rather than fighting it — start on Sheets, and when the maintenance or the sharing becomes the bottleneck, move the same structure somewhere the tallying runs itself."
+---
+
+A spreadsheet is the middle rung of homework tracking: free, infinitely customizable, and shareable between two caregivers — and also a tool your child will never love. This page is an honest build guide: the exact columns, the checkboxes and formulas that remove the nightly arithmetic, per-child tabs, and the maintenance pattern that keeps it alive past October. It ends with the equally honest part most template pages skip: the signs that the spreadsheet has done its job and the family has outgrown it.
+
+The spreadsheet method is one of four ways to track homework — school portal, paper planner, shared doc, and a dedicated tracker — compared in our [guide to tracking your child's homework](/guides/track-child-homework). This page is the deep-dive chapter for the spreadsheet route.
+
+<section>
+
+## Why Sheets Beats a Word Doc (and When It Doesn't Matter)
+
+If you are going the DIY route, use Google Sheets rather than a document or a printed grid, for three concrete reasons:
+
+1. **Two adults, same file, free.** Sheets' sharing is native and live — the other caregiver opens the same link from their phone at work and sees the same week. Shared visibility is the number-one reason families leave paper, and Sheets delivers it without any purchase.
+2. **Checkboxes and sums are built in.** A check column and one formula replace the nightly point-tallying that kills paper charts by November.
+3. **It forgives design mistakes.** Column wrong? Add another. New subject mid-semester? Insert a row. A printed template cannot be restructured in September when the school changes the reading-log format; a sheet can, in thirty seconds.
+
+When it doesn't matter: if you are the only adult tracking, one child, strong weekly habits — paper is honestly fine, and our [printable chart vs app comparison](/guides/printable-homework-chart-vs-app) covers that decision. Sheets earns its keep when sharing or tallying enters the picture.
+
+</section>
+
+<section>
+
+## The 15-Minute Build, Column by Column
+
+Open a blank Google Sheet and build this on the first tab. One tab per child — never one giant grid for the family, because per-child views are what your child can actually read (and what prevents sibling point-comparison wars).
+
+**Column A — Date.** The school day. Fill down two weeks at a time during your Sunday planning.
+
+**Column B — Subject.** Use Data → Data validation → Dropdown, with your child's real subjects (Reading, Math, Spelling…). Dropdowns keep entries consistent, which is what makes the rest of the sheet trustworthy.
+
+**Column C — Assignment.** Short and concrete: "20 min reading," "spelling p. 14," "study times tables 6s." Recurring items get the same wording every week so patterns are visible.
+
+**Column D — Done.** Select the column, Insert → Checkbox. Whoever does the work checks the box — and see the ownership section below for why you want that hand to be your child's, even on your spreadsheet.
+
+**Column E — Points.** 1 for routine items, 2–3 for the heavy ones. Empty unless Done is checked — or use =IF(D2,1,"") to auto-fill 1s if you want the arithmetic fully automatic.
+
+**The tally row.** Top of the sheet (row 1, above the headers, is fine): `=SUM(E:E)` gives the running total; `=COUNTA(C:C)` gives items assigned. Put the point total in a big cell top-left where both adults see it on open.
+
+**Conditional formatting — the one step people skip and shouldn't.** Select the Date column, Format → Conditional formatting, "Date is before" → *today* → red background, applied where the Done box is unchecked. This single rule turns the sheet from a log into an alert: anything overdue and unfinished glows. (Duplicate-tab the whole build for child two; ten seconds, no redesign.)
+
+That's the entire build. Duplicate the tab per child, share the file with the other caregiver as Editor, and pin it to your phone's home screen — the sheet only works if opening it costs zero taps.
+
+</section>
+
+<section>
+
+## The Sunday Pattern That Keeps It Alive
+
+A homework spreadsheet dies of neglect, not of bad design. The maintenance pattern that works:
+
+**Sunday, ten minutes, you.** Enter the known week: recurring items (reading log, math practice), known due dates, the weird days. You are the data clerk for ten minutes a week — that is the deal, and it is a fair one.
+
+**Daily, thirty seconds, your child — ideally.** The child's job is the checkbox, nothing else. Younger kids will do it on your phone with more ownership than you expect; older elementary kids can own their whole tab. A child who checks their own boxes on your sheet is rehearsing exactly the habit that later systems run on, which the [homework independence guide](/guides/homework-independence) builds out in full.
+
+**Friday, the redemption.** Points convert to something — the menu lives in a Notes column or a second tab ("30 points = movie night pick"). If points accrue forever and never pay out, the sheet's economy dies by November, exactly like its paper cousin; the mechanics of keeping a points system healthy are in our [token economy guide](/guides/token-economy-for-kids).
+
+</section>
+
+<section>
+
+## The Honest Limits (and the Paper → Sheet → App Ladder)
+
+Every tracking method breaks somewhere, and the spreadsheet's failure modes are predictable:
+
+- **You are the single point of failure.** Skip two Sundays of entry and the sheet is stale; a stale sheet gets ignored; an ignored sheet is dead by Thanksgiving. It has no mechanism that survives your busy week.
+- **The child never really engages.** Kids engage with their week when it is *theirs* — their marks, their visible streak, their tally. A spreadsheet tab is visually yours. Some data-loving nine-year-olds are the exception; most kids see "Mom's file."
+- **Two kids roughly double the work**, and the tabs stop being maintained symmetrically, which the [multiple kids guide](/guides/homework-with-multiple-kids) covers from the routine side.
+
+This is why the realistic ladder is paper → sheet → shared app. Paper teaches the mechanics (child checks, parent sees). The spreadsheet adds sharing and automatic arithmetic when the paper chart stalls. And when the spreadsheet's own maintenance becomes the bottleneck — or you want the child to see their week in a form they'll actually open — the same structure (per-child views, parent-entered tasks, self-tallying points) exists as software, with the Sunday entry down to minutes and the tallying down to zero. If that stage is interesting, the criteria for choosing one are in our [homework tracker buyer's guide](/guides/homework-tracker-for-parents) — and you can see ours, built by a family that ran exactly this ladder, at [the app's week view](/api/auth/google/login?redirectTo=%2Fapp%2Fprogress).
+
+None of those stages is a failure of the last one. Moving off the spreadsheet is the spreadsheet graduating.
+
+</section>
+
+<section>
+
+## Frequently Asked Questions
+
+<div>
+
+### How do I make a homework tracker in Google Sheets?
+
+Create one tab per child, with columns for Date, Subject, Assignment, Done (a checkbox), and Points. Sum the points column with =SUM(F:F), add conditional formatting so unchecked overdue items turn red, and share the file with the other caregiver. The whole build takes about fifteen minutes and costs nothing. The catch: you maintain it — kids rarely engage with a spreadsheet tab, so treat it as your tracking tool, not theirs.
+
+</div>
+
+<div>
+
+### Is a spreadsheet a good homework tracker for kids?
+
+It is a good tracker for the parent, and a weak one for the child. Spreadsheets are free, flexible, and permanently customizable, which parents love — but the child sees a gray tab, not their week, and checking a cell has none of the ownership of crossing off a box on paper. The families it works best for: data-comfortable parents of older elementary kids who genuinely like the grid.
+
+</div>
+
+<div>
+
+### Excel or Google Sheets for a homework tracker?
+
+Google Sheets, for one reason: live sharing between two caregivers is built in and free, and shared visibility is the main reason a family graduates beyond paper in the first place. Excel works fine if your household already lives in Microsoft 365 — the same column design applies — but for two adults who need the same view from different places, Sheets' sharing is the simpler path.
+
+</div>
+
+<div>
+
+### Can the spreadsheet tally points and rewards automatically?
+
+Yes — a checkbox column plus =SUM over a points column gives you a running total without nightly arithmetic, and a simple rewards column ('30 points = late bedtime Friday') keeps the menu next to the math. What Sheets cannot do is make the tally visible to your child in a form they care about. If the points are working but the tab is not, that is the moment families usually move the same system into a shared tracker.
+
+</div>
+
+<div>
+
+### How long will a spreadsheet homework tracker last?
+
+For most families, one to two school terms. It dies in one of three ways: you stop entering the week's tasks during a busy stretch, the child never engages with a screen they do not own, or a second child doubles the maintenance. Plan for that lifecycle rather than fighting it — start on Sheets, and when the maintenance or the sharing becomes the bottleneck, move the same structure somewhere the tallying runs itself.
+
+</div>
+
+</section>
