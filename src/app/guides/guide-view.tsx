@@ -3,6 +3,13 @@ import { compileMDX } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import { guideBySlug, guideBody } from '@/lib/guides';
 import { guideMetadata, GuideArticle } from './guide-template';
+import SemesterCountdown from '@/components/semester-countdown';
+
+/**
+ * Custom MDX components usable inside content/guides/*.mdx.
+ * Client islands only — everything else stays server-rendered.
+ */
+const MDX_COMPONENTS = { SemesterCountdown };
 
 /**
  * Shared implementation behind every generated /guides/<slug>/page.tsx.
@@ -23,6 +30,7 @@ export async function GuideView({ slug }: { slug: string }) {
 
   const { content } = await compileMDX({
     source: guideBody(slug),
+    components: MDX_COMPONENTS,
     options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
   });
 

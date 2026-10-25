@@ -56,7 +56,15 @@ export default function RewardChartGenerator() {
     setDailyCost(p.rewards.daily.cost);
     setWeeklyReward(p.rewards.weekly.label);
     setWeeklyCost(p.rewards.weekly.cost);
+    setChartTitle(p.title ?? 'Homework Reward Chart');
   };
+
+  // Deep link: /tools/reward-chart-generator?preset=<id> preloads that preset
+  // (e.g. the goal-chart preset linked from the second-semester goals guide).
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('preset');
+    if (id && CHART_PRESETS.some((p) => p.id === id)) loadPreset(id);
+  }, []);
 
   const toggleDay = (d: number) =>
     setDays((prev) => (prev.includes(d) ? prev.filter((x) => x !== d) : [...prev, d].sort((a, b) => a - b)));

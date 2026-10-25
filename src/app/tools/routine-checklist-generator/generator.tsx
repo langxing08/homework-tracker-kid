@@ -36,6 +36,13 @@ export default function RoutineChecklistGenerator() {
     setSteps(toSteps(p.steps));
   };
 
+  // Deep link: /tools/routine-checklist-generator?preset=<id> preloads that
+  // preset (e.g. the reading-log preset linked from the reading routine guide).
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('preset');
+    if (id && ROUTINE_PRESETS.some((p) => p.id === id)) loadPreset(id);
+  }, []);
+
   const toggleDay = (d: number) =>
     setDays((prev) => (prev.includes(d) ? prev.filter((x) => x !== d) : [...prev, d].sort((a, b) => a - b)));
 

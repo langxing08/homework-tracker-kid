@@ -19,6 +19,10 @@ npx opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion
 # so prerendered HTML is actually served. Unrecognized flags pass through to
 # `wrangler versions upload`.
 npx opennextjs-cloudflare upload --message "${1:-preview}" --preview-alias staging
+# Post-deploy index health check (batch 4): every sitemap URL must return 200
+# on the preview origin and the IndexNow key file must be served correctly.
+# Runs automatically after every preview deploy — failures gate the script.
+node scripts/index-check.mjs --origin "https://staging-homework-tracker-for-kids.dennis-donght.workers.dev"
 # IndexNow: submit new/changed URLs. OFF by default — enable for a preview
 # validation run with: INDEXNOW=1 npm run deploy:preview
 # Production uses the same script against the prod origin (see DEPLOY.md).

@@ -14,7 +14,7 @@ const TOOLS = [
   {
     href: '/tools/reward-chart-generator',
     h: 'Homework Reward Chart Generator',
-    p: 'Pick behaviors, days, stars or points, and rewards — live preview, print-ready, three built-in templates for ages 5–12.',
+    p: 'Pick behaviors, days, stars or points, and rewards — live preview, print-ready. Three age presets for ages 3–12 plus a Weekly Goal Chart preset for semester goals.',
   },
   {
     href: '/tools/homework-contract-generator',
@@ -24,7 +24,7 @@ const TOOLS = [
   {
     href: '/tools/routine-checklist-generator',
     h: 'Routine & Homework Checklist Generator',
-    p: 'Morning, after-school, and bedtime routines with editable times and steps — pick your days, live preview, print-ready. Three built-in templates.',
+    p: 'Morning, after-school, bedtime, reading log, subject blocks, working-parent evenings, and two-kids routines — editable times and steps, pick your days, print-ready. Seven built-in templates.',
   },
 ];
 

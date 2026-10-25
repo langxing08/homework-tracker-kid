@@ -11,22 +11,23 @@ import {
 import sitemap from '../app/sitemap';
 
 describe('reward chart presets', () => {
-  it('has exactly three templates with unique ids', () => {
-    expect(CHART_PRESETS).toHaveLength(3);
-    expect(new Set(CHART_PRESETS.map((p) => p.id)).size).toBe(3);
+  it('has exactly four templates with unique ids', () => {
+    expect(CHART_PRESETS).toHaveLength(4);
+    expect(new Set(CHART_PRESETS.map((p) => p.id)).size).toBe(4);
   });
 
-  it('covers the preschool / 6-8 / 9-12 age bands', () => {
-    expect(CHART_PRESETS.map((p) => p.ages).join('|')).toBe('Ages 3–5|Ages 6–8|Ages 9–12');
-    expect(CHART_PRESETS.map((p) => p.id)).toEqual(['preschool-3-5', 'early-grades-6-8', 'independence-9-12']);
+  it('three age-band presets first, goal-chart preset last', () => {
+    expect(CHART_PRESETS.map((p) => p.id)).toEqual(['preschool-3-5', 'early-grades-6-8', 'independence-9-12', 'goal-chart']);
+    expect(CHART_PRESETS.slice(0, 3).map((p) => p.ages).join('|')).toBe('Ages 3–5|Ages 6–8|Ages 9–12');
   });
 
   it('every preset holds all invariants', () => {
     for (const p of CHART_PRESETS) expect(chartPresetIssues(p)).toEqual([]);
   });
 
-  it('point scale grows with age: 2 / 3 / 5', () => {
-    expect(CHART_PRESETS.map((p) => p.scale)).toEqual([2, 3, 5]);
+  it('point scale grows with age: 2 / 3 / 5 (goal chart reuses the 1–5 scale)', () => {
+    expect(CHART_PRESETS.slice(0, 3).map((p) => p.scale)).toEqual([2, 3, 5]);
+    expect(CHART_PRESETS[3].scale).toBe(5);
     for (const p of CHART_PRESETS) {
       for (const b of [...p.behaviors, ...p.library]) expect(b.points).toBeLessThanOrEqual(p.scale);
     }
@@ -36,6 +37,7 @@ describe('reward chart presets', () => {
     expect(CHART_PRESETS[0].mode).toBe('stars');
     expect(CHART_PRESETS[1].mode).toBe('points');
     expect(CHART_PRESETS[2].mode).toBe('points');
+    expect(CHART_PRESETS[3].mode).toBe('points');
   });
 
   it('every preset ships a quick-add behavior library', () => {
@@ -43,6 +45,18 @@ describe('reward chart presets', () => {
       expect(p.library.length).toBeGreaterThanOrEqual(4);
       const labels = [...p.behaviors, ...p.library].map((b) => b.label.trim().toLowerCase());
       expect(new Set(labels).size).toBe(labels.length);
+    }
+  });
+
+  it('goal-chart preset: weekly process goals, deep-linkable title', () => {
+    const goal = CHART_PRESETS[3];
+    const labels = goal.behaviors.map((b) => b.label).join(' ');
+    expect(labels).toMatch(/Start homework by my agreed time/);
+    expect(labels).toMatch(/Write down every assignment/);
+    expect(goal.title).toBe('My Weekly Goal Chart');
+    // No preset may set an empty title (guard for the ?preset= deep link).
+    for (const p of CHART_PRESETS) {
+      if (p.title !== undefined) expect(p.title.trim().length).toBeGreaterThan(0);
     }
   });
 });
@@ -77,25 +91,65 @@ describe('contract presets', () => {
 });
 
 describe('routine presets', () => {
-  it('has exactly three templates (morning / after-school / bedtime) with unique ids', () => {
-    expect(ROUTINE_PRESETS).toHaveLength(3);
-    expect(ROUTINE_PRESETS.map((p) => p.id)).toEqual(['morning', 'after-school', 'bedtime']);
+  it('has exactly seven templates with unique ids', () => {
+    expect(ROUTINE_PRESETS).toHaveLength(7);
+    expect(ROUTINE_PRESETS.map((p) => p.id)).toEqual([
+      'morning',
+      'after-school',
+      'bedtime',
+      'reading-log',
+      'subject-blocks',
+      'working-parent',
+      'two-kids',
+    ]);
   });
 
   it('every preset holds all invariants', () => {
     for (const p of ROUTINE_PRESETS) expect(routinePresetIssues(p)).toEqual([]);
   });
 
-  it('school-day routines run Mon–Fri, bedtime runs nightly', () => {
+  it('school-day routines run Mon–Fri, bedtime and reading log run nightly', () => {
     expect(ROUTINE_PRESETS[0].days).toEqual([1, 2, 3, 4, 5]);
     expect(ROUTINE_PRESETS[1].days).toEqual([1, 2, 3, 4, 5]);
     expect(ROUTINE_PRESETS[2].days).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(ROUTINE_PRESETS[3].days).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(ROUTINE_PRESETS[4].days).toEqual([1, 2, 3, 4, 5]);
+    expect(ROUTINE_PRESETS[5].days).toEqual([1, 2, 3, 4, 5]);
+    expect(ROUTINE_PRESETS[6].days).toEqual([1, 2, 3, 4, 5]);
   });
 
   it('after-school preset includes the homework steps', () => {
     const labels = ROUTINE_PRESETS[1].steps.map((s) => s.label).join(' ');
     expect(labels).toMatch(/homework list/);
     expect(labels).toMatch(/Hardest subject first/);
+  });
+
+  it('reading-log preset covers the pick-read-log-initials loop (I09-I11/H22)', () => {
+    const labels = ROUTINE_PRESETS[3].steps.map((s) => s.label).join(' ');
+    expect(labels).toMatch(/Pick tonight/);
+    expect(labels).toMatch(/Read for 20 minutes/);
+    expect(labels).toMatch(/reading log/);
+    expect(labels).toMatch(/initials/);
+  });
+
+  it('subject-blocks preset orders hardest subject first (I21)', () => {
+    const labels = ROUTINE_PRESETS[4].steps.map((s) => s.label).join(' ');
+    expect(labels).toMatch(/hardest subject first/);
+    expect(labels).toMatch(/Math block/);
+  });
+
+  it('working-parent preset anchors the 6-to-8 evening window (J26)', () => {
+    const times = ROUTINE_PRESETS[5].steps.map((s) => s.time);
+    expect(times[0]).toBe('6:00');
+    const labels = ROUTINE_PRESETS[5].steps.map((s) => s.label).join(' ');
+    expect(labels).toMatch(/Check-in call/);
+    expect(labels).toMatch(/Parent home/);
+  });
+
+  it('two-kids preset swaps parent attention between kids', () => {
+    const labels = ROUTINE_PRESETS[6].steps.map((s) => s.label).join(' ');
+    expect(labels).toMatch(/Swap/);
+    expect(labels).toMatch(/Kid A with the parent/);
   });
 });
 

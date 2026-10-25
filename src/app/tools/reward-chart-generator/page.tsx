@@ -11,7 +11,7 @@ export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Free homework reward chart maker with age presets for preschool, 6–8 and 9–12 — pick behaviors, days, stars or points, four print themes, and rewards — preview live and print. No signup, ready in two minutes.',
+    'Free homework reward chart maker with age presets for preschool, 6–8 and 9–12, plus a Weekly Goal Chart preset — pick behaviors, days, stars or points, four print themes, and rewards. No signup, ready in two minutes.',
   ogImage: '/og/reward-chart-generator.png',
 });
 
@@ -22,7 +22,11 @@ const FAQS: [string, string][] = [
   ],
   [
     'What ages is the reward chart generator for?',
-    'The three built-in presets cover preschool (ages 3–5, stars, two-point scale), ages 6–8 (first real points on a 1–3 scale), and ages 9–12 (a grown-up 1–5 scale with autonomy rewards). Each preset also ships a library of extra age-appropriate behaviors you can add with one tap. Pick the closest one and edit anything — the age bands are a starting point, not a rule.',
+    'Three age presets cover preschool (ages 3–5, stars, two-point scale), ages 6–8 (first real points on a 1–3 scale), and ages 9–12 (a grown-up 1–5 scale with autonomy rewards). A fourth preset, the Weekly Goal Chart, works at any age: it turns semester goals into weekly process goals a child can actually earn. Each preset also ships a library of extra behaviors you can add with one tap. Pick the closest one and edit anything — the presets are a starting point, not a rule.',
+  ],
+  [
+    'Can I use this as a goal chart for the semester?',
+    'Yes — pick the Weekly Goal Chart preset. One row per goal (start homework by the agreed time, write down every assignment, finish the list before dinner), one column per day, and a weekly total your child tallies themselves. The full method — why process goals beat grade goals — is in our second semester goals guide.',
   ],
   [
     'Stars or points — which should I use?',
@@ -50,7 +54,7 @@ export default function Page() {
   return (
     <ToolPage
       h1="Homework Reward Chart Generator"
-      intro="Build a reward chart in two minutes: pick an age preset (preschool, 6–8, or 9–12), choose your days and a print theme, set the rewards — then print it or save it as a PDF. Nothing to sign up for."
+      intro="Build a reward chart in two minutes: pick a preset — preschool, ages 6–8, ages 9–12, or a Weekly Goal Chart for semester goals — choose your days and a print theme, set the rewards, then print it or save it as a PDF. Nothing to sign up for."
       jsonLd={toolJsonLd({
         path: PATH,
         name: 'Homework Reward Chart Generator',
@@ -61,10 +65,11 @@ export default function Page() {
     >
       <section className="section" id="templates">
         <div className="section-heading">
-          <h2>Three age presets, one chart each</h2>
+          <h2>Four presets, one chart each</h2>
           <p>
-            Every preset loads into the generator above with one click — behaviors written for that age, a point scale
-            that grows with it, and a library of extra behaviors you can quick-add before you print.
+            Every preset loads into the generator above with one click — three written for an age band with a point
+            scale that grows with it, plus a Weekly Goal Chart for semester goals — and each ships a library of extra
+            behaviors you can quick-add before you print.
           </p>
         </div>
         <div className="problem-grid">
@@ -111,8 +116,11 @@ export default function Page() {
           For the full design — age-by-age reward ideas, paper versus digital, and how to phase the chart out once habits
           stick — read our <Link href="/guides/homework-reward-chart">homework reward chart guide</Link>. Starting a new
           semester? Pair this chart with the <Link href="/guides/new-semester-homework-schedule">new semester homework
-          schedule template</Link>. And when the printed chart has done its job and keeping score consistent becomes the
-          bottleneck, <Link href="/signup">Homework Tracker</Link> runs the same system with points that tally themselves.
+          schedule template</Link>, and turn &ldquo;better grades&rdquo; into goals your child can actually earn with the{' '}
+          <Link href="/guides/second-semester-goals-for-kids">second semester goals guide</Link> — the Weekly Goal Chart
+          preset above is its companion. And when the printed chart has done its job and keeping score consistent becomes
+          the bottleneck, <Link href="/signup">Homework Tracker</Link> runs the same system with points that tally
+          themselves.
         </p>
       </section>
 

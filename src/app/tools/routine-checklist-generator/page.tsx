@@ -11,7 +11,7 @@ export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Free printable checklist maker for morning, after-school, and bedtime routines: set the times and steps, pick your days, preview it live, and print. Three ready-made templates, no signup.',
+    'Free printable checklist maker for morning, after-school, bedtime, reading, subject-block, working-parent, and two-kids routines: set the times and steps, pick your days, preview it live, and print. Seven ready-made templates, no signup.',
   ogImage: '/og/routine-checklist-generator.png',
 });
 
@@ -26,7 +26,7 @@ const FAQS: [string, string][] = [
   ],
   [
     'Which routine should we start with?',
-    'After-school. It is the block with the most friction and the clearest structure: decompress first, then homework, then the day is genuinely done. Add the morning routine once the after-school one runs itself, and the bedtime routine last — most families run all three within a month.',
+    'After-school. It is the block with the most friction and the clearest structure: decompress first, then homework, then the day is genuinely done. Add the morning routine once the after-school one runs itself, and the bedtime routine last — most families run all three within a month. The other four templates cover a specific week shape: the Nightly Reading Log for reading-homework kids, Homework by Subject for block-by-block lists, Working Parent Evenings for the 6-to-8 window, and Two Kids, One Parent for staggered blocks.',
   ],
   [
     'How do I keep the chart working past week one?',
@@ -46,7 +46,7 @@ export default function Page() {
   return (
     <ToolPage
       h1="Routine & Homework Checklist Generator"
-      intro="Build a printable routine checklist in two minutes: pick a ready-made morning, after-school, or bedtime routine, adjust the times and steps, choose your days — then print it or save it as a PDF."
+      intro="Build a printable routine checklist in two minutes: start from one of seven ready-made routines — morning, after-school, bedtime, nightly reading, subject blocks, working-parent evenings, or two kids with one parent — adjust the times and steps, choose your days, then print it or save it as a PDF."
       jsonLd={toolJsonLd({
         path: PATH,
         name: 'Routine & Homework Checklist Generator',
@@ -58,7 +58,7 @@ export default function Page() {
     >
       <section className="section" id="templates">
         <div className="section-heading">
-          <h2>Three routines families actually keep</h2>
+          <h2>Seven routines families actually keep</h2>
           <p>Each template loads into the generator above with one click — change any time or step before you print.</p>
         </div>
         <div className="problem-grid">
@@ -101,7 +101,12 @@ export default function Page() {
         <p className="tool-body-more">
           For the full design — why the after-school block matters most and how to troubleshoot a routine that keeps
           collapsing — read our <Link href="/guides/after-school-homework-routine">after-school homework routine
-          guide</Link>. Pair this checklist with the{' '}
+          guide</Link>. The scenario templates have their own deep dives: the{' '}
+          <Link href="/guides/reading-homework-routine">reading homework routine</Link> behind the reading log, the{' '}
+          <Link href="/guides/homework-routine-working-parents">working parents homework routine</Link> behind the
+          6-to-8 window, and the{' '}
+          <Link href="/guides/homework-with-multiple-kids">multiple kids homework guide</Link> behind the staggered
+          blocks. Pair this checklist with the{' '}
           <Link href="/tools/reward-chart-generator">reward chart generator</Link> so finishing the routine earns
           something concrete, or the{' '}
           <Link href="/guides/weekly-homework-schedule-template">weekly homework schedule template</Link> for the

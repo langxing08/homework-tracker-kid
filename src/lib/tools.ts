@@ -26,6 +26,8 @@ export type ChartPreset = {
   /** Extra ready-made behaviors for this age band — one-tap additions in the generator. */
   library: { label: string; points: number }[];
   rewards: { daily: { label: string; cost: number }; weekly: { label: string; cost: number } };
+  /** Optional printed chart title for this preset (deep links load it into the title field). */
+  title?: string;
 };
 
 /** Pure-CSS print skins. Same chart, different printed look — zero behavior change. */
@@ -124,6 +126,34 @@ export const CHART_PRESETS: ChartPreset[] = [
       weekly: { label: 'Later weekend bedtime (+30 min) or weekend plans pick', cost: 45 },
     },
   },
+  {
+    id: 'goal-chart',
+    name: 'Weekly Goal Chart',
+    ages: 'Any age · process goals',
+    blurb: 'Semester goals translated into weekly process goals a child can actually earn — start speed, writing assignments down, finishing the list — with the hardest goal paying most.',
+    mode: 'points',
+    scale: 5,
+    days: [1, 2, 3, 4, 5],
+    behaviors: [
+      { label: 'Start homework by my agreed time', points: 3 },
+      { label: 'Write down every assignment at school', points: 2 },
+      { label: 'Finish the whole list before dinner', points: 4 },
+      { label: 'Bring my folder home — and back', points: 1 },
+    ],
+    library: [
+      { label: 'Ask the teacher one question when stuck', points: 3 },
+      { label: 'Work 15 minutes on the big project', points: 3 },
+      { label: 'Read my 20 minutes and log it', points: 2 },
+      { label: 'Check the portal for new assignments', points: 1 },
+      { label: 'Study 10 minutes for Friday’s quiz', points: 3 },
+      { label: 'Pack the backpack the night before', points: 1 },
+    ],
+    rewards: {
+      daily: { label: 'Pick the weekend movie tonight', cost: 12 },
+      weekly: { label: 'Choose the family weekend outing', cost: 45 },
+    },
+    title: 'My Weekly Goal Chart',
+  },
 ];
 
 // ------------------------------------------------------------------- routines
@@ -188,6 +218,66 @@ export const ROUTINE_PRESETS: RoutinePreset[] = [
       { time: '7:50', label: 'Backpack packed and by the door' },
       { time: '8:00', label: 'Reading time (20 minutes)' },
       { time: '8:20', label: 'Lights out' },
+    ],
+  },
+  {
+    id: 'reading-log',
+    name: 'Nightly Reading Log',
+    tag: 'Every night · 20 minutes',
+    blurb: 'The reading-homework loop as a checklist: pick the book, read the 20 minutes, write the log line, get it initialed, book back in the backpack.',
+    title: 'Nightly Reading Log',
+    days: [1, 2, 3, 4, 5, 6, 7],
+    steps: [
+      { time: '7:00', label: 'Pick tonight’s book — leave it on the pillow' },
+      { time: '7:15', label: 'Read for 20 minutes (alone or together)' },
+      { time: '7:35', label: 'Write the title and pages in my reading log' },
+      { time: '7:40', label: 'Grown-up initials the log line' },
+      { time: '7:45', label: 'Book back in the backpack' },
+    ],
+  },
+  {
+    id: 'subject-blocks',
+    name: 'Homework by Subject',
+    tag: 'School days · subject blocks',
+    blurb: 'One block per subject, hardest first — the version for kids whose list is really five assignments pretending to be one.',
+    title: 'Homework by Subject Checklist',
+    days: [1, 2, 3, 4, 5],
+    steps: [
+      { time: '4:00', label: 'Check the list — put the hardest subject first' },
+      { time: '4:05', label: 'Math block (the hardest one, first)' },
+      { time: '4:30', label: 'Reading block + reading log entry' },
+      { time: '4:50', label: 'Spelling and vocabulary block' },
+      { time: '5:05', label: 'Finish the list — pack everything in the backpack' },
+    ],
+  },
+  {
+    id: 'working-parent',
+    name: 'Working Parent Evenings',
+    tag: 'School days · the 6–8 window',
+    blurb: 'The routine for the hours between after-care pickup or the sitter handoff and bedtime: independent work first, the check-in call, then together-time on the hard parts.',
+    title: 'Working Parent Evening Checklist',
+    days: [1, 2, 3, 4, 5],
+    steps: [
+      { time: '6:00', label: 'Snack — then start the independent homework list' },
+      { time: '6:20', label: 'Check-in call from the parent still at work' },
+      { time: '6:45', label: 'Parent home — hard problems together' },
+      { time: '7:10', label: 'Finish, fix, and sign what needs signing' },
+      { time: '7:25', label: 'Pack backpack and pick tomorrow’s clothes' },
+    ],
+  },
+  {
+    id: 'two-kids',
+    name: 'Two Kids, One Parent',
+    tag: 'School days · staggered blocks',
+    blurb: 'Staggered blocks so one parent can run two homework sessions: Kid A gets the parent while Kid B works independently, then they swap.',
+    title: 'Two Kids, One Parent Checklist',
+    days: [1, 2, 3, 4, 5],
+    steps: [
+      { time: '4:15', label: 'Both kids: snack, papers out of the backpacks' },
+      { time: '4:30', label: 'Kid A with the parent — Kid B independent work' },
+      { time: '4:55', label: 'Swap: Kid B with the parent — Kid A finishes solo' },
+      { time: '5:20', label: 'Both: finish the lists, check the backpacks' },
+      { time: '5:40', label: 'Reset the table — free time earned' },
     ],
   },
 ];
@@ -276,6 +366,7 @@ export function chartPresetIssues(p: ChartPreset): string[] {
     if (!Number.isInteger(b.points) || b.points < 1 || b.points > p.scale)
       issues.push(`${p.id}: library points must be 1-${p.scale}`);
   }
+  if (p.title !== undefined && !p.title.trim()) issues.push(`${p.id}: empty preset title`);
   if (!p.days.length || p.days.length > 7) issues.push(`${p.id}: days 1-7 required`);
   if ([...p.days].sort().join() !== p.days.join()) issues.push(`${p.id}: days not sorted`);
   for (const [tier, r] of [['daily', p.rewards.daily], ['weekly', p.rewards.weekly]] as const) {
