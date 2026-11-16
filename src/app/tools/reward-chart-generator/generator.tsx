@@ -469,7 +469,7 @@ export default function RewardChartGenerator() {
                     ))}
                   </ol>
                 </section>
-                <p className="ft-divider" aria-hidden="true">then</p>
+                <p className="ft-divider" aria-hidden="true">↓ then</p>
                 <section className="ft-segment ft-then">
                   <h3>Then <small>— I get to…</small></h3>
                   <p className="ft-reward">{dailyReward || '…'}</p>
