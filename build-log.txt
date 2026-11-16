@@ -1,4 +1,11 @@
 
+## 2026-11-16 t_8be36e39 — A2 picture-routine preset（非读者视觉日程，D26/B26/L29）
+- Skill: mojie-frontend-redlines v1.0.0 已加载。emoji 说明：本卡明确要求“图标/emoji 替代纯文字”的儿童向图片模式，符合红线“儿童向声明可用”倾向；图标为系统 emoji 字符，零外部图标 CDN。
+- Change: src/lib/tools.ts RoutinePreset 步骤加可选 icon；新增 ROUTINE_PRESETS[7] id='picture-routine'（Ages 3–6 · non-readers，6 步全 emoji：🎒🍎🧸✏️📖🧺，days Mon–Fri）；routinePresetIssues 新增不变量“图标全有或全无 + 禁空图标”。generator.tsx 编辑行新增图标输入（maxLength 4）、打印表行渲染 .row-icon（24px，aria-hidden）。globals.css .routine-row 网格 4→5 列（含 480px 断点）。page.tsx：metadata/intro/h2 七→八、FAQ 新增“非读者能否用清单”与 Ages 3–12 修订、模板区新增 tool-body-more 段落链 ?preset=picture-routine 深链 + /guides/kindergarten-homework-routine + /guides/adhd-homework-guide + /guides/homework-station-ideas（未改任何 guides mdx）。/tools hub 描述同步。
+- Gates: eslint 0 errors（8 条存量 warning，非本次文件）；tsc --noEmit clean；vitest 249/249（较基线 247 新增 2 条：picture-routine 内容校验 + 图标不变量反例）。
+- Deploy: commit d489ffa（仅 staging），deploy:preview Version c75a6746-fa53-4356-aa86-140cd3e68377，index-check 52/52 PASS（IndexNow 16 条待发版时推）。
+- Staging 实测：?preset=picture-routine 深链 200；真浏览器（无头）确认 Picture Routine tab 选中、8 tabs、编辑器与打印表 6 行 emoji 齐全、时间 3:30–5:00；CDP Emulation print media：.print-sheet/.chart-table 可见、.generator-config display:none、row-icon 24px 可见。curl 关键词命中：Eight routines×2 / Picture Routine×20 / visual homework schedule×10 / 三条指南链接各×2 / preset=picture-routine×2 / Ages 3–12×4。
+
 ## 2026-10-21 P0 compliance hotfix: Plausible consent gate + /child exclusion + policy disclosure (t_0039734d)
 - Change: removed unconditional plausible.shipsolo.io Script from src/app/layout.tsx (was 5755d12, site-wide incl. /child, pre-dated policy); moved into src/components/optional-analytics.tsx behind the same consent gate as GA4 (renders only when consent=granted and pathname not /child*). Env overrides: NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL / NEXT_PUBLIC_PLAUSIBLE_DOMAIN.
 - Disclosure: legal.tsx (privacy + all LegalPage sections), cookies/page.tsx, privacy-policy-draft.md, modun-gate3-dataflow-ledger-v0.md §1.6 + §2 P0 entry. Privacy/Cookie "Last updated" -> October 21, 2026. Plausible retention written as 12 months (self-hosted default); [pending owner confirm in instance Settings — no API key on this machine].
