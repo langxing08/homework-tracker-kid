@@ -11,7 +11,7 @@ export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Free printable checklist maker for morning, after-school, bedtime, reading, subject-block, working-parent, and two-kids routines: set the times and steps, pick your days, preview it live, and print. Seven ready-made templates, no signup.',
+    'Free printable checklist maker for morning, after-school, bedtime, reading, subject-block, working-parent, two-kids, and picture routines: set the times and steps, pick your days, preview it live, and print. Eight ready-made templates including a visual homework schedule for non-readers, no signup.',
   ogImage: '/og/routine-checklist-generator.png',
 });
 
@@ -26,7 +26,11 @@ const FAQS: [string, string][] = [
   ],
   [
     'Which routine should we start with?',
-    'After-school. It is the block with the most friction and the clearest structure: decompress first, then homework, then the day is genuinely done. Add the morning routine once the after-school one runs itself, and the bedtime routine last — most families run all three within a month. The other four templates cover a specific week shape: the Nightly Reading Log for reading-homework kids, Homework by Subject for block-by-block lists, Working Parent Evenings for the 6-to-8 window, and Two Kids, One Parent for staggered blocks.',
+    'After-school. It is the block with the most friction and the clearest structure: decompress first, then homework, then the day is genuinely done. Add the morning routine once the after-school one runs itself, and the bedtime routine last — most families run all three within a month. The other five templates cover a specific week shape: the Nightly Reading Log for reading-homework kids, Homework by Subject for block-by-block lists, Working Parent Evenings for the 6-to-8 window, Two Kids One Parent for staggered blocks, and the Picture Routine for kids who cannot read yet.',
+  ],
+  [
+    "My child can't read yet. Will a checklist still work?",
+    'Yes — that is exactly what the Picture Routine template is for. It is a picture schedule: every step gets a big emoji (a snack, a pencil, a book) with a two-word label underneath, in the same after-school order as the classic routine. A four- or five-year-old follows the pictures and checks off each box without reading a single sentence — and you can swap any emoji for one your own child recognizes better. Open the Picture Routine tab in the generator above, adjust the pictures, then print. If you want the fuller version of this approach, our kindergarten homework routine guide walks the little years end to end, and the ADHD homework guide covers why a visual schedule works so well for busy brains. (Sticker-worthy completion deserves a payoff, too — the reward chart generator has a non-reader-friendly stars mode.)',
   ],
   [
     'How do I keep the chart working past week one?',
@@ -34,11 +38,11 @@ const FAQS: [string, string][] = [
   ],
   [
     'What ages is this checklist for?',
-    'Ages 5–12. Younger kids (5–7) use it as a visual schedule — check off each step with a marker or sticker as it happens. From about age 8, hand over the editing: kids who set their own step times follow them far more often than kids who are handed a chart.',
+    'Ages 3–12. Kids who cannot read yet (roughly 3–6) start with the Picture Routine template — big pictures, two-word labels. Younger readers (5–7) use any template as a visual schedule, checking off each step with a marker or sticker as it happens. From about age 8, hand over the editing: kids who set their own step times follow them far more often than kids who are handed a chart.',
   ],
   [
     'Can I edit the times and steps?',
-    'Yes — that is the point of a generator rather than a static PDF. Every template loads with one click, and then every time and every step is editable: rename a step, shift the times to match your family, add or delete steps, and choose which days appear on the printed chart.',
+    'Yes — that is the point of a generator rather than a static PDF. Every template loads with one click, and then every time, step, and picture is editable: rename a step, shift the times to match your family, swap an emoji for one your child knows better, add or delete steps, and choose which days appear on the printed chart.',
   ],
 ];
 
@@ -46,7 +50,7 @@ export default function Page() {
   return (
     <ToolPage
       h1="Routine & Homework Checklist Generator"
-      intro="Build a printable routine checklist in two minutes: start from one of seven ready-made routines — morning, after-school, bedtime, nightly reading, subject blocks, working-parent evenings, or two kids with one parent — adjust the times and steps, choose your days, then print it or save it as a PDF."
+      intro="Build a printable routine checklist in two minutes: start from one of eight ready-made routines — morning, after-school, bedtime, nightly reading, subject blocks, working-parent evenings, two kids with one parent, or a picture routine for non-readers — adjust the times and steps, choose your days, then print it or save it as a PDF."
       jsonLd={toolJsonLd({
         path: PATH,
         name: 'Routine & Homework Checklist Generator',
@@ -58,7 +62,7 @@ export default function Page() {
     >
       <section className="section" id="templates">
         <div className="section-heading">
-          <h2>Seven routines families actually keep</h2>
+          <h2>Eight routines families actually keep</h2>
           <p>Each template loads into the generator above with one click — change any time or step before you print.</p>
         </div>
         <div className="problem-grid">
@@ -71,13 +75,24 @@ export default function Page() {
               <ul className="preset-behaviors">
                 {p.steps.map((s) => (
                   <li key={s.label}>
-                    <strong>{s.time}</strong> · {s.label}
+                    <strong>{s.time}</strong> · {s.icon ? `${s.icon} ` : ''}{s.label}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
+        <p className="tool-body-more">
+          The last one deserves a word: the Picture Routine is a visual homework schedule — every step is a picture a
+          non-reader can follow — and it loads straight into the generator via the{' '}
+          <Link href={`${PATH}?preset=picture-routine`}>picture routine template link</Link>. Swap any emoji for one
+          your own child knows better before you print. For the full little-years playbook behind it, read the{' '}
+          <Link href="/guides/kindergarten-homework-routine">kindergarten homework routine guide</Link>; for why a
+          visual schedule calms busy brains, the <Link href="/guides/adhd-homework-guide">ADHD homework guide</Link>{' '}
+          covers the research. And a chart only works where it lives — the{' '}
+          <Link href="/guides/homework-station-ideas">homework station setup checklist</Link> tells you where to hang
+          it and what belongs next to it.
+        </p>
       </section>
 
       <section className="section section-alt">

@@ -12,6 +12,12 @@
 
 export type ChartMode = 'stars' | 'points';
 
+/**
+ * Printed layout family for a preset. 'grid' (default) is the behaviors × days
+ * chart; the others are lightweight variant cards rendered by the same generator.
+ */
+export type ChartVariant = 'grid' | 'first-then' | 'coupons' | 'punch-card';
+
 export type ChartPreset = {
   id: string;
   name: string;
@@ -28,6 +34,12 @@ export type ChartPreset = {
   rewards: { daily: { label: string; cost: number }; weekly: { label: string; cost: number } };
   /** Optional printed chart title for this preset (deep links load it into the title field). */
   title?: string;
+  /** Printed layout variant (defaults to 'grid'). */
+  variant?: ChartVariant;
+  /** Coupon texts for the 'coupons' variant (4–9 cut-out coupons per sheet). */
+  coupons?: string[];
+  /** Punch circle count for the 'punch-card' variant (5–20). */
+  punches?: number;
 };
 
 /** Pure-CSS print skins. Same chart, different printed look — zero behavior change. */
@@ -154,6 +166,208 @@ export const CHART_PRESETS: ChartPreset[] = [
     },
     title: 'My Weekly Goal Chart',
   },
+  {
+    id: 'token-board',
+    name: 'Token Board',
+    ages: 'Ages 4–9 · token economy',
+    blurb: 'The classic token board: one token per slot for the day’s must-dos, counted together at bedtime and traded for rewards — the bridge between stickers and real points.',
+    mode: 'points',
+    scale: 3,
+    days: [1, 2, 3, 4, 5],
+    behaviors: [
+      { label: 'Get my homework out — no reminders', points: 1 },
+      { label: 'Work through my homework list', points: 3 },
+      { label: 'Put finished work in my backpack', points: 1 },
+      { label: 'Read my 20 minutes', points: 2 },
+    ],
+    library: [
+      { label: 'Hang my backpack up after school', points: 1 },
+      { label: 'Do my hardest subject first', points: 3 },
+      { label: 'Practice my spelling words', points: 2 },
+      { label: 'Clean up my homework spot', points: 1 },
+      { label: 'Get ready for tomorrow the night before', points: 1 },
+    ],
+    rewards: {
+      daily: { label: 'Trade 5 tokens for a small pick — sticker, treat, or 15 minutes of play', cost: 5 },
+      weekly: { label: 'Trade 20 tokens for the weekend reward', cost: 20 },
+    },
+    title: 'My Token Board',
+  },
+  {
+    id: 'first-then',
+    name: 'First–Then Board',
+    ages: 'Any age · low-friction starts',
+    blurb: 'Two segments, no math: FIRST the short work list, THEN the thing your child actually wants. The board that gets a reluctant starter to the table.',
+    mode: 'points',
+    scale: 2,
+    days: [1, 2, 3, 4, 5],
+    variant: 'first-then',
+    behaviors: [
+      { label: 'Finish my math page', points: 1 },
+      { label: 'Write my spelling words', points: 1 },
+      { label: 'Read for 10 minutes', points: 2 },
+    ],
+    library: [
+      { label: 'Finish tonight’s homework list', points: 2 },
+      { label: 'Write my reading log entry', points: 1 },
+      { label: 'Practice math facts for 5 minutes', points: 1 },
+      { label: 'Clean out my backpack', points: 1 },
+    ],
+    rewards: {
+      daily: { label: '15 minutes of screen time or outside play', cost: 4 },
+      weekly: { label: 'Pick the family movie', cost: 12 },
+    },
+    title: 'First–Then Reward Board',
+  },
+  {
+    id: 'screen-time-tokens',
+    name: 'Screen Time Tokens',
+    ages: 'Any age · printable coupons',
+    blurb: 'Screen time becomes a currency your child earns instead of a default they demand: printable tokens handed over only after the work is done.',
+    mode: 'points',
+    scale: 2,
+    days: [1, 2, 3, 4, 5],
+    variant: 'coupons',
+    behaviors: [
+      { label: 'Finish the whole homework list', points: 2 },
+      { label: 'Start homework by my agreed time', points: 1 },
+      { label: 'Read my 20 minutes and log it', points: 1 },
+    ],
+    library: [
+      { label: 'Do the hardest subject first', points: 2 },
+      { label: 'Put finished homework in my backpack', points: 1 },
+      { label: 'Study for tomorrow’s quiz', points: 2 },
+      { label: 'Clean up the homework spot', points: 1 },
+    ],
+    rewards: {
+      daily: { label: 'One screen time token', cost: 4 },
+      weekly: { label: 'Two bonus tokens for a full week', cost: 15 },
+    },
+    coupons: [
+      '15 minutes of screen time',
+      '30 minutes of screen time',
+      'Pick the show we watch together',
+      'One episode on a school night',
+      'Saturday morning screens before breakfast',
+      'Movie night — I pick the movie',
+    ],
+    title: 'Screen Time Reward Tokens',
+  },
+  {
+    id: 'reward-schedule',
+    name: 'Daily & Weekly Rewards',
+    ages: 'Any age · two-tier rhythm',
+    blurb: 'A chart built around the reward rhythm itself: a small same-day payout that keeps momentum, a Friday payout that teaches waiting — and behaviors priced to fill both.',
+    mode: 'points',
+    scale: 4,
+    days: [1, 2, 3, 4, 5],
+    behaviors: [
+      { label: 'Start homework by my start time', points: 2 },
+      { label: 'Finish the day’s list before dinner', points: 4 },
+      { label: 'Write down every assignment', points: 1 },
+      { label: 'Pack the backpack at night', points: 1 },
+    ],
+    library: [
+      { label: 'Work 15 minutes on the big project', points: 2 },
+      { label: 'Study for Friday’s quiz', points: 3 },
+      { label: 'Read my 20 minutes', points: 1 },
+      { label: 'Check the school portal for new work', points: 1 },
+      { label: 'Re-pack the pencil case', points: 1 },
+    ],
+    rewards: {
+      daily: { label: 'Tonight’s pick — dessert choice or 15 extra minutes before bed', cost: 8 },
+      weekly: { label: 'Friday’s pick — family outing, movie, or friend time', cost: 30 },
+    },
+    title: 'Daily & Weekly Reward Chart',
+  },
+  {
+    id: 'homework-coupons',
+    name: 'Homework Reward Coupons',
+    ages: 'Ages 5–12 · coupon book',
+    blurb: 'Six cut-out coupons kids love to hold: hand one over when the homework week goes well and let your child spend it like real money — the reward that never gets forgotten at scoring time.',
+    mode: 'points',
+    scale: 2,
+    days: [1, 2, 3, 4, 5],
+    variant: 'coupons',
+    behaviors: [
+      { label: 'Finish the whole week’s homework list', points: 2 },
+      { label: 'Start without being asked', points: 1 },
+      { label: 'Keep my log up to date', points: 1 },
+    ],
+    library: [
+      { label: 'Do the hardest subject first all week', points: 2 },
+      { label: 'No missing assignments this week', points: 2 },
+      { label: 'Read every night', points: 1 },
+      { label: 'Pack the backpack every night', points: 1 },
+    ],
+    rewards: {
+      daily: { label: 'One coupon from the book', cost: 6 },
+      weekly: { label: 'Any coupon — plus pick next week’s set', cost: 20 },
+    },
+    coupons: [
+      'Skip one chore tonight',
+      'Pick the family movie',
+      '20 extra minutes before bedtime',
+      'Choose Friday dinner',
+      'A trip to the ice cream shop',
+      'Friend over this weekend',
+    ],
+    title: 'Homework Reward Coupons',
+  },
+  {
+    id: 'punch-card',
+    name: 'Homework Punch Card',
+    ages: 'Any age · ten sessions',
+    blurb: 'The coffee-card trick, homework edition: one punch per finished session, and a full card earns the big reward. No nightly scoring — the card keeps the score itself.',
+    mode: 'points',
+    scale: 2,
+    days: [1, 2, 3, 4, 5],
+    variant: 'punch-card',
+    punches: 10,
+    behaviors: [
+      { label: 'Finish tonight’s whole homework list', points: 1 },
+      { label: 'Start by my agreed start time', points: 1 },
+      { label: 'Read my 20 minutes', points: 1 },
+    ],
+    library: [
+      { label: 'Finish the hardest subject first', points: 1 },
+      { label: 'Put finished work in the backpack', points: 1 },
+      { label: 'Clean up the homework spot', points: 1 },
+      { label: 'Log my reading', points: 1 },
+    ],
+    rewards: {
+      daily: { label: 'One punch on the card', cost: 1 },
+      weekly: { label: 'Full card trades for the big reward', cost: 10 },
+    },
+    title: 'Homework Punch Reward Card',
+  },
+  {
+    id: 'reading',
+    name: 'Reading Reward Chart',
+    ages: 'Ages 5–10 · nightly reading',
+    blurb: 'The nightly 20-minute loop as a chart — read, log the title, get it initialed, book back in the backpack — with rewards that fund more reading.',
+    mode: 'stars',
+    scale: 2,
+    days: [1, 2, 3, 4, 5, 6, 7],
+    behaviors: [
+      { label: 'Read my 20 minutes', points: 2 },
+      { label: 'Write the log line (title + pages)', points: 1 },
+      { label: 'Get my log initialed', points: 1 },
+      { label: 'Book back in the backpack', points: 1 },
+    ],
+    library: [
+      { label: 'Read a chapter out loud to a grown-up', points: 2 },
+      { label: 'Read to a younger sibling', points: 2 },
+      { label: 'Pick tomorrow’s book tonight', points: 1 },
+      { label: 'Finish a chapter book this week', points: 2 },
+      { label: 'Look up one new word from my reading', points: 1 },
+    ],
+    rewards: {
+      daily: { label: 'One extra bedtime story', cost: 5 },
+      weekly: { label: 'Pick the next book — store or library trip', cost: 20 },
+    },
+    title: 'My Reading Reward Chart',
+  },
 ];
 
 // ------------------------------------------------------------------- routines
@@ -169,7 +383,8 @@ export type RoutinePreset = {
   title: string;
   /** ISO weekday numbers: 1 = Monday … 7 = Sunday */
   days: number[];
-  steps: { time: string; label: string }[];
+  /** Optional emoji/picture per step — the non-reader mode (picture-routine). */
+  steps: { time: string; label: string; icon?: string }[];
 };
 
 export const ROUTINE_PRESETS: RoutinePreset[] = [
@@ -278,6 +493,23 @@ export const ROUTINE_PRESETS: RoutinePreset[] = [
       { time: '4:55', label: 'Swap: Kid B with the parent — Kid A finishes solo' },
       { time: '5:20', label: 'Both: finish the lists, check the backpacks' },
       { time: '5:40', label: 'Reset the table — free time earned' },
+    ],
+  },
+  {
+    id: 'picture-routine',
+    name: 'Picture Routine',
+    tag: 'Ages 3–6 · non-readers',
+    blurb:
+      'A visual homework schedule for kids who cannot read yet: every step is a big picture with a two-word label, in the same after-school order — snack, play, homework, story — so a four-year-old can follow the chart without a single sentence on it.',
+    title: 'My Picture Routine',
+    days: [1, 2, 3, 4, 5],
+    steps: [
+      { time: '3:30', icon: '🎒', label: 'Backpack away' },
+      { time: '3:40', icon: '🍎', label: 'Snack' },
+      { time: '3:55', icon: '🧸', label: 'Play break' },
+      { time: '4:20', icon: '✏️', label: 'Homework time' },
+      { time: '4:45', icon: '📖', label: 'Story time' },
+      { time: '5:00', icon: '🧺', label: 'Pack up' },
     ],
   },
 ];
@@ -394,6 +626,13 @@ export function routinePresetIssues(p: RoutinePreset): string[] {
   }
   if (!p.days.length || p.days.length > 7) issues.push(`${p.id}: days 1-7 required`);
   if ([...p.days].sort().join() !== p.days.join()) issues.push(`${p.id}: days not sorted`);
+  // Icon mode is all-or-nothing per preset: a picture chart where some steps
+  // have pictures and some only text defeats the non-reader it is built for.
+  const iconCount = p.steps.filter((s) => (s.icon ?? '').trim()).length;
+  if (iconCount > 0 && iconCount !== p.steps.length) issues.push(`${p.id}: icons must be set on every step or none`);
+  for (const s of p.steps) {
+    if (s.icon !== undefined && !s.icon.trim()) issues.push(`${p.id}: empty step icon`);
+  }
   return issues;
 }
 

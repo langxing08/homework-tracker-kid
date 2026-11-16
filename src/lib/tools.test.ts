@@ -91,8 +91,8 @@ describe('contract presets', () => {
 });
 
 describe('routine presets', () => {
-  it('has exactly seven templates with unique ids', () => {
-    expect(ROUTINE_PRESETS).toHaveLength(7);
+  it('has exactly eight templates with unique ids', () => {
+    expect(ROUTINE_PRESETS).toHaveLength(8);
     expect(ROUTINE_PRESETS.map((p) => p.id)).toEqual([
       'morning',
       'after-school',
@@ -101,6 +101,7 @@ describe('routine presets', () => {
       'subject-blocks',
       'working-parent',
       'two-kids',
+      'picture-routine',
     ]);
   });
 
@@ -116,6 +117,7 @@ describe('routine presets', () => {
     expect(ROUTINE_PRESETS[4].days).toEqual([1, 2, 3, 4, 5]);
     expect(ROUTINE_PRESETS[5].days).toEqual([1, 2, 3, 4, 5]);
     expect(ROUTINE_PRESETS[6].days).toEqual([1, 2, 3, 4, 5]);
+    expect(ROUTINE_PRESETS[7].days).toEqual([1, 2, 3, 4, 5]);
   });
 
   it('after-school preset includes the homework steps', () => {
@@ -150,6 +152,32 @@ describe('routine presets', () => {
     const labels = ROUTINE_PRESETS[6].steps.map((s) => s.label).join(' ');
     expect(labels).toMatch(/Swap/);
     expect(labels).toMatch(/Kid A with the parent/);
+  });
+
+  it('picture-routine preset is a picture schedule a non-reader can follow (D26/B26-adjacent/L29)', () => {
+    const p = ROUTINE_PRESETS[7];
+    expect(p.id).toBe('picture-routine');
+    // every step carries a picture — icons are all-or-nothing by invariant
+    for (const s of p.steps) expect((s.icon ?? '').trim().length).toBeGreaterThan(0);
+    // labels stay two-word short so the picture, not the sentence, carries the step
+    for (const s of p.steps) expect(s.label.split(/\s+/).length).toBeLessThanOrEqual(3);
+    // the after-school arc is recognizable: snack, homework, story
+    const labels = p.steps.map((s) => s.label).join(' ');
+    expect(labels).toMatch(/Snack/);
+    expect(labels).toMatch(/Homework time/);
+    expect(labels).toMatch(/Story time/);
+  });
+
+  it('icon invariants reject half-pictured presets and empty icons', () => {
+    const base = ROUTINE_PRESETS[7];
+    const halfPictured = { ...base, steps: base.steps.map((s, i) => (i === 0 ? { ...s, icon: undefined } : s)) };
+    expect(routinePresetIssues(halfPictured as (typeof ROUTINE_PRESETS)[number])).toContain(
+      'picture-routine: icons must be set on every step or none',
+    );
+    const emptyIcon = { ...base, steps: [...base.steps, { time: '5:10', label: 'Extra', icon: '  ' }] };
+    expect(routinePresetIssues(emptyIcon as (typeof ROUTINE_PRESETS)[number])).toContain(
+      'picture-routine: empty step icon',
+    );
   });
 });
 

@@ -5,11 +5,11 @@ import { DAY_LABELS, DAY_SHORT, ROUTINE_PRESETS, dayIndex } from '@/lib/tools';
 
 const AUTH_URL = '/api/auth/google/login?redirectTo=%2Fapp%2Fprogress';
 
-type Step = { id: number; time: string; label: string };
+type Step = { id: number; time: string; label: string; icon?: string };
 
 let nextId = 1;
-const toSteps = (rows: { time: string; label: string }[]): Step[] =>
-  rows.map((r) => ({ id: nextId++, time: r.time, label: r.label }));
+const toSteps = (rows: { time: string; label: string; icon?: string }[]): Step[] =>
+  rows.map((r) => ({ id: nextId++, time: r.time, label: r.label, icon: r.icon }));
 
 const initial = ROUTINE_PRESETS[1]; // After-School Routine — the classic default
 
@@ -117,6 +117,14 @@ export default function RoutineChecklistGenerator() {
                     onChange={(e) => setStep(s.id, { time: e.target.value })}
                   />
                   <input
+                    aria-label={`Picture for step ${i + 1} (emoji, optional)`}
+                    className="routine-icon"
+                    value={s.icon ?? ''}
+                    maxLength={4}
+                    placeholder="🙂"
+                    onChange={(e) => setStep(s.id, { icon: e.target.value })}
+                  />
+                  <input
                     aria-label={`Step ${i + 1}`}
                     value={s.label}
                     maxLength={56}
@@ -203,6 +211,7 @@ export default function RoutineChecklistGenerator() {
                     .map((s) => (
                       <tr key={s.id}>
                         <th scope="row">
+                          {s.icon?.trim() && <span className="row-icon" aria-hidden="true">{s.icon.trim()}</span>}
                           {s.time.trim() && <span className="row-time">{s.time.trim()}</span>}
                           {s.label}
                         </th>
