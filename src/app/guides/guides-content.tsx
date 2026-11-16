@@ -50,6 +50,7 @@ export const GUIDE_GROUPS: { id: string; title: string; blurb: string; slugs: st
       'homework-routine-working-parents',
       'homework-with-multiple-kids',
       'homework-two-households',
+      'makeup-homework',
       'homework-folder-system',
       'homework-station-ideas',
       'new-semester-homework-reset',

@@ -32,7 +32,8 @@
 | 批 3 工具件 A1 v2 | ✅ done（t_66517c99，墨界，墨帅核验通过：三档分龄+4 皮肤+320px 零溢出+打印白页存量 bug 修复实证（printToPDF 非空白）、FAQ 7、vitest 214/214，commit 4bd9583）；**批 3 全齐，staging 待老板批上生产** | 墨界 | done |
 | P0 热修 GA4 dataLayer | ✅ done（t_a290400a，墨界，墨帅生产实测：命令形式改官方 arguments 对象+shim 先行，gtag.js 确认消费队列（gtm.uniqueEventId 递增），修复前零 collect 静默瘫痪；afefcac→生产 c148418d，10-23）；统计自 10-23 恢复累计 | 墨界 | done |
 | 批 4 工具扩展+工程件 | ✅ done（t_59355ddb，墨界，墨帅核验通过：A2 preset×7+深链、A1 goal preset、NS-2 evergreen 倒计时、index-check 脚本实跑 PASS 并入部署流水线，commit f6c6491） | 墨界 | done |
-| 批 4 内容 ×11 | 假期簇抢 12 月峰+季节页占位+3 升级件（t_09b4ccb9 running，崩溃已自动接续） | 墨引 | running |
+| 批 4 内容 ×11 | ✅ done（t_09b4ccb9，墨引，墨帅核验通过：6 新指南 staging 全 200+3 升级件+vitest 243/243，commit 707bd19）；**批 4 全齐待发版**。附注：批 3 已在生产（45 URL 实测健康，墨帅 10-25 补 IndexNow 51/51） | 墨引 | done |
+| 竞品内链锚文本情报 | ✅ done（t_b3e5b259，墨引，墨帅核验通过：10 站 40 页实抓+我站 6 页对照，原始数据交叉复算一致）：友商=「裸词骨架+语境从句血肉」双轨（约4:5）；我站三大缺口=精确主词锚灌 hub（≈0）/同目标多锚变体（缺）/guide 后缀锚 23% 偏高。§6 七条锚规范自批 5 起入每批验收标准 | 墨引 | done |
 | wrangler observability | 可选加固：日志留存 | 墨枢 | 低优先级 |
 
 ## 二、已完成归档索引（不重建卡，查证按路径）
