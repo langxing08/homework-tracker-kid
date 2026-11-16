@@ -34,6 +34,9 @@
 | 批 4 工具扩展+工程件 | ✅ done（t_59355ddb，墨界，墨帅核验通过：A2 preset×7+深链、A1 goal preset、NS-2 evergreen 倒计时、index-check 脚本实跑 PASS 并入部署流水线，commit f6c6491） | 墨界 | done |
 | 批 4 内容 ×11 | ✅ done（t_09b4ccb9，墨引，墨帅核验通过：6 新指南 staging 全 200+3 升级件+vitest 243/243，commit 707bd19）；**批 4 全齐待发版**。附注：批 3 已在生产（45 URL 实测健康，墨帅 10-25 补 IndexNow 51/51） | 墨引 | done |
 | 竞品内链锚文本情报 | ✅ done（t_b3e5b259，墨引，墨帅核验通过：10 站 40 页实抓+我站 6 页对照，原始数据交叉复算一致）：友商=「裸词骨架+语境从句血肉」双轨（约4:5）；我站三大缺口=精确主词锚灌 hub（≈0）/同目标多锚变体（缺）/guide 后缀锚 23% 偏高。§6 七条锚规范自批 5 起入每批验收标准 | 墨引 | done |
+| 批 5 纵深与互链 | ✅ 内容件 done（t_e0c23d34，墨引，墨帅核验通过：makeup 新页+7 升级，锚规范①②③首批落地实测全中，vitest 247/247，commit 715f120 staging）；工具卡 t_3dc04cb5/t_8be3 在跑，齐后待发版 | 墨引 | done（等工具卡） |
+| 批 5 工具×A2 picture preset | ✅ done（t_8be36e39，墨界，墨帅核验通过：picture-routine 第 8 套 preset 深链实测+6 步 emoji 图标预览+320px 零溢出）；剩 t_3dc04cb5（A1 B26） | 墨界 | done |
+| 批 5 工具×A1 变体批 | ✅ done（t_3dc04cb5，墨界，墨帅核验通过：preset 4→11+三版式 first-then/coupons/punch-card 深链实测、320px 零溢出、vitest 255/255，commit 868e9af+4ef8077）；**批 5 全齐——批 4+5 合并待老板「上」** | 墨界 | done |
 | wrangler observability | 可选加固：日志留存 | 墨枢 | 低优先级 |
 
 ## 二、已完成归档索引（不重建卡，查证按路径）
