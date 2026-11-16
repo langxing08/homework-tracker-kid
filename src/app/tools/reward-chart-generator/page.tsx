@@ -11,7 +11,7 @@ export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Free homework reward chart maker with age presets for preschool, 6–8 and 9–12, plus a Weekly Goal Chart preset — pick behaviors, days, stars or points, four print themes, and rewards. No signup, ready in two minutes.',
+    'Free homework reward chart maker with 11 printable templates: age presets (3–5, 6–8, 9–12), goal chart, token board, first–then board, screen time tokens, reward coupons and a punch card. No signup, ready in two minutes.',
   ogImage: '/og/reward-chart-generator.png',
 });
 
@@ -22,7 +22,11 @@ const FAQS: [string, string][] = [
   ],
   [
     'What ages is the reward chart generator for?',
-    'Three age presets cover preschool (ages 3–5, stars, two-point scale), ages 6–8 (first real points on a 1–3 scale), and ages 9–12 (a grown-up 1–5 scale with autonomy rewards). A fourth preset, the Weekly Goal Chart, works at any age: it turns semester goals into weekly process goals a child can actually earn. Each preset also ships a library of extra behaviors you can add with one tap. Pick the closest one and edit anything — the presets are a starting point, not a rule.',
+    'Three age presets cover preschool (ages 3–5, stars, two-point scale), ages 6–8 (first real points on a 1–3 scale), and ages 9–12 (a grown-up 1–5 scale with autonomy rewards). The rest of the template family works at any age: a Weekly Goal Chart for semester goals, a Token Board for the sticker-to-points bridge, a First–Then Board for reluctant starters, screen time tokens and homework coupons to cut out, and a ten-punch punch card. Each preset also ships a library of extra behaviors you can add with one tap. Pick the closest one and edit anything — the presets are a starting point, not a rule.',
+  ],
+  [
+    'Can I print reward coupons, screen time tokens, or a punch card?',
+    'Yes — pick the Screen Time Tokens or Homework Reward Coupons template and the generator prints a full sheet of cut-out coupons (dashed lines included), each one a reward your child holds and spends like real money. The Punch Card template prints a ten-punch card instead: one punch per finished homework session, and a full card earns the big reward. Coupons work best for rewards that feel like currency; the punch card works best when nightly scoring is the part that keeps falling apart.',
   ],
   [
     'Can I use this as a goal chart for the semester?',
@@ -54,7 +58,7 @@ export default function Page() {
   return (
     <ToolPage
       h1="Homework Reward Chart Generator"
-      intro="Build a reward chart in two minutes: pick a preset — preschool, ages 6–8, ages 9–12, or a Weekly Goal Chart for semester goals — choose your days and a print theme, set the rewards, then print it or save it as a PDF. Nothing to sign up for."
+      intro="Build a reward chart in two minutes: eleven templates — three age bands, a goal chart, a token board, a first–then board, screen time tokens, two coupon sheets, a punch card and a reading chart — then print it or save it as a PDF. Nothing to sign up for."
       jsonLd={toolJsonLd({
         path: PATH,
         name: 'Homework Reward Chart Generator',
@@ -65,11 +69,11 @@ export default function Page() {
     >
       <section className="section" id="templates">
         <div className="section-heading">
-          <h2>Four presets, one chart each</h2>
+          <h2>Eleven templates, one generator</h2>
           <p>
-            Every preset loads into the generator above with one click — three written for an age band with a point
-            scale that grows with it, plus a Weekly Goal Chart for semester goals — and each ships a library of extra
-            behaviors you can quick-add before you print.
+            Every template loads into the generator above with one click — three written for an age band with a point
+            scale that grows with it, plus a goal chart, a token board, a first–then board, cut-out coupon sheets, a
+            punch card and a reading chart. Each ships a library of extra behaviors you can quick-add before you print.
           </p>
         </div>
         <div className="problem-grid">
@@ -79,16 +83,34 @@ export default function Page() {
                 {p.name} <span className="preset-ages">({p.ages})</span>
               </h3>
               <p>{p.blurb}</p>
-              <ul className="preset-behaviors">
-                {p.behaviors.map((b) => (
-                  <li key={b.label}>
-                    {b.label} <strong>· {p.mode === 'stars' ? `${b.points}★` : `${b.points} pts`}</strong>
+              {p.variant === 'coupons' && p.coupons ? (
+                <ul className="preset-behaviors">
+                  {p.coupons.slice(0, 4).map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                  <li>
+                    + {p.coupons.length - 4} more coupons on the printable sheet
                   </li>
-                ))}
-                <li>
-                  + {p.library.length} more behaviors in the {p.ages} quick-add library
-                </li>
-              </ul>
+                </ul>
+              ) : p.variant === 'punch-card' ? (
+                <ul className="preset-behaviors">
+                  {p.behaviors.slice(0, 3).map((b) => (
+                    <li key={b.label}>{b.label}</li>
+                  ))}
+                  <li>+ {p.punches} punch circles — one per finished session</li>
+                </ul>
+              ) : (
+                <ul className="preset-behaviors">
+                  {p.behaviors.map((b) => (
+                    <li key={b.label}>
+                      {b.label} <strong>· {p.mode === 'stars' ? `${b.points}★` : `${b.points} pts`}</strong>
+                    </li>
+                  ))}
+                  <li>
+                    + {p.library.length} more behaviors in the {p.ages} quick-add library
+                  </li>
+                </ul>
+              )}
             </div>
           ))}
         </div>

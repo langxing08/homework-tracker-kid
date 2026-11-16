@@ -465,6 +465,35 @@ fieldset.field { border: none; padding: 0; margin: 0 0 14px; }
 .sheet-foot { margin-top: 12px; font-size: 13px; color: var(--hearth-muted); }
 .sheet-foot p { margin: 4px 0; }
 .sheet-week-total { font-size: 14px; }
+/* reward chart variant cards: first-then board */
+.behavior-row.no-points { grid-template-columns: 26px minmax(0,1fr) 40px; }
+.ft-board { display: grid; gap: 12px; margin-top: 8px; }
+.ft-segment { border: 2px solid var(--t-accent); border-radius: 12px; padding: 18px 20px; }
+.ft-segment h3 { margin: 0 0 12px; font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--t-accent); }
+.ft-segment h3 small { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--t-head); font-size: 13px; }
+.ft-then { background: var(--t-tint); text-align: center; }
+.ft-list { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
+.ft-list li { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; align-items: center; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.ft-check { display: inline-block; width: 26px; height: 26px; border: 2px solid var(--t-border); border-radius: 7px; background: var(--t-tint); }
+.ft-divider { margin: 0; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--t-accent); }
+.ft-reward { margin: 6px 0 2px; font: 600 24px var(--font-newsreader),serif; line-height: 1.3; }
+/* reward chart variant cards: coupon sheet */
+.coupon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 8px; }
+.coupon { border: 2px dashed var(--t-accent); border-radius: 12px; padding: 16px 14px; display: grid; gap: 7px; justify-items: center; text-align: center; background: var(--t-tint); }
+.coupon-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--t-head); }
+.coupon-text { font: 600 18px var(--font-newsreader),serif; line-height: 1.3; }
+.coupon-sign { font-size: 11.5px; color: var(--hearth-muted); }
+.coupon-earn { margin: 14px 0 0; font-size: 13px; color: var(--hearth-muted); }
+.coupon-cut { margin: 6px 0 0; font-size: 12px; color: var(--hearth-muted); text-align: center; }
+/* reward chart variant cards: punch card */
+.punch-subhead { margin: 8px 0 6px; font-size: 15px; font-weight: 800; color: var(--t-accent); }
+.punch-tasks { margin: 0 0 14px; padding-left: 20px; font-size: 14.5px; font-weight: 600; line-height: 1.7; }
+.punch-circles { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.punch-circle { width: 44px; height: 44px; border: 2px solid var(--t-accent); border-radius: 50%; display: grid; place-items: center; background: var(--t-tint); }
+.punch-circle small { font-size: 13px; font-weight: 700; color: var(--t-head); }
+.punch-reward { margin: 0; font-size: 15px; }
+.punch-reward strong { font: 600 18px var(--font-newsreader),serif; }
+.punch-sign { margin: 12px 0 0; font-size: 13px; color: var(--hearth-muted); }
 /* contract sheet */
 .contract-sheet h3 { font: 600 17px var(--font-newsreader),serif; margin: 18px 0 6px; }
 .contract-title { font: 600 30px var(--font-newsreader),serif; margin: 0 0 10px; text-align: center; }
@@ -511,6 +540,7 @@ fieldset.field { border: none; padding: 0; margin: 0 0 14px; }
   .generator-preview { position: static; display: block; }
   .generator-preview > *:not(.print-sheet) { display: none !important; }
   .chart-cell { height: 30px; }
+  .coupon, .ft-segment, .punch-circles { page-break-inside: avoid; }
   .contract-sheet h3, .contract-title { page-break-after: avoid; }
   .contract-signatures { page-break-inside: avoid; }
 }
@@ -523,6 +553,8 @@ fieldset.field { border: none; padding: 0; margin: 0 0 14px; }
   .preset-tabs { grid-template-columns: 1fr; }
   .behavior-row { grid-template-columns: 24px minmax(0,1fr) 40px; }
   .behavior-row select { grid-column: 2 / 4; min-height: 40px; }
+  .behavior-row.no-points select { grid-column: auto; }
+  .coupon-grid { grid-template-columns: 1fr; }
   .routine-row { grid-template-columns: 24px 62px 42px minmax(0,1fr) 38px; }
   .routine-row input { min-height: 40px; }
   .reward-row { grid-template-columns: minmax(0,1fr) 76px; }

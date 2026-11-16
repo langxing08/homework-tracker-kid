@@ -574,6 +574,9 @@ export const CONTRACT_PRESETS: ContractPreset[] = [
 
 // ------------------------------------------------------------------ validation
 
+/** Allowed printed layout variants (default 'grid'). */
+const CHART_VARIANTS: ChartVariant[] = ['grid', 'first-then', 'coupons', 'punch-card'];
+
 /** Invariants every chart preset must hold (asserted in tools.test.ts). */
 export function chartPresetIssues(p: ChartPreset): string[] {
   const issues: string[] = [];
@@ -599,6 +602,8 @@ export function chartPresetIssues(p: ChartPreset): string[] {
       issues.push(`${p.id}: library points must be 1-${p.scale}`);
   }
   if (p.title !== undefined && !p.title.trim()) issues.push(`${p.id}: empty preset title`);
+  if (p.title !== undefined && !/reward|chart|token|coupon/i.test(p.title))
+    issues.push(`${p.id}: preset title must contain a management word (reward/chart/token/coupon)`);
   if (!p.days.length || p.days.length > 7) issues.push(`${p.id}: days 1-7 required`);
   if ([...p.days].sort().join() !== p.days.join()) issues.push(`${p.id}: days not sorted`);
   for (const [tier, r] of [['daily', p.rewards.daily], ['weekly', p.rewards.weekly]] as const) {
@@ -606,6 +611,21 @@ export function chartPresetIssues(p: ChartPreset): string[] {
     if (!Number.isInteger(r.cost) || r.cost < 1) issues.push(`${p.id}: ${tier} reward cost must be >= 1`);
   }
   if (p.rewards.daily.cost >= p.rewards.weekly.cost) issues.push(`${p.id}: weekly reward must cost more than daily`);
+  const variant = p.variant ?? 'grid';
+  if (!CHART_VARIANTS.includes(variant)) issues.push(`${p.id}: unknown variant "${p.variant}"`);
+  if (variant === 'coupons') {
+    if (!p.coupons || p.coupons.length < 4 || p.coupons.length > 9)
+      issues.push(`${p.id}: coupons variant needs 4-9 coupons`);
+    else {
+      const couponTexts = p.coupons.map((c) => c.trim().toLowerCase());
+      if (couponTexts.some((c) => !c)) issues.push(`${p.id}: empty coupon text`);
+      if (new Set(couponTexts).size !== couponTexts.length) issues.push(`${p.id}: duplicate coupon text`);
+    }
+  }
+  if (variant === 'punch-card' && (!Number.isInteger(p.punches) || (p.punches as number) < 5 || (p.punches as number) > 20))
+    issues.push(`${p.id}: punch-card variant needs punches 5-20`);
+  if (variant !== 'coupons' && p.coupons !== undefined) issues.push(`${p.id}: coupons only allowed on the coupons variant`);
+  if (variant !== 'punch-card' && p.punches !== undefined) issues.push(`${p.id}: punches only allowed on the punch-card variant`);
   return issues;
 }
 

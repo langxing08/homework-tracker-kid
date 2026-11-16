@@ -11,13 +11,25 @@ import {
 import sitemap from '../app/sitemap';
 
 describe('reward chart presets', () => {
-  it('has exactly four templates with unique ids', () => {
-    expect(CHART_PRESETS).toHaveLength(4);
-    expect(new Set(CHART_PRESETS.map((p) => p.id)).size).toBe(4);
+  it('has exactly eleven templates with unique ids', () => {
+    expect(CHART_PRESETS).toHaveLength(11);
+    expect(new Set(CHART_PRESETS.map((p) => p.id)).size).toBe(11);
   });
 
-  it('three age-band presets first, goal-chart preset last', () => {
-    expect(CHART_PRESETS.map((p) => p.id)).toEqual(['preschool-3-5', 'early-grades-6-8', 'independence-9-12', 'goal-chart']);
+  it('three age-band presets first, then the template family in fixed order', () => {
+    expect(CHART_PRESETS.map((p) => p.id)).toEqual([
+      'preschool-3-5',
+      'early-grades-6-8',
+      'independence-9-12',
+      'goal-chart',
+      'token-board',
+      'first-then',
+      'screen-time-tokens',
+      'reward-schedule',
+      'homework-coupons',
+      'punch-card',
+      'reading',
+    ]);
     expect(CHART_PRESETS.slice(0, 3).map((p) => p.ages).join('|')).toBe('Ages 3–5|Ages 6–8|Ages 9–12');
   });
 
@@ -57,6 +69,56 @@ describe('reward chart presets', () => {
     // No preset may set an empty title (guard for the ?preset= deep link).
     for (const p of CHART_PRESETS) {
       if (p.title !== undefined) expect(p.title.trim().length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('reward chart variant family', () => {
+  const byId = (id: string) => CHART_PRESETS.find((p) => p.id === id)!;
+
+  it('variants split: seven grid charts, one first-then, two coupon sheets, one punch card', () => {
+    const counts = { grid: 0, 'first-then': 0, coupons: 0, 'punch-card': 0 } as Record<string, number>;
+    for (const p of CHART_PRESETS) counts[p.variant ?? 'grid'] += 1;
+    expect(counts).toEqual({ grid: 7, 'first-then': 1, coupons: 2, 'punch-card': 1 });
+  });
+
+  it('coupons presets ship 4–9 unique coupons (screen-time-tokens C35, homework-coupons L18)', () => {
+    for (const id of ['screen-time-tokens', 'homework-coupons']) {
+      const p = byId(id);
+      expect(p.variant).toBe('coupons');
+      expect(p.coupons!.length).toBeGreaterThanOrEqual(4);
+      expect(p.coupons!.length).toBeLessThanOrEqual(9);
+      expect(new Set(p.coupons!.map((c) => c.toLowerCase())).size).toBe(p.coupons!.length);
+    }
+    expect(byId('screen-time-tokens').coupons!.join(' ')).toMatch(/screen time/i);
+  });
+
+  it('first-then preset prints a two-segment board (C22)', () => {
+    const p = byId('first-then');
+    expect(p.variant).toBe('first-then');
+    expect(p.behaviors.length).toBeGreaterThanOrEqual(3);
+    expect(p.behaviors.length).toBeLessThanOrEqual(4);
+    expect(p.title).toBe('First–Then Reward Board');
+  });
+
+  it('punch-card preset ships a 5–20 punch count (L19)', () => {
+    const p = byId('punch-card');
+    expect(p.variant).toBe('punch-card');
+    expect(p.punches).toBeGreaterThanOrEqual(5);
+    expect(p.punches).toBeLessThanOrEqual(20);
+  });
+
+  it('reading preset exists with the deep-link id for the reading routine guide (B36/I10)', () => {
+    const p = byId('reading');
+    expect(p.variant ?? 'grid').toBe('grid');
+    expect(p.days).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(p.title).toBe('My Reading Reward Chart');
+    expect(p.behaviors.map((b) => b.label).join(' ')).toMatch(/Read my 20 minutes/);
+  });
+
+  it('every preset title carries a management word (reward/chart/token/coupon)', () => {
+    for (const p of CHART_PRESETS) {
+      if (p.title !== undefined) expect(p.title).toMatch(/reward|chart|token|coupon/i);
     }
   });
 });
