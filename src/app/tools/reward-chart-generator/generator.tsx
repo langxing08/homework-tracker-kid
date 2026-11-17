@@ -40,6 +40,8 @@ export default function RewardChartGenerator() {
   const [weeklyCost, setWeeklyCost] = useState(initial.rewards.weekly.cost);
   const [theme, setTheme] = useState(CHART_THEMES[0].id);
   const [printed, setPrinted] = useState(false);
+  const [certFor, setCertFor] = useState('');
+  const [certWeek, setCertWeek] = useState('');
 
   const unit = mode === 'stars' ? 'star' : 'pt';
   const plural = mode === 'stars' ? 'stars' : 'pts';
@@ -65,6 +67,8 @@ export default function RewardChartGenerator() {
     setWeeklyReward(p.rewards.weekly.label);
     setWeeklyCost(p.rewards.weekly.cost);
     setChartTitle(p.title ?? 'Homework Reward Chart');
+    setCertFor(p.scenarios?.[0] ?? '');
+    setCertWeek('');
   };
 
   // Deep link: /tools/reward-chart-generator?preset=<id> preloads that preset
@@ -106,6 +110,15 @@ export default function RewardChartGenerator() {
 
   return (
     <div className="generator" id="generator">
+      {/* The certificate prints on one landscape page — override the global
+          portrait @page rule only while this variant is active. */}
+      {variant === 'certificate' && (
+        <style
+          dangerouslySetInnerHTML={{
+            __html: '@media print { @page { size: landscape; margin: 12mm; } }',
+          }}
+        />
+      )}
       <div className="preset-tabs" role="tablist" aria-label="Ready-made templates">
         {CHART_PRESETS.map((p) => (
           <button
@@ -128,39 +141,94 @@ export default function RewardChartGenerator() {
       <div className="generator-grid">
         {/* ---------------- config ---------------- */}
         <div className="generator-config no-print">
-          <div className="app-card">
-            <h2>1 · Name the chart</h2>
-            <div className="field">
-              <label htmlFor="chart-title">Chart title</label>
-              <input id="chart-title" value={chartTitle} maxLength={40} onChange={(e) => setChartTitle(e.target.value)} />
-            </div>
-            <div className="field">
-              <label htmlFor="child-name">Child&rsquo;s name (optional)</label>
-              <input
-                id="child-name"
-                value={childName}
-                maxLength={20}
-                placeholder="e.g. Mia"
-                onChange={(e) => setChildName(e.target.value)}
-              />
-            </div>
-            <fieldset className="field">
-              <legend className="field-label">Print theme</legend>
-              <div className="day-picker">
-                {CHART_THEMES.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    className={`day-chip theme-chip theme-${t.id}${theme === t.id ? ' on' : ''}`}
-                    aria-pressed={theme === t.id}
-                    onClick={() => setTheme(t.id)}
-                  >
-                    {t.name} <small>{t.hint}</small>
-                  </button>
-                ))}
+          {variant === 'certificate' ? (
+            <div className="app-card">
+              <h2>1 · Fill it in</h2>
+              <div className="field">
+                <label htmlFor="child-name">Child&rsquo;s name</label>
+                <input
+                  id="child-name"
+                  value={childName}
+                  maxLength={20}
+                  placeholder="e.g. Mia"
+                  onChange={(e) => setChildName(e.target.value)}
+                />
               </div>
-            </fieldset>
-          </div>
+              <div className="field">
+                <label htmlFor="cert-scenario">What they finished</label>
+                <select
+                  id="cert-scenario"
+                  value={activePreset.scenarios?.includes(certFor) ? certFor : ''}
+                  onChange={(e) => setCertFor(e.target.value)}
+                >
+                  {activePreset.scenarios?.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                  <option value="">Write your own…</option>
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="cert-for">For completing</label>
+                <input
+                  id="cert-for"
+                  value={certFor}
+                  maxLength={80}
+                  placeholder="one sentence — the fact of what was finished"
+                  onChange={(e) => setCertFor(e.target.value)}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="cert-week">The week of</label>
+                <input
+                  id="cert-week"
+                  value={certWeek}
+                  maxLength={40}
+                  placeholder="e.g. November 9–15"
+                  onChange={(e) => setCertWeek(e.target.value)}
+                />
+              </div>
+              <p className="muted" style={{ fontSize: 13, margin: '10px 0 0' }}>
+                Prints one landscape page, black and white, with signature and date lines. One per mountain, not per
+                worksheet.
+              </p>
+            </div>
+          ) : (
+            <div className="app-card">
+              <h2>1 · Name the chart</h2>
+              <div className="field">
+                <label htmlFor="chart-title">Chart title</label>
+                <input id="chart-title" value={chartTitle} maxLength={40} onChange={(e) => setChartTitle(e.target.value)} />
+              </div>
+              <div className="field">
+                <label htmlFor="child-name">Child&rsquo;s name (optional)</label>
+                <input
+                  id="child-name"
+                  value={childName}
+                  maxLength={20}
+                  placeholder="e.g. Mia"
+                  onChange={(e) => setChildName(e.target.value)}
+                />
+              </div>
+              <fieldset className="field">
+                <legend className="field-label">Print theme</legend>
+                <div className="day-picker">
+                  {CHART_THEMES.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      className={`day-chip theme-chip theme-${t.id}${theme === t.id ? ' on' : ''}`}
+                      aria-pressed={theme === t.id}
+                      onClick={() => setTheme(t.id)}
+                    >
+                      {t.name} <small>{t.hint}</small>
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+          )}
 
           {variant === 'coupons' ? (
             <div className="app-card">
@@ -201,12 +269,12 @@ export default function RewardChartGenerator() {
                 </button>
               )}
             </div>
-          ) : (
+          ) : variant !== 'certificate' && (
             <div className="app-card">
               <h2>2 · Pick the behaviors</h2>
               <p className="muted" style={{ margin: '0 0 12px', fontSize: 14 }}>
                 {showPoints
-                  ? `3–5 behaviors your child controls. Points 1–${scaleMax} by difficulty — the hard one pays most.`
+                  ? `3–6 behaviors your child controls. Points 1–${scaleMax} by difficulty — the hard one pays most.`
                   : '3–5 short tasks for the FIRST side. Keep each one small enough to finish in one sitting.'}
               </p>
               <div className="behavior-rows">
@@ -216,7 +284,7 @@ export default function RewardChartGenerator() {
                     <input
                       aria-label={`Behavior ${i + 1}`}
                       value={b.label}
-                      maxLength={48}
+                      maxLength={60}
                       onChange={(e) => setBehavior(b.id, { label: e.target.value })}
                     />
                     {showPoints && (
@@ -488,6 +556,28 @@ export default function RewardChartGenerator() {
                 </div>
                 <p className="coupon-earn">Earned by finishing: {namedTasks.map((b) => b.label).join(' · ')}</p>
                 <p className="coupon-cut">Cut along the dashed lines — one coupon per reward.</p>
+              </div>
+            ) : variant === 'certificate' ? (
+              <div className="certificate-sheet">
+                <div className="cert-star" aria-hidden="true">⭐</div>
+                <h3 className="cert-title">Homework Completion Certificate</h3>
+                <p className="cert-sub">given for finishing what got started — all of it</p>
+                <p className="cert-label">This certificate is proudly presented to</p>
+                <p className="cert-name">{childName.trim() || '________________'}</p>
+                <p className="cert-label">for completing</p>
+                <p className="cert-for">{certFor.trim() || '________________________________'}</p>
+                <p className="cert-week">The week of {certWeek.trim() || '______________'}</p>
+                <div className="cert-signatures">
+                  <div>
+                    <span className="sig-line" aria-hidden="true" />
+                    <span>Signed</span>
+                  </div>
+                  <div>
+                    <span className="sig-line" aria-hidden="true" />
+                    <span>Date</span>
+                  </div>
+                </div>
+                <p className="cert-note">One per mountain, not per worksheet.</p>
               </div>
             ) : (
               <div className="punch-sheet">

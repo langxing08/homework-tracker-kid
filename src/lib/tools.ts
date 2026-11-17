@@ -16,7 +16,7 @@ export type ChartMode = 'stars' | 'points';
  * Printed layout family for a preset. 'grid' (default) is the behaviors × days
  * chart; the others are lightweight variant cards rendered by the same generator.
  */
-export type ChartVariant = 'grid' | 'first-then' | 'coupons' | 'punch-card';
+export type ChartVariant = 'grid' | 'first-then' | 'coupons' | 'punch-card' | 'certificate';
 
 export type ChartPreset = {
   id: string;
@@ -40,6 +40,8 @@ export type ChartPreset = {
   coupons?: string[];
   /** Punch circle count for the 'punch-card' variant (5–20). */
   punches?: number;
+  /** The three preset "For completing" sentences for the 'certificate' variant. */
+  scenarios?: string[];
 };
 
 /** Pure-CSS print skins. Same chart, different printed look — zero behavior change. */
@@ -137,6 +139,36 @@ export const CHART_PRESETS: ChartPreset[] = [
       daily: { label: '30 minutes of earned screen time', cost: 10 },
       weekly: { label: 'Later weekend bedtime (+30 min) or weekend plans pick', cost: 45 },
     },
+  },
+  {
+    id: 'grades',
+    name: 'Grades Chart',
+    ages: 'Any age · process, not pay',
+    blurb:
+      'A reward chart for the report-card years that pays only the inputs — writing every assignment down, zero missing at the Sunday check, studying on the plan — never the grade itself.',
+    mode: 'points',
+    scale: 5,
+    days: [1, 2, 3, 4, 5, 6, 7],
+    behaviors: [
+      { label: 'Wrote down every assignment', points: 2 },
+      { label: 'Zero missing at the Sunday check', points: 3 },
+      { label: 'Started homework by the agreed time', points: 2 },
+      { label: 'Reading log complete', points: 2 },
+      { label: 'Studied for the test on the plan, not the night before', points: 3 },
+      { label: 'Brought the planner to the weekly review', points: 1 },
+    ],
+    library: [
+      { label: 'Turned in every worksheet', points: 2 },
+      { label: 'Asked the teacher one question', points: 3 },
+      { label: 'Packed the backpack without a reminder', points: 1 },
+      { label: 'Caught up the missed work on schedule', points: 3 },
+      { label: 'Read past the log minimum', points: 1 },
+    ],
+    rewards: {
+      daily: { label: '30 minutes of earned screen time', cost: 10 },
+      weekly: { label: 'Choose the family weekend outing', cost: 40 },
+    },
+    title: 'My Grades Process Chart',
   },
   {
     id: 'goal-chart',
@@ -368,6 +400,26 @@ export const CHART_PRESETS: ChartPreset[] = [
     },
     title: 'My Reading Reward Chart',
   },
+  {
+    id: 'certificate',
+    name: 'Certificate',
+    ages: 'Any age · milestone marker',
+    blurb:
+      'Not a scoring chart — a single-page homework completion certificate for the mountain moments: every missing assignment caught up, the reading log finished, a whole month of routine. Fill it in, print, sign.',
+    mode: 'points',
+    scale: 5,
+    days: [1, 2, 3, 4, 5, 6, 7],
+    behaviors: [],
+    library: [],
+    rewards: { daily: { label: '—', cost: 1 }, weekly: { label: '—', cost: 2 } },
+    variant: 'certificate',
+    scenarios: [
+      'caught up every missing homework assignment',
+      'finished the reading log — every night, every book',
+      'ran the homework routine for a whole month',
+    ],
+    title: 'Homework Completion Certificate',
+  },
 ];
 
 // ------------------------------------------------------------------- routines
@@ -381,10 +433,12 @@ export type RoutinePreset = {
   blurb: string;
   /** Default printed chart title */
   title: string;
+  /** Optional per-preset note shown under the tabs instead of the generic one. */
+  note?: string;
   /** ISO weekday numbers: 1 = Monday … 7 = Sunday */
   days: number[];
-  /** Optional emoji/picture per step — the non-reader mode (picture-routine). */
-  steps: { time: string; label: string; icon?: string }[];
+  /** Steps: optional emoji per step (non-reader mode), optional weekly flag (day-badge row). */
+  steps: { time: string; label: string; icon?: string; weekly?: boolean }[];
 };
 
 export const ROUTINE_PRESETS: RoutinePreset[] = [
@@ -512,6 +566,41 @@ export const ROUTINE_PRESETS: RoutinePreset[] = [
       { time: '5:00', icon: '🧺', label: 'Pack up' },
     ],
   },
+  {
+    id: 'age-5',
+    name: 'Age 5 (K)',
+    tag: 'Kindergarten · picture-first',
+    blurb:
+      'The five-step kindergarten evening: snack, reset, one page, a book, backpack by the door. Pictures carry the order — no clock times, because at five the sequence is the skill, not the schedule.',
+    title: 'My Kindergarten Routine',
+    note: 'Five steps is the ceiling at five — add more and the chart becomes the homework.',
+    days: [1, 2, 3, 4, 5],
+    steps: [
+      { time: '', icon: '🍎', label: 'Snack' },
+      { time: '', icon: '🚻', label: 'Reset (bathroom + water)' },
+      { time: '', icon: '✏️', label: 'One page (10–15 min, grown-up nearby)' },
+      { time: '', icon: '📖', label: 'Book (their pick)' },
+      { time: '', icon: '🎒', label: 'Backpack by the door' },
+    ],
+  },
+  {
+    id: 'age-10',
+    name: 'Ages 9–10',
+    tag: 'Planner years',
+    blurb:
+      'The fourth-and-fifth-grade handoff: the child unpacks, chooses the order, and runs a 50-minute homework block themselves — the grown-up only attends the Sunday review row.',
+    title: 'My Homework Routine (Ages 9–10)',
+    note: 'At ten the chart’s job is handing off — the child fills the times, you only attend the Sunday row.',
+    days: [1, 2, 3, 4, 5],
+    steps: [
+      { time: '3:30', label: 'Unpack backpack (independent)' },
+      { time: '3:35', label: 'Snack + real break (movement, not screens)' },
+      { time: '4:00', label: 'Check the list, choose the order (kid’s call)' },
+      { time: '4:10', label: 'Homework block: 50 min, check off as you go' },
+      { time: '4:55', label: 'Done ritual: pack, file, stage tomorrow' },
+      { time: '', label: 'Weekly review, 10 min', weekly: true },
+    ],
+  },
 ];
 
 // -------------------------------------------------------------------- contract
@@ -575,7 +664,7 @@ export const CONTRACT_PRESETS: ContractPreset[] = [
 // ------------------------------------------------------------------ validation
 
 /** Allowed printed layout variants (default 'grid'). */
-const CHART_VARIANTS: ChartVariant[] = ['grid', 'first-then', 'coupons', 'punch-card'];
+const CHART_VARIANTS: ChartVariant[] = ['grid', 'first-then', 'coupons', 'punch-card', 'certificate'];
 
 /** Invariants every chart preset must hold (asserted in tools.test.ts). */
 export function chartPresetIssues(p: ChartPreset): string[] {
@@ -583,7 +672,21 @@ export function chartPresetIssues(p: ChartPreset): string[] {
   if (!p.name || !p.ages || !p.blurb) issues.push(`${p.id}: missing name/ages/blurb`);
   if (p.mode !== 'stars' && p.mode !== 'points') issues.push(`${p.id}: bad mode`);
   if (!Number.isInteger(p.scale) || p.scale < 2 || p.scale > 5) issues.push(`${p.id}: scale must be 2-5`);
-  if (p.behaviors.length < 3 || p.behaviors.length > 5) issues.push(`${p.id}: behaviors must be 3-5`);
+  if (p.title !== undefined && !p.title.trim()) issues.push(`${p.id}: empty preset title`);
+  if (p.title !== undefined && !/reward|chart|token|coupon|certificate/i.test(p.title))
+    issues.push(`${p.id}: preset title must contain a management word (reward/chart/token/coupon/certificate)`);
+  const variant = p.variant ?? 'grid';
+  if (!CHART_VARIANTS.includes(variant)) issues.push(`${p.id}: unknown variant "${p.variant}"`);
+  if (variant === 'certificate') {
+    // Non-scoring template: no behaviors, no days, no rewards — just the
+    // three preset "For completing" sentences the scenario dropdown fills.
+    if (!p.scenarios || p.scenarios.length !== 3) issues.push(`${p.id}: certificate variant needs exactly 3 scenarios`);
+    else if (p.scenarios.some((s) => !s.trim())) issues.push(`${p.id}: empty certificate scenario`);
+    else if (new Set(p.scenarios.map((s) => s.trim().toLowerCase())).size !== 3)
+      issues.push(`${p.id}: duplicate certificate scenario`);
+    return issues;
+  }
+  if (p.behaviors.length < 3 || p.behaviors.length > 6) issues.push(`${p.id}: behaviors must be 3-6`);
   for (const b of p.behaviors) {
     if (!b.label.trim()) issues.push(`${p.id}: empty behavior label`);
     if (!Number.isInteger(b.points) || b.points < 1 || b.points > p.scale)
@@ -601,9 +704,6 @@ export function chartPresetIssues(p: ChartPreset): string[] {
     if (!Number.isInteger(b.points) || b.points < 1 || b.points > p.scale)
       issues.push(`${p.id}: library points must be 1-${p.scale}`);
   }
-  if (p.title !== undefined && !p.title.trim()) issues.push(`${p.id}: empty preset title`);
-  if (p.title !== undefined && !/reward|chart|token|coupon/i.test(p.title))
-    issues.push(`${p.id}: preset title must contain a management word (reward/chart/token/coupon)`);
   if (!p.days.length || p.days.length > 7) issues.push(`${p.id}: days 1-7 required`);
   if ([...p.days].sort().join() !== p.days.join()) issues.push(`${p.id}: days not sorted`);
   for (const [tier, r] of [['daily', p.rewards.daily], ['weekly', p.rewards.weekly]] as const) {
@@ -611,8 +711,6 @@ export function chartPresetIssues(p: ChartPreset): string[] {
     if (!Number.isInteger(r.cost) || r.cost < 1) issues.push(`${p.id}: ${tier} reward cost must be >= 1`);
   }
   if (p.rewards.daily.cost >= p.rewards.weekly.cost) issues.push(`${p.id}: weekly reward must cost more than daily`);
-  const variant = p.variant ?? 'grid';
-  if (!CHART_VARIANTS.includes(variant)) issues.push(`${p.id}: unknown variant "${p.variant}"`);
   if (variant === 'coupons') {
     if (!p.coupons || p.coupons.length < 4 || p.coupons.length > 9)
       issues.push(`${p.id}: coupons variant needs 4-9 coupons`);
@@ -634,15 +732,30 @@ export function routinePresetIssues(p: RoutinePreset): string[] {
   const issues: string[] = [];
   if (!p.name || !p.tag || !p.blurb || !p.title) issues.push(`${p.id}: missing name/tag/blurb/title`);
   if (p.steps.length < 4 || p.steps.length > 8) issues.push(`${p.id}: steps must be 4-8`);
+  if (p.note !== undefined && !p.note.trim()) issues.push(`${p.id}: empty note`);
   const TIME = /^\d{1,2}:\d{2}$/;
+  // Clock times are all-or-nothing per preset, like icons: a chart where some
+  // steps carry times and some do not reads as half-finished. Weekly-ritual
+  // rows (the Sunday review) carry a day badge instead of a time and are exempt.
+  const timed = p.steps.filter((s) => !s.weekly && s.time.trim());
+  if (timed.length > 0 && timed.length !== p.steps.filter((s) => !s.weekly).length)
+    issues.push(`${p.id}: times must be set on every step or none`);
   let prev = -1;
   for (const s of p.steps) {
     if (!s.label.trim()) issues.push(`${p.id}: empty step label`);
-    if (!TIME.test(s.time)) issues.push(`${p.id}: step time must look like h:mm (got "${s.time}")`);
-    const [h, m] = s.time.split(':').map(Number);
-    const mins = h * 60 + m;
-    if (mins < prev) issues.push(`${p.id}: step times must be non-decreasing`);
-    prev = mins;
+    if (s.weekly) {
+      if (s.time.trim()) issues.push(`${p.id}: weekly rows carry a day badge, not a clock time`);
+      continue;
+    }
+    if (timed.length > 0) {
+      if (!TIME.test(s.time)) issues.push(`${p.id}: step time must look like h:mm (got "${s.time}")`);
+      const [h, m] = s.time.split(':').map(Number);
+      const mins = h * 60 + m;
+      if (mins < prev) issues.push(`${p.id}: step times must be non-decreasing`);
+      prev = mins;
+    } else if (s.time.trim()) {
+      issues.push(`${p.id}: step time must look like h:mm (got "${s.time}")`);
+    }
   }
   if (!p.days.length || p.days.length > 7) issues.push(`${p.id}: days 1-7 required`);
   if ([...p.days].sort().join() !== p.days.join()) issues.push(`${p.id}: days not sorted`);
