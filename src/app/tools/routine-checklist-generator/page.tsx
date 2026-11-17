@@ -5,13 +5,13 @@ import RoutineChecklistGeneratorLazy from './generator-lazy';
 import { ToolFaq, ToolPage, toolJsonLd, toolMetadata } from '../tool-template';
 
 const PATH = '/tools/routine-checklist-generator';
-const TITLE = 'After-School Routine & Homework Checklist Maker — Free Printable Generator';
+const TITLE = 'Free Printable Homework Routine Chart Maker — After-School, Morning & Bedtime Checklists';
 
 export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Free printable checklist maker for morning, after-school, bedtime, reading, subject-block, working-parent, two-kids, and picture routines: set the times and steps, pick your days, preview it live, and print. Eight ready-made templates including a visual homework schedule for non-readers, no signup.',
+    'A free printable homework routine chart maker with ten ready-made templates — morning, after-school, bedtime, reading, subject blocks, working-parent evenings, two kids, picture, age 5, and ages 9–10. Set the steps, pick your days, preview it live, and print straight from the browser — no signup, no email.',
   ogImage: '/og/routine-checklist-generator.png',
 });
 
@@ -26,7 +26,7 @@ const FAQS: [string, string][] = [
   ],
   [
     'Which routine should we start with?',
-    'After-school. It is the block with the most friction and the clearest structure: decompress first, then homework, then the day is genuinely done. Add the morning routine once the after-school one runs itself, and the bedtime routine last — most families run all three within a month. The other five templates cover a specific week shape: the Nightly Reading Log for reading-homework kids, Homework by Subject for block-by-block lists, Working Parent Evenings for the 6-to-8 window, Two Kids One Parent for staggered blocks, and the Picture Routine for kids who cannot read yet.',
+    'After-school. It is the block with the most friction and the clearest structure: decompress first, then homework, then the day is genuinely done. Add the morning routine once the after-school one runs itself, and the bedtime routine last — most families run all three within a month. The other seven templates cover a specific week shape or age: the Nightly Reading Log for reading-homework kids, Homework by Subject for block-by-block lists, Working Parent Evenings for the 6-to-8 window, Two Kids One Parent for staggered blocks, the Picture Routine for kids who cannot read yet, and the two age templates — Age 5 (K) and Ages 9–10 — which come pre-loaded with the right step count and rhythm for each age.',
   ],
   [
     "My child can't read yet. Will a checklist still work?",
@@ -38,7 +38,7 @@ const FAQS: [string, string][] = [
   ],
   [
     'What ages is this checklist for?',
-    'Ages 3–12. Kids who cannot read yet (roughly 3–6) start with the Picture Routine template — big pictures, two-word labels. Younger readers (5–7) use any template as a visual schedule, checking off each step with a marker or sticker as it happens. From about age 8, hand over the editing: kids who set their own step times follow them far more often than kids who are handed a chart.',
+    'Ages 3–12. Kids who cannot read yet (roughly 3–6) start with the Picture Routine template — big pictures, two-word labels. Five-year-olds in kindergarten have their own five-step template, Age 5 (K): pictures first, no clock times, because at five the sequence is the skill. Younger readers (5–7) use any template as a visual schedule, checking off each step with a marker or sticker as it happens. Around nine or ten, switch to the Ages 9–10 template — six steps with times the child fills in themselves, plus a Sunday review row — and from about age 8 generally, hand over the editing: kids who set their own step times follow them far more often than kids who are handed a chart.',
   ],
   [
     'Can I edit the times and steps?',
@@ -50,7 +50,7 @@ export default function Page() {
   return (
     <ToolPage
       h1="Routine & Homework Checklist Generator"
-      intro="Build a printable routine checklist in two minutes: start from one of eight ready-made routines — morning, after-school, bedtime, nightly reading, subject blocks, working-parent evenings, two kids with one parent, or a picture routine for non-readers — adjust the times and steps, choose your days, then print it or save it as a PDF."
+      intro="Build a printable routine checklist in two minutes: start from one of ten ready-made routines — morning, after-school, bedtime, nightly reading, subject blocks, working-parent evenings, two kids with one parent, a picture routine for non-readers, or the age-based templates for age 5 and ages 9–10 — adjust the times and steps, choose your days, then print it or save it as a PDF. It is free with no signup and no email wall — you print straight from the browser."
       jsonLd={toolJsonLd({
         path: PATH,
         name: 'Routine & Homework Checklist Generator',
@@ -62,7 +62,7 @@ export default function Page() {
     >
       <section className="section" id="templates">
         <div className="section-heading">
-          <h2>Eight routines families actually keep</h2>
+          <h2>Ten routines families actually keep</h2>
           <p>Each template loads into the generator above with one click — change any time or step before you print.</p>
         </div>
         <div className="problem-grid">
@@ -75,7 +75,14 @@ export default function Page() {
               <ul className="preset-behaviors">
                 {p.steps.map((s) => (
                   <li key={s.label}>
-                    <strong>{s.time}</strong> · {s.icon ? `${s.icon} ` : ''}{s.label}
+                    {s.weekly ? (
+                      <strong>Sunday</strong>
+                    ) : (
+                      s.time.trim() && <strong>{s.time}</strong>
+                    )}
+                    {s.weekly || s.time.trim() ? ' · ' : ''}
+                    {s.icon ? `${s.icon} ` : ''}
+                    {s.label}
                   </li>
                 ))}
               </ul>
@@ -91,7 +98,10 @@ export default function Page() {
           visual schedule calms busy brains, the <Link href="/guides/adhd-homework-guide">ADHD homework guide</Link>{' '}
           covers the research. And a chart only works where it lives — the{' '}
           <Link href="/guides/homework-station-ideas">homework station setup checklist</Link> tells you where to hang
-          it and what belongs next to it.
+          it and what belongs next to it. The two age templates bookend the range: the{' '}
+          <Link href={`${PATH}?preset=age-5`}>Age 5 (K) template</Link> and the{' '}
+          <Link href={`${PATH}?preset=age-10`}>Ages 9–10 template</Link> — and the{' '}
+          <Link href="/guides/homework-by-age">homework by age guide</Link> walks the years between them.
         </p>
       </section>
 

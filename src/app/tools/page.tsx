@@ -24,7 +24,7 @@ const TOOLS = [
   {
     href: '/tools/routine-checklist-generator',
     h: 'Routine & Homework Checklist Generator',
-    p: 'Morning, after-school, bedtime, reading log, subject blocks, working-parent evenings, two-kids, and picture routines — editable times, steps, and pictures, pick your days, print-ready. Eight built-in templates, including a visual schedule for non-readers.',
+    p: 'Morning, after-school, bedtime, reading log, subject blocks, working-parent evenings, two-kids, picture, and age-based routines (age 5, ages 9–10) — editable times, steps, and pictures, pick your days, print-ready. Ten built-in templates, including a visual schedule for non-readers.',
   },
 ];
 

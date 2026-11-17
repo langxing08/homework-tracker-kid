@@ -5,11 +5,11 @@ import { DAY_LABELS, DAY_SHORT, ROUTINE_PRESETS, dayIndex } from '@/lib/tools';
 
 const AUTH_URL = '/api/auth/google/login?redirectTo=%2Fapp%2Fprogress';
 
-type Step = { id: number; time: string; label: string; icon?: string };
+type Step = { id: number; time: string; label: string; icon?: string; weekly?: boolean };
 
 let nextId = 1;
-const toSteps = (rows: { time: string; label: string; icon?: string }[]): Step[] =>
-  rows.map((r) => ({ id: nextId++, time: r.time, label: r.label, icon: r.icon }));
+const toSteps = (rows: { time: string; label: string; icon?: string; weekly?: boolean }[]): Step[] =>
+  rows.map((r) => ({ id: nextId++, time: r.time, label: r.label, icon: r.icon, weekly: r.weekly }));
 
 const initial = ROUTINE_PRESETS[1]; // After-School Routine — the classic default
 
@@ -74,8 +74,8 @@ export default function RoutineChecklistGenerator() {
         ))}
       </div>
       <p className="preset-note">
-        Start from a ready-made routine, then change any time or step below. Nothing is stored or sent — the checklist is
-        generated in your browser.
+        {ROUTINE_PRESETS.find((p) => p.id === presetId)?.note ??
+          'Start from a ready-made routine, then change any time or step below. Nothing is stored or sent — the checklist is generated in your browser.'}
       </p>
 
       <div className="generator-grid">
@@ -108,14 +108,20 @@ export default function RoutineChecklistGenerator() {
               {steps.map((s, i) => (
                 <div key={s.id} className="routine-row">
                   <span className="behavior-num" aria-hidden="true">{i + 1}</span>
-                  <input
-                    aria-label={`Time for step ${i + 1}`}
-                    className="routine-time"
-                    value={s.time}
-                    maxLength={12}
-                    placeholder="4:15"
-                    onChange={(e) => setStep(s.id, { time: e.target.value })}
-                  />
+                  {s.weekly ? (
+                    <span className="row-weekly-badge" role="img" aria-label="Weekly (Sunday) row">
+                      Sunday
+                    </span>
+                  ) : (
+                    <input
+                      aria-label={`Time for step ${i + 1}`}
+                      className="routine-time"
+                      value={s.time}
+                      maxLength={12}
+                      placeholder="4:15"
+                      onChange={(e) => setStep(s.id, { time: e.target.value })}
+                    />
+                  )}
                   <input
                     aria-label={`Picture for step ${i + 1} (emoji, optional)`}
                     className="routine-icon"
@@ -212,7 +218,11 @@ export default function RoutineChecklistGenerator() {
                       <tr key={s.id}>
                         <th scope="row">
                           {s.icon?.trim() && <span className="row-icon" aria-hidden="true">{s.icon.trim()}</span>}
-                          {s.time.trim() && <span className="row-time">{s.time.trim()}</span>}
+                          {s.weekly ? (
+                            <span className="row-weekly">Sunday</span>
+                          ) : (
+                            s.time.trim() && <span className="row-time">{s.time.trim()}</span>
+                          )}
                           {s.label}
                         </th>
                         {sortedDays.map((d) => (
