@@ -108,6 +108,28 @@ function shortTitle(g: Guide): string {
   return g.h1.includes(': ') ? g.h1.split(': ')[0] : g.h1;
 }
 
+/**
+ * Seasonal overlay (batch 7 C1 second upgrade): a cross-listed "in season
+ * now" strip ABOVE the six complete-index groups. Slugs here also live in
+ * exactly one GUIDE_GROUPS entry — the overlay never replaces the index, and
+ * a test in guides.test.ts enforces the cross-list invariant. Rotate the
+ * list by season (winter/January reset → spring testing → summer → August
+ * back-to-school); rotation cadence is documented in the keyword-universe
+ * v2 plan.
+ */
+export const SEASONAL_GROUP: { title: string; blurb: string; slugs: string[] } = {
+  title: 'In season now: winter break → the January reset',
+  blurb: 'The pages this stretch of the school year actually calls for — December\u2019s break packet and the second-semester restart, maintained for January 2027.',
+  slugs: [
+    'winter-break-homework',
+    'new-semester-homework-reset',
+    'new-semester-homework-schedule',
+    'second-semester-goals-for-kids',
+    'homework-routine-audit',
+    'report-card-talk-rewards',
+  ],
+};
+
 export function GuidesIndex() {
   return (
     <>
@@ -126,11 +148,38 @@ export function GuidesIndex() {
           <h1>Homework guides for parents</h1>
           <p className="muted">Practical, tested approaches to tracking schoolwork, motivating kids, and building routines that survive October. Browse by the situation you are in:</p>
           <nav className={styles.hubToc} aria-label="Guide groups">
+            <a href="#this-season">In season now</a>
             {GUIDE_GROUPS.map((grp) => (
               <a key={grp.id} href={`#${grp.id}`}>{grp.title}</a>
             ))}
             <a href="#tools">Free tools</a>
           </nav>
+          <section id="this-season" className={styles.guideGroup} data-seasonal="true">
+            <h2>{SEASONAL_GROUP.title}</h2>
+            <p className="muted">{SEASONAL_GROUP.blurb}</p>
+            <div className={styles.guideChips}>
+              {SEASONAL_GROUP.slugs.map((slug) => {
+                const g = guideBySlug(slug);
+                return g ? (
+                  <Link key={slug} href={`/guides/${slug}`} className={styles.guideChip}>
+                    {shortTitle(g)}
+                  </Link>
+                ) : null;
+              })}
+              <a
+                href="/tools/reward-chart-generator?preset=winter-break"
+                className={styles.guideChip}
+              >
+                Winter Break Chart (tool)
+              </a>
+              <a
+                href="/tools/reward-chart-generator?preset=new-semester"
+                className={styles.guideChip}
+              >
+                New Semester Chart (tool)
+              </a>
+            </div>
+          </section>
           {GUIDE_GROUPS.map((grp) => (
             <section key={grp.id} id={grp.id} className={styles.guideGroup}>
               <h2>{grp.title}</h2>

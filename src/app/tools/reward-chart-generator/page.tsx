@@ -11,7 +11,7 @@ export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Free homework reward chart maker with 13 printable templates: age presets (3–5, 6–8, 9–12), a grades process chart, a goal chart, a token board, a first–then board, screen time tokens, reward coupons, a punch card and a homework completion certificate. No signup, ready in two minutes.',
+    'Free homework reward chart maker with 15 printable templates: age presets (3–5, 6–8, 9–12), a grades process chart, a goal chart, a token board, a first–then board, screen time tokens, reward coupons, a punch card, a homework completion certificate, plus winter break and new semester charts. No signup, ready in two minutes.',
   ogImage: '/og/reward-chart-generator.png',
 });
 
@@ -22,7 +22,7 @@ const FAQS: [string, string][] = [
   ],
   [
     'What ages is the reward chart generator for?',
-    'Three age presets cover preschool (ages 3–5, stars, two-point scale), ages 6–8 (first real points on a 1–3 scale), and ages 9–12 (a grown-up 1–5 scale with autonomy rewards). The rest of the template family works at any age: a Grades Chart that pays process behaviors instead of grades, a Weekly Goal Chart for semester goals, a Token Board for the sticker-to-points bridge, a First–Then Board for reluctant starters, screen time tokens and homework coupons to cut out, a ten-punch punch card, and a printable Homework Completion Certificate for milestone moments. Each preset also ships a library of extra behaviors you can add with one tap. Pick the closest one and edit anything — the presets are a starting point, not a rule.',
+    'Three age presets cover preschool (ages 3–5, stars, two-point scale), ages 6–8 (first real points on a 1–3 scale), and ages 9–12 (a grown-up 1–5 scale with autonomy rewards). The rest of the template family works at any age: a Grades Chart that pays process behaviors instead of grades, a Weekly Goal Chart for semester goals, a Token Board for the sticker-to-points bridge, a First–Then Board for reluctant starters, screen time tokens and homework coupons to cut out, a ten-punch punch card, a printable Homework Completion Certificate for milestone moments, and two seasonal charts — a Winter Break Chart for the last week of December and a New Semester Chart for the January restart. Each preset also ships a library of extra behaviors you can add with one tap. Pick the closest one and edit anything — the presets are a starting point, not a rule.',
   ],
   [
     'Can I print reward coupons, screen time tokens, or a punch card?',
@@ -66,23 +66,32 @@ export default function Page() {
   return (
     <ToolPage
       h1="Homework Reward Chart Generator"
-      intro="Build a reward chart in two minutes: thirteen templates — three age bands, a grades process chart, a goal chart, a token board, a first–then board, screen time tokens, two coupon sheets, a punch card, a reading chart and a homework completion certificate — then print it or save it as a PDF. Nothing to sign up for."
+      intro="Build a reward chart in two minutes: fifteen templates — three age bands, a grades process chart, a goal chart, a token board, a first–then board, screen time tokens, two coupon sheets, a punch card, a reading chart, a homework completion certificate, and seasonal winter break and new semester charts — then print it or save it as a PDF. Nothing to sign up for."
       jsonLd={toolJsonLd({
         path: PATH,
         name: 'Homework Reward Chart Generator',
         description: 'Free online reward chart maker for homework: behaviors × days × stars or points × rewards, with live preview and print-ready output.',
         faqs: FAQS,
+        howToName: 'How to make a homework reward chart',
+        steps: [
+          ['Pick a template', 'Start from the template closest to your family — an age band (3–5, 6–8, 9–12), the grades process chart, the goal chart, or a seasonal winter break or new semester chart. It loads into the generator with one click.'],
+          ['Set behaviors and days', 'Keep three to five behaviors your child controls tonight ("start homework by 4:30", "write down every assignment"), set the point value of each, and choose which days appear on the chart.'],
+          ['Price the rewards', 'Set one small daily reward reachable within a day or two, and one weekly reward worth saving for. The weekly reward must cost more than the daily one.'],
+          ['Print and post it', 'Print straight from the browser (or save as PDF) and tape the chart where homework happens — visible from your child\u2019s seat. Score it at the same time every evening.'],
+        ],
       })}
       generator={<RewardChartGeneratorLazy />}
     >
       <section className="section" id="templates">
         <div className="section-heading">
-          <h2>Thirteen templates, one generator</h2>
+          <h2>Fifteen templates, one generator</h2>
           <p>
             Every template loads into the generator above with one click — three written for an age band with a point
             scale that grows with it, plus a grades chart that pays process behaviors, a goal chart, a token board, a
-            first–then board, cut-out coupon sheets, a punch card, a reading chart and a printable completion
-            certificate. Each ships a library of extra behaviors you can quick-add before you print.
+            first–then board, cut-out coupon sheets, a punch card, a reading chart, a printable completion
+            certificate, and two seasonal charts (winter break and the January new-semester restart) that lead the
+            tab strip from November through February. Each ships a library of extra behaviors you can quick-add
+            before you print.
           </p>
         </div>
         <div className="problem-grid">

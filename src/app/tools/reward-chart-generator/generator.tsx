@@ -85,6 +85,16 @@ export default function RewardChartGenerator() {
     setBehaviors((prev) => prev.map((b) => (b.id === id ? { ...b, ...patch } : b)));
 
   const activePreset = useMemo(() => CHART_PRESETS.find((p) => p.id === presetId) ?? initial, [presetId]);
+  // Seasonal placement (batch 7 运营件): presets whose seasonMonths window
+  // covers the current month float to the front of the tab strip — e.g. the
+  // Winter Break and New Semester charts lead from November through February.
+  // Base array order is untouched, so deep links and tests stay stable.
+  const presetOrder = useMemo(() => {
+    const m = new Date().getMonth();
+    const seasonal = CHART_PRESETS.filter((p) => p.seasonMonths?.includes(m));
+    const rest = CHART_PRESETS.filter((p) => !p.seasonMonths?.includes(m));
+    return [...seasonal, ...rest];
+  }, []);
   const variant = variantOf(activePreset);
   const showPoints = variant === 'grid' || variant === 'coupons';
   const namedTasks = useMemo(() => behaviors.filter((b) => b.label.trim()), [behaviors]);
@@ -120,7 +130,7 @@ export default function RewardChartGenerator() {
         />
       )}
       <div className="preset-tabs" role="tablist" aria-label="Ready-made templates">
-        {CHART_PRESETS.map((p) => (
+        {presetOrder.map((p) => (
           <button
             key={p.id}
             type="button"

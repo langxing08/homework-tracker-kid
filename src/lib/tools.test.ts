@@ -11,9 +11,9 @@ import {
 import sitemap from '../app/sitemap';
 
 describe('reward chart presets', () => {
-  it('has exactly thirteen templates with unique ids', () => {
-    expect(CHART_PRESETS).toHaveLength(13);
-    expect(new Set(CHART_PRESETS.map((p) => p.id)).size).toBe(13);
+  it('has exactly fifteen templates with unique ids', () => {
+    expect(CHART_PRESETS).toHaveLength(15);
+    expect(new Set(CHART_PRESETS.map((p) => p.id)).size).toBe(15);
   });
 
   it('three age-band presets first, then the template family in fixed order', () => {
@@ -31,6 +31,8 @@ describe('reward chart presets', () => {
       'punch-card',
       'reading',
       'certificate',
+      'winter-break',
+      'new-semester',
     ]);
     expect(CHART_PRESETS.slice(0, 3).map((p) => p.ages).join('|')).toBe('Ages 3–5|Ages 6–8|Ages 9–12');
   });
@@ -79,10 +81,10 @@ describe('reward chart presets', () => {
 describe('reward chart variant family', () => {
   const byId = (id: string) => CHART_PRESETS.find((p) => p.id === id)!;
 
-  it('variants split: eight grid charts, one first-then, two coupon sheets, one punch card, one certificate', () => {
+  it('variants split: ten grid charts, one first-then, two coupon sheets, one punch card, one certificate', () => {
     const counts = { grid: 0, 'first-then': 0, coupons: 0, 'punch-card': 0, certificate: 0 } as Record<string, number>;
     for (const p of CHART_PRESETS) counts[p.variant ?? 'grid'] += 1;
-    expect(counts).toEqual({ grid: 8, 'first-then': 1, coupons: 2, 'punch-card': 1, certificate: 1 });
+    expect(counts).toEqual({ grid: 10, 'first-then': 1, coupons: 2, 'punch-card': 1, certificate: 1 });
   });
 
   it('coupons presets ship 4–9 unique coupons (screen-time-tokens C35, homework-coupons L18)', () => {
@@ -117,6 +119,22 @@ describe('reward chart variant family', () => {
     expect(p.days).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(p.title).toBe('My Reading Reward Chart');
     expect(p.behaviors.map((b) => b.label).join(' ')).toMatch(/Read my 20 minutes/);
+  });
+
+  it('seasonal templates (B42 winter break chart, K11/B43 new semester chart) are grid charts with month windows', () => {
+    const winter = byId('winter-break');
+    const january = byId('new-semester');
+    for (const p of [winter, january]) {
+      expect(p.variant ?? 'grid').toBe('grid');
+      expect(p.seasonMonths!.length).toBeGreaterThanOrEqual(3);
+      expect(p.days).toEqual([1, 2, 3, 4, 5]);
+    }
+    expect(winter.title).toBe('My Winter Break Chart');
+    expect(january.title).toBe('My New Semester Chart');
+    // The November→February operations window is covered by at least one of the two.
+    for (const m of [10, 11, 0, 1]) {
+      expect(winter.seasonMonths!.includes(m) || january.seasonMonths!.includes(m)).toBe(true);
+    }
   });
 
   it('grades preset pays process behaviors only — no per-A cash defaults (C14)', () => {

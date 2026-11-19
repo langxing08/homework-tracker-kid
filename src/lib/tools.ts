@@ -42,6 +42,13 @@ export type ChartPreset = {
   punches?: number;
   /** The three preset "For completing" sentences for the 'certificate' variant. */
   scenarios?: string[];
+  /**
+   * Months (0-indexed, JS Date) when this seasonal template is boosted to the
+   * front of the generator's preset tabs. Base order in CHART_PRESETS is
+   * unchanged; the boost is presentation-only so deep links and tests stay
+   * stable year-round.
+   */
+  seasonMonths?: number[];
 };
 
 /** Pure-CSS print skins. Same chart, different printed look — zero behavior change. */
@@ -419,6 +426,63 @@ export const CHART_PRESETS: ChartPreset[] = [
       'ran the homework routine for a whole month',
     ],
     title: 'Homework Completion Certificate',
+  },
+  {
+    id: 'winter-break',
+    name: 'Winter Break Chart',
+    ages: 'Winter break · light & short',
+    blurb:
+      'A break-sized chart for the last week of December: fifteen minutes of packet or reading a day, the backpack packed for January, and a reward that celebrates the restart — not a second school term.',
+    mode: 'points',
+    scale: 3,
+    days: [1, 2, 3, 4, 5],
+    behaviors: [
+      { label: 'Did my 15 minutes of break homework', points: 2 },
+      { label: 'Read for 20 minutes (my pick)', points: 2 },
+      { label: 'Packed the backpack for January', points: 1 },
+      { label: 'Wrote today’s work on the break log', points: 1 },
+    ],
+    library: [
+      { label: 'Practiced math facts for 10 minutes', points: 2 },
+      { label: 'Tidied the homework spot for January', points: 1 },
+      { label: 'Picked next semester’s goal with a parent', points: 2 },
+      { label: 'Went to bed at the school-year time (last week of break)', points: 2 },
+    ],
+    rewards: {
+      daily: { label: 'Hot chocolate and a winter movie scene', cost: 6 },
+      weekly: { label: 'Pick the first-weekend-back family outing', cost: 25 },
+    },
+    title: 'My Winter Break Chart',
+    seasonMonths: [10, 11, 0],
+  },
+  {
+    id: 'new-semester',
+    name: 'New Semester Chart',
+    ages: 'January restart · K–5',
+    blurb:
+      'The January restart chart: process behaviors only — on-time starts, assignments written down, the folder home and back — so the second semester begins with a system instead of a standoff.',
+    mode: 'points',
+    scale: 5,
+    days: [1, 2, 3, 4, 5],
+    behaviors: [
+      { label: 'Started homework by the new agreed time', points: 3 },
+      { label: 'Wrote down every assignment at school', points: 2 },
+      { label: 'Brought my folder home — and back', points: 1 },
+      { label: 'Worked 15 minutes on the big project', points: 3 },
+    ],
+    library: [
+      { label: 'Filled in the new semester grid at the Sunday review', points: 2 },
+      { label: 'Read my 20 minutes and logged it', points: 2 },
+      { label: 'Packed the backpack the night before', points: 1 },
+      { label: 'Asked the teacher one question when stuck', points: 3 },
+      { label: 'Checked the portal for new assignments', points: 1 },
+    ],
+    rewards: {
+      daily: { label: '15 minutes of earned screen time', cost: 8 },
+      weekly: { label: 'Pick the family movie for restart weekend', cost: 30 },
+    },
+    title: 'My New Semester Chart',
+    seasonMonths: [11, 0, 1],
   },
 ];
 

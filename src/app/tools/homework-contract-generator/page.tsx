@@ -52,6 +52,13 @@ export default function Page() {
         name: 'Homework Contract Generator',
         description: 'Free homework contract generator for kids: kid clauses, parent clauses, rewards, consequences and signatures — printable in one page, no account required.',
         faqs: FAQS,
+        howToName: 'How to write a homework contract',
+        steps: [
+          ['Start from a pack', 'Load the pack closest to your situation — the New Semester Reset Pack or the Daily Homework Deal — then uncheck clauses that do not fit and add your own.'],
+          ['Write both sides\u2019 clauses', 'Your child commits to the work behaviors (start time, writing assignments down); you commit to the parent side (remind once then stop, count points every evening at the same time). A contract only the kid signs is a rule sheet.'],
+          ['Set rewards and consequences', 'Attach the family\u2019s existing reward system to keeping the contract, and keep consequences calm and automatic — unfinished work finishes before screens. Never take away points already earned.'],
+          ['Sign it and set a review date', 'Read it aloud together on a calm weekend morning, both sign, and put a two-week review on the calendar. Contracts that get reviewed get kept.'],
+        ],
       })}
       generator={<ContractGeneratorLazy />}
     >

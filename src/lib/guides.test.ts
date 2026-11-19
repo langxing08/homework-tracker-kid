@@ -95,4 +95,14 @@ describe('/guides hub scenario groups (C1 upgrade)', () => {
     const ghosts = seen.filter((s) => !guideBySlug(s));
     expect(ghosts, `hub links to unknown slugs: ${ghosts.join(', ')}`).toEqual([]);
   });
+
+  it('seasonal overlay (C1 second upgrade) cross-lists existing guides only — never replaces the index', async () => {
+    const { GUIDE_GROUPS, SEASONAL_GROUP } = await import('../app/guides/guides-content');
+    const index = new Set(GUIDE_GROUPS.flatMap((g) => g.slugs));
+    const ghosts = SEASONAL_GROUP.slugs.filter((s) => !guideBySlug(s));
+    expect(ghosts, `seasonal strip links to unknown slugs: ${ghosts.join(', ')}`).toEqual([]);
+    const notIndexed = SEASONAL_GROUP.slugs.filter((s) => !index.has(s));
+    expect(notIndexed, `seasonal-only guides break the complete-index rule: ${notIndexed.join(', ')}`).toEqual([]);
+    expect(SEASONAL_GROUP.slugs.length).toBeGreaterThanOrEqual(5);
+  });
 });

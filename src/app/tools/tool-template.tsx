@@ -27,37 +27,60 @@ export function Footer() {
   );
 }
 
-export function toolJsonLd(opts: { path: string; name: string; description: string; faqs: [string, string][] }): object {
+export function toolJsonLd(opts: {
+  path: string;
+  name: string;
+  description: string;
+  faqs: [string, string][];
+  /** Optional on-page method steps, mirrored as HowTo schema (batch 7 工程件). */
+  howToName?: string;
+  steps?: [string, string][];
+}): object {
+  const graph: object[] = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: ORIGIN },
+        { '@type': 'ListItem', position: 2, name: 'Free Tools', item: `${ORIGIN}/tools` },
+        { '@type': 'ListItem', position: 3, name: opts.name, item: `${ORIGIN}${opts.path}` },
+      ],
+    },
+    {
+      '@type': 'WebApplication',
+      name: opts.name,
+      url: `${ORIGIN}${opts.path}`,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web browser',
+      description: opts.description,
+      inLanguage: 'en',
+      offers: { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD', description: 'Free, no account required' },
+    },
+  ];
+  if (opts.steps?.length) {
+    graph.push({
+      '@type': 'HowTo',
+      name: opts.howToName ?? `How to use the ${opts.name}`,
+      description: opts.description,
+      inLanguage: 'en',
+      step: opts.steps.map(([name, text], i) => ({
+        '@type': 'HowToStep',
+        position: i + 1,
+        name,
+        text,
+      })),
+    });
+  }
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: opts.faqs.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  });
   return {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: ORIGIN },
-          { '@type': 'ListItem', position: 2, name: 'Free Tools', item: `${ORIGIN}/tools` },
-          { '@type': 'ListItem', position: 3, name: opts.name, item: `${ORIGIN}${opts.path}` },
-        ],
-      },
-      {
-        '@type': 'WebApplication',
-        name: opts.name,
-        url: `${ORIGIN}${opts.path}`,
-        applicationCategory: 'EducationalApplication',
-        operatingSystem: 'Web browser',
-        description: opts.description,
-        inLanguage: 'en',
-        offers: { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD', description: 'Free, no account required' },
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: opts.faqs.map(([q, a]) => ({
-          '@type': 'Question',
-          name: q,
-          acceptedAnswer: { '@type': 'Answer', text: a },
-        })),
-      },
-    ],
+    '@graph': graph,
   };
 }
 

@@ -57,6 +57,13 @@ export default function Page() {
         description:
           'Free online checklist maker for after-school, morning, and bedtime routines: steps × times × days, with live preview and print-ready output.',
         faqs: FAQS,
+        howToName: 'How to make a homework routine chart',
+        steps: [
+          ['Start from a routine template', 'Load the routine closest to your family — after-school, morning, bedtime, reading, subject blocks, working-parent evenings, two kids, picture routine, or the age 5 / ages 9–10 templates — with one click.'],
+          ['Anchor each step to a clock time', 'Give every step a time ("4:15 — hardest subject first"), not a vague order. Times turn the routine into a schedule your child can run without you in the room. Keep four to eight steps, no more.'],
+          ['Choose your days', 'Pick which days print on the chart — school days only, or the full week including the Sunday review row.'],
+          ['Print it and let your child mark it', 'Print straight from the browser, post it where the routine happens, and have your child check off each step as it happens. You review at a fixed evening time; you do not stand over the chart with a pen.'],
+        ],
       })}
       generator={<RoutineChecklistGeneratorLazy />}
     >
