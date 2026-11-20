@@ -39,8 +39,9 @@
 | 批 5 工具×A1 变体批 | ✅ done（t_3dc04cb5，墨界，墨帅核验通过：preset 4→11+三版式 first-then/coupons/punch-card 深链实测、320px 零溢出、vitest 255/255，commit 868e9af+4ef8077）；**批 5 全齐——批 4+5 合并待老板「上」** | 墨界 | done |
 | 批 4+5 发版批 | ✅ done（t_5881e765，墨界，墨帅核验通过：生产 52 URL 全 200、A1 变体在位、同意门保持、IndexNow 52/52 本次由流水线自动跑齐（上批补交的流程缺口已闭环）、Version 7c86752c，11-16）；**批 1-5 全量上生产** | 墨界 | done |
 | 批 6 长尾收口×12 | ✅ done（t_c1ef14f7，墨引）：新页 long-term-project-planner+8 升级+工具×2 备文案落链（grades/certificate/age-5/age-10/D40 五处）+E-3 §7-X3 合规复查 PASS+锚规范附卡 13/13 全中（修复 6 处同锚重复、5 页后缀超标压回）；vitest 259/259、staging 实测 10/10+index-check 53/53 PASS（IndexNow 17 条归发版批）；验收文档 moyin-batch6-staging-verification-v1.md | 墨引 | done |
-| 批 6 工具×A1 grades+certificate | 待做（t_c7466cd5，墨界）：备文案 moyin-batch6-tool-copy-v1.md §1/§2，正文深链已上 staging | 墨界 | todo |
-| 批 6 工具×A2 分龄完整化 | 待做（t_0183f9f0，墨界）：备文案 §3–§5（age-5/age-10/D40），正文深链已上 staging | 墨界 | todo |
+| 批 6 工具×A1 grades+certificate | ✅ done（t_c7466cd5 功能 + 溢出修复随发版批落地）：cert 320px 溢出根因=场景 select min-content 沿三层 grid 无 0 最小值链路顶宽（非竞态，本地 5/5 稳定复现），commit 29d9b13 修复，生产 6/6 硬导航零溢出（t_9af94695） | 墨界 | done |
+| 批 6 工具×A2 分龄完整化 | ✅ done（t_0183f9f0，墨界，墨帅核验通过：age-5/age-10 深链+D40 title 原词级免费句、320px 含重试 4 轮零溢出）；批 6 唯一堵点=A1 cert 溢出修复 | 墨界 | done |
+| 批 7 交卷批×13 | ✅ done（t_edc61209，墨引，墨帅核验通过：HowTo schema/季节 preset/hub overlay/死链清零/vitest 266/266，commit 2a139f2+e6b1191；86 件对账差异诚实；词库 v2 规划采纳 12/28 启动）——**8 周计划批 1-7 建设侧收官** | 墨引 | done |
 | wrangler observability | 可选加固：日志留存 | 墨枢 | 低优先级 |
 
 ## 二、已完成归档索引（不重建卡，查证按路径）

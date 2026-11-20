@@ -62,3 +62,17 @@
 - Gates: tsc --noEmit 0 错；eslint（4 文件）0 warning 0 error；vitest 264/264（含本卡新增 routine 测试；A1 侧 6 失败为其进行中状态、其提交后全绿）。
 - Deploy: commit d103781 → npm run deploy:preview → staging Version bb7c95ed-6166-4bec-8bcf-48173b2b452d，index-check 53/53 PASS（生产未动）；origin/main 已推 4d3525a..5a1cb00。
 - 实测（本地 dev + staging 真浏览器同矩阵）：?preset=age-5 → Age 5 (K) tab 选中、My Kindergarten Routine、5 步全图标零时刻、"Five steps is the ceiling" note；?preset=age-10 → Ages 9–10 tab、6 步含 3:30-4:55 时刻、编辑器与打印表双处 Sunday 徽标、"handing off" note；?preset=bogus → 回退 After-School 默认模板（?? initial 保持，无回归）；meta title/description 原词级命中 "free printable homework routine chart"（title_has_phrase/desc_has_phrase=true）、正文免费句命中。
+
+## 2026-11-20 t_9af94695 — 批 6+7 发版上生产（含 A1 cert 溢出修复）
+- Skill: mojie-frontend-redlines v1.0.0 + frontend-site-automation v2.3.0 已加载（动手前，老板令 3.2-9）。
+- 前置核验：cert 溢出修复未合入 main（kanban-index 状态"需修复"属实）→ 本卡先修再发。
+- 根因（本地 next build + next start 3333，320px 真浏览器 5/5 稳定复现，非竞态）：cert 场景 <select> 最长选项 min-content ≈414px，沿三层 grid 无 0 最小值链路把版面顶到 460px：(1) ≤900px 覆写 .generator-grid 用裸 1fr（min=auto）；(2) .generator-config 隐式 auto 列；(3) .field 自身是 grid、隐式 auto 列。另 .cert-signatures 最小 336px（2×minmax(150px,220px)+36px gap）+ sheet padding 在 320px 必溢出。
+- Fix（globals.css，commit 29d9b13）：@900px .generator-grid → minmax(0,1fr) + .field select max-width:100%；.generator-config 加显式 minmax(0,1fr) 列；.generator-config .field 同样 minmax(0,1fr)；@480px .certificate-sheet padding 26px 14px + .cert-signatures repeat(2,minmax(0,1fr)) gap 18px。
+- 修复验证（本地）：cert 320px 6/6 硬导航零溢出（scrollWidth=320、0 元素超界）、390px/1440px 零溢出；其余全部 12 个 preset + 2 个其他工具页 320px 零回归；长文本压力（20 字符名/80 字符无空格场景句/内置最长场景）零溢出；CDP printToPDF 证书仍 792×612 横向单页、文案完整。
+- Gates: tsc --noEmit 0 错；vitest 266/266；build 绿（deploy 流水线内含）。
+- Deploy: main 29d9b13（推送 99fad73..29d9b13，含批 7 2a139f2+e6b1191 一并上线）→ npm run deploy → 生产 homework-kid.online，Version ID 03e6210c-729d-43be-a465-218e4cf1d828，66 assets uploaded，index-check PASS（sitemap 53/53 全 200）。
+- 生产抽查矩阵：A_cert 320px 6/6 零溢出+390px+1440px 零溢出；/guides/long-term-project-planner 200（正文 11875 字符）；?preset=grades → Grades Chart tab+6 行为；?preset=winter-break → Winter Break Chart tab+4 行；routine ?preset=age-5 → Age 5 (K)+5 步；?preset=age-10 → Ages 9–10+6 步；HowTo schema 三工具页均在 @graph（reward-chart 4 步 Pick a template/…/Print and post it，在页 h2 镜像段落在位）。
+- 证书真实生成一次（生产）：填 Mia+内置场景"ran the homework routine for a whole month"+周次 → 预览同步（含双签名线），CDP printToPDF 94129B 792×612 横向单页，pdftotext 文案完整（for Mia/FOR COMPLETING 场景句）。证据：kanban 工作区 cert-production-generated.pdf。
+- 回归：清 cookie/storage 后 consent 前 GA4/Plausible 零请求；Accept 后 GA4 collect 实发（tid=G-VCP3SSZTPK, en=page_view, ep.anonymize_ip=true）+ plausible.shipsolo.io/js/script.js 加载；/child（→/child/access）分析请求为零（仅 Cloudflare 边缘自注入 beacon，与既往已验收状态一致）。
+- 三层 404 扫描（scan404.py 随卡）：LAYER1 sitemap 53/53 全 200；LAYER2 内链 55/55 全 200；LAYER3 资产 69/69 无 ≥400。VERDICT PASS（结果 scan404-results.json）。
+- IndexNow：indexnow-submit.mjs 补提 34 URL HTTP 200 accepted；复跑 index-check → 53/53 已提交（state 2026-11-20 02:14:49 UTC），key 文件 200 body 匹配。
