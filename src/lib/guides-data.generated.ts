@@ -1470,7 +1470,7 @@ export const GUIDES_DATA: GeneratedGuide[] = [
   },
   {
     "slug": "summer-homework-plan",
-    "title": "Summer Homework Plan for Elementary Kids: Packets, Routines, and the Real Summer Slide",
+    "title": "Summer Homework Plan for Elementary Kids: Packets & Routines",
     "h1": "A Summer Homework Plan That Survives July (Without Turning Home Into School)",
     "description": "How to handle the summer homework packet, run a light summer routine that prevents the real summer slide, set up a summer reading chart kids actually use, and dig out of the May–June slump — a parent's plan for K–5.",
     "cluster": "routine",
@@ -1510,7 +1510,7 @@ export const GUIDES_DATA: GeneratedGuide[] = [
   },
   {
     "slug": "google-sheets-homework-tracker",
-    "title": "Google Sheets Homework Tracker: Build One in 15 Minutes (Free Template Walkthrough)",
+    "title": "Google Sheets Homework Tracker: Free 15-Minute Template",
     "h1": "Build a Homework Tracker in Google Sheets: The 15-Minute Version",
     "description": "Build a free Google Sheets homework tracker in 15 minutes — columns, checkboxes, per-child tabs, tally formulas — plus when to stop using it, honestly.",
     "cluster": "tracking",
@@ -1582,7 +1582,7 @@ export const GUIDES_DATA: GeneratedGuide[] = [
   },
   {
     "slug": "chore-chart-vs-homework-chart",
-    "title": "Chore Chart vs Homework Chart: Which Behaviors Belong on Which (and Can They Share Points?)",
+    "title": "Chore Chart vs Homework Chart: Where Each Behavior Belongs",
     "h1": "Chore Chart vs Homework Chart: Where Each Behavior Belongs",
     "description": "The difference between a chore chart and a homework chart, whether to combine them or share points, and whether allowance belongs in either.",
     "cluster": "rewards",
@@ -1654,7 +1654,7 @@ export const GUIDES_DATA: GeneratedGuide[] = [
   },
   {
     "slug": "long-term-project-planner",
-    "title": "Long-Term Project Planner for Kids: Free Templates for Book Reports, Science Projects, and Deadlines",
+    "title": "Long-Term Project Planner for Kids: Free Printable Templates",
     "h1": "The Long-Term Project Planner: Big Assignments, Broken Into Weekly Steps",
     "description": "A free long-term project planner for elementary kids — backward-planning templates for book reports, science projects, and a due-date tracker page, plus the five-minute Sunday check that keeps a big project moving.",
     "cluster": "routine",

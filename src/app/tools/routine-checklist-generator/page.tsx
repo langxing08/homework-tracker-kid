@@ -5,13 +5,13 @@ import RoutineChecklistGeneratorLazy from './generator-lazy';
 import { ToolFaq, ToolPage, toolJsonLd, toolMetadata } from '../tool-template';
 
 const PATH = '/tools/routine-checklist-generator';
-const TITLE = 'Free Printable Homework Routine Chart Maker — After-School, Morning & Bedtime Checklists';
+const TITLE = 'Free Printable Homework Routine Chart Maker — Edit & Print';
 
 export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'A free printable homework routine chart maker with ten ready-made templates — morning, after-school, bedtime, reading, subject blocks, working-parent evenings, two kids, picture, age 5, and ages 9–10. Set the steps, pick your days, preview it live, and print straight from the browser — no signup, no email.',
+    'A free printable homework routine chart maker with ten templates — morning, after-school, bedtime, reading, and more. Edit, preview, print — no signup.',
   ogImage: '/og/routine-checklist-generator.png',
 });
 

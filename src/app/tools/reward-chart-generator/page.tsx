@@ -11,7 +11,7 @@ export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Free homework reward chart maker with 15 printable templates: age presets (3–5, 6–8, 9–12), a grades process chart, a goal chart, a token board, a first–then board, screen time tokens, reward coupons, a punch card, a homework completion certificate, plus winter break and new semester charts. No signup, ready in two minutes.',
+    'Free homework reward chart maker with 15 printable templates — age presets 3–12, token board, coupons, punch card, grades chart. No signup, print in minutes.',
   ogImage: '/og/reward-chart-generator.png',
 });
 
