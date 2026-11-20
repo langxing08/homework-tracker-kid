@@ -394,7 +394,11 @@ article blockquote { border-left: 3px solid var(--hearth-primary, #c96a4a); marg
 .preset-tab.active { border: 2px solid var(--hearth-primary); background: #fff8f5; }
 .preset-note { text-align: center; color: var(--hearth-muted); font-size: 13px; max-width: 640px; margin: 0 auto 26px; }
 .generator-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 26px; align-items: start; }
-.generator-config { display: grid; gap: 16px; min-width: 0; }
+.generator-config { display: grid; gap: 16px; min-width: 0; grid-template-columns: minmax(0,1fr); }
+/* .field is itself a grid — give its implicit column a 0 minimum so the
+   certificate scenario <select> (longest-option min-content ≈ 414px)
+   cannot widen the track past the viewport */
+.generator-config .field { grid-template-columns: minmax(0,1fr); }
 .generator-config .app-card h2 { font-size: 19px; }
 .print-btn { width: 100%; }
 .field-label { font-size: 13px; font-weight: 700; padding: 0; border: 0; margin: 0 0 7px; }
@@ -563,12 +567,19 @@ fieldset.field { border: none; padding: 0; margin: 0 0 14px; }
   .contract-signatures { page-break-inside: avoid; }
 }
 @media (max-width:900px) {
-  .generator-grid { grid-template-columns: 1fr; }
+  /* minmax(0,…) so the config column can shrink past the intrinsic min-content
+     of the certificate scenario <select> (long option strings) — fixes 320px overflow */
+  .generator-grid { grid-template-columns: minmax(0,1fr); }
   .generator-preview { position: static; }
   .tools-grid { grid-template-columns: 1fr; }
+  .field select { max-width: 100%; }
 }
 @media (max-width:480px) {
   .preset-tabs { grid-template-columns: 1fr; }
+  /* certificate sheet: let signature tracks shrink and tighten padding so the
+     336px minimum (2×150px + 36px gap) never exceeds the viewport */
+  .certificate-sheet { padding: 26px 14px; }
+  .cert-signatures { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
   .behavior-row { grid-template-columns: 24px minmax(0,1fr) 40px; }
   .behavior-row select { grid-column: 2 / 4; min-height: 40px; }
   .behavior-row.no-points select { grid-column: auto; }
