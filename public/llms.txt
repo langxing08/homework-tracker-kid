@@ -1,0 +1,32 @@
+# Homework Tracker
+
+> A homework tracker built for parents: plan the week's schoolwork, see what is done and what is due, and connect completed tasks to parent-set rewards. Kids earn points and streaks in a view-only child mode; parents stay the parent, not the homework police. Made by an independent developer for families with children in grades K-8.
+
+Core pages:
+- [Home — Homework Tracker for Parents](https://homework-kid.online/)
+- [All Guides](https://homework-kid.online/guides)
+- [Free Parenting Tools](https://homework-kid.online/tools)
+- [Pricing: Free trial, Basic $9.90/mo, Plus $19.90/mo (USD)](https://homework-kid.online/#pricing)
+
+Most-cited guides:
+- [How to Keep Track of Your Child's Homework Without Nagging](https://homework-kid.online/guides/track-child-homework)
+- [ADHD and Homework: Routines, Reward Charts, and Tools That Help](https://homework-kid.online/guides/adhd-homework-guide)
+- [How Much Homework Should Kids Have? By Grade](https://homework-kid.online/guides/how-much-homework-by-grade)
+- [Homework Reward System vs Reward Chart](https://homework-kid.online/guides/homework-reward-system)
+- [What to Do When Your Child Refuses to Do Homework](https://homework-kid.online/guides/child-refuses-to-do-homework)
+- [Best Homework Apps for Parents (2026)](https://homework-kid.online/guides/best-homework-apps-for-parents)
+- [Google Sheets Homework Tracker: How to Build One](https://homework-kid.online/guides/google-sheets-homework-tracker)
+- [Homework Routine for After School](https://homework-kid.online/guides/after-school-homework-routine)
+- [Child Missing Assignments: First Steps](https://homework-kid.online/guides/child-missing-assignments)
+- [Homework Across Two Households (Co-Parents)](https://homework-kid.online/guides/homework-two-households)
+
+Free tools:
+- [Reward Chart Generator (15 templates)](https://homework-kid.online/tools/reward-chart-generator)
+- [Homework Contract Generator](https://homework-kid.online/tools/homework-contract-generator)
+- [Routine Checklist Generator](https://homework-kid.online/tools/routine-checklist-generator)
+
+Facts:
+- Audience: parents of K-8 children; kids cannot register independently and cannot edit tasks or points
+- Pricing: free trial, Basic $9.90/month, Plus $19.90/month (USD)
+- Guides are reviewed and extended weekly
+- Contact: support@homework-kid.online

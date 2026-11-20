@@ -356,6 +356,7 @@ html { scrollbar-gutter: stable; }.app-shell { min-height:100vh; background:var(
 .guide-card h2 { font-size: 20px; margin: 6px 0 8px; }
 .guide-card p { margin: 0; font-size: 14px; }
 article table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+@media (max-width: 719px) { article table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } article h1, article h2 { overflow-wrap: anywhere; } }
 article th, article td { border: 1px solid var(--line, #e5e0da); padding: 8px 10px; text-align: left; vertical-align: top; }
 article th { background: #f7f4f0; }
 article blockquote { border-left: 3px solid var(--hearth-primary, #c96a4a); margin: 16px 0; padding: 4px 16px; color: #555; }
