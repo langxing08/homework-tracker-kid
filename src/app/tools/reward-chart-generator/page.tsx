@@ -5,17 +5,23 @@ import RewardChartGeneratorLazy from './generator-lazy';
 import { ToolFaq, ToolPage, toolJsonLd, toolMetadata } from '../tool-template';
 
 const PATH = '/tools/reward-chart-generator';
-const TITLE = 'Homework Reward Chart Maker — Free, Print-Ready Generator';
+/** Content change date for this page — a fixed constant, never derived from build time. */
+const LAST_MODIFIED = '2026-11-30';
+const TITLE = 'Online Reward Chart Maker — Free, Print-Ready Homework Generator';
 
 export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Free homework reward chart maker with 15 printable templates — age presets 3–12, token board, coupons, punch card, grades chart. No signup, print in minutes.',
+    'Free online reward chart maker with 15 printable templates — age presets 3–12, token board, coupons, punch card, grades chart. No signup, print in minutes.',
   ogImage: '/og/reward-chart-generator.png',
 });
 
 const FAQS: [string, string][] = [
+  [
+    'Can I make a reward chart online for free?',
+    'Yes — the reward chart generator on this page is an online tool that runs entirely in your browser, and it is free: no account, no email, no watermark. Pick one of the fifteen templates, edit behaviors, points, and rewards in the live preview, then print your chart or save it as a PDF in about two minutes.',
+  ],
   [
     'Is this reward chart maker really free?',
     'Yes — no account, no email wall, no watermark. The chart generator runs in your browser, you print it or save it as a PDF, and nothing you type is stored or sent anywhere.',
@@ -65,11 +71,11 @@ const FAQS: [string, string][] = [
 export default function Page() {
   return (
     <ToolPage
-      h1="Homework Reward Chart Generator"
-      intro="Build a reward chart in two minutes: fifteen templates — three age bands, a grades process chart, a goal chart, a token board, a first–then board, screen time tokens, two coupon sheets, a punch card, a reading chart, a homework completion certificate, and seasonal winter break and new semester charts — then print it or save it as a PDF. Nothing to sign up for."
+      h1="Online Reward Chart Generator for Homework"
+      intro="This free online reward chart maker builds a printable homework chart in about two minutes: pick one of fifteen templates, set behaviors, points, and rewards in your browser, and print. Made for parents of kids ages 3–12 — no account, no email, nothing to sign up for."
       jsonLd={toolJsonLd({
         path: PATH,
-        name: 'Homework Reward Chart Generator',
+        name: 'Online Reward Chart Generator for Homework',
         description: 'Free online reward chart maker for homework: behaviors × days × stars or points × rewards, with live preview and print-ready output.',
         faqs: FAQS,
         howToName: 'How to make a homework reward chart',
@@ -171,6 +177,7 @@ export default function Page() {
         </p>
       </section>
 
+      <p className="tool-body-more muted">Last updated: {LAST_MODIFIED}.</p>
       <ToolFaq faqs={FAQS} />
     </ToolPage>
   );
