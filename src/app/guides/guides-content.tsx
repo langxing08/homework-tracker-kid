@@ -81,6 +81,7 @@ export const GUIDE_GROUPS: { id: string; title: string; blurb: string; slugs: st
     blurb: 'Seeing the week without nagging, and paying for effort in a way that lasts.',
     slugs: [
       'track-child-homework',
+      'homework-tracker',
       'homework-tracker-for-parents',
       'homework-reward-chart',
       'homework-reward-system',
