@@ -19,9 +19,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/refunds', 'yearly'],
     ['/cookies', 'yearly'],
   ];
+  // Content change dates for pages whose copy was actually edited — a fixed
+  // source constant, never derived from build time. Pages without an entry
+  // keep the build-time timestamp.
+  const CONTENT_DATES: Record<string, string> = {
+    '/tools/reward-chart-generator': '2026-11-30',
+  };
   const staticPages = pages.map(([path, changeFrequency]) => ({
     url: `${PROD_ORIGIN}${path}`,
-    lastModified: now,
+    lastModified: CONTENT_DATES[path] ? new Date(`${CONTENT_DATES[path]}T09:00:00Z`) : now,
     changeFrequency,
     priority: path === '/' ? 1 : path === '/guides' ? 0.8 : 0.3,
   }));
