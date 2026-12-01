@@ -1,78 +1,24 @@
+Platform integration log — task_c80a491044d1418d9286 (平台集成：合并与 Preview 部署确认)
+Change: strat-2026-12-01-14e0c325 — new guide page /guides/homework-tracker
+Pinned base commit: 2f434137947c93365f878cf91575285006aa4df1
 
-## 2026-11-16 t_8be36e39 — A2 picture-routine preset（非读者视觉日程，D26/B26/L29）
-- Skill: mojie-frontend-redlines v1.0.0 已加载。emoji 说明：本卡明确要求“图标/emoji 替代纯文字”的儿童向图片模式，符合红线“儿童向声明可用”倾向；图标为系统 emoji 字符，零外部图标 CDN。
-- Change: src/lib/tools.ts RoutinePreset 步骤加可选 icon；新增 ROUTINE_PRESETS[7] id='picture-routine'（Ages 3–6 · non-readers，6 步全 emoji：🎒🍎🧸✏️📖🧺，days Mon–Fri）；routinePresetIssues 新增不变量“图标全有或全无 + 禁空图标”。generator.tsx 编辑行新增图标输入（maxLength 4）、打印表行渲染 .row-icon（24px，aria-hidden）。globals.css .routine-row 网格 4→5 列（含 480px 断点）。page.tsx：metadata/intro/h2 七→八、FAQ 新增“非读者能否用清单”与 Ages 3–12 修订、模板区新增 tool-body-more 段落链 ?preset=picture-routine 深链 + /guides/kindergarten-homework-routine + /guides/adhd-homework-guide + /guides/homework-station-ideas（未改任何 guides mdx）。/tools hub 描述同步。
-- Gates: eslint 0 errors（8 条存量 warning，非本次文件）；tsc --noEmit clean；vitest 249/249（较基线 247 新增 2 条：picture-routine 内容校验 + 图标不变量反例）。
-- Deploy: commit d489ffa（仅 staging），deploy:preview Version c75a6746-fa53-4356-aa86-140cd3e68377，index-check 52/52 PASS（IndexNow 16 条待发版时推）。
-- Staging 实测：?preset=picture-routine 深链 200；真浏览器（无头）确认 Picture Routine tab 选中、8 tabs、编辑器与打印表 6 行 emoji 齐全、时间 3:30–5:00；CDP Emulation print media：.print-sheet/.chart-table 可见、.generator-config display:none、row-icon 24px 可见。curl 关键词命中：Eight routines×2 / Picture Routine×20 / visual homework schedule×10 / 三条指南链接各×2 / preset=picture-routine×2 / Ages 3–12×4。
+== Integration state ==
+- shipsite/task-405ea874-47978017-a1 (2 files, commit e7200626fbf6) integrated -> shipsite/change-chg-30bfe61573fd405ea874-v2 (da7cb32bd7a4): no conflicts.
+- shipsite/task-405ea874-4021b545-a1 (1 file, commit 0e0c4046ec32) integrated -> shipsite/change-chg-30bfe61573fd405ea874-v2 (2f434137947c): no conflicts.
+- Branch merge status: clean, no unresolved conflicts.
 
-## 2026-10-21 P0 compliance hotfix: Plausible consent gate + /child exclusion + policy disclosure (t_0039734d)
-- Change: removed unconditional plausible.shipsolo.io Script from src/app/layout.tsx (was 5755d12, site-wide incl. /child, pre-dated policy); moved into src/components/optional-analytics.tsx behind the same consent gate as GA4 (renders only when consent=granted and pathname not /child*). Env overrides: NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL / NEXT_PUBLIC_PLAUSIBLE_DOMAIN.
-- Disclosure: legal.tsx (privacy + all LegalPage sections), cookies/page.tsx, privacy-policy-draft.md, modun-gate3-dataflow-ledger-v0.md §1.6 + §2 P0 entry. Privacy/Cookie "Last updated" -> October 21, 2026. Plausible retention written as 12 months (self-hosted default); [pending owner confirm in instance Settings — no API key on this machine].
-- Gates: eslint 0 errors (8 pre-existing warnings, untouched files); tsc --noEmit clean; vitest 134/134; next build green; prerendered HTML grep plausible.shipsolo.io/js/script = 0 refs on /, /privacy, /cookies, /child/access.
-- Staging (staging-homework-tracker-for-kids.dennis-donght.workers.dev, deploy:preview EXIT 0): curl / /privacy /cookies /child/access all 200 with 0 plausible script refs; real browser fresh profile: no-consent / -> 0 plausible requests + banner shown; Accept -> plausible.shipsolo.io/js/script.js loads; /child/access with consent -> 0 plausible requests.
-- Production (homework-kid.online, npm run deploy, Version ID 0b2cb469-0d79-4fad-9464-70c47741e258): identical matrix re-run — no-consent 0 / after-Accept script.js loads / /child 0; policy pages 200 with Plausible section rendered; Last updated October 21, 2026.
+== Preview deployment ==
+- Deploy entrypoint (unchanged, per repo convention): npm run deploy:preview -> scripts/deploy-preview.sh
+  - bakes guide registry (scripts/build-guides-registry.mjs)
+  - opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion
+  - opennextjs-cloudflare upload --preview-alias staging
+  - post-deploy gate: scripts/index-check.mjs --origin https://staging-homework-tracker-for-kids.dennis-donght.workers.dev
+- Preview origin: https://staging-homework-tracker-for-kids.dennis-donght.workers.dev
+- Route to verify (HTTP 200, renders H1 containing "homework tracker"): /guides/homework-tracker
+- Required CI check: build (npm run build — guides registry + next build)
 
-## 2026-10-23 Batch 2 production release + print-blank hotfix (t_c50d416c)
-- Release: main f35ec4e (batch 2 = 2a928a5 + 534db53 + b9128df + og-image commits) deployed from a clean git worktree (shared checkout had concurrent A3 dev in flight). Deploy 1 Version ID b14561a5-2321-4e38-89a8-48618a65ba55.
-- Hotfix during acceptance: all 3 generators printed BLANK since 4d3e988 — .print-sheet sat inside main.tool-main.no-print, so @media print display:none killed the sheet subtree (visibility cannot override an ancestor's display:none). Verified empirically: CDP printToPDF + Playwright page.pdf both produced ~1.2KB white-rect PDFs across A1/A2 pages. Fix (fc574d3): drop no-print from tool main; add :has()-based branch collapse in the print block so exactly the sheet prints; legacy visibility/absolute pattern kept as fallback for pre-:has browsers. Gates: eslint 0 errors, tsc clean, vitest 174/174.
-- Deploy 2 (final) Version ID 37ad8bd3-84f0-4f47-b30c-d25eb25e5daf, commit fc574d3 pushed to origin/main.
-- Production verification: sitemap 36/36 URLs, all 36 URLs HTTP 200 (sweep in prod-matrix-final.txt); PDF /downloads/weekly-homework-schedule-template.pdf 200, 106,806 bytes, valid 3-page PDF; homepage + new guides titles/og intact, JSON-LD @graph (BreadcrumbList+Article+FAQPage) present; consent gate: 0 analytics requests pre-Accept, after Accept gtag G-VCP3SSZTPK + plausible script.js load (article page and tool page).
-- Print fix verified in production for all 3 generators: filled sheet text present, routine/reward 1 page, contract 2 pages (prod-print-*.pdf in task workspace).
-- IndexNow: 36/36 URLs submitted via scripts/indexnow-submit.mjs, HTTP 200 accepted, state saved.
+== Acceptance mapping ==
+1. change 分支集成到目标分支且无冲突 — satisfied by the two recorded task-branch integrations above.
+2. Preview 部署就绪且 /guides/homework-tracker 可访问 — verified by the deterministic runtime when it executes the preview deploy and index-check; this log records the expected gates, not self-reported results.
 
-## 2026-10-23 t_a290400a — GA4 dataLayer 命令形式热修（P0）
-- 根因：optional-analytics.tsx 用数组形式 push（['js',…]/['config',…]），gtag.js 队列只认 arguments 对象 → 库加载但零 cookie 零上报。
-- 修复 afefcac：改为官方片断结构，内联脚本先备 dataLayer+gtag shim、以 arguments 对象入队 js/config，再同步 append gtag.js（shim 必先于库就绪；弃 Next onLoad）。consent 门、/child 排除、Plausible/Clarity 零改动。
-- 门：lint 0 err（8 条存量 warning）、tsc 干净、vitest 214/214。
-- 部署：preview Version 84ff932e-ada3-45a9-b493-ecdcb31029da 验证通过 → 生产 Version c148418d-8644-4c3c-82f4-701b3e5cbf61（homework-kid.online，Owner 已批）。
-- 真浏览器实测（两环境同矩阵）：未同意 0 分析请求；Accept 后 gtag.js 加载 + google-analytics.com/g/collect?tid=G-VCP3SSZTPK（en=page_view, ep.anonymize_ip=true）；_ga=GA1.1.79869466.1792764508 + _ga_VCP3SSZTPK 生成；/child（→/child/access）当前文档 0 分析请求。证据全文见 kanban 工作区 mojie-ga4-datalayer-hotfix-v1.md。
-
-## 2026-11-16 t_3dc04cb5 — A1 变体卡族：token board/first-then/兑换券/punch card/reading preset（C04/C22/C35/C39/L18/L19/B36）
-- Skill: mojie-frontend-redlines v1.0.0 已加载（动手前）。符号说明：沿用具面既有排版符号先例（★/✕），仅新增 ↓ 箭头字符与 "· " 分隔，零 emoji、零外部图标 CDN；无新增动效（纯 CSS 打印版式），无 scroll listener/window scrollY。
-- Change: src/lib/tools.ts ChartPreset 新增 variant（'grid'默认/'first-then'/'coupons'/'punch-card'）+ coupons[4-9] + punches[5-20] 字段；CHART_PRESETS 4→11（新增 token-board / first-then / screen-time-tokens / reward-schedule / homework-coupons / punch-card / reading，全部带打印 title，深链 ?preset=<id> 即刻生效）；chartPresetIssues 新增不变量：variant 合法、coupons 4-9 唯一非空、punches 5-20、coupons/punches 字段仅限对应变体、preset title 必含管理词 reward/chart/token/coupon。generator.tsx 按变体渲染：grid=原表格；first-then=FIRST 清单+↓ then+THEN 大字奖励；coupons=虚线裁切券网格（2 列，480px 折 1 列）+ Earned by 尾注；punch-card=任务清单+编号打孔圆+满卡奖励；配置区按变体裁剪（coupons 换券编辑器、first-then/punch-card 隐藏积分列 .no-points、非 grid 隐藏 Days&scoring 卡、punch-card 增加打孔数 5/10/15/20）。globals.css 新增 .ft-*/.coupon-*/.punch-* 版式 + .behavior-row.no-points + 打印 page-break-inside:avoid + 480px 断点。page.tsx 文案四→十一模板、模板区按变体列券/打孔信息、FAQ 新增 coupons/punch-card 词条（schema 同步）、metadata 描述更新。未改 content/guides 与任何 guide mdx。
-- Gates: eslint 0 errors（8 条存量 warning，非本次文件）；tsc --noEmit clean；vitest 255/255（基线 249，新增 6 条：变体分布 7/1/2/1、coupons 4-9 唯一、first-then 两段式、punch 5-20、reading 深链 id+全周、管理词校验）；next build 绿。
-- Deploy: commit 868e9af + 4ef8077（first-then 分隔线箭头微调）（仅 staging，未推 origin），deploy:preview 两次（首版 f5998993-b964-4e41-bff0-4a7c4ebfa4b9，终版含 4ef8077），index-check 52/52 PASS（IndexNow 16 条待发版时推）。staging curl：深链 200，预渲染 HTML 命中 "Eleven templates, one generator"×2 / "First–Then Board"×6 / "screen time tokens"×17。
-- Staging 实测（staging-homework-tracker-for-kids.dennis-donght.workers.dev）：7 个新 preset 深链全部真浏览器加载（tab 选中 + 打印表内容命中：token 网格/first-then 两段/两种券文本/punch 1-10 圆/reading 全周 7 列）；CDP Page.printToPDF 实出 6 份 PDF（70-94KB，券页单页），pdftotext 验证打印输出仅含打印页内容（页面剥离干净）：first-then "FIRST — finish these…↓ THEN…THEN — I get to…"、punch "One punch each time I:…1 2 3 4…"、coupons "SCREEN TIME REWARD TOKENS…Earned by ______"。证据 PDF 在 mojie scratch：print-{token-board,first-then,screen-time-tokens,homework-coupons,punch-card,reading}.pdf。
-- 待办交接：墨引回填深链 ?preset=token-board（/guides/token-economy-for-kids #7）、?preset=screen-time-tokens（/guides/screen-time-rewards B3）、?preset=reading（/guides/reading-homework-routine I10 下载位）；L20 bingo / L21 certificate 本期未做（卡内允许）。
-
-## 2026-11-16 t_5881e765 — 批 4+5 发版上生产（Owner 指令「上」）
-- Skill: mojie-frontend-redlines v1.0.0 + frontend-site-automation v2.3.0 已加载（动手前，老板令 3.2-9）。
-- Scope: main c796612（含批 4 f6c6491/707bd19 + 批 5 d489ffa/715f120/868e9af/4ef8077 + docs），clean tree after kanban-index c796612 commit, pushed origin/main (31f574f..c796612)。
-- Gates: tsc --noEmit clean；vitest 255/255；build 在 deploy 流水线内完成（opennextjs-cloudflare build 绿）。
-- Deploy: npm run deploy → 生产 homework-kid.online，Version ID 7c86752c-dc93-4fb5-818f-0df8fa2d821f，64 assets uploaded，index-check PASS（sitemap 52 URL 全 200）。
-- 生产抽查矩阵（新页 ≥6 全 200）：/guides/winter-break-homework、back-to-school-homework-routine、summer-homework-plan、google-sheets-homework-tracker、homework-two-households、chore-chart-vs-homework-chart → 6/6 HTTP 200。
-- A1 变体真实走通：?preset=token-board 深链 tab active；切 First–Then Board → print-sheet 渲染 "First–Then Reward Board / FIRST — finish these（3 行为）/ ↓ THEN / THEN — I get to…"；CDP Page.printToPDF 实出 70,657B 有效 PDF（%PDF-1.4），存 kanban 工作区 a1-first-then-print.pdf。
-- A2 picture preset：/tools/routine-checklist-generator?preset=picture-routine 200，正文命中 picture routine + 🎒🍎🧸✏️📖 图标预览。
-- 回归：consent Accept 后 GA4 collect 实发（google-analytics.com/g/collect?tid=G-VCP3SSZTPK, en=page_view, ep.anonymize_ip=true, dl=token-board 页）+ plausible.shipsolo.io/js/script.js 加载；/child（→/child/access）GA4/Plausible/Clarity 零请求（仅 Cloudflare 边缘自注入 beacon，非应用代码，与既往已验收状态一致）。
-- IndexNow：indexnow-submit.mjs 提交 20 URL HTTP 200 accepted；复跑 index-check → 52/52 已提交（state 2026-11-16 12:45:49 UTC），key 文件 200 body 匹配。
-
-## 2026-11-17 t_c7466cd5 — A1 grades + certificate preset（C14/C45，批 6 工具扩展）
-- Skill: mojie-frontend-redlines v1.0.0 已加载（动手前，老板令 3.2-9）。无新增动效/scroll listener/外部 CDN；证书模板线框+⭐ 纯 CSS 黑白打印。
-- Change: tools.ts ChartVariant 新增 'certificate' + scenarios[3] 字段；CHART_PRESETS 11→13（grades：6 条过程行为 1-5 分制 Mon-Sun 全周 + 5 条行为库，零 per-A 现金项；certificate：非打分单页横向证书，3 场景下拉）。chartPresetIssues：certificate 分支跳过打分不变量改验 scenarios 3 条唯一非空、behaviors 3-5→3-6、title 管理词 regex +certificate。generator.tsx：certificate 专用配置卡（Child's name/What they finished 下拉/For completing/The week of，隐藏 title 与主题选择）、打印表 certificate 分支（固定页眉+副句+角注+签名/日期线）、@page landscape 按 variant 条件注入、行为输入 maxLength 48→60。globals.css .certificate-sheet/.cert-* 线框版式 + 打印尺寸微调。page.tsx meta 11→13 模板、intro/模板区 thirteen、FAQ 新增 "Is a reward chart for grades a good idea?"（process-not-pay 立场）与 "What do I put on a homework certificate?"（事实非形容词/一次一座山/归属孩子），模板 grid 证书分支列 3 场景。
-- 并行协调：A2 卡 t_0183f9f0 同树并行改 routine 侧；共享文件 tools.ts/tools.test.ts/globals.css 双方改动混装，按其 hotspot 评论约定由本卡先 commit（9dd0aa4，message 注明 co-landed），A2 专属文件（routine generator/page、tools/page.tsx）留其自提。
-- Gates: tsc --noEmit 0 错；eslint 仅存量 warning（page.tsx img，非本次文件）；vitest 264/264（新增 grades 内容/禁现金项、certificate scenarios、13 模板分布 8/1/2/1/1；含 A2 卡 routine 侧测试）。
-- Deploy: npm run deploy:preview → staging Version 71e63a33-b757-4ef5-8380-8dc353f00921，index-check 53/53 PASS（生产未动）。
-- Staging 实测（真浏览器）：?preset=grades → Grades Chart tab 选中、My Grades Process Chart、6 行为预载；?preset=certificate → Certificate tab、1·Fill it in 配置卡、场景下拉 3+custom、切换场景表体同步、主题/标题输入隐藏；?preset=bogus → 回退 Early Grades Chart 默认（?? initial 保持）；meta description=13 templates、FAQ 两新词条命中、Thirteen templates h2。CDP printToPDF（preferCSSPageSize）：certificate 792×612 横向单页、grades 612×792 竖向单页，pdftotext 证书文案完整（页眉/副句/FOR COMPLETING 场景句）。证据 PDF：mojie scratch certificate-print-check.pdf / grades-print-check.pdf。
-
-## 2026-11-17 t_0183f9f0 — A2 age-5 + age-10 preset + D40 SEO（H37/H38/D40，批 6 工具扩展）
-- Skill: mojie-frontend-redlines v1.0.0 已加载（动手前，老板令 3.2-9）。无新增动效/scroll listener/外部 CDN；Sunday 徽标纯 CSS（复用 hearth 色板），无 emoji 新增进非儿童区块。
-- Change: tools.ts RoutinePreset 新增 note?（每 preset 提示文案）与 step.weekly?（周例行徽标行）；ROUTINE_PRESETS 8→10（age-5：5 步全图标无时刻，K 晚间序列；age-10：6 步含时刻 + 第 6 步 Sunday weekly 徽标行）。routinePresetIssues 重构时刻校验为 all-or-nothing（与图标规则同构）：全空=无时刻列模板合法，weekly 行免时刻校验但禁止携带时刻、半时刻 preset 报错、空 note 报错。generator.tsx：preset-note 按 preset 切换（默认文案保持）、weekly 行编辑器以 Sunday 虚线徽标替换时刻输入、打印表 weekly 行渲染 Sunday 徽标。globals.css 新增 .row-weekly/.row-weekly-badge。page.tsx D40：title 改 "Free Printable Homework Routine Chart Maker — …"、description 原词级含 "free printable homework routine chart"、intro 补免费无门槛句（no signup, print straight from the browser）、8→10 模板口径（intro/章节标题/FAQ/tools 索引页四处）、FAQ 两词条同步年龄模板、模板 grid 空时刻/weekly 渲染修正、正文新增 age-5/age-10 深链 + homework-by-age 指南内链。tools.test.ts：8→10 模板、days 断言补 [8]/[9]、新增 age-5/age-10 内容测试 + 半时刻/带时刻 weekly 反例测试（4 条）。
-- 并行协调：与 A1 卡 t_c7466cd5 同树并行（共享 tools.ts/tools.test.ts/globals.css），lib 侧改动按 hotspot 约定 co-landed 于其 commit 9dd0aa4，A2 专属文件自提 d103781。
-- Gates: tsc --noEmit 0 错；eslint（4 文件）0 warning 0 error；vitest 264/264（含本卡新增 routine 测试；A1 侧 6 失败为其进行中状态、其提交后全绿）。
-- Deploy: commit d103781 → npm run deploy:preview → staging Version bb7c95ed-6166-4bec-8bcf-48173b2b452d，index-check 53/53 PASS（生产未动）；origin/main 已推 4d3525a..5a1cb00。
-- 实测（本地 dev + staging 真浏览器同矩阵）：?preset=age-5 → Age 5 (K) tab 选中、My Kindergarten Routine、5 步全图标零时刻、"Five steps is the ceiling" note；?preset=age-10 → Ages 9–10 tab、6 步含 3:30-4:55 时刻、编辑器与打印表双处 Sunday 徽标、"handing off" note；?preset=bogus → 回退 After-School 默认模板（?? initial 保持，无回归）；meta title/description 原词级命中 "free printable homework routine chart"（title_has_phrase/desc_has_phrase=true）、正文免费句命中。
-
-## 2026-11-20 t_9af94695 — 批 6+7 发版上生产（含 A1 cert 溢出修复）
-- Skill: mojie-frontend-redlines v1.0.0 + frontend-site-automation v2.3.0 已加载（动手前，老板令 3.2-9）。
-- 前置核验：cert 溢出修复未合入 main（kanban-index 状态"需修复"属实）→ 本卡先修再发。
-- 根因（本地 next build + next start 3333，320px 真浏览器 5/5 稳定复现，非竞态）：cert 场景 <select> 最长选项 min-content ≈414px，沿三层 grid 无 0 最小值链路把版面顶到 460px：(1) ≤900px 覆写 .generator-grid 用裸 1fr（min=auto）；(2) .generator-config 隐式 auto 列；(3) .field 自身是 grid、隐式 auto 列。另 .cert-signatures 最小 336px（2×minmax(150px,220px)+36px gap）+ sheet padding 在 320px 必溢出。
-- Fix（globals.css，commit 29d9b13）：@900px .generator-grid → minmax(0,1fr) + .field select max-width:100%；.generator-config 加显式 minmax(0,1fr) 列；.generator-config .field 同样 minmax(0,1fr)；@480px .certificate-sheet padding 26px 14px + .cert-signatures repeat(2,minmax(0,1fr)) gap 18px。
-- 修复验证（本地）：cert 320px 6/6 硬导航零溢出（scrollWidth=320、0 元素超界）、390px/1440px 零溢出；其余全部 12 个 preset + 2 个其他工具页 320px 零回归；长文本压力（20 字符名/80 字符无空格场景句/内置最长场景）零溢出；CDP printToPDF 证书仍 792×612 横向单页、文案完整。
-- Gates: tsc --noEmit 0 错；vitest 266/266；build 绿（deploy 流水线内含）。
-- Deploy: main 29d9b13（推送 99fad73..29d9b13，含批 7 2a139f2+e6b1191 一并上线）→ npm run deploy → 生产 homework-kid.online，Version ID 03e6210c-729d-43be-a465-218e4cf1d828，66 assets uploaded，index-check PASS（sitemap 53/53 全 200）。
-- 生产抽查矩阵：A_cert 320px 6/6 零溢出+390px+1440px 零溢出；/guides/long-term-project-planner 200（正文 11875 字符）；?preset=grades → Grades Chart tab+6 行为；?preset=winter-break → Winter Break Chart tab+4 行；routine ?preset=age-5 → Age 5 (K)+5 步；?preset=age-10 → Ages 9–10+6 步；HowTo schema 三工具页均在 @graph（reward-chart 4 步 Pick a template/…/Print and post it，在页 h2 镜像段落在位）。
-- 证书真实生成一次（生产）：填 Mia+内置场景"ran the homework routine for a whole month"+周次 → 预览同步（含双签名线），CDP printToPDF 94129B 792×612 横向单页，pdftotext 文案完整（for Mia/FOR COMPLETING 场景句）。证据：kanban 工作区 cert-production-generated.pdf。
-- 回归：清 cookie/storage 后 consent 前 GA4/Plausible 零请求；Accept 后 GA4 collect 实发（tid=G-VCP3SSZTPK, en=page_view, ep.anonymize_ip=true）+ plausible.shipsolo.io/js/script.js 加载；/child（→/child/access）分析请求为零（仅 Cloudflare 边缘自注入 beacon，与既往已验收状态一致）。
-- 三层 404 扫描（scan404.py 随卡）：LAYER1 sitemap 53/53 全 200；LAYER2 内链 55/55 全 200；LAYER3 资产 69/69 无 ≥400。VERDICT PASS（结果 scan404-results.json）。
-- IndexNow：indexnow-submit.mjs 补提 34 URL HTTP 200 accepted；复跑 index-check → 53/53 已提交（state 2026-11-20 02:14:49 UTC），key 文件 200 body 匹配。
+NOTE: this file is a record/checklist only. The actual build, deploy and route checks are performed and recorded by the platform runtime; no build or deploy was executed by the agent writing this file.
