@@ -4,6 +4,7 @@ import './globals.css';
 import { WorkspaceProvider } from '@/lib/children';
 import ConsentBanner from '@/components/consent-banner';
 import OptionalAnalytics from '@/components/optional-analytics';
+import SiteEventsLoader from '@/components/site-events-loader';
 
 // Self-hosted at build time: served from our own domain, no runtime
 // dependency on fonts.googleapis.com (unreachable in some regions and
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <WorkspaceProvider>{children}</WorkspaceProvider>
           <ConsentBanner/>
           <OptionalAnalytics/>
+          <SiteEventsLoader/>
         </body>
       </html>
     </>
