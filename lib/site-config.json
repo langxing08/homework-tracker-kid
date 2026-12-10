@@ -1,0 +1,12 @@
+{
+  "analyticsTags": {
+    "ga4": "G-VCP3SSZTPK",
+    "clarity": "ypvizpzor6",
+    "cloudflare": "eeb78cca051241aabe7fad3847a3db58",
+    "gtm": "GTM-KSMMDL6Q",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "homework-kid.online"
+    }
+  }
+}
