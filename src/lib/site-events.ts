@@ -8,6 +8,9 @@
  * id is 'evt_' + 16 hex chars, path comes from the current location, and
  * occurred_at is the moment of the call. Fire-and-forget: measurement must
  * never delay or break the page, so failures are swallowed.
+ * Every event is also mirrored to Clarity (owner-accounts.md "Events"):
+ * clarity('event', name) then clarity('set', 'funnel_step', name), kept
+ * literal so the calls are visible in the shipped scripts.
  */
 
 const ENDPOINT = '/api/_site/events';
@@ -37,6 +40,19 @@ export function trackSiteEvent(name: string, props?: Record<string, unknown>): v
       body,
       keepalive: true,
     }).catch(() => {});
+  } catch {
+    /* measurement must never break the page */
+  }
+
+  // Mirror the event to Clarity (owner-accounts.md "Events"): literal
+  // clarity('event', name) then clarity('set', 'funnel_step', name) so
+  // Clarity Studio's recordings are filterable by step name (e.g.
+  // task_start, checkout). The optional chain no-ops wherever the Clarity
+  // tag is not loaded (preview builds); window.clarity is typed by the
+  // analytics loader's clarity stub.
+  try {
+    window.clarity?.('event', name);
+    window.clarity?.('set', 'funnel_step', name);
   } catch {
     /* measurement must never break the page */
   }
