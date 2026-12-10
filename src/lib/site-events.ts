@@ -8,7 +8,25 @@
  * id is 'evt_' + 16 hex chars, path comes from the current location, and
  * occurred_at is the moment of the call. Fire-and-forget: measurement must
  * never delay or break the page, so failures are swallowed.
+ * Every event is also mirrored to Clarity (owner-accounts.md "Events"):
+ * clarity('event', name) then clarity('set', 'funnel_step', name), kept
+ * literal so the calls are visible in the shipped scripts.
  */
+
+/**
+ * Microsoft Clarity's queued stub, as created by the analytics loader
+ * (src/components/optional-analytics.tsx) on the production build. Declared
+ * on the global Window here so the literal clarity('event', …) /
+ * clarity('set', 'funnel_step', …) mirror calls type-check; at runtime the
+ * optional chain no-ops wherever the Clarity tag was never loaded.
+ */
+type ClarityStub = ((...args: unknown[]) => void) & { q?: unknown[] };
+
+declare global {
+  interface Window {
+    clarity?: ClarityStub;
+  }
+}
 
 const ENDPOINT = '/api/_site/events';
 
@@ -37,6 +55,19 @@ export function trackSiteEvent(name: string, props?: Record<string, unknown>): v
       body,
       keepalive: true,
     }).catch(() => {});
+  } catch {
+    /* measurement must never break the page */
+  }
+
+  // Mirror the event to Clarity (owner-accounts.md "Events"): literal
+  // clarity('event', name) then clarity('set', 'funnel_step', name) so
+  // Clarity Studio's recordings are filterable by step name (e.g.
+  // task_start, checkout). The optional chain no-ops wherever the Clarity
+  // tag is not loaded (preview builds); window.clarity is the ClarityStub
+  // declared on the global Window at the top of this file.
+  try {
+    window.clarity?.('event', name);
+    window.clarity?.('set', 'funnel_step', name);
   } catch {
     /* measurement must never break the page */
   }
