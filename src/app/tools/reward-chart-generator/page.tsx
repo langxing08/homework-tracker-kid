@@ -173,7 +173,10 @@ export default function Page() {
           <Link href="/guides/second-semester-goals-for-kids">second semester goals guide</Link> — the Weekly Goal Chart
           preset above is its companion. And when the printed chart has done its job and keeping score consistent becomes
           the bottleneck, <Link href="/signup">Homework Tracker</Link> runs the same system with points that tally
-          themselves.
+          themselves. Brand new to reward charts? The <Link href="/guides/reward-chart-for-kids">reward
+          chart for kids guide</Link> is the parent-friendly overview, and the{' '}
+          <Link href="/guides/printable-reward-chart">printable reward chart guide</Link> covers the
+          print-at-home route.
         </p>
       </section>
 
