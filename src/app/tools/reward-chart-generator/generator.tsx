@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { trackSiteEvent } from '@/lib/site-events';
 import {
   CHART_PRESETS,
   CHART_THEMES,
@@ -50,6 +51,22 @@ export default function RewardChartGenerator() {
     const onAfter = () => setPrinted(true);
     window.addEventListener('afterprint', onAfter);
     return () => window.removeEventListener('afterprint', onAfter);
+  }, []);
+
+  // Funnel events (change strat-2026-12-11-020f95ea), reported through the
+  // site's single event pipeline (trackSiteEvent -> POST /api/_site/events):
+  // reward_tool_used when the tool is used and reward_tool_result when the
+  // result is delivered, each with a short reason code (tool_open /
+  // generate / print) so the owner can judge paid timing after 7 days.
+  // Reason codes only — never chart content, visitor input, or anything
+  // that identifies the visitor.
+  const toolOpenReported = useRef(false);
+  useEffect(() => {
+    // The generator is client-only (generator-lazy.tsx), so this mount is
+    // the moment the tool opens in the browser, not a page view.
+    if (toolOpenReported.current) return;
+    toolOpenReported.current = true;
+    trackSiteEvent('reward_tool_used', { reason: 'tool_open' });
   }, []);
 
   const loadPreset = (id: string) => {
@@ -115,6 +132,9 @@ export default function RewardChartGenerator() {
 
   const print = () => {
     setPrinted(true); // afterprint also fires, but set early so the CTA is ready
+    // The result moment: the finished chart is delivered to the print
+    // dialog / save-as-PDF. Sent before window.print() so the event goes out.
+    trackSiteEvent('reward_tool_result', { reason: 'print' });
     window.print();
   };
 
@@ -137,7 +157,11 @@ export default function RewardChartGenerator() {
             role="tab"
             aria-selected={presetId === p.id}
             className={`preset-tab${presetId === p.id ? ' active' : ''}`}
-            onClick={() => loadPreset(p.id)}
+            onClick={() => {
+              // Picking a template generates that chart — a tool-use moment.
+              trackSiteEvent('reward_tool_used', { reason: 'generate' });
+              loadPreset(p.id);
+            }}
           >
             <strong>{p.name}</strong>
             <small>{p.ages}</small>
