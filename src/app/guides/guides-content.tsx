@@ -84,6 +84,7 @@ export const GUIDE_GROUPS: { id: string; title: string; blurb: string; slugs: st
       'homework-tracker',
       'homework-tracker-for-parents',
       'homework-reward-chart',
+      'homework-chart',
       'homework-reward-system',
       'token-economy-for-kids',
       'screen-time-rewards',
