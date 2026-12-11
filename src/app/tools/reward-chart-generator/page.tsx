@@ -2,18 +2,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CHART_PRESETS } from '@/lib/tools';
 import RewardChartGeneratorLazy from './generator-lazy';
-import { ToolFaq, ToolPage, toolJsonLd, toolMetadata } from '../tool-template';
+import { ToolPage, toolJsonLd, toolMetadata } from '../tool-template';
 
 const PATH = '/tools/reward-chart-generator';
 /** Content change date for this page — a fixed constant, never derived from build time. */
-const LAST_MODIFIED = '2026-11-30';
-const TITLE = 'Online Reward Chart Maker – Free & Printable for Parents';
+const LAST_MODIFIED = '2026-12-12';
+const TITLE = 'Online Reward Chart Maker – Free for Parents, No Sign-Up';
 
 export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Make a reward chart online in minutes: weekly tasks, points, parent-set rewards. Track it in the browser or print it free.',
+    'Make a reward chart online in minutes: 15 templates, points and rewards you set, track on screen or print free. For parents of kids 3–12; no account needed.',
   ogImage: '/og/reward-chart-generator.png',
 });
 
@@ -65,6 +65,22 @@ const FAQS: [string, string][] = [
   [
     'What if the chart stops working after a week?',
     'Usually the ratio, not the child: the first reward must be reachable within a day or two, and scoring must happen at the same time every evening. If both hold and it still fades, the chart has done its job and can retire — or move into a digital tracker that keeps scoring consistent for you.',
+  ],
+  [
+    'Do I need to download or install anything to use this online reward chart?',
+    'No — the reward chart maker runs entirely in your browser: no download, no app, no account. Open the page, pick a template, set behaviors, points, and rewards, and start scoring on screen. If you ever want paper, the same chart prints on one page.',
+  ],
+  [
+    'Can we check off the chart on a phone or tablet?',
+    'Yes — the online reward chart works on phones, tablets, and shared family devices. Most families pick one device of record for scoring: the child taps the check, and the parent confirms at the fixed evening scoring moment.',
+  ],
+  [
+    'Does the reward chart maker save our chart?',
+    'Your chart — behaviors, points, rewards, and the week’s checks — stays in your browser on the device you used; nothing you type is sent to a server. The Sunday review is just reopening the chart and looking at the week’s totals together.',
+  ],
+  [
+    'Can we switch to a printed chart in the middle of the week?',
+    'Yes — both versions come from the same generator. Print the chart (or choose "Save as PDF") any time, carry the running totals over by hand, and keep going. Reopening the page brings the same chart back on screen.',
   ],
 ];
 
@@ -180,8 +196,107 @@ export default function Page() {
         </p>
       </section>
 
+      <section className="section" id="online-reward-chart">
+        <div className="section-heading narrow">
+          <h2>Use it as an online reward chart: open, set, go (no download)</h2>
+        </div>
+        <p>
+          The reward chart maker on this page is a true online reward chart: nothing to download, install, or sign up
+          for. Open the page, pick one of the fifteen templates, set the behaviors, points, and rewards in the live
+          preview, and the chart is ready — right here in the browser, in about two minutes. The online version does
+          everything the printed chart does, and you never have to find a working printer first.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="checking-off-on-screen">
+        <div className="section-heading narrow">
+          <h2>Checking off on screen: phone, tablet, shared family device</h2>
+        </div>
+        <p>
+          Scoring happens on screen: tap the cell, the check goes in, done. The online reward chart works on whatever
+          your family already has — a phone propped on the kitchen counter, a tablet living on the homework desk, or
+          the shared family laptop. Because the chart lives in the browser rather than on the fridge, it follows the
+          evening instead of the other way around: at the table for the evening count, on the couch for the bedtime
+          check, wherever your fixed scoring moment actually happens.
+        </p>
+      </section>
+
+      <section className="section" id="saving-and-sunday-review">
+        <div className="section-heading narrow">
+          <h2>Saving and the Sunday review: your week lives in the browser</h2>
+        </div>
+        <p>
+          The reward chart maker keeps your chart in the browser, so a closed tab is not a lost week. Behaviors,
+          points, rewards, and the checks you tap stay on your device — nothing you type is sent to a server. That is
+          what makes the Sunday review easy: open the chart, look at the week’s totals together, and ask the two
+          questions that matter — did the first reward land fast enough, and did scoring happen at the same time every
+          night? The whole week is on screen to look at together, no paper shuffling required.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="online-vs-printed">
+        <div className="section-heading narrow">
+          <h2>When an online reward chart beats a printed one (and when it doesn’t)</h2>
+        </div>
+        <p>
+          An online reward chart wins whenever paper is the bottleneck: no printer or ink to hunt down, nothing to
+          lose under a stack of homework, and scoring travels with whatever device the evening is happening on. The
+          totals are also always current, which quietly ends the Wednesday-night argument about whether Tuesday was
+          really ticked.
+        </p>
+        <p>
+          Printed still wins in two cases. Little kids: a preschooler pressing a star onto paper with their own hand
+          is part of the reward, and a chart on the fridge is visible all day in a way a browser tab is not. And weeks
+          that travel — shared custody, grandparents’ house, holiday — where paper goes along without needing a
+          device. The honest answer is that the generator serves both: the same chart that runs online can be printed
+          any morning it is needed.
+        </p>
+      </section>
+
+      <section className="section" id="household-screen-scoring-rules">
+        <div className="section-heading narrow">
+          <h2>Household rules for screen scoring: who taps, when you look together</h2>
+        </div>
+        <p>
+          On-screen scoring works best with three rules agreed in daylight. Who taps: the child marks their own
+          checks, the parent confirms at the fixed evening scoring moment — sixty seconds, same anchor every night.
+          When you look together: scoring is a shared ritual, not a background tap from the other room; the confirming
+          glance is the part that makes the chart work. And one device of record: whichever phone or tablet the family
+          scores on stays the scoring device for the week, so nobody is reconstructing Thursday from memory on
+          Saturday.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="switching-online-printed">
+        <div className="section-heading narrow">
+          <h2>Switching between online and printed versions mid-week</h2>
+        </div>
+        <p>
+          Because both versions come from the same generator, you can switch mid-week without rebuilding anything.
+          Printer-free week turning into a fridge week? Print the chart (or choose “Save as PDF” in the print dialog)
+          and the same behaviors, points, and rewards come out on paper — carry the running totals over by hand and
+          keep going. Going the other way — the printed copy is lost, the marker dries out, the week gets busy —
+          reopen the page, set the same behaviors and prices, and score the rest of the week on screen. The chart is
+          the system; the online reward chart maker is simply the version of it that is always in your pocket.
+        </p>
+      </section>
+
       <p className="tool-body-more muted">Last updated: {LAST_MODIFIED}.</p>
-      <ToolFaq faqs={FAQS} />
+      <section className="section section-alt" id="faq">
+        <div className="container">
+          <div className="section-heading">
+            <h2>FAQ</h2>
+          </div>
+          <div className="faq">
+            {FAQS.map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </ToolPage>
   );
 }
