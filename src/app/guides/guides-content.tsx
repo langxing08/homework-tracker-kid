@@ -46,6 +46,7 @@ export const GUIDE_GROUPS: { id: string; title: string; blurb: string; slugs: st
     slugs: [
       'after-school-homework-routine',
       'weekly-homework-schedule-template',
+      'weekly-homework-planner',
       'long-term-project-planner',
       'homework-routine-audit',
       'homework-routine-working-parents',
