@@ -48,13 +48,20 @@ export function trackSiteEvent(name: string, props?: Record<string, unknown>): v
     occurred_at: new Date().toISOString(),
   });
   try {
-    // keepalive lets a page_view survive unload-adjacent navigations.
+    // keepalive lets a page_view survive unload-adjacent navigations. The
+    // response body must be cancelled (owner-accounts.md "Events"): a
+    // keepalive fetch whose response is never read keeps the request
+    // open, the page never goes network-idle again, and idle-waiting
+    // tools (Lighthouse, QA) time out on every page. Failures stay
+    // swallowed.
     void fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body,
       keepalive: true,
-    }).catch(() => {});
+    })
+      .then((response) => response.body?.cancel())
+      .catch(() => {});
   } catch {
     /* measurement must never break the page */
   }
