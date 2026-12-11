@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { trackSiteEvent } from '@/lib/site-events';
 import { CONTRACT_PRESETS } from '@/lib/tools';
 
 const AUTH_URL = '/api/auth/google/login?redirectTo=%2Fapp%2Fprogress';
@@ -31,6 +32,22 @@ export default function ContractGenerator() {
     const onAfter = () => setPrinted(true);
     window.addEventListener('afterprint', onAfter);
     return () => window.removeEventListener('afterprint', onAfter);
+  }, []);
+
+  // Funnel events (change strat-2026-12-11-61bd510b), reported through the
+  // site's single event pipeline (trackSiteEvent -> POST /api/_site/events):
+  // contract_tool_used when the tool is used and contract_tool_result when
+  // the result is delivered, each with a short reason code (tool_open /
+  // generate / print) so the owner can judge paid timing after 7 days.
+  // Reason codes only — never contract text, visitor input, or anything
+  // that identifies the visitor. The page is identified by the event name
+  // and the path trackSiteEvent posts, same as reward-chart-generator.
+  const toolOpenReported = useRef(false);
+  useEffect(() => {
+    // This mount is the moment the tool opens in the browser, not a page view.
+    if (toolOpenReported.current) return;
+    toolOpenReported.current = true;
+    trackSiteEvent('contract_tool_used', { reason: 'tool_open' });
   }, []);
 
   const loadPreset = (id: string) => {
@@ -83,6 +100,9 @@ export default function ContractGenerator() {
 
   const print = () => {
     setPrinted(true);
+    // The result moment: the finished contract is delivered to the print
+    // dialog / save-as-PDF. Sent before window.print() so the event goes out.
+    trackSiteEvent('contract_tool_result', { reason: 'print' });
     window.print();
   };
 
@@ -96,7 +116,11 @@ export default function ContractGenerator() {
             role="tab"
             aria-selected={presetId === p.id}
             className={`preset-tab${presetId === p.id ? ' active' : ''}`}
-            onClick={() => loadPreset(p.id)}
+            onClick={() => {
+              // Picking a template generates that contract — a tool-use moment.
+              trackSiteEvent('contract_tool_used', { reason: 'generate' });
+              loadPreset(p.id);
+            }}
           >
             <strong>{p.name}</strong>
           </button>
@@ -107,6 +131,8 @@ export default function ContractGenerator() {
           aria-selected={presetId === 'blank'}
           className={`preset-tab${presetId === 'blank' ? ' active' : ''}`}
           onClick={() => {
+            // Starting blank generates a blank contract — a tool-use moment.
+            trackSiteEvent('contract_tool_used', { reason: 'generate' });
             setPresetId('blank');
             setKidClauses(toClauses([''], false));
             setParentClauses(toClauses([''], false));
