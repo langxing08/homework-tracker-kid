@@ -7,13 +7,13 @@ import { ToolFaq, ToolPage, toolJsonLd, toolMetadata } from '../tool-template';
 const PATH = '/tools/reward-chart-generator';
 /** Content change date for this page — a fixed constant, never derived from build time. */
 const LAST_MODIFIED = '2026-11-30';
-const TITLE = 'Online Reward Chart Maker — Free, Print-Ready Homework Generator';
+const TITLE = 'Online Reward Chart Maker – Free & Printable for Parents';
 
 export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Free online reward chart maker with 15 printable templates — age presets 3–12, token board, coupons, punch card, grades chart. No signup, print in minutes.',
+    'Make a reward chart online in minutes: weekly tasks, points, parent-set rewards. Track it in the browser or print it free.',
   ogImage: '/og/reward-chart-generator.png',
 });
 
