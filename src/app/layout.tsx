@@ -3,8 +3,9 @@ import { DM_Sans, Newsreader } from 'next/font/google';
 import './globals.css';
 import { WorkspaceProvider } from '@/lib/children';
 import ConsentBanner from '@/components/consent-banner';
-import OptionalAnalytics from '@/components/optional-analytics';
+import AnalyticsLoader from '@/components/analytics-loader';
 import SiteEventsLoader from '@/components/site-events-loader';
+import { getSiteConfig } from '@/lib/site-config';
 
 // Self-hosted at build time: served from our own domain, no runtime
 // dependency on fonts.googleapis.com (unreachable in some regions and
@@ -43,7 +44,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+// The analytics tags live in the site's settings (D1 site_settings,
+// migration 0011). Reading them at request time makes every segment render
+// dynamically: prerendered HTML would bake in whatever the build saw (no
+// database — empty tags) and the owner's ids would never load.
+export const dynamic = 'force-dynamic';
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const siteConfig = await getSiteConfig();
   return (
     <>
       {/* html/body live here so the font variables cascade everywhere */}
@@ -51,7 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <body>
           <WorkspaceProvider>{children}</WorkspaceProvider>
           <ConsentBanner/>
-          <OptionalAnalytics/>
+          <AnalyticsLoader tags={siteConfig.analyticsTags ?? {}} />
           <SiteEventsLoader/>
         </body>
       </html>
