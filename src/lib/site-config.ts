@@ -52,22 +52,43 @@ export const siteConfig: SiteConfig = rawConfig as SiteConfig;
 export const analyticsTags: AnalyticsTags = siteConfig.analyticsTags ?? {};
 
 /**
- * The site's settings: read from the Worker's D1 database (site_settings,
- * migration 0011) with the checked-in lib/site-config.json as fallback for
- * environments without the database (local dev, tests).
+ * The site's settings: analyticsTags come from the site's own settings —
+ * the five stored ids (site_analytics_settings, migration 0012) first, then
+ * the analyticsTags JSON row (site_settings, migration 0011), then the
+ * checked-in lib/site-config.json for environments without the database
+ * (local dev, tests).
  */
 export async function getSiteConfig(): Promise<SiteConfig> {
-  const tags = await readAnalyticsTags();
-  return tags ? { ...siteConfig, analyticsTags: tags } : siteConfig;
+  return { ...siteConfig, analyticsTags: await getAnalyticsTags() };
 }
 
 /**
- * Analytics tags for the measurement loader. The row written by migration
- * 0011 is authoritative: Shipsite manages no lib/site-config.json for this
- * site, so the supplied tags live in D1 and are read back through here.
+ * Analytics tags for the measurement loader, driven by the site's own
+ * settings: each of the five ids stored in site_analytics_settings
+ * (migration 0012) wins over the analyticsTags JSON row (migration 0011),
+ * which wins over the checked-in lib/site-config.json. A vendor renders
+ * only when its id is configured somewhere, so an id change needs no code
+ * change.
  */
 export async function getAnalyticsTags(): Promise<AnalyticsTags> {
-  return (await readAnalyticsTags()) ?? analyticsTags;
+  const tags: AnalyticsTags = { ...analyticsTags, ...(await readAnalyticsTags()) };
+  const settings = await getAnalyticsSettings();
+  if (!settings) return tags;
+  if (settings.ga4_measurement_id) tags.ga4 = settings.ga4_measurement_id;
+  if (settings.clarity_project_id) tags.clarity = settings.clarity_project_id;
+  if (settings.gtm_container_id) tags.gtm = settings.gtm_container_id;
+  if (settings.cloudflare_beacon_token) tags.cloudflare = settings.cloudflare_beacon_token;
+  if (settings.plausible_domain) {
+    // Settings keep only the attribution domain: the script URL stays the
+    // one already configured (0011 row or checked-in tag) and falls back to
+    // Plausible's canonical script, so the loader can always render the tag
+    // from the configured id alone.
+    tags.plausible = {
+      src: tags.plausible?.src ?? 'https://plausible.io/js/script.js',
+      domain: settings.plausible_domain,
+    };
+  }
+  return tags;
 }
 
 async function readAnalyticsTags(): Promise<AnalyticsTags | null> {
