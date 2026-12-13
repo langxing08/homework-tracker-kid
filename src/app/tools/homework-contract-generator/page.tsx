@@ -5,40 +5,40 @@ import ContractGeneratorLazy from './generator-lazy';
 import { ToolFaq, ToolPage, toolJsonLd, toolMetadata } from '../tool-template';
 
 const PATH = '/tools/homework-contract-generator';
-const TITLE = 'Homework Contract Generator for Kids — Free & Printable';
+const TITLE = 'Homework Contract Generator — Free Homework Contract, Printable';
 
 export const metadata: Metadata = toolMetadata({
   path: PATH,
   title: TITLE,
   description:
-    'Free homework contract generator for kids: child clauses, parent clauses, rewards, consequences, and signatures — preview live and print a contract both sides keep. No signup.',
+    'Free homework contract generator: fill in tasks, rewards, consequences, and signature lines, preview it live, and print a free homework contract your child signs tonight. No account needed.',
   ogImage: '/og/homework-contract-generator.png',
 });
 
 const FAQS: [string, string][] = [
   [
-    'What is a homework contract?',
-    'A short written agreement between you and your child about homework: what your child commits to, what you commit to, what earns rewards, and what happens when the deal is missed. Because both sides sign it — and parents sign real promises, not just rules — it changes homework from a nightly argument into a deal both people chose.',
+    'Is this homework contract generator really free?',
+    'Yes. The generator is a free homework contract builder: no account, no email, and the printout is one page. Everything you type stays in your browser — nothing is stored or sent anywhere. The built-in packs are free starting points too.',
   ],
   [
-    'Is this homework contract template free?',
-    'Yes. The generator is free, needs no account, and prints on one page. Nothing you type leaves your browser. The New Semester Reset Pack and the Daily Homework Deal are built in as starting points.',
+    'What goes inside the contract this generator prints?',
+    'The sheet this homework contract generator prints has five parts: the tasks your child agrees to, the promises you agree to, the rewards for holding up the deal, the consequences when a session is skipped, and the signature lines with an optional start date and review date. Everything fits on one printed page.',
   ],
   [
-    'What should a homework contract for kids include?',
-    'Four things: 3–5 specific kid commitments ("start homework by 4:30"), 2–4 parent commitments ("remind once, then stop"), calm consequences (work finishes before screens — never taking away earned points), and signatures. Keep it to one page; a contract nobody rereads is decoration.',
+    'How do I fill the tasks, rewards, and consequences columns?',
+    'Tasks: 3–5 observable commitments — "homework starts by 4:30", not "be responsible" — plus 2–4 of your own promises so both sides sign real obligations. Rewards: privileges and time your child can reach within days, priced so the first payoff lands early. Consequences: calm and automatic — unfinished work finishes before screens — and never taking away points already earned.',
   ],
   [
-    'What age is a homework contract right for?',
-    'Roughly 6–12. Younger children need it short, visual, and read aloud at signing. From about 8, involve your child in drafting the clauses — a deal they negotiated is a deal they honor. Past 12, shift toward a shared planner plus this contract as a quarterly reset.',
+    'Is this the same as a homework behavior contract?',
+    'Yes — a homework behavior contract is the same document, just named for what it actually targets: the behaviors around homework (starting on time, writing assignments down, finishing before screens) rather than grades. This generator builds that: every task on the sheet is a behavior anyone can check the same way twice.',
   ],
   [
-    'Do homework contracts actually work?',
-    'They work when three things are true: both sides sign real obligations, the consequences are calm and automatic, and the contract is reviewed after two weeks instead of forgotten. School districts and parenting resources commonly recommend writing a homework contract as the standard step when homework becomes a battle — it works because it removes the nightly renegotiation.',
+    'Where should we put the signed contract, and how often do we look at it?',
+    'Post it where homework actually happens — the fridge or the wall by the table, not a folder — so both of you can see it during the afternoon standoff. Then reread it on a fixed day, two weeks after signing first. At the review ask three things: what worked, what didn&rsquo;t, what changes. Contracts that get reviewed get kept.',
   ],
   [
-    'How do I restart homework habits for a new semester?',
-    'Use the New Semester Reset Pack: it preloads a full restart deal — planner use, a fixed start time, screen time after the list, parent-side reminders and evening scoring — built for the week a new semester begins. Print it, sign it together on a calm weekend morning, and set a review date two weeks out.',
+    'What if the contract stops working after a few weeks?',
+    'Treat it as data for the review, not a verdict. Most clauses fail for one of three reasons: a reward is out of reach, a consequence was invented on the spot instead of cited from the sheet, or the parent-side promises quietly lapsed. Renegotiate the terms in daylight at the review — never change the deal mid-argument.',
   ],
 ];
 
@@ -46,26 +46,26 @@ export default function Page() {
   return (
     <ToolPage
       h1="Homework Contract Generator"
-      intro="Write a homework contract both sides keep: your child's commitments, your commitments, rewards, consequences, and signatures — built step by step, previewed live, printed on one page."
+      intro="This homework contract generator turns your choices into a free homework contract: your child&rsquo;s tasks, your promises, rewards, consequences, and signature lines — previewed live and printed on one page."
       jsonLd={toolJsonLd({
         path: PATH,
         name: 'Homework Contract Generator',
-        description: 'Free homework contract generator for kids: kid clauses, parent clauses, rewards, consequences and signatures — printable in one page, no account required.',
+        description: 'Free homework contract generator: fill in tasks, rewards, consequences and signature lines, print a free homework contract in one page. No account required.',
         faqs: FAQS,
-        howToName: 'How to write a homework contract',
+        howToName: 'How to build a contract with this homework contract generator',
         steps: [
-          ['Start from a pack', 'Load the pack closest to your situation — the New Semester Reset Pack or the Daily Homework Deal — then uncheck clauses that do not fit and add your own.'],
-          ['Write both sides\u2019 clauses', 'Your child commits to the work behaviors (start time, writing assignments down); you commit to the parent side (remind once then stop, count points every evening at the same time). A contract only the kid signs is a rule sheet.'],
-          ['Set rewards and consequences', 'Attach the family\u2019s existing reward system to keeping the contract, and keep consequences calm and automatic — unfinished work finishes before screens. Never take away points already earned.'],
-          ['Sign it and set a review date', 'Read it aloud together on a calm weekend morning, both sign, and put a two-week review on the calendar. Contracts that get reviewed get kept.'],
+          ['Pick a starting pack', 'Load the pack closest to your week — the New Semester Reset Pack or the Daily Homework Deal — or start blank. Uncheck clauses that don&rsquo;t fit; edit anything.'],
+          ['Fill the two task columns', 'The left side is your child&rsquo;s tasks (start time, assignments written down); the right side is yours (remind once, then stop; count the evening check at the same time). A contract only the kid signs is a rule sheet.'],
+          ['Price the rewards and consequences', 'Rewards land within days and stay deliverable every time. Consequences stay calm and automatic: unfinished work finishes before screens — never taking away what was already earned.'],
+          ['Print, sign, and set the review', 'Read the finished sheet aloud on a calm morning, both sign at the bottom, and write a review date two weeks out on the calendar. Printing is free, as many copies as you need.'],
         ],
       })}
       generator={<ContractGeneratorLazy />}
     >
-      <section className="section" id="packs">
+      <section className="section" id="contents">
         <div className="section-heading">
-          <h2>Start from a real contract, not a blank page</h2>
-          <p>Each pack preloads clauses families actually use — uncheck what doesn&rsquo;t fit and add your own in any step.</p>
+          <h2>What goes in this homework contract</h2>
+          <p>Five parts, one printed page: your child&rsquo;s tasks, your promises, rewards, consequences, and signatures.</p>
         </div>
         <div className="problem-grid">
           {CONTRACT_PRESETS.map((p) => (
@@ -76,21 +76,22 @@ export default function Page() {
           ))}
           <div>
             <h3>Start blank</h3>
-            <p>Prefer to write every clause yourself? The blank option gives you empty lists for both sides, rewards, and consequences — same live preview and print layout.</p>
+            <p>Want every clause in your own words? The blank option gives you empty lists for both sides, rewards, and consequences — same live preview, same print layout.</p>
           </div>
         </div>
       </section>
 
-      <section className="section section-alt">
+      <section className="section section-alt" id="columns">
         <div className="section-heading narrow">
-          <h2>What makes a homework contract work</h2>
+          <h2>Filling the tasks, rewards, and consequences columns</h2>
+          <p>Each column of the generator asks for a different kind of sentence. Here&rsquo;s what belongs in each.</p>
         </div>
         <div className="steps">
           {[
-            ['01', 'Sign it when everyone is calm', 'A contract written mid-meltdown is a ceasefire, not a deal. Draft it on a weekend morning, read it aloud together, and let your child strike one clause they think is unfair.'],
-            ['02', 'Parents carry real obligations', 'If only the kid signs commitments, the paper is a rule sheet. "Remind once, then stop" and "count points every evening at the same time" are the promises that make kids hold up their side.'],
-            ['03', 'Consequences stay calm and boring', 'The best consequence is automatic: unfinished work finishes before screens. Never take away points already earned — that teaches the ledger itself is unfair.'],
-            ['04', 'Set a review date', 'Two weeks in, sit down and ask what should change. Contracts that get reviewed get kept; contracts that get laminated get ignored.'],
+            ['01', 'Tasks your child checks off', '3–5 observable commitments: "homework starts by 4:30 at the kitchen table", "assignments written down before starting". Anything you couldn&rsquo;t score the same way twice doesn&rsquo;t belong in a column.'],
+            ['02', 'Promises you check off too', '2–4 of your own: remind once, then stop; sit nearby if asked; deliver every reward on time. A contract with only kid tasks teaches them contracts are things other people impose.'],
+            ['03', 'Rewards that pay early', 'Privileges and time, not money: picking the weekend movie, thirty extra minutes on Friday, a friend over. The first payoff should land within days or the currency stops meaning anything.'],
+            ['04', 'Consequences that stay boring', 'Stated in advance, connected to the situation, delivered without a lecture: a skipped session means screens stay off until the work happens. Never take away points already earned.'],
           ].map(([num, title, text]) => (
             <div className="step" key={num}>
               <div className="step-num">{num}</div>
@@ -99,14 +100,35 @@ export default function Page() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="section" id="signing">
+        <div className="section-heading narrow">
+          <h2>Signature lines: sign it together, not at each other</h2>
+          <p>The signature block is the part that makes the sheet a contract instead of a chore list — so don&rsquo;t rush it.</p>
+        </div>
+        <p>
+          Print the sheet, sit down on a calm morning, and read it aloud together. Let your child strike or rewrite one clause they think is unfair before anyone signs — a deal they helped draft is a deal they defend. Then both of you sign at the bottom: the student line and the parent line carry equal weight, because the parent promises on the sheet are what make the kid promises holdable.
+        </p>
         <p className="tool-body-more">
-          A contract is the standard first step when homework turns into a battle — our{' '}
-          <Link href="/guides/child-refuses-to-do-homework">guide to homework refusal</Link> covers the full playbook, the{' '}
-          <Link href="/guides/new-semester-homework-reset">new semester reset guide</Link> frames the restart this pack was
-          built for, and the <Link href="/guides/token-economy-for-kids">token economy guide</Link> explains the points
-          side. And when week three comes and enforcing the clauses by hand gets old,{' '}
-          <Link href="/signup">Homework Tracker</Link> turns the same deal into tasks, points, and redemptions that run
-          themselves.
+          If signing itself turns into a standoff, that&rsquo;s the autonomy pattern — the{' '}
+          <Link href="/guides/child-refuses-to-do-homework">homework refusal playbook</Link> shows how to hand over enough
+          control that signing feels like their idea. For the rewards side of the sheet, the{' '}
+          <Link href="/guides/homework-reward-system">homework reward system guide</Link> covers pricing, and the{' '}
+          <Link href="/guides/token-economy-for-kids">token economy guide</Link> explains what runs behind the points.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="posting">
+        <div className="section-heading narrow">
+          <h2>Where to post it, and how often to reread it</h2>
+          <p>A contract in a folder is a contract nobody checks. Put it where the argument usually happens.</p>
+        </div>
+        <p>
+          The fridge or the wall by the homework table — wherever the 4:30 standoff actually plays out, so the sheet answers the argument before you have to. Run it as written for the first two weeks, even on your worst day, because the terms only carry authority if they are identical on Wednesday and on the hard Thursday.
+        </p>
+        <p>
+          Then reread it on the review date printed at the bottom — two weeks out is the default. Ask three questions: what worked, what didn&rsquo;t, what changes. A clause that hasn&rsquo;t come up at two reviews in a row is either already a habit (retire it with credit) or dead (cut it without ceremony). Never renegotiate mid-argument — the review is the only place terms change.
         </p>
       </section>
 
