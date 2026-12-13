@@ -725,6 +725,232 @@ export const CONTRACT_PRESETS: ContractPreset[] = [
   },
 ];
 
+// --------------------------------------------------------------- tool registry
+
+/**
+ * Registry of every tool page under /tools — the single source for indexes,
+ * sitemap checks, and the cross-links one generator hands to the next.
+ */
+export type ToolEntry = {
+  /** Site path, e.g. '/tools/reward-chart-generator'. */
+  path: string;
+  /** Short tool name used in headings and links. */
+  name: string;
+  /** One line on what the tool produces. */
+  tagline: string;
+};
+
+export const TOOL_PAGES: ToolEntry[] = [
+  {
+    path: '/tools/reward-chart-generator',
+    name: 'Reward Chart Generator',
+    tagline: 'Fifteen printable reward chart templates — stars, points, coupons, punch cards.',
+  },
+  {
+    path: '/tools/routine-checklist-generator',
+    name: 'Routine Checklist Generator',
+    tagline: 'Printable morning, after-school, and bedtime routine checklists.',
+  },
+  {
+    path: '/tools/homework-contract-generator',
+    name: 'Homework Contract Generator',
+    tagline: 'A printable homework contract: kid clauses, parent clauses, consequences, signatures.',
+  },
+  {
+    path: '/tools/online-homework-tracker',
+    name: 'Online Homework Tracker',
+    tagline: 'Record each day’s homework completion in the browser — the whole week on one screen, no paper.',
+  },
+  {
+    path: '/tools/homework-chart-generator',
+    name: 'Homework Chart Generator',
+    tagline: 'Generate a printable weekly homework chart — task rows, points, daily and weekend rewards, with the grid scoring itself.',
+  },
+];
+
+// ------------------------------------------- online homework tracker presets
+
+/**
+ * Homework scenarios for the online homework tracker. The tracker records,
+ * day by day in the browser, whether each task on the list was finished —
+ * a preset is the starting task list a parent loads and then edits.
+ */
+export type TrackerPreset = {
+  id: string;
+  name: string;
+  ages: string;
+  blurb: string;
+  /** Saved-tracker title (deep links load it into the title field). */
+  title?: string;
+  /** ISO weekday numbers the tracker scores: 1 = Monday … 7 = Sunday. */
+  days: number[];
+  /** Tasks the parent marks done for each tracked day. */
+  tasks: { label: string; points: number }[];
+  /** Extra ready-made tasks — one-tap additions in the tracker. */
+  library: { label: string; points: number }[];
+};
+
+export const TRACKER_PRESETS: TrackerPreset[] = [
+  {
+    id: 'tracker-early-grades',
+    name: 'Early Grades Tracker',
+    ages: 'Ages 6–8',
+    blurb: 'Four checkboxes an evening can actually satisfy: the list written down, the list finished, reading logged, backpack packed — scored night by night.',
+    title: 'My Online Homework Tracker',
+    days: [1, 2, 3, 4, 5],
+    tasks: [
+      { label: 'Wrote every assignment down', points: 2 },
+      { label: 'Finished the whole homework list', points: 3 },
+      { label: 'Read my 20 minutes and logged it', points: 2 },
+      { label: 'Backpack packed for tomorrow', points: 1 },
+    ],
+    library: [
+      { label: 'Started homework by my start time', points: 2 },
+      { label: 'Practiced math facts', points: 1 },
+      { label: 'Studied my spelling words', points: 1 },
+      { label: 'Cleaned up my homework spot', points: 1 },
+    ],
+  },
+  {
+    id: 'tracker-planner-years',
+    name: 'Planner Years Tracker',
+    ages: 'Ages 9–12',
+    blurb: 'For the child who runs the evening themselves: the tracker watches the inputs — portal checked, hardest subject first, nothing missing at the bedtime check.',
+    title: 'My Homework Tracker (Ages 9–12)',
+    days: [1, 2, 3, 4, 5],
+    tasks: [
+      { label: 'Checked the portal for new assignments', points: 1 },
+      { label: 'Started the hardest subject first', points: 3 },
+      { label: 'Finished all assigned work for the day', points: 3 },
+      { label: 'Zero missing at the bedtime check', points: 2 },
+    ],
+    library: [
+      { label: 'Wrote tomorrow’s plan at bedtime', points: 1 },
+      { label: 'Worked 15 minutes on the big project', points: 2 },
+      { label: 'Studied for this week’s quiz', points: 2 },
+      { label: 'Emailed the teacher when stuck', points: 2 },
+    ],
+  },
+  {
+    id: 'tracker-weekend-catch-up',
+    name: 'Weekend Catch-Up Tracker',
+    ages: 'Any age · missing work',
+    blurb: 'A two-day scenario for digging out of a hole: Saturday shrinks the missing-work list, Sunday finishes it, and the backpack is staged for Monday.',
+    title: 'My Weekend Catch-Up Tracker',
+    days: [6, 7],
+    tasks: [
+      { label: 'Listed every missing assignment', points: 2 },
+      { label: 'Caught up one missing assignment', points: 3 },
+      { label: 'Read my 20 minutes', points: 2 },
+      { label: 'Backpack staged for Monday', points: 1 },
+    ],
+    library: [
+      { label: 'Asked the teacher what is actually missing', points: 1 },
+      { label: 'Redid the missed worksheet', points: 2 },
+      { label: 'Caught up the reading log', points: 2 },
+      { label: 'Organized my folder by subject', points: 1 },
+    ],
+  },
+];
+
+// ------------------------------------------ homework chart generator presets
+
+/**
+ * Weekly scoring grids for the homework chart generator. Each preset prints a
+ * tasks × days chart: task rows carry their point values, the same-day reward
+ * and the weekend reward are priced up front, and the grid adds the score
+ * itself — day totals along the bottom, week total in the corner.
+ */
+export type HomeworkChartPreset = {
+  id: string;
+  name: string;
+  ages: string;
+  blurb: string;
+  /** Printed chart title. */
+  title: string;
+  /** Grid columns (ISO weekday numbers: 1 = Monday … 7 = Sunday). */
+  days: number[];
+  /** Task rows — the points a finished task earns that day. */
+  tasks: { label: string; points: number }[];
+  /** Extra ready-made tasks — one-tap additions in the generator. */
+  library: { label: string; points: number }[];
+  /** The same-day reward and the weekend reward the week’s points buy. */
+  rewards: { daily: { label: string; cost: number }; weekend: { label: string; cost: number } };
+};
+
+export const HOMEWORK_CHART_PRESETS: HomeworkChartPreset[] = [
+  {
+    id: 'weekly-grid-6-8',
+    name: 'Weekly Homework Grid · Ages 6–8',
+    ages: 'Ages 6–8',
+    blurb: 'Three task rows on a 1–3 scale across the school week: finishing the list pays most, and the weekend reward sits just past three good days.',
+    title: 'My Weekly Homework Chart',
+    days: [1, 2, 3, 4, 5],
+    tasks: [
+      { label: 'Finished my homework list', points: 3 },
+      { label: 'Read my 20 minutes', points: 2 },
+      { label: 'Backpack packed at night', points: 1 },
+    ],
+    library: [
+      { label: 'Started by my start time', points: 2 },
+      { label: 'Wrote every assignment down', points: 2 },
+      { label: 'Practiced math facts', points: 1 },
+      { label: 'Studied my spelling words', points: 1 },
+    ],
+    rewards: {
+      daily: { label: '15 extra minutes before bed', cost: 4 },
+      weekend: { label: 'Pick the family weekend movie', cost: 25 },
+    },
+  },
+  {
+    id: 'weekly-grid-9-12',
+    name: 'Weekly Homework Grid · Ages 9–12',
+    ages: 'Ages 9–12',
+    blurb: 'A planner-years grid on a 1–5 scale: hardest subject first and nothing missing pay most, with a weekend reward worth a full week of running the system.',
+    title: 'My Weekly Homework Chart (Ages 9–12)',
+    days: [1, 2, 3, 4, 5],
+    tasks: [
+      { label: 'Hardest subject first', points: 4 },
+      { label: 'All assigned work done', points: 5 },
+      { label: 'Planner written at school', points: 2 },
+      { label: 'Zero missing at the bedtime check', points: 3 },
+    ],
+    library: [
+      { label: 'Worked 15 minutes on the big project', points: 3 },
+      { label: 'Studied for this week’s quiz', points: 3 },
+      { label: 'Checked the portal for new work', points: 1 },
+      { label: 'Re-packed the pencil case', points: 1 },
+    ],
+    rewards: {
+      daily: { label: '30 minutes of earned screen time', cost: 6 },
+      weekend: { label: 'Choose the weekend outing or a later bedtime', cost: 35 },
+    },
+  },
+  {
+    id: 'weekly-grid-7-day',
+    name: 'Weekly Homework Grid · 7-Day',
+    ages: 'Any age · includes the weekend',
+    blurb: 'The full-week version: five school columns plus Saturday and Sunday for reading and catch-up, so the week total only closes after the weekend rows are done.',
+    title: 'My 7-Day Homework Chart',
+    days: [1, 2, 3, 4, 5, 6, 7],
+    tasks: [
+      { label: 'Finished my homework list', points: 3 },
+      { label: 'Read my 20 minutes', points: 2 },
+      { label: 'Caught up any missing work', points: 2 },
+    ],
+    library: [
+      { label: 'Started by my start time', points: 2 },
+      { label: 'Backpack packed at night', points: 1 },
+      { label: 'Practiced math facts', points: 1 },
+      { label: 'Studied my spelling words', points: 1 },
+    ],
+    rewards: {
+      daily: { label: 'Pick tonight’s story or 15 extra minutes before bed', cost: 4 },
+      weekend: { label: 'Pick the family weekend movie', cost: 28 },
+    },
+  },
+];
+
 // ------------------------------------------------------------------ validation
 
 /** Allowed printed layout variants (default 'grid'). */
@@ -844,5 +1070,52 @@ export function contractPresetIssues(p: ContractPreset): string[] {
   for (const list of [p.kidClauses, p.parentClauses, p.rewards, p.consequences]) {
     if (list.some((c) => !c.trim())) issues.push(`${p.id}: empty clause`);
   }
+  return issues;
+}
+
+/** Invariants every online-tracker scenario preset must hold. */
+export function trackerPresetIssues(p: TrackerPreset): string[] {
+  const issues: string[] = [];
+  if (!p.name || !p.ages || !p.blurb) issues.push(`${p.id}: missing name/ages/blurb`);
+  if (p.title !== undefined && !p.title.trim()) issues.push(`${p.id}: empty preset title`);
+  if (p.tasks.length < 3 || p.tasks.length > 6) issues.push(`${p.id}: tasks must be 3-6`);
+  const seen = new Set<string>();
+  for (const t of [...p.tasks, ...p.library]) {
+    if (!t.label.trim()) issues.push(`${p.id}: empty task label`);
+    if (!Number.isInteger(t.points) || t.points < 1 || t.points > 5)
+      issues.push(`${p.id}: task points must be 1-5`);
+    const key = t.label.trim().toLowerCase();
+    if (seen.has(key)) issues.push(`${p.id}: duplicate task/library label "${t.label}"`);
+    seen.add(key);
+  }
+  if (p.library.length < 4) issues.push(`${p.id}: library must have >= 4 items`);
+  if (!p.days.length || p.days.length > 7) issues.push(`${p.id}: days 1-7 required`);
+  if ([...p.days].sort().join() !== p.days.join()) issues.push(`${p.id}: days not sorted`);
+  return issues;
+}
+
+/** Invariants every homework chart (weekly scoring grid) preset must hold. */
+export function homeworkChartPresetIssues(p: HomeworkChartPreset): string[] {
+  const issues: string[] = [];
+  if (!p.name || !p.ages || !p.blurb || !p.title) issues.push(`${p.id}: missing name/ages/blurb/title`);
+  if (p.tasks.length < 3 || p.tasks.length > 6) issues.push(`${p.id}: tasks must be 3-6`);
+  const seen = new Set<string>();
+  for (const t of [...p.tasks, ...p.library]) {
+    if (!t.label.trim()) issues.push(`${p.id}: empty task label`);
+    if (!Number.isInteger(t.points) || t.points < 1 || t.points > 5)
+      issues.push(`${p.id}: task points must be 1-5`);
+    const key = t.label.trim().toLowerCase();
+    if (seen.has(key)) issues.push(`${p.id}: duplicate task/library label "${t.label}"`);
+    seen.add(key);
+  }
+  if (p.library.length < 4) issues.push(`${p.id}: library must have >= 4 items`);
+  if (!p.days.length || p.days.length > 7) issues.push(`${p.id}: days 1-7 required`);
+  if ([...p.days].sort().join() !== p.days.join()) issues.push(`${p.id}: days not sorted`);
+  for (const [tier, r] of [['daily', p.rewards.daily], ['weekend', p.rewards.weekend]] as const) {
+    if (!r.label.trim()) issues.push(`${p.id}: empty ${tier} reward label`);
+    if (!Number.isInteger(r.cost) || r.cost < 1) issues.push(`${p.id}: ${tier} reward cost must be >= 1`);
+  }
+  if (p.rewards.daily.cost >= p.rewards.weekend.cost)
+    issues.push(`${p.id}: weekend reward must cost more than daily`);
   return issues;
 }
