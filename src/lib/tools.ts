@@ -752,6 +752,11 @@ export const TOOL_PAGES: ToolEntry[] = [
     tagline: 'Printable morning, after-school, and bedtime routine checklists.',
   },
   {
+    path: '/tools/adhd-homework-checklist',
+    name: 'ADHD Homework Checklist',
+    tagline: 'A printable same-day homework checklist for easily distracted kids — tick each row, total the points tonight.',
+  },
+  {
     path: '/tools/homework-contract-generator',
     name: 'Homework Contract Generator',
     tagline: 'A printable homework contract: kid clauses, parent clauses, consequences, signatures.',
