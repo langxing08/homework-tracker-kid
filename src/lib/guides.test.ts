@@ -74,12 +74,28 @@ describe('content pipeline: content/guides/*.mdx', () => {
     }
   });
 
-  it('guides-data.generated.ts is fresh (rerun npm run guides:registry if this fails)', async () => {
-    const { execFileSync } = await import('node:child_process');
-    const before = readFileSync(path.join(process.cwd(), 'src', 'lib', 'guides-data.generated.ts'), 'utf8');
-    execFileSync('node', [path.join(process.cwd(), 'scripts', 'build-guides-registry.mjs')], { stdio: 'pipe' });
-    const after = readFileSync(path.join(process.cwd(), 'src', 'lib', 'guides-data.generated.ts'), 'utf8');
-    expect(after).toBe(before);
+  it('guideBody matches the committed MDX source (no generated artifact involved)', () => {
+    for (const g of GUIDES) {
+      const raw = readFileSync(path.join(CONTENT_DIR, `${g.slug}.mdx`), 'utf8');
+      const delimiter = raw.indexOf('\n---\n');
+      expect(delimiter).toBeGreaterThan(0);
+      const body = raw.slice(delimiter + '\n---\n'.length).trim();
+      expect(guideBody(g.slug)).toBe(body);
+    }
+  });
+
+  it('registry has no build-time generated artifact dependency', () => {
+    const source = readFileSync(path.join(process.cwd(), 'src', 'lib', 'guides.ts'), 'utf8');
+    expect(source).not.toContain('guides-data.generated');
+  });
+
+  it('no package.json script invokes the registry generator anymore', () => {
+    const pkg = JSON.parse(readFileSync(path.join(process.cwd(), 'package.json'), 'utf8')) as {
+      scripts: Record<string, string>;
+    };
+    for (const [name, cmd] of Object.entries(pkg.scripts)) {
+      expect(cmd, `script ${name}`).not.toContain('build-guides-registry');
+    }
   });
 });
 
