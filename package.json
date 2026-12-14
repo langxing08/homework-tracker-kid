@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "prebuild": "node scripts/build-guides-registry.mjs",
     "build": "npm run guides:registry && next build",
     "guides:registry": "node scripts/build-guides-registry.mjs",
     "dev": "next dev",
