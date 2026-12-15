@@ -16,11 +16,12 @@ export type Guide = Omit<GeneratedGuide, 'body'>;
  * `next build` directly (opennextjs-cloudflare build/preview) never run
  * the npm `prebuild` hook, so whatever copy is committed is what ships.
  *
- * ── Diagnosis of the three /guides 500s (homework-chart,
- * homework-by-age, homework-assignment-tracker) ──
+ * ── Diagnosis of the five /guides 500s (homework-chart,
+ * homework-by-age, homework-assignment-tracker, homework-tracker,
+ * adhd-homework-guide) ──
  *
  * Failure stage: content lookup at (re)render time — NOT MDX compilation
- * and NOT frontmatter parsing. All three MDX files carry valid frontmatter,
+ * and NOT frontmatter parsing. All five MDX files carry valid frontmatter,
  * balanced <section>/<div> wrappers, and bodies that compile cleanly with
  * compileMDX + remark-gfm; their route files are shape-identical to working
  * guides. The pages broke when the consumed copy of the generated registry
@@ -34,14 +35,14 @@ export type Guide = Omit<GeneratedGuide, 'body'>;
  * ineffective: it only changed WHERE the body string is read from (a
  * generated module instead of node:fs). The data still depended on the same
  * fragile generate-and-commit step that the publishing pipeline skips, so
- * the three pages kept failing in exactly the same way.
+ * the five pages kept failing in exactly the same way.
  *
- * Fix: the three affected guides carry their canonical data COMMITTED below
+ * Fix: the five affected guides carry their canonical data COMMITTED below
  * (AFFECTED_GUIDE_DATA), kept in lock-step with content/guides/*.mdx by
  * vitest invariants. The generated registry remains the primary source for
  * every other guide. The merge is deterministic and backward compatible:
  * with a healthy registry the exported GUIDES/guideBody output is identical
- * to before; with a stale registry the three pages still render, from repo
+ * to before; with a stale registry the five pages still render, from repo
  * data, with no publish-time generation step involved.
  */
 const AFFECTED_GUIDE_DATA: GeneratedGuide[] = [
@@ -522,13 +523,345 @@ Print one chart, list the week's recurring assignments, let your child make the 
 
 </section>`,
   },
+  {
+    slug: 'homework-tracker',
+    title: 'Homework Tracker: What It Is and How to Set One Up for Your Child',
+    h1: "Homework Tracker: The Parent's Guide to Setting One Up That Actually Sticks",
+    description: "What a homework tracker is and who it's for, a step-by-step setup for your child, printable vs online compared, and how to combine it with a routine checklist and reward chart.",
+    cluster: 'tracking',
+    published: '2026-12-01',
+    updated: '2026-12-01',
+    ogTitle: 'Homework Tracker: Set One Up That Actually Sticks',
+    ogSubtitle: 'What it is, a step-by-step setup, printable vs online, and how it fits with routines and rewards.',
+    order: 38,
+    faqRender: 'manual',
+    faq: [
+      { q: 'What exactly is a homework tracker?', a: "A homework tracker is any system that records what homework was assigned, what is done, and what is slipping — visible to both you and your child. It can be a paper chart, a spreadsheet, or a shared online tool. The tracker's job is not to remind your child of every assignment (the school portal does that); its job is to make the week visible so you stop relying on the nightly 'is your homework done?' loop." },
+      { q: 'Is a homework tracker the same as a homework planner?', a: "Close, but not the same. A planner is where assignments get written down — usually by the student, for the student. A tracker is where completion gets recorded and reviewed — usually set up by a parent, for the family. For elementary-age kids the tracker matters more, because young children rarely maintain a planner on their own. Many families use both: the planner captures what's assigned, the tracker captures what actually happened." },
+      { q: 'Should I use a printable homework tracker or an online one?', a: 'Start printable if you have one child, one caregiver doing the tracking, and a child aged roughly 5–7 — wall visibility is unbeatable for launching the habit. Move online when two adults need to see the same week, points and rewards get complicated enough to argue about, or the paper chart stops being updated. The medium matters less than the mechanics: child checks their own work, parent sees the week, points tally themselves.' },
+      { q: 'How do I get my child to actually use the tracker?', a: 'Three rules: the child makes the mark themselves (checking a box they made beats a parent\'s tick every time), the first reward is reachable within a day or two, and scoring happens at the same fixed time daily. If interest fades after a fair launch, the problem is usually the rewards on offer or homework difficulty — not the tracker itself.' },
+      { q: 'How long does it take to set up a homework tracker?', a: 'About 20–30 minutes for the initial setup — choosing behaviors, building the week\'s grid or task list, agreeing on points and rewards with your child — and then five to ten minutes a week to maintain if the system is designed well. If upkeep takes longer than that, the tracker is over-engineered: cut behaviors until the maintenance fits into one short session.' },
+    ],
+    body: `A homework tracker is the simplest idea in family homework management: one place where the week's assignments, what is done, and what is slipping are all visible — to you and to your child. Yet most searches for "homework tracker" surface tools built for students, and most setups fail within a month. This guide covers what a homework tracker actually is, who it's for (spoiler: parents of elementary-age kids, more than the kids themselves), how to set one up step by step, whether paper or online fits your family, and how to wire it into a routine checklist and a reward chart so the whole system holds past October.
+
+If you are comparing tracking methods from scratch — school portal, paper planner, shared doc, dedicated tracker — start with our [guide to tracking your child's homework](/guides/track-child-homework); this page is the setup manual for whichever tracker you pick. For two narrower questions, our [homework assignment tracker guide](/guides/homework-assignment-tracker) covers keeping daily assignment lists from slipping, and our [homework chart guide](/guides/homework-chart) shows the simplest paper version.
+
+<section>
+
+## What a homework tracker is — and who it's really for
+
+A homework tracker is a system that answers three questions at a glance:
+
+1. **What was assigned this week?** Tasks, subjects, due dates.
+2. **What is done?** Marked by the child, not inferred by the parent.
+3. **What is slipping?** Overdue, unfinished, or quietly avoided — visible before it becomes a report-card problem.
+
+Notice who the tracker is built for. The child does the homework; the *problem* the tracker solves belongs to the parent: knowing the state of the week without asking "is it done?" every night. That is why the best homework tracker for a family looks different from the best planner for a middle schooler. Student planners assume one disciplined user who enters their own assignments — a person who, for a seven-year-old, does not exist. Our [homework tracker buyer's guide for parents](/guides/homework-tracker-for-parents) covers how parent-side and student-side tools differ in depth.
+
+A tracker is most worth setting up when at least one of these is true:
+
+- You have more than one child, and assignments live in your head instead of anywhere visible.
+- Two adults share supervision and never quite see the same picture.
+- Homework is a nightly negotiation, and you cannot tell whether effort is actually happening.
+- The school portal shows what was assigned but never what was finished.
+
+If none of those apply — one child, one caregiver, a routine that already runs itself — you may not need a tracker at all, and that is a fine answer.
+
+</section>
+
+<section>
+
+## How to set up a homework tracker for your child, step by step
+
+Budget twenty to thirty minutes for the setup, and do it **with** your child, not for them. A tracker they helped build is a tracker they defend; one imposed on them is one they ignore by week three.
+
+### Step 1: List the week's recurring tasks
+
+Before anything else, write down what repeats: reading log Monday–Thursday, math practice sheets, spelling test on Friday, the standing twenty-minutes-of-reading. Recurring tasks are the backbone of the tracker — they are eighty percent of most elementary weeks, and setting them once instead of retyping them weekly is what keeps maintenance cheap. Add known one-off assignments (a book report due Thursday) on top.
+
+### Step 2: Keep tasks concrete and child-sized
+
+"Do your homework" is not a task a child can check off. "Spelling p. 14" and "20 min reading" are. Every row should be something your child can look at and know, without asking you, whether it is finished. If a task needs a parent's interpretation, split it until it doesn't.
+
+### Step 3: Give each task a point value by difficulty
+
+Routine items earn 1 point; the genuinely hard one — usually starting on time, or the subject your child avoids — earns 2–3. Difficulty-weighted points tell your child you see which parts are actually hard, which lands better than the points themselves. (Why points work at all, and how to keep the economy healthy, is covered in our [token economy guide](/guides/token-economy-for-kids).)
+
+### Step 4: Decide who marks what, and when
+
+The single most important rule: **the child makes the mark.** Checking off their own completed work is the ownership mechanic that makes any tracker — paper or digital — stick; a tracker only the parent updates is a log, not a habit. Attach the daily check-in to an anchor that already exists (right homework is put away, or at bedtime) and keep it to sixty seconds. Consistency of scoring, more than any design choice, predicts whether the tracker survives the month.
+
+### Step 5: Agree on what points buy
+
+Set a small daily tier (5–10 points: extra bedtime story, fifteen minutes of screen time) and a weekly tier (30–50 points: movie night, park trip, picking Friday dinner). Let your child name the rewards — a chart paying in rewards *you* find sensible will never compete with rewards *they* want. Our [homework reward chart guide](/guides/homework-reward-chart) walks the full points-and-rewards design in detail.
+
+### Step 6: Review every Sunday for ten minutes
+
+Count the week's points, pay out the weekly reward if earned, retire any behavior that has become automatic, and slot in the new week's tasks. Our free [weekly homework schedule template](/guides/weekly-homework-schedule-template) gives you the grid for exactly this session. A tracker that never changes has quietly stopped teaching.
+
+That is the entire setup. Everything after this section is about which *medium* the tracker lives in and how to keep it alive.
+
+</section>
+
+<section>
+
+## Printable vs online homework tracker: an honest comparison
+
+Both media work; they fail differently. Here is the comparison that matters.
+
+| Factor | Printable tracker | Online tracker |
+| --- | --- | --- |
+| Setup | Print and go — minutes | Initial task entry, then recurring tasks carry over |
+| Visibility | Excellent — on the wall, whole family sees it all day | Good — but only when someone opens it |
+| Child's ownership | High — crossing off a physical box is satisfying | High — if the child checks off their own tasks |
+| Two caregivers | Weak — one wall, one house | Strong — both adults see the same live week |
+| Points math | Manual — you tally nightly, and drift kills it | Automatic — totals and streaks never in dispute |
+| Multiple kids | One sheet per child; walls fill up | Per-child views plus one parent overview |
+| History | Lost — last week's sheet is gone | Kept — streaks and trends show what's sticking |
+| Cost | Free (paper and ink) | Free tier or small subscription |
+| Best for | Ages 5–7, one child, short sprints | Ages 8+, multiple kids, two households, points systems |
+
+The honest sequencing most families land on: **start printable, move online when paper stalls.** Paper's wall visibility is unbeatable for launching a habit in the first two weeks — and paper's week-three failure (nobody re-tallies, the sheet goes stale, the chart becomes a decoration) is not a flaw in your family, it is the predictable limit of the medium. If you want the printable version, our free **[reward chart generator](/tools/reward-chart-generator)** builds a print-ready chart with your behaviors, your child's name, and your point values in about two minutes — no email required, it prints straight from the browser.
+
+Move online when any of these happens: a second adult needs the same view from somewhere else, the nightly point-tallying becomes a chore nobody does, a second child doubles the sheets on the wall, or you want the history — what actually got done over a month, not just this week. The full medium decision is its own article: [printable homework chart vs app](/guides/printable-homework-chart-vs-app). And if you are technically inclined, our [Google Sheets homework tracker build](/guides/google-sheets-homework-tracker) is the middle rung: free, shareable, and honest about its own limits.
+
+If you would rather skip the ladder, [Homework Tracker](/), our free-to-try web planner, runs the same structure online — parent enters the week's tasks, the child checks off their own work in a simple view, points tally themselves, and both caregivers see the same week — with no install and no child account needed.
+
+</section>
+
+<section>
+
+## Combining the tracker with a routine checklist and a reward chart
+
+A tracker rarely survives alone. The families whose systems last past November are running three small pieces that reinforce each other:
+
+**The after-school routine checklist** answers *when* homework happens. Same sequence every day — snack, reset, homework, free play — so starting is not a daily negotiation. A tracker layered onto a nonexistent routine just documents the chaos; fix the sequence first, and our [after-school homework routine guide](/guides/after-school-homework-routine) walks that build. The routine produces the anchor moment (homework done → check the tracker) that keeps scoring consistent.
+
+**The reward chart** answers *why bother*. Points earned in the tracker spend on rewards the family agreed on in advance — the pre-agreed contract form that behavioral research supports, rather than in-the-moment bribery. Our [homework reward chart guide](/guides/homework-reward-chart) covers setting behaviors, pricing points by difficulty, and matching rewards to age; the free [reward chart generator](/tools/reward-chart-generator) prints the paper version, and the tracker's automatic totals keep the math from ever being disputed.
+
+**The tracker** itself answers *what and how much* — the visible week that the routine feeds and the reward economy draws from. Keep the boundaries clean: the routine checklist lives by the door or the fridge and never touches points; the reward chart holds only the exchange rates; the tracker holds only tasks and completion. When everything lives in one overloaded chart, none of it gets maintained.
+
+One boundary worth stating plainly: this system is for homework behaviors. Chores, allowance, and general household conduct are a different ledger with different rules — the [chore chart vs homework chart comparison](/guides/chore-chart-vs-homework-chart) draws that line if you are tempted to merge them.
+
+</section>
+
+<section>
+
+## Frequently Asked Questions
+
+<div>
+
+### What exactly is a homework tracker?
+
+A homework tracker is any system that records what homework was assigned, what is done, and what is slipping — visible to both you and your child. It can be a paper chart, a spreadsheet, or a shared online tool. The tracker's job is not to remind your child of every assignment (the school portal does that); its job is to make the week visible so you stop relying on the nightly "is your homework done?" loop.
+
+</div>
+
+<div>
+
+### Is a homework tracker the same as a homework planner?
+
+Close, but not the same. A planner is where assignments get written down — usually by the student, for the student. A tracker is where completion gets recorded and reviewed — usually set up by a parent, for the family. For elementary-age kids the tracker matters more, because young children rarely maintain a planner on their own. Many families use both: the planner captures what's assigned, the tracker captures what actually happened.
+
+</div>
+
+<div>
+
+### Should I use a printable homework tracker or an online one?
+
+Start printable if you have one child, one caregiver doing the tracking, and a child aged roughly 5–7 — wall visibility is unbeatable for launching the habit. Move online when two adults need to see the same week, points and rewards get complicated enough to argue about, or the paper chart stops being updated. The medium matters less than the mechanics: child checks their own work, parent sees the week, points tally themselves.
+
+</div>
+
+<div>
+
+### How do I get my child to actually use the tracker?
+
+Three rules: the child makes the mark themselves (checking a box they made beats a parent's tick every time), the first reward is reachable within a day or two, and scoring happens at the same fixed time daily. If interest fades after a fair launch, the problem is usually the rewards on offer or homework difficulty — not the tracker itself.
+
+</div>
+
+<div>
+
+### How long does it take to set up a homework tracker?
+
+About 20–30 minutes for the initial setup — choosing behaviors, building the week's grid or task list, agreeing on points and rewards with your child — and then five to ten minutes a week to maintain if the system is designed well. If upkeep takes longer than that, the tracker is over-engineered: cut behaviors until the maintenance fits into one short session.
+
+</div>
+
+</section>
+
+<section>
+
+## Start where your family is
+
+You do not need the perfect system on day one. Print a simple chart this week — the free [reward chart generator](/tools/reward-chart-generator) takes two minutes — run the Sunday review, and see what breaks first. What breaks first tells you what to upgrade: if the tallying dies, the points need automating; if the wall chart gets ignored, the week needs to move somewhere both adults actually look. That upgrade path, when you want it, is exactly what [Homework Tracker](/), the planner this site is built around, handles — but the paper version in your kitchen for two weeks is a genuinely good start, not a consolation prize.
+
+</section>`,
+  },
+  {
+    slug: 'adhd-homework-guide',
+    title: 'ADHD and Homework: A Parent’s Guide to Routines, Charts, and Rewards',
+    h1: 'ADHD and Homework: Routines, Reward Charts, and Tools That Help',
+    description: 'Why homework is harder with ADHD — executive function in plain English — plus ADHD-friendly routines, faster-feedback reward charts, and when to bring in professionals.',
+    cluster: 'routine',
+    published: '2026-10-01',
+    updated: '2026-10-25',
+    ogTitle: 'ADHD and Homework: Routines That Help',
+    ogSubtitle: 'Charts, rewards, and tools for ADHD brains.',
+    order: 5,
+    faqRender: 'manual',
+    faq: [
+      { q: 'Is my child with ADHD just being lazy about homework?', a: "No. What looks like laziness is usually a skill gap in executive function — starting tasks, holding instructions in mind, and sensing time. A child who can hyperfocus on a video game but cannot start a math sheet is not choosing effort selectively; the game delivers constant feedback and novelty while the worksheet does not. Treat the missing skill as the problem, teach it through structure and routine, and save the word “lazy” for never — it does not diagnose anything and it poisons the partnership you need." },
+      { q: 'How long should a homework session be for a child with ADHD?', a: 'Shorter than you think, with movement between blocks. A working range many families land on is 10 to 20 minutes of focused work per block for elementary ages, with a 5-minute movement break, then another block — and stopping to reassess if the session has dissolved into tears. Watch your child rather than the clock: the right length is the one that ends before the meltdown, not after. Two good blocks beat one heroic hour that takes everyone three hours to recover from.' },
+      { q: 'Do reward charts really work for ADHD, or do they become a crutch?', a: 'They work better for ADHD than for almost any other group — immediate, visible, frequent feedback suits how ADHD brains respond to consequences — but they are not automatic. The chart must pay out fast (same day, not end of week), price tiny steps rather than grand outcomes, and be faded deliberately once habits hold. If a chart has run for months with no change in the underlying routine, it is decoration, not intervention.' },
+      { q: 'Should homework struggles mean I get my child evaluated for ADHD?', a: 'If homework battles are severe, persistent across settings (home and school both), and paired with other signs — chronic forgetfulness, inability to finish time-bound tasks, impulsive behavior — a conversation with your pediatrician or a licensed mental health professional is a reasonable next step, and earlier is easier than later. Only a qualified clinician can evaluate and diagnose ADHD; a parent guide cannot. Evaluation is information, not a verdict — it opens the door to school accommodations and better-matched strategies.' },
+      { q: 'What homework accommodations help a child with ADHD?', a: 'The ones families ask for most: shortened or chunked assignments, extended time, a reduced-distraction setting for tests, movement breaks, and teacher check-ins that catch missing work before it snowballs. In the US, formal versions of these live in a 504 plan or IEP, and parents can request an evaluation in writing without waiting for a diagnosis conversation to finish. The step-by-step parent process — what to ask for, in what order, and what the school needs from you — is in our homework accommodations guide.' },
+      { q: 'What if none of these strategies work for my child?', a: 'Some children burn through every chart and timer on this list — that is a normal outcome, not a parenting failure, and it usually means the bottleneck is elsewhere: an unrecognized learning difficulty, anxiety, sleep problems, or a plan that was too ambitious to survive a real Tuesday. Strip the system back to one small habit, check whether the work itself is too hard, and bring in your pediatrician or a mental health professional if the pattern persists. Strategy toolbox, not therapy — and the toolbox gets refilled by clinicians when the home tools run out.' },
+    ],
+    body: `Homework is harder for children with ADHD because the assignment is only half the job — the other half is executive function skills (starting tasks, holding instructions in mind, sensing time) that ADHD directly affects. What works is externalizing those skills: a fixed routine, short timed work blocks, immediate small rewards, and charts that give feedback in minutes rather than days. None of it is a treatment and none of it works for every child — but assembled patiently, this toolbox changes the tone of most evenings.
+
+This guide walks through why ADHD makes homework such a flashpoint, then builds the practical layers on top: routine, timers, body doubling, reward design, chart design, tools worth buying, and the point at which you hand part of the job to professionals. Throughout, one framing rule: your child is not lazy, and this is not a discipline problem. It is a skills problem, and skills can be scaffolded.
+
+<section>
+
+## Why homework is harder with ADHD
+
+A homework session makes demands that are almost perfectly wrong for an ADHD brain. It is long-delayed in its payoff, self-directed, boring by design, and dependent on quietly holding a plan in mind while resisting everything more interesting within arm’s reach. A child who behaves beautifully in a structured classroom can fall apart at the kitchen table — not because the table is harder, but because it is *less structured*, and structure is what was doing the heavy lifting.
+
+The clinical term for the skills in question is **executive function** — the brain’s management layer. Organizations like CHADD (Children and Adults with Attention-Deficit/Hyperactivity Disorder) and the CDC both describe ADHD as a developmental condition whose core features include inattention, impulsivity, and, in practice, weaker executive functioning. You do not need the clinical literature to see it. You need only three plain-English translations.
+
+**Working memory** is the mental notepad that holds instructions while you act on them. A child with a shaky notepad hears “do the odd problems, then write your spelling words twice” and, ninety seconds later, is staring at the page wondering what came after “odd.” The assignment was not refused — it evaporated.
+
+**Time perception** — what parents call “time blindness” — is the inability to feel time passing or to size up how long a task will take. “You have thirty minutes left” lands like “you have some abstract quantity left.” This is why the backpack gets packed at 7:58 a.m. in a panic: the evening genuinely felt infinite at 6 p.m.
+
+**Task initiation** is the ability to begin something uninteresting. Not the willingness — the ability. Parents of children with ADHD describe the same maddening pattern: the child wants to be done, knows the work takes ten minutes, and still cannot generate the first move toward it. That gap between wanting and starting is neurological, not moral, and no lecture has ever closed it.
+
+Add emotional regulation to the pile — frustration that spikes fast over a mistake — and you get the nightly ritual many readers will recognize: avoidance, tears, homework back in the bag unfinished. The American Academy of Pediatrics recommends behavioral treatment strategies — structure, routines, positive reinforcement, and parent training in these techniques — as frontline tools for managing ADHD in children. That is what this guide is a sampler of.
+
+One more reframe before the practical sections, because everything downstream depends on it: **a missing skill is not a bad attitude**. You would not call a child lazy for being unable to reach a shelf. The shelf here is invisible, which makes it easier to mistake for defiance — but the response to a short shelf is a step stool, not a lecture. Everything below is a step stool.
+
+</section>
+
+<section>
+
+## The routine: structure, timers, and body doubling
+
+Executive function is internal, and you cannot install it by asking. What you can do is **externalize** it — move the plan out of your child’s head and into the environment, the same way glasses externalize focusing. A routine is the frame everything else hangs on, and for ADHD families it earns its keep through one property: *sameness*. The same time, the same place, the same sequence, every school day, until starting requires no decision at all.
+
+Anchor the routine to something that already happens — a snack, a timer going off — rather than to a clock time alone. “After snack, backpack opens at the desk” beats “homework at 4:00” for a child who cannot feel four o’clock. Build in a movement break between school and work; expecting a child who has sat still for six hours to sit still for a seventh, immediately, is fighting biology. If you are building this scaffold from zero, our  [after-school homework routine guide](/guides/after-school-homework-routine)  walks through the full sequence, including the decompression window and the reset ritual.
+
+**Timers are the single highest-leverage tool** in the ADHD homework kit, because they convert abstract time into something a child can see and hear. A visual timer — the kind with a shrinking colored disk — is even better: it makes “how much is left” a question the eyes can answer. Work in short blocks with breaks (the popular recipe of focused work plus short breaks was built on exactly this logic), and let the timer — not your voice — announce the end of the block. A child who would argue with you for ten minutes will shrug at a kitchen timer.
+
+**Body doubling** is the practice of simply being present while your child works — doing your own paperwork, reading, cooking nearby — without hovering or correcting. Many people with ADHD find that another calm body in the room supplies the activation energy that internal willpower cannot. It is one of the most commonly recommended informal strategies in ADHD communities precisely because it is free, and it doubles as connection: you are with them, not over them.
+
+Honest caveat, because it matters: routines take weeks of consistency to stick, and they collapse during illness, travel, and chaotic weeks — expect it and restart without ceremony. Some children fight structure itself at first, harder than they ever fought the homework. If three honest weeks of one routine produces only warfare, the routine is wrong-sized or something else is going on, and both of those have answers later in this guide.
+
+</section>
+
+<section>
+
+## Why immediate rewards matter more for ADHD brains
+
+Here is the operational difference between an ADHD brain and a neurotypical one, in one sentence: consequences that arrive later have less pull, and consequences that arrive *now* have proportionally more. Researchers who study ADHD sometimes describe this as a bias toward immediate over delayed reward, and it explains why “a good report card in nine weeks” motivates an ADHD child about as effectively as a promise of retirement savings motivates a seven-year-old. The payoff is real, but it is invisible from where your child stands.
+
+This is why traditional parenting logic misfires. “Work now, benefit later” is precisely the trade an ADHD brain is built to decline. The fix is not to wish the wiring were different but to **shorten the distance between effort and payoff**: points earned the moment a block is finished, a small privilege that same evening, progress on a chart your child can watch move today. You are not bribing — you are moving the finish line to where your child can actually see it. (For the bigger picture — autonomy, competence, and why pressure backfires — our guide to [motivating kids to do homework](/guides/how-to-motivate-child-homework) goes deeper.)
+
+The behavioral science here is deep. Token economies — systems where effort earns points exchangeable for rewards — became a standard component of behavioral interventions for ADHD in classrooms and clinics precisely because immediate, concrete feedback suits how affected children respond to consequences. Our  [guide to token economies for kids](/guides/token-economy-for-kids)  covers the research lineage and the honest limits (including the intrinsic-motivation caveats) in full depth; the short version is that for ADHD households, faster and smaller beats bigger and later.
+
+Two design rules follow. First, **pay for process, not outcomes**: starting on time, working the block, packing the bag — all controllable tonight — rather than grades, which your child only partly controls. Second, **keep the first payout within hours**. A system where Saturday’s prize depends on five good days is a system with five chances to fail before the first reward; a system with a small same-day payoff plus a weekly bonus has five small wins built in.
+
+And the counterexample, stated plainly: rewards are not a cure, and a subset of children greet every chart with indifference or treat the negotiation as a new sport. Rewards amplify good structure; they do not replace it, and they cannot pay a child past a skill they genuinely lack or work that is genuinely too hard. If the reward layer is not moving the needle after a real trial, the problem is usually one layer down.
+
+</section>
+
+<section>
+
+## Building an ADHD-friendly chart: smaller steps, faster feedback
+
+A standard reward chart fails a child with ADHD in two predictable ways: the steps are too big (“do all homework” is a dozen hidden tasks wearing a trench coat) and the feedback is too slow (a sticker at bedtime for a day that started sixteen hours ago). The ADHD-friendly version inverts both.
+
+**Break tasks down until each step is one action.** Not “do the reading worksheet” but: worksheet out of folder, name on it, read the directions aloud, do problems 1–3, break, problems 4–6. This granularity feels absurd to adults, and it is exactly right for a child whose task-initiation machinery needs a small enough first move to clear the activation threshold. The blank page is the enemy; the tiny first step is the door. (When the load itself needs right-sizing at the source — shorter assignments, extended time, formalized with the school — that is the accommodation conversation, and the [homework accommodations guide](/guides/homework-accommodations) walks the parent-side process step by step.)
+
+**Make feedback immediate and let your child deliver it.** The checkmark goes on the chart the moment the block ends — your child marks it, you confirm it. Ownership matters: a chart your child fills in is a scoreboard; a chart you fill in is another adult keeping tabs. Keep the chart physically at the homework spot, visible during work, so progress is something your child can glance at mid-struggle and see moving.
+
+**Price the menu with fast tiers.** A same-day tier (reachable from a single good block), a few-day tier, and one weekly goal gives you the immediate payoff ADHD brains need plus a gentle ladder toward delayed gratification. Weight the hardest behaviors highest — the dreaded subject earns double — so the pricing quietly says *I know which parts are hard for you*. Our  [homework reward chart guide](/guides/homework-reward-chart)  covers the full build — menus, exchange rates, multi-child setups — and every design decision there shifts toward *faster and finer* when ADHD is in the picture.
+
+Expect iteration. A system that pays out too slowly gets ignored; one too rich gets gamed; one with vaguely phrased behaviors (“good attitude”) breeds nightly scoring disputes. Budget two weeks of tuning as part of the design, and plan the fade from the start — the endgame is a child who runs the routine because it is theirs.
+
+</section>
+
+<section>
+
+## Tools: planners, visual trackers, and what to skip
+
+The tool market for ADHD families is enormous, and most of it aims at your hope rather than your child’s wiring. A short list earns a place on the homework table. (For a full comparison of tracking methods — portal, planner, doc, tracker — see our [homework tracking guide](/guides/track-child-homework); here we keep only what suits ADHD wiring.)
+
+**A visual timer** is the first purchase. Time blindness is central; a shrinking disk makes time a visible quantity. Kitchen timers and phone timers work too — the feature that matters is that ending a block is announced by something other than a parent’s voice.
+
+**A paper planner or single whiteboard** offloads working memory: assignments, the evening’s blocks, and tomorrow’s packed-bag checklist live where eyes can find them. For elementary ages, one whiteboard beats a planner — it cannot be lost in a desk. A [weekly grid on the wall](/guides/weekly-homework-schedule-template) works even better: the whole week visible at once offloads working memory. For middle schoolers, a planner checked at the same point in the routine every day builds a habit that transfers.
+
+**A wall chart or visual tracker** — magnet charts, punch cards, printed grids — makes accumulated effort countable at a glance. Visibility is the active ingredient: a balance your child can see growing does motivational work that a number you announce cannot.
+
+**What to skip:** anything promising to *treat* or *train away* ADHD, apps with games layered on the homework itself (the novelty competes with the work), and elaborate systems that require a well-regulated adult to operate nightly. You are the system’s power supply; every extra moving part spends you.
+
+If you would rather not build the tracking by hand, [Homework Tracker’s week view](/) and built-in points give your child a visual of the whole week with same-day point feedback, all managed from  [your parent workspace](/api/auth/google/login?redirectTo=%2Fapp%2Fprogress)  — children get the chart without needing an account of their own.
+
+</section>
+
+<section>
+
+## When to bring in professionals
+
+Home strategies are the right first layer, and this guide is a toolbox, not a clinic. But some signals mean the toolbox is not enough on its own, and noticing them early is a kindness to your child, not an admission of defeat.
+
+Bring in your pediatrician or a licensed mental health professional if homework battles are severe and persistent despite months of consistent structure; if struggles show up across settings (school reports what you see at home, or vice versa); if your child’s anxiety, self-talk, or refusal is escalating; or if you suspect the work itself is too hard in a specific way — a possible learning difficulty that rides along undetected. Only qualified clinicians can evaluate and diagnose ADHD or anything else; a parent’s guide, including this one, cannot and should not.
+
+Diagnosis and treatment decisions — including any questions about medication — belong entirely in that conversation with your pediatrician or a mental health professional. What a professional evaluation adds on the school side is practical: families who work with clinicians and schools can pursue formal accommodations (in the US, a 504 plan or IEP) such as shortened assignments, extended time, or movement breaks — the same principles this guide builds at home, applied where your child spends most of the day. For how that process works from the parent side — requesting homework accommodations, step by step — see our [homework accommodations checklist](/guides/homework-accommodations).
+
+Worth knowing before you go: parent-training programs in behavior management are a recommended first-line strategy for ADHD in young children per the American Academy of Pediatrics — the routine-and-reinforcement work you are already doing is the evidence-based path, and a clinician can help you run it better. CHADD also maintains directories and information for families navigating diagnosis and school support.
+
+A final word on the long view. Executive function skills mature late and unevenly with ADHD — the scaffolding you build now is not forever, it is for now, and the routines, timers, and charts that carry a nine-year-old through fourth grade get replaced by the self-managed versions your child will assemble later. Your job is not to fix the wiring. It is to keep the evenings survivable and the self-image intact while the brain does its slow, non-linear growing.
+
+</section>
+
+<section>
+
+## FAQ
+
+### Is my child with ADHD just being lazy about homework?
+
+No. What looks like laziness is usually a skill gap in executive function — starting tasks, holding instructions in mind, and sensing time. A child who can hyperfocus on a game but cannot start a math sheet is not choosing effort selectively; the game delivers constant feedback and novelty while the worksheet does not. Treat the missing skill as the problem, teach it through structure, and retire the word “lazy” — it diagnoses nothing and poisons the partnership.
+
+### How long should a homework session be for a child with ADHD?
+
+Shorter than you think, with movement between blocks. Many families land on 10 to 20 focused minutes per block for elementary ages with a 5-minute movement break, then reassess. The right length is the one that ends before the meltdown, not after — two good blocks beat one heroic hour that takes three hours to recover from.
+
+### Do reward charts really work for ADHD?
+
+They work better for ADHD than for almost any other group — immediate, visible, frequent feedback suits how ADHD brains respond to consequences — but not automatically. The chart must pay out same-day, price tiny steps rather than grand outcomes, and be faded deliberately once habits hold. A chart that has run for months without changing the underlying routine is decoration, not intervention.
+
+### Should homework struggles mean I get my child evaluated?
+
+If battles are severe, persistent across home and school, and paired with other signs — chronic forgetfulness, impulsive behavior, inability to finish time-bound tasks — a conversation with your pediatrician or a licensed mental health professional is a reasonable next step. Only a qualified clinician can evaluate and diagnose ADHD. Evaluation is information, not verdict: it opens the door to school accommodations and better-matched strategies.
+
+### What homework accommodations help a child with ADHD?
+
+The ones families ask for most: shortened or chunked assignments, extended time, a reduced-distraction setting for tests, movement breaks, and teacher check-ins that catch missing work before it snowballs. In the US, formal versions of these live in a [504 plan or IEP](/guides/homework-accommodations), and parents can request an evaluation in writing without waiting for a diagnosis conversation to finish. The step-by-step parent process — what to ask for, in what order, and what the school needs from you — is in our homework accommodations guide.
+
+### What if none of these strategies work for my child?
+
+Some children burn through every chart and timer on this list — a normal outcome, not a parenting failure. It usually means the bottleneck is elsewhere: an unrecognized learning difficulty, anxiety, poor sleep, or a plan too ambitious to survive a real Tuesday. Strip back to one small habit, check whether the work itself is too hard, and bring in your pediatrician or a mental health professional if the pattern persists.
+
+</section>`,
+  },
 ];
 
 const COMMITTED_SLUGS = new Set(AFFECTED_GUIDE_DATA.map((g) => g.slug));
 
 /**
  * A registry entry is safe to serve when its body and faq survived
- * generation intact. Anything less for the three affected slugs is replaced
+ * generation intact. Anything less for the five affected slugs is replaced
  * by the committed canonical entry — that is the exact defect class that
  * 500ed these pages (GuideView/GuideArticle throwing on missing content).
  */
