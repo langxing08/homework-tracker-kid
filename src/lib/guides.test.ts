@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { GUIDES, guideBySlug, guideBody } from './guides';
+import matter from 'gray-matter';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'guides');
 const EXPECTED_SLUGS = [
@@ -104,5 +105,57 @@ describe('/guides hub scenario groups (C1 upgrade)', () => {
     const notIndexed = SEASONAL_GROUP.slugs.filter((s) => !index.has(s));
     expect(notIndexed, `seasonal-only guides break the complete-index rule: ${notIndexed.join(', ')}`).toEqual([]);
     expect(SEASONAL_GROUP.slugs.length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('three previously-500ing guides render from committed data (root fix)', () => {
+  // homework-chart, homework-by-age and homework-assignment-tracker kept
+  // returning 500 because their content only existed via the generated
+  // registry, which publishing paths that skip npm lifecycle hooks
+  // (opennextjs-cloudflare build/preview) never regenerate. src/lib/guides.ts
+  // now carries committed canonical data for these slugs; these tests pin it
+  // to the MDX source so the two can never drift, pin the static route files
+  // that put the pages in the build output, and guard MDX compile safety.
+  const AFFECTED = ['homework-chart', 'homework-by-age', 'homework-assignment-tracker'] as const;
+
+  const collapse = (s: string) => s.replace(/\r\n/g, '\n').replace(/\s+/g, ' ').trim();
+
+  for (const slug of AFFECTED) {
+    it(`${slug}: committed data matches content/guides/${slug}.mdx`, () => {
+      const raw = readFileSync(path.join(CONTENT_DIR, `${slug}.mdx`), 'utf8');
+      const { data, content } = matter(raw);
+      const g = guideBySlug(slug);
+      expect(g, `guideBySlug('${slug}') must resolve`).toBeDefined();
+      expect(g!.title).toBe(data.title);
+      expect(g!.h1).toBe(data.h1);
+      expect(g!.description).toBe(data.description);
+      expect(g!.cluster).toBe(data.cluster);
+      expect(g!.published).toBe(data.published);
+      expect(g!.updated).toBe(data.updated);
+      expect(g!.ogTitle).toBe(data.ogTitle ?? data.title);
+      expect(g!.ogSubtitle).toBe(data.ogSubtitle ?? data.description);
+      expect(g!.faqRender).toBe(data.faqRender === 'manual' ? 'manual' : 'auto');
+      expect(g!.faq).toEqual(
+        (Array.isArray(data.faq) ? data.faq : []).map((f: { q: string; a: string }) => ({ q: f.q, a: f.a })),
+      );
+      expect(collapse(guideBody(slug))).toBe(collapse(content));
+      expect(guideBody(slug).trim().length).toBeGreaterThan(500);
+    });
+
+    it(`${slug}: static route page.tsx exists in the build output`, () => {
+      const page = readFileSync(path.join(process.cwd(), 'src', 'app', 'guides', slug, 'page.tsx'), 'utf8');
+      expect(page).toContain(`const slug = '${slug}';`);
+    });
+  }
+
+  it('JSX wrapper tags are balanced in every guide body (MDX compile safety)', () => {
+    for (const f of readdirSync(CONTENT_DIR).filter((name) => name.endsWith('.mdx'))) {
+      const body = matter(readFileSync(path.join(CONTENT_DIR, f), 'utf8')).content;
+      for (const tag of ['section', 'div']) {
+        const open = body.split(new RegExp(`<${tag}(?=[\\s>])`)).length - 1;
+        const close = body.split(`</${tag}>`).length - 1;
+        expect(open, `${f}: <${tag}> open/close mismatch`).toBe(close);
+      }
+    }
   });
 });
