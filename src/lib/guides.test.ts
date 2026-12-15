@@ -108,15 +108,22 @@ describe('/guides hub scenario groups (C1 upgrade)', () => {
   });
 });
 
-describe('three previously-500ing guides render from committed data (root fix)', () => {
-  // homework-chart, homework-by-age and homework-assignment-tracker kept
-  // returning 500 because their content only existed via the generated
-  // registry, which publishing paths that skip npm lifecycle hooks
-  // (opennextjs-cloudflare build/preview) never regenerate. src/lib/guides.ts
-  // now carries committed canonical data for these slugs; these tests pin it
-  // to the MDX source so the two can never drift, pin the static route files
-  // that put the pages in the build output, and guard MDX compile safety.
-  const AFFECTED = ['homework-chart', 'homework-by-age', 'homework-assignment-tracker'] as const;
+describe('five previously-500ing guides render from committed data (root fix)', () => {
+  // homework-chart, homework-by-age, homework-assignment-tracker,
+  // homework-tracker and adhd-homework-guide kept returning 500 because
+  // their content only existed via the generated registry, which publishing
+  // paths that skip npm lifecycle hooks (opennextjs-cloudflare build/preview)
+  // never regenerate. src/lib/guides.ts now carries committed canonical data
+  // for these slugs; these tests pin it to the MDX source so the two can
+  // never drift, pin the static route files that put the pages in the build
+  // output, and guard MDX compile safety.
+  const AFFECTED = [
+    'homework-chart',
+    'homework-by-age',
+    'homework-assignment-tracker',
+    'homework-tracker',
+    'adhd-homework-guide',
+  ] as const;
 
   const collapse = (s: string) => s.replace(/\r\n/g, '\n').replace(/\s+/g, ' ').trim();
 
