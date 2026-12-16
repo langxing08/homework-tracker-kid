@@ -30,10 +30,13 @@ import matter from 'gray-matter';
  * Invalid slugs keep the existing contract: guideBySlug returns undefined,
  * guideBody throws "guide not found: <slug>".
  */
-declare module '*.mdx?raw' {
-  const source: string;
-  export default source;
-}
+/**
+ * The `?raw` import typing lives in src/lib/guides-mdx-raw.d.ts, NOT here:
+ * a `declare module` inside a module file is an augmentation and fails
+ * `next build`'s type check ("Invalid module name in augmentation"), while
+ * ambient declarations must sit in a global (import/export-free) .d.ts,
+ * which tsconfig.json's `**/*.ts` include already covers.
+ */
 
 import adhdHomeworkGuideSource from '../../content/guides/adhd-homework-guide.mdx?raw';
 import afterSchoolHomeworkRoutineSource from '../../content/guides/after-school-homework-routine.mdx?raw';
