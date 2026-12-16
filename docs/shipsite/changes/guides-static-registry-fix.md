@@ -11,6 +11,7 @@
 - `src/lib/guides.ts`：不再导入 `guides-data.generated.ts`。改为对 `content/guides/*.mdx` 全部 51 个文件做 `?raw` **静态导入**（webpack `asset/source` 规则把文件内嵌为字符串；vitest/Vite 原生支持 `?raw`），模块加载时用 `gray-matter` 按原生成脚本一致的校验、默认值（ogTitle/ogSubtitle/order/faqRender）与排序（order 升序、slug 字典序）解析注册表。数据随 bundle 发布，任何构建路径下无需生成步骤。
 - `package.json`：删除 `prebuild`、`guides:registry`；`build` 即 `next build`；`deploy`、`upload` 中移除生成脚本调用。`scripts/build-guides-registry.mjs` 文件保留但不再参与任何构建流程。
 - `src/lib/guides-mdx-raw.d.ts`：新增全局环境声明 `declare module '*.mdx?raw'`。环境模块声明必须放在不含 import/export 的 `.d.ts` 中；写在 `guides.ts` 模块内部会变成模块扩充（augmentation），使 `next build` 类型检查报 “Invalid module name in augmentation”（首次预览构建失败的根因），已将该声明移出修复。
+- 二次预览构建失败根因：`guides.ts`（38 行）与 `guides-mdx-raw.d.ts` 头部注释中的 glob 字面量 `**/*.ts` 含 `*/`，会提前终止 `/** … */` 块注释，剩余文字被当作代码，webpack/SWC 在 guides.ts:38 报 “Expression expected”，`next build` 退出码 1。两处注释已改写为不含 `*/` 序列的表述（“include of every TypeScript file”），代码逻辑不变。
 - `next.config.ts`：新增 `.mdx` 的 `asset/source` webpack 规则，使静态导入在 `next build` 下解析为字符串。
 - `src/lib/guides.test.ts`：删除针对 `guides-data.generated.ts` 的新鲜度测试，替换为“静态注册表与 `content/guides/*.mdx` 逐字段同步”的测试（新增 MDX 未登记时该测试会失败提示）；其余用例（五篇 500 页钉住测试、无效 slug 契约、hub 分组完整性）不变。
 - 无效 slug 行为保持不变：`guideBySlug` 返回 `undefined`，`guideBody` 抛 `guide not found: <slug>`；`sitemap.ts`、`guide-template.tsx`、`guide-view.tsx`、`guides-content.tsx` 未改动。
