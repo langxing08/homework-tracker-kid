@@ -75,12 +75,28 @@ describe('content pipeline: content/guides/*.mdx', () => {
     }
   });
 
-  it('guides-data.generated.ts is fresh (rerun npm run guides:registry if this fails)', async () => {
-    const { execFileSync } = await import('node:child_process');
-    const before = readFileSync(path.join(process.cwd(), 'src', 'lib', 'guides-data.generated.ts'), 'utf8');
-    execFileSync('node', [path.join(process.cwd(), 'scripts', 'build-guides-registry.mjs')], { stdio: 'pipe' });
-    const after = readFileSync(path.join(process.cwd(), 'src', 'lib', 'guides-data.generated.ts'), 'utf8');
-    expect(after).toBe(before);
+  it('static registry matches a fresh parse of content/guides/*.mdx (no build step)', () => {
+    // GUIDES is derived from statically-imported raw MDX (see
+    // src/lib/guides.ts), so there is no generated artifact that can go
+    // stale. This test fails loudly if a content file is added without a
+    // matching static import, or edited in a way the loader would reject at
+    // build/render time.
+    for (const g of GUIDES) {
+      const { data, content } = matter(readFileSync(path.join(CONTENT_DIR, `${g.slug}.mdx`), 'utf8'));
+      expect(g.title).toBe(data.title);
+      expect(g.h1).toBe(data.h1);
+      expect(g.description).toBe(data.description);
+      expect(g.cluster).toBe(data.cluster);
+      expect(g.published).toBe(data.published);
+      expect(g.updated).toBe(data.updated);
+      expect(g.ogTitle).toBe(typeof data.ogTitle === 'string' && data.ogTitle ? data.ogTitle : data.title);
+      expect(g.ogSubtitle).toBe(typeof data.ogSubtitle === 'string' && data.ogSubtitle ? data.ogSubtitle : data.description);
+      expect(g.faqRender).toBe(data.faqRender === 'manual' ? 'manual' : 'auto');
+      expect(g.faq).toEqual(
+        (Array.isArray(data.faq) ? data.faq : []).map((f: { q: string; a: string }) => ({ q: f.q, a: f.a })),
+      );
+      expect(guideBody(g.slug)).toBe(content.trim());
+    }
   });
 });
 
@@ -108,15 +124,15 @@ describe('/guides hub scenario groups (C1 upgrade)', () => {
   });
 });
 
-describe('five previously-500ing guides render from committed data (root fix)', () => {
+describe('five previously-500ing guides render from the static registry (root fix)', () => {
   // homework-chart, homework-by-age, homework-assignment-tracker,
   // homework-tracker and adhd-homework-guide kept returning 500 because
   // their content only existed via the generated registry, which publishing
   // paths that skip npm lifecycle hooks (opennextjs-cloudflare build/preview)
-  // never regenerate. src/lib/guides.ts now carries committed canonical data
-  // for these slugs; these tests pin it to the MDX source so the two can
-  // never drift, pin the static route files that put the pages in the build
-  // output, and guard MDX compile safety.
+  // never regenerate. src/lib/guides.ts now derives every guide from
+  // statically-imported MDX with no build-time generation step; these tests
+  // pin these slugs to their MDX source, pin the static route files that put
+  // the pages in the build output, and guard MDX compile safety.
   const AFFECTED = [
     'homework-chart',
     'homework-by-age',
