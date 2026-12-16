@@ -166,3 +166,21 @@ describe('five previously-500ing guides render from committed data (root fix)', 
     }
   });
 });
+
+describe('guide render path is workerd-safe (500 root-cause regression guard)', () => {
+  // The 2026-12 /guides 500s were a RENDER-path failure, not a data failure:
+  // every request renders at runtime (the root layout is force-dynamic) and
+  // the old guide-view ran next-mdx-remote's compileMDX inside the Cloudflare
+  // worker, which fails under workerd. guide-view.tsx now renders the
+  // committed bodies with a self-contained renderer; these source-level
+  // assertions keep the runtime MDX compiler (or any fs read) from creeping
+  // back into the request path. See
+  // docs/shipsite/changes/guides-500-runtime-root-cause.md.
+  it('guide-view.tsx renders committed bodies without runtime MDX compilation', () => {
+    const view = readFileSync(path.join(process.cwd(), 'src', 'app', 'guides', 'guide-view.tsx'), 'utf8');
+    expect(view).not.toContain('next-mdx-remote');
+    expect(view).not.toContain('compileMDX');
+    expect(view).not.toContain('node:fs');
+    expect(view).toContain('export function renderGuideBody');
+  });
+});
