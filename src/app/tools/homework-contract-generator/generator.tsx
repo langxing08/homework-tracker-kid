@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { trackSiteEvent } from '@/lib/site-events';
 import { CONTRACT_PRESETS } from '@/lib/tools';
 
@@ -14,6 +15,17 @@ const toClauses = (texts: string[], checked = true): Clause[] =>
 
 const STEPS = ["Kid's commitments", "Parent's commitments", 'Rewards & consequences', 'Names & signatures'] as const;
 
+/** Fill-in-the-blank look for the template example's inputs — contract blanks, not form fields. */
+const BLANK_STYLE: CSSProperties = {
+  border: 'none',
+  borderBottom: '2px solid #94a3b8',
+  borderRadius: 0,
+  padding: '2px 4px',
+  fontSize: 14,
+  width: '100%',
+  background: 'transparent',
+};
+
 export default function ContractGenerator() {
   const initial = CONTRACT_PRESETS[0];
   const [presetId, setPresetId] = useState(initial.id);
@@ -22,6 +34,7 @@ export default function ContractGenerator() {
   const [parentClauses, setParentClauses] = useState<Clause[]>(toClauses(initial.parentClauses));
   const [rewards, setRewards] = useState(initial.rewards.join('\n'));
   const [consequences, setConsequences] = useState(initial.consequences.join('\n'));
+  const [timeLimit, setTimeLimit] = useState('');
   const [kidName, setKidName] = useState('');
   const [parentName, setParentName] = useState('');
   const [startDate, setStartDate] = useState('');
@@ -98,6 +111,22 @@ export default function ContractGenerator() {
   const lines = (s: string) => s.split('\n').map((l) => l.trim()).filter(Boolean);
   const active = (cs: Clause[]) => cs.filter((c) => c.checked && c.text.trim());
 
+  // Raw lines for the template example's reward and consequence blanks. The
+  // blanks edit the same strings the step-3 textareas hold — one source of
+  // truth, so filling the template example feeds the existing generator.
+  const rewardLines = rewards.split('\n');
+  const consequenceLines = consequences.split('\n');
+  const setRewardLine = (i: number, v: string) => {
+    const next = [...rewardLines];
+    next[i] = v;
+    setRewards(next.join('\n'));
+  };
+  const setConsequenceLine = (i: number, v: string) => {
+    const next = [...consequenceLines];
+    next[i] = v;
+    setConsequences(next.join('\n'));
+  };
+
   const print = () => {
     setPrinted(true);
     // The result moment: the finished contract is delivered to the print
@@ -147,6 +176,69 @@ export default function ContractGenerator() {
         Presets preload real clauses families use — uncheck what doesn&rsquo;t fit, edit anything, add your own. Nothing is stored or sent.
       </p>
 
+      {/* ---------------- fillable template example (feeds the wizard below) ---------------- */}
+      <div className="app-card no-print" id="template-example" style={{ margin: '0 0 20px' }}>
+        <h2 style={{ marginTop: 0 }}>Real homework contract template — fill in the blanks</h2>
+        <p className="muted" style={{ margin: '0 0 14px', fontSize: 14 }}>
+          A real template example, not a summary of tips: every blank below is a live field of the printed contract.
+          Type into a blank and the wizard steps and the preview sheet update to match — print when it reads like your house.
+        </p>
+        <div style={{ border: '1px dashed #94a3b8', borderRadius: 8, padding: '14px 16px' }}>
+          <p style={{ textAlign: 'center', fontWeight: 700, letterSpacing: 1, fontSize: 15, margin: '0 0 12px' }}>
+            HOMEWORK CONTRACT — TEMPLATE EXAMPLE
+          </p>
+          <p style={{ margin: '0 0 10px' }}>
+            Between <BlankInput label="Template: child’s name" value={kidName} onChange={setKidName} placeholder="child’s name" /> (the student) and{' '}
+            <BlankInput label="Template: parent’s name" value={parentName} onChange={setParentName} placeholder="your name" /> (the parent).
+          </p>
+          <p style={{ margin: '0 0 6px', fontWeight: 600 }}>The student agrees to these tasks:</p>
+          <ol style={{ margin: '0 0 10px', paddingLeft: 20, display: 'grid', gap: 6 }}>
+            {kidClauses.map((c, i) => (
+              <li key={c.id}>
+                <BlankInput
+                  label={`Template task ${i + 1}`}
+                  value={c.text}
+                  onChange={(v) => setKidClauses(kidClauses.map((x) => (x.id === c.id ? { ...x, text: v } : x)))}
+                  placeholder={`task ${i + 1} — e.g. start homework by 4:30 at the kitchen table`}
+                  maxLength={120}
+                />
+              </li>
+            ))}
+          </ol>
+          <p style={{ margin: '0 0 10px' }}>
+            <strong>Time limit:</strong> homework starts by <BlankInput label="Template: time limit" value={timeLimit} onChange={setTimeLimit} placeholder="e.g. 4:30 p.m." maxLength={30} /> on school days, and screens stay off until the day&rsquo;s list is done.
+          </p>
+          <p style={{ margin: '0 0 6px', fontWeight: 600 }}>Reward for keeping the deal:</p>
+          {rewardLines.map((r, i) => (
+            <BlankInput
+              key={`reward-${i}`}
+              label={`Template reward ${i + 1}`}
+              value={r}
+              onChange={(v) => setRewardLine(i, v)}
+              placeholder={`reward ${i + 1} — e.g. pick the Friday family movie`}
+              maxLength={140}
+              style={{ marginBottom: 6 }}
+            />
+          ))}
+          <p style={{ margin: '10px 0 6px', fontWeight: 600 }}>Consequence if a session gets skipped:</p>
+          {consequenceLines.map((c, i) => (
+            <BlankInput
+              key={`consequence-${i}`}
+              label={`Template consequence ${i + 1}`}
+              value={c}
+              onChange={(v) => setConsequenceLine(i, v)}
+              placeholder={`consequence ${i + 1} — e.g. screens stay off until the work is done`}
+              maxLength={140}
+              style={{ marginBottom: 6 }}
+            />
+          ))}
+          <p className="muted" style={{ margin: '10px 0 0', fontSize: 13 }}>
+            Your promises (step 2), the signature lines (step 4), and the start and review dates live in the wizard —
+            everything typed here already feeds them and the printed sheet.
+          </p>
+        </div>
+      </div>
+
       <div className="generator-grid">
         {/* ---------------- wizard ---------------- */}
         <div className="generator-config no-print">
@@ -183,6 +275,10 @@ export default function ContractGenerator() {
           {step === 2 && (
             <div className="app-card">
               <h2>Rewards &amp; consequences</h2>
+              <div className="field">
+                <label htmlFor="time-limit">Time limit — homework starts by (prints on the sheet)</label>
+                <input id="time-limit" value={timeLimit} maxLength={30} placeholder="e.g. 4:30 p.m." onChange={(e) => setTimeLimit(e.target.value)} />
+              </div>
               <div className="field">
                 <label htmlFor="rewards">When your child keeps the deal — rewards (one per line)</label>
                 <textarea id="rewards" rows={4} value={rewards} onChange={(e) => setRewards(e.target.value)} />
@@ -245,6 +341,11 @@ export default function ContractGenerator() {
               {parentName.trim() || '____________________'} (the parent). We both signed it calmly, and we both keep it.
             </p>
             {startDate.trim() && <p className="contract-meta">Starts: {startDate.trim()}</p>}
+            {timeLimit.trim() && (
+              <p className="contract-meta">
+                Time limit: homework starts by {timeLimit.trim()} — screens stay off until the day&rsquo;s list is done.
+              </p>
+            )}
 
             {active(kidClauses).length > 0 && (
               <>
@@ -313,6 +414,34 @@ export default function ContractGenerator() {
         </div>
       </div>
     </div>
+  );
+}
+
+function BlankInput({
+  label,
+  value,
+  onChange,
+  placeholder,
+  maxLength,
+  style,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  maxLength?: number;
+  style?: CSSProperties;
+}) {
+  return (
+    <input
+      type="text"
+      aria-label={label}
+      value={value}
+      placeholder={placeholder}
+      maxLength={maxLength}
+      onChange={(e) => onChange(e.target.value)}
+      style={{ ...BLANK_STYLE, ...style }}
+    />
   );
 }
 
