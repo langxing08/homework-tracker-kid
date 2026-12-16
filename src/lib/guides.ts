@@ -10,40 +10,42 @@ export type Guide = Omit<GeneratedGuide, 'body'>;
  * the og image (scripts/generate-og.mjs), the sitemap entry and the
  * /guides index card — no other code changes.
  *
- * The bulk of the registry is baked by scripts/build-guides-registry.mjs
- * into guides-data.generated.ts (workers cannot read the content dir at
- * runtime). That file is a build ARTIFACT: publishing paths that invoke
- * `next build` directly (opennextjs-cloudflare build/preview) never run
- * the npm `prebuild` hook, so whatever copy is committed is what ships.
+ * The registry data lives in guides-data.generated.ts — a COMMITTED module,
+ * statically imported below and inlined into the Worker bundle by the
+ * bundler at build time. Nothing on this path touches node:fs, process.env,
+ * or the filesystem at runtime, and nothing regenerates the module at
+ * publish time: publishing paths that invoke `next build` directly
+ * (opennextjs-cloudflare build/preview) ship the committed copy verbatim.
+ * scripts/build-guides-registry.mjs runs only at authoring/CI time, and a
+ * vitest freshness test fails CI if the committed module ever drifts from
+ * content/guides/*.mdx.
  *
- * ── Diagnosis of the five /guides 500s (homework-chart,
- * homework-by-age, homework-assignment-tracker, homework-tracker,
- * adhd-homework-guide) ──
+ * ── Root cause of the /guides 500s (corrected after the 15:22 UTC retest) ──
  *
- * Failure stage: content lookup at (re)render time — NOT MDX compilation
- * and NOT frontmatter parsing. All five MDX files carry valid frontmatter,
- * balanced <section>/<div> wrappers, and bodies that compile cleanly with
- * compileMDX + remark-gfm; their route files are shape-identical to working
- * guides. The pages broke when the consumed copy of the generated registry
- * was missing or incomplete for these (newest) slugs: GuideView then throws
- * ("guide not found") or GuideArticle crashes on a missing faq array, and a
- * page that misses the prerendered-HTML cache is re-rendered at runtime on
- * the worker — exactly the fragile path documented in open-next.config.ts —
- * so the error surfaces as a 500 while every cached page keeps working.
+ * The earlier "stale registry for five newest slugs" diagnosis was wrong.
+ * The retest proved the fault is in the RENDER path, not the data path:
+ * guides whose registry entries were always present
+ * (child-refuses-to-do-homework, homework-contract,
+ * after-school-homework-routine) also started returning 500 on cache-miss
+ * re-render, and the AFFECTED_GUIDE_DATA fallback below never changed the
+ * outcome because every slug already resolved from the committed registry.
+ * The actual mechanism: src/app/layout.tsx exports `dynamic =
+ * 'force-dynamic'` (analytics tags are read from D1 per request), so no
+ * route — /guides/* included — is prerendered at build time. The
+ * static-assets incremental cache therefore has no guide HTML to serve, and
+ * every guide request is an on-demand runtime render — the exact fallback
+ * open-next.config.ts documents as fatal: runtime MDX compilation via
+ * next-mdx-remote's compileMDX fails under workerd → 500. The homepage kept
+ * working because it renders no MDX. guide-view.tsx now renders these
+ * committed bodies with a self-contained workerd-safe renderer; no runtime
+ * MDX compiler and no Node APIs remain on the request path. Full write-up:
+ * docs/shipsite/changes/guides-500-runtime-root-cause.md.
  *
- * Why chg_5c8996964b23427e8a3c ("generate the registry at build time") was
- * ineffective: it only changed WHERE the body string is read from (a
- * generated module instead of node:fs). The data still depended on the same
- * fragile generate-and-commit step that the publishing pipeline skips, so
- * the five pages kept failing in exactly the same way.
- *
- * Fix: the five affected guides carry their canonical data COMMITTED below
- * (AFFECTED_GUIDE_DATA), kept in lock-step with content/guides/*.mdx by
- * vitest invariants. The generated registry remains the primary source for
- * every other guide. The merge is deterministic and backward compatible:
- * with a healthy registry the exported GUIDES/guideBody output is identical
- * to before; with a stale registry the five pages still render, from repo
- * data, with no publish-time generation step involved.
+ * AFFECTED_GUIDE_DATA below is retained as belt-and-braces for the five
+ * slugs that started this incident: if a future publish ever bakes a stale
+ * registry, those entries still render from committed data. It is pinned to
+ * content/guides/*.mdx by vitest, and with a healthy registry the exported
+ * GUIDES/guideBody output is identical to the registry's.
  */
 const AFFECTED_GUIDE_DATA: GeneratedGuide[] = [
   {
@@ -860,10 +862,12 @@ Some children burn through every chart and timer on this list — a normal outco
 const COMMITTED_SLUGS = new Set(AFFECTED_GUIDE_DATA.map((g) => g.slug));
 
 /**
- * A registry entry is safe to serve when its body and faq survived
- * generation intact. Anything less for the five affected slugs is replaced
- * by the committed canonical entry — that is the exact defect class that
- * 500ed these pages (GuideView/GuideArticle throwing on missing content).
+ * A registry entry is safe to serve when its body and faq are intact.
+ * Anything less for the five guarded slugs is replaced by the committed
+ * canonical entry, so a stale or truncated registry can never take those
+ * pages down again. (Defense in depth only — the December 500s turned out
+ * to be a render-path failure, not missing data; see the header comment
+ * and docs/shipsite/changes/guides-500-runtime-root-cause.md.)
  */
 function registryEntryUsable(g: GeneratedGuide): boolean {
   return typeof g.body === 'string' && g.body.trim().length >= 500 && Array.isArray(g.faq);
