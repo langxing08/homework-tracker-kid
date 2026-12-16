@@ -12,7 +12,7 @@
  * guides.ts) becomes a module augmentation, and augmentations require the
  * target module to already exist, so `next build`'s type check fails with
  * "Invalid module name in augmentation, module '*.mdx?raw' cannot be found".
- * tsconfig.json's `**/*.ts` include picks this file up automatically.
+ * tsconfig.json's include of every TypeScript file picks this up automatically.
  */
 declare module '*.mdx?raw' {
   const source: string;

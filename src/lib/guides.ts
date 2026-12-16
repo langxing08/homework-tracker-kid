@@ -35,7 +35,7 @@ import matter from 'gray-matter';
  * a `declare module` inside a module file is an augmentation and fails
  * `next build`'s type check ("Invalid module name in augmentation"), while
  * ambient declarations must sit in a global (import/export-free) .d.ts,
- * which tsconfig.json's `**/*.ts` include already covers.
+ * which tsconfig.json's include of every TypeScript file already covers.
  */
 
 import adhdHomeworkGuideSource from '../../content/guides/adhd-homework-guide.mdx?raw';
