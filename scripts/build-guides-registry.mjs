@@ -21,9 +21,9 @@
  * in. That is also why the "generate the registry at build time" change
  * (chg_5c8996964b23427e8a3c) was ineffective: it moved the body source from
  * node:fs into this generated module but kept the data dependent on the same
- * fragile generate-and-commit step. The three slugs now carry committed
- * canonical data in src/lib/guides.ts (guarded by vitest), and this script
- * fails loudly below if any of them would go missing again.
+ * fragile generate-and-commit step. The five affected slugs now carry
+ * committed canonical data in src/lib/guides.ts (guarded by vitest), and
+ * this script fails loudly below if any of them would go missing again.
  */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import path from 'node:path';
@@ -82,12 +82,12 @@ const guides = readdirSync(CONTENT_DIR)
   .map(readGuide)
   .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 
-// The three slugs whose pages 500ed when a publishing build consumed a stale
+// The five slugs whose pages 500ed when a publishing build consumed a stale
 // generated registry. Fail the build loudly instead of silently shipping a
 // registry without them; src/lib/guides.ts additionally keeps committed
 // canonical data for exactly these slugs so the pages never depend on this
 // file being fresh.
-const MUST_EXIST_SLUGS = ['homework-chart', 'homework-by-age', 'homework-assignment-tracker'];
+const MUST_EXIST_SLUGS = ['homework-chart', 'homework-by-age', 'homework-assignment-tracker', 'homework-tracker', 'adhd-homework-guide'];
 for (const slug of MUST_EXIST_SLUGS) {
   const g = guides.find((x) => x.slug === slug);
   if (!g || typeof g.body !== 'string' || g.body.trim().length < 500) {
