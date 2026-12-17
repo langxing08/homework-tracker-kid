@@ -312,7 +312,7 @@ export default function Page() {
           The fifteen templates in the <a href="#templates">preset strip above</a> load a full starting set of rows,
           points, and rewards for a specific scenario — an age band, a grades process chart, a weekly goal chart, or a
           seasonal restart chart. Pick the closest one in the <a href="#generator">generator</a>, then edit every row
-          until it matches your family's evenings.
+          until it matches your family’s evenings.
         </p>
       </section>
 
@@ -322,14 +322,13 @@ export default function Page() {
         </div>
         <p>
           The default chart is a weekly grid: one row per behavior, one column per day from MON through FRI, and a WK
-          total column at the right edge where the week's points add up. Each row shows its point value next to the
+          total column at the right edge where the week’s points add up. Each row shows its point value next to the
           behavior, and the foot of the chart shows what a perfect day and a perfect week are worth — so the math is
           visible to your child, not hidden in your head.
         </p>
         <p>
           The days are editable: tap MON–FRI in the <a href="#generator">generator</a> to drop a day the family is
-          usually out, or add SAT/SUN when homework happens on weekends. Scoring stays automatic — as checks go in, the
-          day's points tally toward the WK column, and you settle the week against the rewards you set.
+          usually out, or add SAT/SUN when homework happens on weekends. Scoring stays automatic — as checks go in, the day’s points tally toward the WK column, and you settle the week against the rewards you set.
         </p>
       </section>
 
@@ -343,7 +342,7 @@ export default function Page() {
           weekend — reward costs more and teaches waiting, but only once the daily tier is working.
         </p>
         <p>
-          At the fixed evening scoring moment, check the day's points against the daily price; on the weekend, tally
+          At the fixed evening scoring moment, check the day’s points against the daily price; on the weekend, tally
           the WK column together and see if the weekly reward was earned. The generator prices both rewards in points
           rather than money, and it flags the rule that matters: <a href="#generator">set the weekly reward</a> to
           cost clearly more than the daily one, or saving stops making sense to your child.
@@ -360,9 +359,8 @@ export default function Page() {
           paper or &ldquo;Save as PDF&rdquo; for a file you can reprint any week.
         </p>
         <p>
-          Then post it where homework actually happens: taped to the desk or fridge, visible from your child's seat,
-          next to the pencil cup — not filed away where nobody sees it between scoring moments. A chart that isn't
-          visible doesn't get checked. Build the chart in the <a href="#generator">generator above</a>, print it,
+          Then post it where homework actually happens: taped to the desk or fridge, visible from your child’s seat,
+          next to the pencil cup — not filed away where nobody sees it between scoring moments. A chart that isn’t visible doesn’t get checked. Build the chart in the <a href="#generator">generator above</a>, print it,
           and tape it up tonight.
         </p>
       </section>
@@ -379,7 +377,7 @@ export default function Page() {
         </p>
         <p>
           Good point-priced rewards are usually privileges rather than purchases: choosing the weekend movie, twenty
-          extra minutes of screens, picking Saturday's breakfast, a later bedtime on Friday. Price the rewards inside
+          extra minutes of screens, picking Saturday’s breakfast, a later bedtime on Friday. Price the rewards inside
           the <a href="#generator">generator</a> in points, watch the first week, and reprice anything that gets
           earned too easily or never at all — the 1–3 scale only stays meaningful while the prices do.
         </p>
