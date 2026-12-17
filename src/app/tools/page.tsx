@@ -58,7 +58,11 @@ export default function ToolsIndex() {
           </div>
           <p className="tool-intro">
             Want a head start? Build an <Link href="/tools/reward-chart-generator">online reward chart</Link> from a
-            ready-made template — free, printable, and no account required.
+            ready-made template — free, printable, and no account required. For one specific homework battle, the{' '}
+            <Link href="/tools/adhd-homework-checklist">adhd homework checklist</Link> keeps an easily distracted kid
+            moving with same-day points, and the{' '}
+            <Link href="/tools/homework-chart-generator">homework chart generator</Link> turns any task list into a
+            printable weekly grid that scores itself.
           </p>
         </div>
       </main>
