@@ -231,7 +231,10 @@ export default function Page() {
           regenerates it in under a minute, and nothing was invested in the old sheet that makes shrinking feel like
           a loss. If the reset keeps failing for weeks, the problem is usually the environment or the routine around
           the list, not the list: the <Link href="/guides/adhd-homework-guide">ADHD homework guide</Link> covers
-          what to change first.
+          what to change first. And when the sticking point is the standoff itself — the work is doable but the
+          evening turns into a fight — the{' '}
+          <Link href="/guides/child-refuses-to-do-homework">child refuses to do homework</Link> guide walks the
+          refusal side of that loop.
         </p>
       </section>
 

@@ -361,7 +361,9 @@ export default function Page() {
         <p>
           Then post it where homework actually happens: taped to the desk or fridge, visible from your child’s seat,
           next to the pencil cup — not filed away where nobody sees it between scoring moments. A chart that isn’t visible doesn’t get checked. Build the chart in the <a href="#generator">generator above</a>, print it,
-          and tape it up tonight.
+          and tape it up tonight. If a printable weekly sheet fits your family better than a behavior grid, the{' '}
+          <Link href="/tools/homework-chart-generator">homework chart generator</Link> builds task rows with points
+          and a grid that totals itself on one printed page.
         </p>
       </section>
 
