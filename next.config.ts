@@ -2,6 +2,18 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  webpack: (config) => {
+    // src/lib/guides.ts imports content/guides/*.mdx as raw text with the
+    // `?raw` query, so the guide registry ships inside the bundle with no
+    // build-time generation step. Vite (vitest) supports `?raw` natively;
+    // this rule teaches webpack the same trick.
+    config.module.rules.push({
+      test: /\.mdx$/,
+      resourceQuery: /raw/,
+      type: 'asset/source',
+    });
+    return config;
+  },
   async rewrites() {
     return {
       beforeFiles: [
