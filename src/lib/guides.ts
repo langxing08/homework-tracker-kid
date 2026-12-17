@@ -47,109 +47,61 @@ import matter from 'gray-matter';
 
 // Raw MDX sources (alphabetical by slug). `?raw` is native in Vite/vitest;
 // on the Next.js webpack build the query is served by the asset/source
-// rule in next.config.ts. There is intentionally no *.mdx?raw ambient
-// declaration in this repo — hence the described ts-expect-error lines.
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
+// rule in next.config.ts. Import types come from the ambient wildcard
+// declaration in src/lib/guides-mdx-raw.d.ts, which must stay script-scope:
+// a `declare module` pattern inside a module file is an augmentation, and
+// `next build` rejects it with "Invalid module name in augmentation, module
+// '*.mdx?raw' cannot be found" — hence the dedicated .d.ts.
 import adhdHomeworkGuideRaw from '../../content/guides/adhd-homework-guide.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import afterSchoolHomeworkRoutineRaw from '../../content/guides/after-school-homework-routine.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import backToSchoolHomeworkRoutineRaw from '../../content/guides/back-to-school-homework-routine.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import bestHomeworkAppsForParentsRaw from '../../content/guides/best-homework-apps-for-parents.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import childLiesAboutHomeworkRaw from '../../content/guides/child-lies-about-homework.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import childMissingAssignmentsRaw from '../../content/guides/child-missing-assignments.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import childRefusesToDoHomeworkRaw from '../../content/guides/child-refuses-to-do-homework.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import childStrugglesWithMathHomeworkRaw from '../../content/guides/child-struggles-with-math-homework.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import choreChartVsHomeworkChartRaw from '../../content/guides/chore-chart-vs-homework-chart.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import googleSheetsHomeworkTrackerRaw from '../../content/guides/google-sheets-homework-tracker.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkAccommodationsRaw from '../../content/guides/homework-accommodations.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkAssignmentTrackerRaw from '../../content/guides/homework-assignment-tracker.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkByAgeRaw from '../../content/guides/homework-by-age.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkChartRaw from '../../content/guides/homework-chart.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkContractRaw from '../../content/guides/homework-contract.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkFolderSystemRaw from '../../content/guides/homework-folder-system.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkIndependenceRaw from '../../content/guides/homework-independence.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkMeltdownRaw from '../../content/guides/homework-meltdown.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkRewardChartRaw from '../../content/guides/homework-reward-chart.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkRewardSystemRaw from '../../content/guides/homework-reward-system.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkRoutineAuditRaw from '../../content/guides/homework-routine-audit.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkRoutineWorkingParentsRaw from '../../content/guides/homework-routine-working-parents.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkStationIdeasRaw from '../../content/guides/homework-station-ideas.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkTrackerForParentsRaw from '../../content/guides/homework-tracker-for-parents.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkTrackerPrintableRaw from '../../content/guides/homework-tracker-printable.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkTrackerTemplateRaw from '../../content/guides/homework-tracker-template.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkTrackerRaw from '../../content/guides/homework-tracker.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkTwoHouseholdsRaw from '../../content/guides/homework-two-households.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import homeworkWithMultipleKidsRaw from '../../content/guides/homework-with-multiple-kids.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import howMuchHomeworkByGradeRaw from '../../content/guides/how-much-homework-by-grade.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import howToMotivateChildHomeworkRaw from '../../content/guides/how-to-motivate-child-homework.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import kindergartenHomeworkRoutineRaw from '../../content/guides/kindergarten-homework-routine.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import longTermProjectPlannerRaw from '../../content/guides/long-term-project-planner.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import makeupHomeworkRaw from '../../content/guides/makeup-homework.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import newSemesterHomeworkResetRaw from '../../content/guides/new-semester-homework-reset.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import newSemesterHomeworkScheduleRaw from '../../content/guides/new-semester-homework-schedule.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import printableHomeworkChartVsAppRaw from '../../content/guides/printable-homework-chart-vs-app.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import printableRewardChartRaw from '../../content/guides/printable-reward-chart.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import readingHomeworkRoutineRaw from '../../content/guides/reading-homework-routine.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import reportCardTalkRewardsRaw from '../../content/guides/report-card-talk-rewards.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import rewardChartForKidsRaw from '../../content/guides/reward-chart-for-kids.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import screenTimeRewardsRaw from '../../content/guides/screen-time-rewards.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import secondSemesterGoalsForKidsRaw from '../../content/guides/second-semester-goals-for-kids.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import summerHomeworkPlanRaw from '../../content/guides/summer-homework-plan.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import tokenEconomyForKidsRaw from '../../content/guides/token-economy-for-kids.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import trackChildHomeworkRaw from '../../content/guides/track-child-homework.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import weeklyHomeworkPlannerRaw from '../../content/guides/weekly-homework-planner.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import weeklyHomeworkScheduleTemplateRaw from '../../content/guides/weekly-homework-schedule-template.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import weeklyHomeworkTrackerRaw from '../../content/guides/weekly-homework-tracker.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import winterBreakHomeworkRaw from '../../content/guides/winter-break-homework.mdx?raw';
-// @ts-expect-error no ambient *.mdx?raw type: webpack asset/source rule (next.config.ts), Vite ?raw (vitest)
 import writingHomeworkStruggleRaw from '../../content/guides/writing-homework-struggle.mdx?raw';
 
 export type GuideCluster = 'tracking' | 'rewards' | 'routine' | 'commercial';
