@@ -54,7 +54,6 @@ import matter from 'gray-matter';
 // '*.mdx?raw' cannot be found" — hence the dedicated .d.ts.
 import adhdHomeworkGuideRaw from '../../content/guides/adhd-homework-guide.mdx?raw';
 import afterSchoolHomeworkRoutineRaw from '../../content/guides/after-school-homework-routine.mdx?raw';
-import backToSchoolHomeworkRoutineRaw from '../../content/guides/back-to-school-homework-routine.mdx?raw';
 import bestHomeworkAppsForParentsRaw from '../../content/guides/best-homework-apps-for-parents.mdx?raw';
 import childLiesAboutHomeworkRaw from '../../content/guides/child-lies-about-homework.mdx?raw';
 import childMissingAssignmentsRaw from '../../content/guides/child-missing-assignments.mdx?raw';
@@ -129,7 +128,6 @@ type GuideRecord = Guide & { body: string };
 const RAW_GUIDE_FILES: Record<string, string> = {
   'adhd-homework-guide': adhdHomeworkGuideRaw,
   'after-school-homework-routine': afterSchoolHomeworkRoutineRaw,
-  'back-to-school-homework-routine': backToSchoolHomeworkRoutineRaw,
   'best-homework-apps-for-parents': bestHomeworkAppsForParentsRaw,
   'child-lies-about-homework': childLiesAboutHomeworkRaw,
   'child-missing-assignments': childMissingAssignmentsRaw,
