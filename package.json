@@ -3,9 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/build-guides-registry.mjs",
-    "build": "npm run guides:registry && next build",
-    "guides:registry": "node scripts/build-guides-registry.mjs",
+    "build": "next build",
     "dev": "next dev",
     "start": "next start",
     "lint": "eslint .",
@@ -14,9 +12,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "node scripts/build-guides-registry.mjs && node scripts/generate-og.mjs && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare deploy && node scripts/index-check.mjs",
+    "deploy": "node scripts/generate-og.mjs && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare deploy && node scripts/index-check.mjs",
     "deploy:preview": "bash scripts/deploy-preview.sh",
-    "upload": "node scripts/build-guides-registry.mjs && opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "og": "node scripts/generate-og.mjs",
     "indexnow": "node scripts/indexnow-submit.mjs",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
