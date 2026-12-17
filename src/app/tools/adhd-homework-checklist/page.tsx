@@ -136,6 +136,145 @@ export default function Page() {
         </p>
       </section>
 
+      <section className="section section-alt" id="filled-example">
+        <div className="section-heading narrow">
+          <h2>A filled example: tonight’s checklist for a 9-year-old</h2>
+        </div>
+        <p>
+          Here is what a good ADHD homework checklist looks like when it is filled in for a real nine-year-old — six
+          rows, each one finishable tonight, hardest first:
+        </p>
+        <ul>
+          <li><strong>Backpack down and snack started — 1 point</strong> (the entry ramp, cheap on purpose)</li>
+          <li><strong>Finish the math page — 3 points</strong> (the avoided subject, priced highest)</li>
+          <li><strong>Read the next chapter — 2 points</strong></li>
+          <li><strong>Write the two spelling sentences — 2 points</strong></li>
+          <li><strong>Pack the homework folder back in the bag — 1 point</strong></li>
+          <li><strong>Tidy the desk — 1 point</strong></li>
+        </ul>
+        <p>
+          Notice the shape: three to six rows, no row longer than one sitting of work, and every row carries a point
+          value your child can total the same evening. You can rebuild this exact list in the generator above in about
+          a minute — it loads the after-school routine by default, every row is editable, and each row takes its own
+          point value before you print. Rename a row, drop one, or swap the points to match your child’s tonight, then
+          use <Link href="/tools/routine-checklist-generator">the routine checklist generator</Link> any evening you
+          want a fresh copy without retyping.
+        </p>
+      </section>
+
+      <section className="section" id="rows-by-age">
+        <div className="section-heading narrow">
+          <h2>Rows by age: K–2, grades 3–5, middle school</h2>
+        </div>
+        <p>
+          <strong>K–2 (ages 5–7).</strong> Three to four rows, each a single physical action: “homework page done,”
+          “book read with a grown-up,” “backpack packed.” At this age the tick is the reward — keep points to 1 per
+          row and let the check-off itself carry the evening. Rows are things an adult can verify by looking at the
+          room, not by quizzing the child.
+        </p>
+        <p>
+          <strong>Grades 3–5 (ages 8–10).</strong> This is the checklist’s home turf — four to six rows, one per
+          assignment or subject block, hardest subject first and priced 2–3 points while routine rows earn 1. The
+          nine-year-old example above lives here. Your child is old enough to do the totaling themselves, which is
+          exactly the ownership you want.
+        </p>
+        <p>
+          <strong>Middle school.</strong> Flip the authorship: your child writes the rows, sets the points, and runs
+          the evening count; you only print the sheet and hold the scoring moment. Five or six rows, one per class,
+          still hardest first. A checklist a middle-schooler designed for themselves survives weeks that a
+          parent-imposed one does not.
+        </p>
+        <p>
+          Whatever the age, the mechanics stay the same: the generator above holds 3–6 editable rows with per-row
+          points and day picking, so an age-appropriate list is an edit-and-print job, not a redesign. For how the
+          work itself should change across these years, the <Link href="/guides/homework-by-age">homework by age
+          guide</Link> walks the whole range.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="preset-chain">
+        <div className="section-heading narrow">
+          <h2>How the after-school preset chains into the evening</h2>
+        </div>
+        <p>
+          The generator above opens pre-loaded with the after-school routine, and that default is doing quiet work:
+          it puts homework inside a chain rather than floating it in the evening. Decompress first (snack, movement,
+          no screens), then the homework rows while the chain is already moving, then the closing rows — folder
+          packed, bag by the door — that make tomorrow morning cheap. A child who has already ticked two easy rows
+          arrives at the hard homework row with momentum instead of a cold start.
+        </p>
+        <p>
+          The chain is editable like everything else. If the full routine is too much, delete the non-homework steps
+          and you are left with a pure homework checklist; if evenings keep stalling at the start, keep the
+          decompress row and let it carry its 1 point. The after-school preset, the subject-block preset, and every
+          other template in the <Link href="/tools/routine-checklist-generator">routine checklist generator</Link>{' '}
+          load with one click, keep their 3–6 editable rows and per-row points, and print the same one-page sheet —
+          so tightening the chain is an edit, not a rebuild.
+        </p>
+      </section>
+
+      <section className="section" id="reset-rule">
+        <div className="section-heading narrow">
+          <h2>When rows don’t get ticked: the reset rule</h2>
+        </div>
+        <p>
+          Every checklist hits the week where nothing gets ticked. The instinct is to add rows, raise points, or
+          nag — all three make the sheet heavier for the child who is already not using it. Run the reset rule
+          instead: three unticked evenings in a row, shrink the list. Cut to the two or three rows that did happen
+          even on the bad days, drop the points back to 1 each, and let the child re-tick a clean sheet for a week
+          before anything is added back.
+        </p>
+        <p>
+          The reset is cheap precisely because the checklist is generated, not precious. Open the generator above,
+          delete the rows that are not happening, adjust the per-row points down, and print a fresh one-page sheet
+          the same evening — the <Link href="/tools/routine-checklist-generator">routine checklist generator</Link>{' '}
+          regenerates it in under a minute, and nothing was invested in the old sheet that makes shrinking feel like
+          a loss. If the reset keeps failing for weeks, the problem is usually the environment or the routine around
+          the list, not the list: the <Link href="/guides/adhd-homework-guide">ADHD homework guide</Link> covers
+          what to change first.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="one-page-print">
+        <div className="section-heading narrow">
+          <h2>What it looks like printed on one page</h2>
+        </div>
+        <p>
+          The printed sheet is deliberately spare: a title at the top (your child’s name fits underneath), the
+          three-to-six rows down the page in the order they happen — each with its clock time if you kept one, its
+          picture icon if you set one, and its point value — and one empty box per row per chosen day. Nothing else
+          prints: no browser chrome, no instructions, no ads, no footer. The print layout strips the editing controls
+          automatically, so what comes out of the printer is the checklist and only the checklist.
+        </p>
+        <p>
+          Post it where the work happens — taped to the desk beats the fridge for homework rows — and tick with a pen
+          in the moment. If you need a file instead of paper, the same print dialog offers “Save as PDF,” so the
+          one-page sheet can live in a shared folder or be reprinted any evening. That is the whole loop the
+          generator above hands over: edit the rows, pick the days, click Print / Save as PDF.
+        </p>
+      </section>
+
+      <section className="section" id="checklist-or-app">
+        <div className="section-heading narrow">
+          <h2>Checklist or app for ADHD homework</h2>
+        </div>
+        <p>
+          Start with paper. A printed checklist has no unlock screen, no notification competing for the same attention
+          you are trying to direct, and no place to hide — the next row is physically in front of a child who drifts,
+          and the tick happens with a hand, which is itself a small completion event. For most families in the first
+          month, the free generator above plus a pen outperforms any software, because the intervention is the
+          same-day check-off, not the medium.
+        </p>
+        <p>
+          The honest failure mode of paper is that by week two or three the printing, the posting, and the evening
+          sixty-second review all run on you. When the sheet is working but you are tired of being its engine, that is
+          the moment an app earns its place: the same rows, the same points, but the reminders send themselves and
+          the ticks come back to you without standing over the chart. Until then, print freely — the{' '}
+          <Link href="/tools/routine-checklist-generator">routine checklist generator</Link> will make as many
+          one-page sheets as the reset rule asks for, at no cost and with no account.
+        </p>
+      </section>
+
       <ToolFaq faqs={FAQS} />
     </ToolPage>
   );
