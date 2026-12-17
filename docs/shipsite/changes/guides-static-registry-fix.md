@@ -67,3 +67,17 @@ Preview must show 200 with complete bodies for /guides,
 lint/typecheck/vitest pass; after publish, re-check the same URLs on
 https://homework-kid.online and confirm invalid guide slugs keep their
 current fallback behavior.
+
+## Preview host fix (worker.ts, required for the verification above)
+
+The first preview upload of this change was rejected by the deploy agent
+(`change_redirect_loop`): worker.ts's canonical-host guard 301'd every host
+outside its allowlist — including the Shipsite preview version URL — to
+https://homework-kid.online, so the preview never served its own pages. The
+guard now redirects only non-canonical custom hosts (www and future custom
+domains) to the apex and exempts every `*.workers.dev` host (staging QA +
+change previews), which serve their own pages. worker.ts itself fetches no
+`.html` file from env.ASSETS (page rendering stays delegated to the OpenNext
+handler), so the Cloudflare clean-URL redirect for .html assets is never
+handed to the browser from this code, and no `html_handling` setting is
+relied on or changed.
