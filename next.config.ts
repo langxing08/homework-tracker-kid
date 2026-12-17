@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
     });
     return config;
   },
+  async redirects() {
+    return [
+      // The new-semester schedule guide was merged into the weekly template
+      // page; send its old URL (and any inbound links) there permanently.
+      {
+        source: '/guides/new-semester-homework-schedule',
+        destination: '/guides/weekly-homework-schedule-template',
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [

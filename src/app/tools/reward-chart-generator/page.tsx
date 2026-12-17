@@ -6,7 +6,7 @@ import { ToolPage, toolJsonLd, toolMetadata } from '../tool-template';
 
 const PATH = '/tools/reward-chart-generator';
 /** Content change date for this page — a fixed constant, never derived from build time. */
-const LAST_MODIFIED = '2026-12-12';
+const LAST_MODIFIED = '2026-12-17';
 const TITLE = 'Online Reward Chart Maker – Free for Parents, No Sign-Up';
 
 export const metadata: Metadata = toolMetadata({
@@ -278,6 +278,108 @@ export default function Page() {
           keep going. Going the other way — the printed copy is lost, the marker dries out, the week gets busy —
           reopen the page, set the same behaviors and prices, and score the rest of the week on screen. The chart is
           the system; the online reward chart maker is simply the version of it that is always in your pocket.
+        </p>
+      </section>
+
+      <section className="section" id="online-vs-printable-2-minutes">
+        <div className="section-heading narrow">
+          <h2>Online vs printable: what you get here in 2 minutes</h2>
+        </div>
+        <p>
+          Both answers come from the same page. The <a href="#generator">online reward chart</a> at the top builds your
+          chart in the browser: pick a template, type three to five behaviors, price each with points, and the live
+          preview updates as you go. Nothing to download, no account, no email — a usable chart in about two minutes.
+        </p>
+        <p>
+          The same generator is also the printable route: one click on <strong>Print / Save as PDF</strong> puts the
+          finished chart on paper or into a file, with everything except the chart stripped from the layout. So you
+          choose per week — score on screen when the device is handy, print when the fridge is the better place. Either
+          way, you start at the <a href="#generator">reward chart generator above</a>.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="pick-a-homework-scenario">
+        <div className="section-heading narrow">
+          <h2>Pick a homework scenario: rows, points, rewards</h2>
+        </div>
+        <p>
+          A chart that works has three ingredients, and the generator walks you through each. Rows: three to five
+          behaviors your child controls tonight — &ldquo;start homework by 4:30&rdquo;, &ldquo;write down every
+          assignment&rdquo;, &ldquo;reading log done&rdquo;. Points: 1–3 by difficulty, so the behavior your child
+          avoids pays most. Rewards: one small same-day reward and one weekly reward worth saving for.
+        </p>
+        <p>
+          The fifteen templates in the <a href="#templates">preset strip above</a> load a full starting set of rows,
+          points, and rewards for a specific scenario — an age band, a grades process chart, a weekly goal chart, or a
+          seasonal restart chart. Pick the closest one in the <a href="#generator">generator</a>, then edit every row
+          until it matches your family’s evenings.
+        </p>
+      </section>
+
+      <section className="section" id="weekly-mon-fri-grid">
+        <div className="section-heading narrow">
+          <h2>The weekly MON–FRI grid with points and the WK total</h2>
+        </div>
+        <p>
+          The default chart is a weekly grid: one row per behavior, one column per day from MON through FRI, and a WK
+          total column at the right edge where the week’s points add up. Each row shows its point value next to the
+          behavior, and the foot of the chart shows what a perfect day and a perfect week are worth — so the math is
+          visible to your child, not hidden in your head.
+        </p>
+        <p>
+          The days are editable: tap MON–FRI in the <a href="#generator">generator</a> to drop a day the family is
+          usually out, or add SAT/SUN when homework happens on weekends. Scoring stays automatic — as checks go in, the day’s points tally toward the WK column, and you settle the week against the rewards you set.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="how-the-week-settles">
+        <div className="section-heading narrow">
+          <h2>How the week settles: daily reward vs weekend reward</h2>
+        </div>
+        <p>
+          Two reward tiers keep the week honest. The daily reward is small and close: reachable within a day or two of
+          earning, so a five-year-old never has to wait a week to learn that the chart pays out. The weekly — or
+          weekend — reward costs more and teaches waiting, but only once the daily tier is working.
+        </p>
+        <p>
+          At the fixed evening scoring moment, check the day’s points against the daily price; on the weekend, tally
+          the WK column together and see if the weekly reward was earned. The generator prices both rewards in points
+          rather than money, and it flags the rule that matters: <a href="#generator">set the weekly reward</a> to
+          cost clearly more than the daily one, or saving stops making sense to your child.
+        </p>
+      </section>
+
+      <section className="section" id="print-and-post">
+        <div className="section-heading narrow">
+          <h2>Print, save as PDF, and post it where homework happens</h2>
+        </div>
+        <p>
+          When the preview looks right, hit <strong>Print / Save as PDF</strong> — the one-click print layout keeps
+          only the chart: title, rows, the MON–FRI grid, the WK total, and the two rewards. Choose your printer for
+          paper or &ldquo;Save as PDF&rdquo; for a file you can reprint any week.
+        </p>
+        <p>
+          Then post it where homework actually happens: taped to the desk or fridge, visible from your child’s seat,
+          next to the pencil cup — not filed away where nobody sees it between scoring moments. A chart that isn’t visible doesn’t get checked. Build the chart in the <a href="#generator">generator above</a>, print it,
+          and tape it up tonight.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="points-meaningful">
+        <div className="section-heading narrow">
+          <h2>Choosing rewards that keep 1–3 points meaningful</h2>
+        </div>
+        <p>
+          On a 1–3 point scale, a point has to buy something real or the numbers become decoration. Keep the daily
+          reward at a price your child can hit within a day or two of ordinary effort — a few points, not twenty — and
+          let the weekly reward be the only thing that demands a saved-up week. If everything is affordable by
+          Tuesday, the chart stops steering behavior by Wednesday.
+        </p>
+        <p>
+          Good point-priced rewards are usually privileges rather than purchases: choosing the weekend movie, twenty
+          extra minutes of screens, picking Saturday’s breakfast, a later bedtime on Friday. Price the rewards inside
+          the <a href="#generator">generator</a> in points, watch the first week, and reprice anything that gets
+          earned too easily or never at all — the 1–3 scale only stays meaningful while the prices do.
         </p>
       </section>
 

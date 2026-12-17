@@ -56,6 +56,10 @@ export default function ToolsIndex() {
               </Link>
             ))}
           </div>
+          <p className="tool-intro">
+            Want a head start? Build an <Link href="/tools/reward-chart-generator">online reward chart</Link> from a
+            ready-made template — free, printable, and no account required.
+          </p>
         </div>
       </main>
       <Footer />
