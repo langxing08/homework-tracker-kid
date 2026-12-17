@@ -31,6 +31,14 @@ const nextConfig: NextConfig = {
         destination: '/guides/weekly-homework-schedule-template',
         permanent: true,
       },
+      // The back-to-school routine guide was merged into the weekly tracker
+      // page: its page.tsx and registry entry are gone, so nothing claims
+      // the old URL — redirect its indexed traffic there permanently.
+      {
+        source: '/guides/back-to-school-homework-routine',
+        destination: '/guides/weekly-homework-tracker',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
