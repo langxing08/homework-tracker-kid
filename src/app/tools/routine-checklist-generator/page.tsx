@@ -103,7 +103,8 @@ export default function Page() {
           your own child knows better before you print. For the full little-years playbook behind it, read the{' '}
           <Link href="/guides/kindergarten-homework-routine">kindergarten homework routine guide</Link>; for why a
           visual schedule calms busy brains, the <Link href="/guides/adhd-homework-guide">ADHD homework guide</Link>{' '}
-          covers the research. And a chart only works where it lives — the{' '}
+          covers the research, and the <Link href="/tools/adhd-homework-checklist">adhd homework checklist</Link>{' '}
+          turns it into tonight's printable rows. And a chart only works where it lives — the{' '}
           <Link href="/guides/homework-station-ideas">homework station setup checklist</Link> tells you where to hang
           it and what belongs next to it. The two age templates bookend the range: the{' '}
           <Link href={`${PATH}?preset=age-5`}>Age 5 (K) template</Link> and the{' '}
