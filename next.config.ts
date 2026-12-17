@@ -23,6 +23,14 @@ const nextConfig: NextConfig = {
         destination: '/guides/weekly-homework-schedule-template',
         permanent: true,
       },
+      // The "-template" variant of the old semester schedule URL is not
+      // covered by the exact-match redirect above (no page claims it since
+      // the merge), so it still 404s — redirect its indexed traffic too.
+      {
+        source: '/guides/new-semester-homework-schedule-template',
+        destination: '/guides/weekly-homework-schedule-template',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
