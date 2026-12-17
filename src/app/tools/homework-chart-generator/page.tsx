@@ -154,7 +154,10 @@ export default function Page() {
           When a task stops fitting the week, edit its points and reprint — the chart is a tool, not a contract. For the
           wider system around it, the <Link href="/tools/routine-checklist-generator">routine checklist generator</Link>{' '}
           prints the when, the <Link href="/tools/homework-contract-generator">homework contract generator</Link> signs
-          the deal, and everything else lives on the <Link href="/">Homework Tracker home page</Link>.
+          the deal, and everything else lives on the <Link href="/">Homework Tracker home page</Link>. Still weighing
+          paper against the apps? Our{' '}
+          <Link href="/guides/printable-homework-chart-vs-app">printable homework chart</Link> vs app guide lays
+          out the trade-offs.
         </p>
       </section>
 
