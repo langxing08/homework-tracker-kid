@@ -10,8 +10,8 @@ const plans = {
     label: 'Annual',
     recommended: true,
     cards: [
-      { name: 'Basic', description: 'For families who need a simple weekly homework system.', price: '$99', childrenLabel: 'Up to 2 children', features: ['Weekly homework and class tasks', 'Parent dashboard', 'Child browser space', 'Current week and up to 4 weeks of history'], plan: 'basic' as const },
-      { name: 'Plus', description: 'For families managing more children and a longer planning history.', price: '$199', childrenLabel: 'Up to 5 children', features: ['Everything in Basic', 'Full history for the current subscription period', 'Up to 30 tasks per child per day'], plan: 'plus' as const, featured: true },
+      { name: 'Basic', description: 'For families who need a simple weekly homework system.', price: '$8.25', savingsLabel: 'Save ~17% off vs monthly', childrenLabel: 'Up to 2 children', features: ['Weekly homework and class tasks', 'Parent dashboard', 'Child browser space', 'Current week and up to 4 weeks of history'], plan: 'basic' as const },
+      { name: 'Plus', description: 'For families managing more children and a longer planning history.', price: '$16.58', savingsLabel: 'Save ~17% off vs monthly', childrenLabel: 'Up to 5 children', features: ['Everything in Basic', 'Full history for the current subscription period', 'Up to 30 tasks per child per day'], plan: 'plus' as const, featured: true },
     ],
   },
   monthly: {
