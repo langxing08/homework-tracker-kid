@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HOMEWORK_CHART_PRESETS } from '@/lib/tools';
 import HomeworkChartGeneratorLazy from './generator-lazy';
-import { ToolFaq, ToolPage, toolJsonLd, toolMetadata } from '../tool-template';
+import { ToolPage, toolJsonLd, toolMetadata } from '../tool-template';
 
 const PATH = '/tools/homework-chart-generator';
 const TITLE = 'Homework Chart Generator — Printable Weekly Homework Chart';
@@ -46,7 +46,7 @@ export default function Page() {
   return (
     <ToolPage
       h1="Homework Chart Generator"
-      intro="This homework chart generator turns tonight&rsquo;s plan into a printable weekly homework chart: task rows with points, a same-day reward, a weekend reward — and a grid that adds the score itself."
+      intro="作业图表生成器：周网格、每行为分值、当日与每周两级奖励"
       jsonLd={toolJsonLd({
         path: PATH,
         name: 'Homework Chart Generator',
@@ -65,8 +65,8 @@ export default function Page() {
     >
       <section className="section" id="build">
         <div className="section-heading narrow">
-          <h2>Build your homework chart</h2>
-          <p>The generator above is the whole tool — everything below explains how to fill it well.</p>
+          <h2>首屏：生成器先行</h2>
+          <p>The homework chart generator is the first thing on this page — build the sheet now, read the method below.</p>
         </div>
         <p>
           The weekly grid at the top of this page is ready to use: it loads the Ages 6–8 homework scenario by default,
@@ -81,10 +81,10 @@ export default function Page() {
         </p>
       </section>
 
-      <section className="section section-alt" id="ages">
+      <section className="section section-alt" id="presets-points">
         <div className="section-heading">
-          <h2>Pick the grid by age</h2>
-          <p>Three homework scenarios cover the school years — start from the closest, then change anything.</p>
+          <h2>作业行为预设与积分规则</h2>
+          <p>Three homework scenario presets cover the school years, and the point rules stay the same across all of them.</p>
         </div>
         <div className="problem-grid">
           {HOMEWORK_CHART_PRESETS.map((p) => (
@@ -102,57 +102,67 @@ export default function Page() {
             </p>
           </div>
         </div>
+        <p>
+          Pricing follows one rule set: keep the list to three to five rows a parent can verify at a glance, then let
+          difficulty set the value on a 1–5 scale — routine items at 1–2, the genuinely hard one at the top. Vague rows
+          never make the sheet. &ldquo;All assigned work done&rdquo; earning more than &ldquo;planner written at
+          school&rdquo; tells your child, without a word, which part of the evening you actually care about.
+        </p>
       </section>
 
-      <section className="section" id="points">
+      <section className="section" id="grid-example">
         <div className="section-heading narrow">
-          <h2>How to set each row&rsquo;s points</h2>
-          <p>Points run 1–5 by difficulty, and the value prints right on the row.</p>
+          <h2>周网格用法示例</h2>
+          <p>One row per task, one column per day — here is how a real week runs across the weekly homework chart.</p>
         </div>
         <p>
-          Keep the list to three to five rows a parent can verify at a glance: the homework list finished, the reading
-          logged, the backpack packed. Vague rows — &ldquo;do your best&rdquo; — never make the sheet. Then let
-          difficulty set the value: routine items at 1–2, the genuinely hard one at the top of the scale. &ldquo;All
-          assigned work done&rdquo; earning more than &ldquo;planner written at school&rdquo; tells your child, without
-          a word, which part of the evening you actually care about.
+          Take the default Ages 6–8 preset as the example: three task rows (homework list finished, 20 minutes read,
+          backpack packed), Monday through Friday columns, and a week total in the corner. Mark a task finished on a day
+          and three numbers move at once — the day total along the bottom row, that task&rsquo;s own week total in the
+          right-hand column, and the whole week in the bottom-right corner cell. When a day total reaches the same-day
+          reward&rsquo;s point cost, the cell highlights; the week total does the same at the weekend cost — so
+          Friday&rsquo;s payout is a number instead of a negotiation.
         </p>
         <p className="tool-body-more">
+          The homework chart maker keeps the arithmetic on the sheet, not in your head: change a row&rsquo;s points
+          midweek and every total updates on the spot, and the next printout carries the new numbers. Turn weekend
+          columns on for reading and catch-up weeks, off when five days is already the whole fight.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="rewards">
+        <div className="section-heading narrow">
+          <h2>两级奖励怎么定</h2>
+          <p>A small same-day reward and a weekend reward — priced so the first payout lands fast.</p>
+        </div>
+        <p>
           Two rewards close the loop. The same-day reward should cost about half to two-thirds of one good day&rsquo;s
           points, so the first payout lands within a day or two of starting; the weekend reward should cost a few good
           days together, so waiting for Friday or Saturday means something. Both lines print under the grid with their
           point values, and totals that reach them highlight in the sheet.
         </p>
-      </section>
-
-      <section className="section section-alt" id="totals">
-        <div className="section-heading narrow">
-          <h2>How the week&rsquo;s totals settle</h2>
-          <p>The arithmetic is the grid&rsquo;s job, not yours — three totals, all automatic.</p>
-        </div>
-        <p>
-          Mark a task finished on a day and three numbers move at once: the day total along the bottom row, that
-          task&rsquo;s own week total in the right-hand column, and the whole week in the bottom-right corner cell. When
-          a day total reaches the same-day reward&rsquo;s point cost, the cell highlights; the week total does the same
-          at the weekend cost — so Friday&rsquo;s payout is a number instead of a negotiation. Change a row&rsquo;s
-          points midweek and every total updates on the spot; the next printout carries the new arithmetic.
+        <p className="tool-body-more">
+          If the first reward is never reached by midweek, lower its cost before lowering expectations — the chart is a
+          tool, not a contract. Reprint any time; the grid re-adds the possible totals the moment a price changes.
         </p>
       </section>
 
-      <section className="section" id="post">
+      <section className="section" id="tracker-split">
         <div className="section-heading narrow">
-          <h2>Where to print and post the chart</h2>
-          <p>One printed page, posted where homework happens, beats a binder nobody opens.</p>
+          <h2>和作业追踪器的分工</h2>
+          <p>One system, two surfaces — paper for the fridge, the browser for the week that travels.</p>
         </div>
         <p>
-          The print layout strips everything except the chart — one page, and in the print dialog you can choose
-          &ldquo;Save as PDF&rdquo; for a file or your printer for paper. Post it at eye level where the afternoon
-          actually happens: the desk or kitchen table first, the fridge if the walk home always passes it. Let your
-          child make the marks — checking off their own finished work is the mechanic that makes the chart stick — and
-          reset the sheet the same time each week, so the routine, not the paper, carries the habit.
+          The printed chart and the <Link href="/tools/online-homework-tracker">online homework tracker</Link> run the
+          same task rows and point totals, so pick the surface that fits the week. Paper wins when the chart needs to
+          be visible all day at the homework spot and your child should make the marks by hand. The tracker wins when
+          the evening travels between houses or devices, or when keeping the scoring consistent — not the checking —
+          is the part that keeps slipping. Print the chart for the fridge week, move to the tracker for the busy one,
+          and carry the running totals over either direction.
         </p>
         <p className="tool-body-more">
-          When a task stops fitting the week, edit its points and reprint — the chart is a tool, not a contract. For the
-          wider system around it, the <Link href="/tools/routine-checklist-generator">routine checklist generator</Link>{' '}
+          When a task stops fitting the week, edit its points and reprint — the chart is a tool, not a contract. For
+          the wider system around it, the <Link href="/tools/routine-checklist-generator">routine checklist generator</Link>{' '}
           prints the when, the <Link href="/tools/homework-contract-generator">homework contract generator</Link> signs
           the deal, and everything else lives on the <Link href="/">Homework Tracker home page</Link>. Still weighing
           paper against the apps? Our{' '}
@@ -161,7 +171,21 @@ export default function Page() {
         </p>
       </section>
 
-      <ToolFaq faqs={FAQS} />
+      <section className="section section-alt" id="faq">
+        <div className="container">
+          <div className="section-heading">
+            <h2>常见问题</h2>
+          </div>
+          <div className="faq">
+            {FAQS.map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p dangerouslySetInnerHTML={{ __html: a }} />
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </ToolPage>
   );
 }
