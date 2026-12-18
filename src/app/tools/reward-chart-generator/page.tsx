@@ -104,6 +104,92 @@ export default function Page() {
       })}
       generator={<RewardChartGeneratorLazy />}
     >
+      <section className="section" id="online-no-print">
+        <div className="section-heading narrow">
+          <h2>Online reward chart：不打印直接用</h2>
+        </div>
+        <p>
+          This page is the online reward chart itself: the generator at the top builds your chart in the browser
+          and you check it off on screen — no printer, no paper, no signup. Pick a homework behavior preset, and
+          the rows, point values, and MON–FRI grid are ready in seconds; edit anything to match your family’s
+          evenings. Nothing you type is sent anywhere, so an online reward chart here means open, set, and start
+          scoring tonight.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="three-steps-build">
+        <div className="section-heading narrow">
+          <h2>浏览器里三步建表：选行为、定分值、排一周</h2>
+        </div>
+        <p>
+          Building the chart in the browser takes three steps. First, choose the behaviors: three to five things
+          your child controls tonight — the homework behavior presets load a ready-made set (write every
+          assignment down, start by the agreed time, finish the list before dinner) that you can edit row by row.
+          Second, set the point value of each behavior, so the hard one pays most. Third, lay out the week: the
+          default grid runs MON–FRI, and you can drop or add days with one tap. The live preview updates as you
+          go — the chart exists the moment the third step is done.
+        </p>
+      </section>
+
+      <section className="section" id="daily-weekly-settle">
+        <div className="section-heading narrow">
+          <h2>每天勾选与当日/每周两级结算</h2>
+        </div>
+        <p>
+          Day to day, scoring is a tap: your child checks the cell, the row’s points count toward the day, and the
+          WK column on the right edge adds the week up by itself. Settlement runs at two levels. The daily level
+          is the evening count — at the fixed scoring moment, check the day’s points against the same-day reward
+          and pay out if it clears. The weekly level is the weekend tally — add up the MON–FRI grid together and
+          see whether the weekly reward was earned. Two tiers, one rule: the weekly reward must cost clearly more
+          than the daily one, or saving stops making sense.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="when-to-print">
+        <div className="section-heading narrow">
+          <h2>什么时候才需要打印</h2>
+        </div>
+        <p>
+          Most weeks you don’t: the online chart checks off faster than paper, and the totals are always current.
+          Printing earns its place in exactly two cases — a preschooler who wants to press a physical star onto
+          paper (a fridge chart is visible all day in a way a browser tab is not), and a week that travels, like
+          shared custody or a grandparents’ visit, where paper goes along without a device. When one of those
+          arrives, the same chart prints from the generator in one click — the online version never takes the
+          print route away.
+        </p>
+      </section>
+
+      <section className="section" id="homework-preset-week">
+        <div className="section-heading narrow">
+          <h2>示例：作业行为预设表的一周实测</h2>
+        </div>
+        <p>
+          Take the early-grades homework behavior preset as loaded: four rows (write every assignment down · 1
+          pt, start homework by 4:30 · 2 pts, finish my list before dinner · 3 pts, pack my backpack · 1 pt) on a
+          MON–FRI grid, with the same-day reward at 10 pts and the weekly reward at 35 pts. A normal Tuesday —
+          checklist written, started on time, list finished — clears 6 points, so the daily reward lands by
+          Thursday without heroics. By Friday the WK column shows 26; the weekend tally is a two-minute look at
+          the grid rather than a reconstruction from memory. One week of this is usually enough to see whether
+          the pricing is right — and any row or reward can be repriced in the generator in seconds.
+        </p>
+      </section>
+
+      <section className="section section-alt" id="online-faq-mobile-storage">
+        <div className="section-heading narrow">
+          <h2>常见问题：手机能用吗、记录存在哪、换设备怎么办</h2>
+        </div>
+        <p>
+          <strong>手机能用吗？</strong> Yes — the online reward chart works on phones and tablets; the config
+          inputs and the MON–FRI grid are laid out to stay usable at small widths, and most families score on one
+          device of record. <strong>记录存在哪？</strong> In your browser, on the device you used — behaviors,
+          points, rewards, and the week’s checks stay on the device; nothing you type is sent to a server.
+          <strong> 换设备怎么办？</strong> The chart is not locked to one device: reopen the page on the new
+          device, load the same preset, and set the same behaviors and prices — or print the chart and carry the
+          totals over by hand mid-week. The system is the chart; the device is just where the checks happen to
+          live.
+        </p>
+      </section>
+
       <section className="section" id="templates">
         <div className="section-heading">
           <h2>Fifteen templates, one generator</h2>
