@@ -109,6 +109,21 @@ function TrackerPresetBoard() {
   );
 }
 
+/** One-line handoff for parents arriving from the tracking guide: the daily check-in happens here, answers below the tool. */
+function GuideHandoffTip() {
+  return (
+    <div className="container">
+      <p
+        className="muted"
+        style={{ margin: '0.5rem 0 0', fontSize: '0.875rem', lineHeight: 1.4, maxWidth: '46rem' }}
+      >
+        If you came from the <Link href="/guides/track-child-homework">tracking guide</Link>, the daily check-in
+        happens right here — the tracker is just below, and the answers sit underneath the tool.
+      </p>
+    </div>
+  );
+}
+
 export default function Page() {
   return (
     <ToolPage
@@ -123,7 +138,12 @@ export default function Page() {
         howToName: 'How to track homework online',
         steps: HOW_TO_STEPS,
       })}
-      generator={<TrackerPresetBoard />}
+      generator={
+        <>
+          <GuideHandoffTip />
+          <TrackerPresetBoard />
+        </>
+      }
     >
       <section className="section" id="how-to-track">
         <div className="section-heading narrow">
