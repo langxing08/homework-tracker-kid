@@ -5,13 +5,23 @@ import { PricingPlanCard } from '@/components/pricing-plan-card';
 
 type BillingPeriod = 'annual' | 'monthly';
 
+/**
+ * Annual totals in USD. Checkout always charges these amounts — the annual
+ * cards only display total/12 rounded to 2 decimals as the monthly average,
+ * with the annual total kept visible in the caption under the price.
+ */
+const ANNUAL_TOTALS = { basic: 99, plus: 199 } as const;
+
+/** Monthly average of an annual total, e.g. 99 → "$8.25", 199 → "$16.58". */
+const monthlyAverage = (annualTotal: number) => `${(annualTotal / 12).toFixed(2)}`;
+
 const plans = {
   annual: {
     label: 'Annual',
     recommended: true,
     cards: [
-      { name: 'Basic', description: 'For families who need a simple weekly homework system.', price: '$99', childrenLabel: 'Up to 2 children', features: ['Weekly homework and class tasks', 'Parent dashboard', 'Child browser space', 'Current week and up to 4 weeks of history'], plan: 'basic' as const },
-      { name: 'Plus', description: 'For families managing more children and a longer planning history.', price: '$199', childrenLabel: 'Up to 5 children', features: ['Everything in Basic', 'Full history for the current subscription period', 'Up to 30 tasks per child per day'], plan: 'plus' as const, featured: true },
+      { name: 'Basic', description: 'For families who need a simple weekly homework system.', price: monthlyAverage(ANNUAL_TOTALS.basic), billingCaption: `Billed annually as ${ANNUAL_TOTALS.basic}`, childrenLabel: 'Up to 2 children', features: ['Weekly homework and class tasks', 'Parent dashboard', 'Child browser space', 'Current week and up to 4 weeks of history'], plan: 'basic' as const },
+      { name: 'Plus', description: 'For families managing more children and a longer planning history.', price: monthlyAverage(ANNUAL_TOTALS.plus), billingCaption: `Billed annually as ${ANNUAL_TOTALS.plus}`, childrenLabel: 'Up to 5 children', features: ['Everything in Basic', 'Full history for the current subscription period', 'Up to 30 tasks per child per day'], plan: 'plus' as const, featured: true },
     ],
   },
   monthly: {
