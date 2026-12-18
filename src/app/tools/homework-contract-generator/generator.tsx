@@ -12,7 +12,7 @@ let nextId = 1;
 const toClauses = (texts: string[], checked = true): Clause[] =>
   texts.map((t) => ({ id: nextId++, text: t, checked }));
 
-const STEPS = ["Kid's commitments", "Parent's commitments", 'Rewards & consequences', 'Names & signatures'] as const;
+const STEPS = ["Kid's commitments", "Parent's commitments", 'Time limits, rewards & consequences', 'Names & signatures'] as const;
 
 export default function ContractGenerator() {
   const initial = CONTRACT_PRESETS[0];
@@ -22,6 +22,10 @@ export default function ContractGenerator() {
   const [parentClauses, setParentClauses] = useState<Clause[]>(toClauses(initial.parentClauses));
   const [rewards, setRewards] = useState(initial.rewards.join('\n'));
   const [consequences, setConsequences] = useState(initial.consequences.join('\n'));
+  // The time-limit clause of the template example — real defaults so the sheet
+  // the generator opens with is a filled, ready-to-edit homework contract.
+  const [startBy, setStartBy] = useState('4:30 p.m.');
+  const [doneBy, setDoneBy] = useState('before dinner');
   const [kidName, setKidName] = useState('');
   const [parentName, setParentName] = useState('');
   const [startDate, setStartDate] = useState('');
@@ -58,6 +62,9 @@ export default function ContractGenerator() {
     setParentClauses(toClauses(p.parentClauses));
     setRewards(p.rewards.join('\n'));
     setConsequences(p.consequences.join('\n'));
+    // Presets reload as complete examples: reset the time-limit clause too.
+    setStartBy('4:30 p.m.');
+    setDoneBy('before dinner');
   };
 
   const ClauseList = ({
@@ -138,6 +145,8 @@ export default function ContractGenerator() {
             setParentClauses(toClauses([''], false));
             setRewards('');
             setConsequences('');
+            setStartBy('');
+            setDoneBy('');
           }}
         >
           <strong>Start blank</strong>
@@ -182,7 +191,15 @@ export default function ContractGenerator() {
 
           {step === 2 && (
             <div className="app-card">
-              <h2>Rewards &amp; consequences</h2>
+              <h2>Time limits, rewards &amp; consequences</h2>
+              <div className="field">
+                <label htmlFor="start-by">Time limit — homework starts by</label>
+                <input id="start-by" value={startBy} maxLength={20} placeholder="e.g. 4:30 p.m." onChange={(e) => setStartBy(e.target.value)} />
+              </div>
+              <div className="field">
+                <label htmlFor="done-by">…and is finished by</label>
+                <input id="done-by" value={doneBy} maxLength={20} placeholder="e.g. before dinner" onChange={(e) => setDoneBy(e.target.value)} />
+              </div>
               <div className="field">
                 <label htmlFor="rewards">When your child keeps the deal — rewards (one per line)</label>
                 <textarea id="rewards" rows={4} value={rewards} onChange={(e) => setRewards(e.target.value)} />
@@ -244,40 +261,35 @@ export default function ContractGenerator() {
               This agreement is between {kidName.trim() || '____________________'} (the student) and{' '}
               {parentName.trim() || '____________________'} (the parent). We both signed it calmly, and we both keep it.
             </p>
-            {startDate.trim() && <p className="contract-meta">Starts: {startDate.trim()}</p>}
+            <p className="contract-meta">
+              Time limit: homework starts by {startBy.trim() || '______:______'} and is finished by{' '}
+              {doneBy.trim() || '____________________'}.
+            </p>
+            {startDate.trim() && <p className="contract-meta">Starts: {startDate.trim()}</p>
 
-            {active(kidClauses).length > 0 && (
-              <>
-                <h3>{kidName.trim() ? `${kidName.trim()} agrees to:` : 'The student agrees to:'}</h3>
-                <ol className="contract-list">
-                  {active(kidClauses).map((c) => <li key={c.id}>{c.text}</li>)}
-                </ol>
-              </>
-            )}
-            {active(parentClauses).length > 0 && (
-              <>
-                <h3>{parentName.trim() ? `${parentName.trim()} agrees to:` : 'The parent agrees to:'}</h3>
-                <ol className="contract-list">
-                  {active(parentClauses).map((c) => <li key={c.id}>{c.text}</li>)}
-                </ol>
-              </>
-            )}
-            {lines(rewards).length > 0 && (
-              <>
-                <h3>When I keep my side of the deal</h3>
-                <ul className="contract-list">
-                  {lines(rewards).map((r, i) => <li key={i}>{r}</li>)}
-                </ul>
-              </>
-            )}
-            {lines(consequences).length > 0 && (
-              <>
-                <h3>When I don&rsquo;t</h3>
-                <ul className="contract-list">
-                  {lines(consequences).map((c, i) => <li key={i}>{c}</li>)}
-                </ul>
-              </>
-            )}
+            {/* Every clause stays on the sheet — blanks to fill by hand when a
+                line has not been typed yet — so what prints is always a
+                complete, fillable homework contract template. */}
+            <h3>{kidName.trim() ? `${kidName.trim()} agrees to:` : 'The student agrees to:'}</h3>
+            <ol className="contract-list">
+              {active(kidClauses).map((c) => <li key={c.id}>{c.text}</li>)}
+              {active(kidClauses).length === 0 && <li>____________________________</li>}
+            </ol>
+            <h3>{parentName.trim() ? `${parentName.trim()} agrees to:` : 'The parent agrees to:'}</h3>
+            <ol className="contract-list">
+              {active(parentClauses).map((c) => <li key={c.id}>{c.text}</li>)}
+              {active(parentClauses).length === 0 && <li>____________________________</li>}
+            </ol>
+            <h3>When I keep my side of the deal</h3>
+            <ul className="contract-list">
+              {lines(rewards).map((r, i) => <li key={i}>{r}</li>)}
+              {lines(rewards).length === 0 && <li>____________________________</li>}
+            </ul>
+            <h3>When I don&rsquo;t</h3>
+            <ul className="contract-list">
+              {lines(consequences).map((c, i) => <li key={i}>{c}</li>)}
+              {lines(consequences).length === 0 && <li>____________________________</li>}
+            </ul>
             {reviewDate.trim() && <p className="contract-meta">We will review this contract together on {reviewDate.trim()}.</p>}
 
             <div className="contract-signatures">
