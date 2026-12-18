@@ -43,7 +43,7 @@ export default function ConsentBanner() {
 
   return (
     <div className="consent-banner" role="dialog" aria-label="Analytics consent">
-      <p>We use optional analytics to improve Homework Tracker. No analytics load until you accept.</p>
+      <p>We use small, optional analytics to improve the site.</p>
       <div className="consent-actions">
         <button type="button" className="consent-decline" onClick={() => setConsent('denied')}>Decline</button>
         <button type="button" className="consent-accept" onClick={() => setConsent('granted')}>Accept</button>
