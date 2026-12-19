@@ -6,7 +6,7 @@ import { ToolPage, toolJsonLd, toolMetadata } from '../tool-template';
 
 const PATH = '/tools/reward-chart-generator';
 /** Content change date for this page — a fixed constant, never derived from build time. */
-const LAST_MODIFIED = '2026-12-17';
+const LAST_MODIFIED = '2026-12-19';
 const TITLE = 'Online Reward Chart Maker – Free for Parents, No Sign-Up';
 
 export const metadata: Metadata = toolMetadata({
@@ -171,6 +171,123 @@ export default function Page() {
           Thursday without heroics. By Friday the WK column shows 26; the weekend tally is a two-minute look at
           the grid rather than a reconstruction from memory. One week of this is usually enough to see whether
           the pricing is right — and any row or reward can be repriced in the generator in seconds.
+        </p>
+      </section>
+
+      <section className="section" id="homework-completion-chart">
+        <div className="section-heading narrow">
+          <h2>Homework completion chart: what it is, with a real example from this generator</h2>
+        </div>
+        <p>
+          A homework completion chart is a homework chart that tracks one thing only — whether each assigned task was
+          actually finished on the day it was due: one row per task, one column per day, a check in the cell when the
+          task is done, and a weekly total that counts the checks. The definition is verifiable at a glance — a filled
+          cell means that row’s task was completed that day, an empty cell means it was not, and the Wk column adds the
+          finished ones up. No adjectives and no “did my best”: a homework completion chart records finished or not
+          finished, per row, per day, and nothing else.
+        </p>
+        <p>
+          The example below is the real output of the reward chart generator on this page — the Early Grades preset
+          (ages 6–8) with three days of a normal week checked off on screen:
+        </p>
+        <div className="print-sheet" data-theme="classic">
+          <div className="sheet-head">
+            <h2>Homework Completion Chart</h2>
+            <p className="sheet-for">for Mia</p>
+          </div>
+          <div className="chart-scroll">
+            <table className="chart-table">
+              <thead>
+                <tr>
+                  <th className="chart-behavior-head">Behavior</th>
+                  <th scope="col">Mon</th>
+                  <th scope="col">Tue</th>
+                  <th scope="col">Wed</th>
+                  <th scope="col">Thu</th>
+                  <th scope="col">Fri</th>
+                  <th className="chart-total-head">Wk</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    Write every assignment down<span className="row-points"> 1 pt</span>
+                  </th>
+                  <td className="chart-cell">✓</td>
+                  <td className="chart-cell">✓</td>
+                  <td className="chart-cell">✓</td>
+                  <td className="chart-cell" />
+                  <td className="chart-cell" />
+                  <td className="chart-total">3</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Start homework by 4:30<span className="row-points"> 2 pts</span>
+                  </th>
+                  <td className="chart-cell">✓</td>
+                  <td className="chart-cell">✓</td>
+                  <td className="chart-cell">✓</td>
+                  <td className="chart-cell" />
+                  <td className="chart-cell" />
+                  <td className="chart-total">6</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Finish my list before dinner<span className="row-points"> 3 pts</span>
+                  </th>
+                  <td className="chart-cell" />
+                  <td className="chart-cell">✓</td>
+                  <td className="chart-cell">✓</td>
+                  <td className="chart-cell" />
+                  <td className="chart-cell" />
+                  <td className="chart-total">6</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Pack my backpack<span className="row-points"> 1 pt</span>
+                  </th>
+                  <td className="chart-cell">✓</td>
+                  <td className="chart-cell" />
+                  <td className="chart-cell">✓</td>
+                  <td className="chart-cell" />
+                  <td className="chart-cell" />
+                  <td className="chart-total">2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="sheet-rewards">
+            <h3>Rewards</h3>
+            <p>
+              <strong>10 pts</strong> — 15 extra minutes of screen time
+            </p>
+            <p>
+              <strong>35 pts</strong> — Friend sleepover or family outing
+            </p>
+          </div>
+          <div className="sheet-foot">
+            <p>
+              Possible per day: <strong>7 pts</strong>
+              {' · '}
+              per week: <strong>35 pts</strong>
+            </p>
+            <p className="sheet-week-total">This week I earned: 17 pts</p>
+          </div>
+        </div>
+        <p>
+          Read as a week: Monday 4 points, Tuesday 6, Wednesday 7 — 17 of the 35 possible points by Wednesday night,
+          which is why the same-day reward lands midweek without heroics and Thursday and Friday stay open. This is
+          where a homework completion chart earns its keep: the completion number sits on the sheet where your child
+          can see it, so the weekend conversation is a two-minute look at the grid together instead of a negotiation
+          over what “done” means.
+        </p>
+        <p className="tool-body-more">
+          To build your own, open the <a href="#generator">online reward chart generator at the top of this page</a>,
+          load the Early Grades preset, and swap the rows for your child’s actual list — the checks in the example are
+          the same on-screen taps the live chart uses, and the printed version keeps empty cells for stickers or a
+          marker. Prefer a sheet where the grid totals itself as you tick? The{' '}
+          <Link href="/tools/homework-chart-generator">homework chart generator</Link> prints the same completion
+          logic as a one-page weekly homework chart.
         </p>
       </section>
 
