@@ -194,8 +194,11 @@ export default function Page() {
           contract — an ADHD homework planner you reprint daily beats a chart you laminate once, because empty
           boxes every evening are what make a bad day recoverable. Three evenings where nothing gets ticked? Shrink
           the rows, drop the scores back to 1, print a fresh sheet the same evening — the reset is an edit, not a
-          defeat. Post the print at the desk rather than the fridge: distance is distraction’s best friend, and the
-          checklist that has to be found is the one that gets skipped.
+          defeat. One distinction: if the boxes stay empty because your{' '}
+          <Link href="/guides/child-refuses-to-do-homework">child refuses to do homework</Link> — rather than
+          forgets — the fix is sharing control, not lengthening the list; that guide unpacks the power struggle
+          behind a stalled checklist. Post the print at the desk rather than the fridge: distance is distraction’s
+          best friend, and the checklist that has to be found is the one that gets skipped.
         </p>
         <p>
           Need a different layout for another part of the day? The{' '}
