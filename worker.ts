@@ -13,10 +13,12 @@ interface ScheduledEnv {
   APP_ORIGIN?: string;
 }
 
-// Canonical host for SEO: the apex. www (+ any other custom
-// homework-kid.online host) 301s to apex so search engines index a single
-// host. Every *.workers.dev host (staging QA + Shipsite chg-* change
-// previews) is exempt and serves its own pages directly.
+// Canonical host for SEO: the apex. Production-only canonicalization: only
+// the known production alias host (www) 301s to apex so search engines
+// index a single host. Every other host — *.workers.dev (staging QA) and
+// any Shipsite change-preview alias on any domain — is exempt and serves
+// its own pages directly, so a preview version never bounces off its own
+// origin to production (change_preview_redirect).
 const CANONICAL_ORIGIN = 'https://homework-kid.online';
 const APEX_HOST = 'homework-kid.online';
 
@@ -30,9 +32,12 @@ export default {
     if (url.hostname === APEX_HOST || url.hostname.endsWith('.workers.dev')) {
       return handler.fetch(request, env, ctx);
     }
-    // www (+ any other custom homework-kid.online host) -> apex 301. HTTPS
-    // only: as before, plain-HTTP requests are never redirected by the worker.
-    if (url.protocol === 'https:' && url.hostname.endsWith('.homework-kid.online')) {
+    // Production-only canonical 301: exactly www -> apex. Wildcard subdomain
+    // matching here is what sent the uploaded change-preview alias off its
+    // own origin to production; a preview must always serve its own pages.
+    // HTTPS only: as before, plain-HTTP requests are never redirected by the
+    // worker, and every non-www host falls through to the handler.
+    if (url.protocol === 'https:' && url.hostname === 'www.homework-kid.online') {
       return Response.redirect(`${CANONICAL_ORIGIN}${url.pathname}${url.search}`, 301);
     }
     return handler.fetch(request, env, ctx);
