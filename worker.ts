@@ -13,18 +13,26 @@ interface ScheduledEnv {
   APP_ORIGIN?: string;
 }
 
-// Canonical hosts for SEO: apex (and staging preview host). www (+ any other
-// custom domain) 301s to apex so search engines index a single host.
-const CANONICAL_HOSTS = new Set(['homework-kid.online', 'staging-homework-tracker-for-kids.dennis-donght.workers.dev']);
+// Canonical host for SEO: the apex. www (+ any other custom
+// homework-kid.online host) 301s to apex so search engines index a single
+// host. Every *.workers.dev host (staging QA + Shipsite chg-* change
+// previews) is exempt and serves its own pages directly.
 const CANONICAL_ORIGIN = 'https://homework-kid.online';
+const APEX_HOST = 'homework-kid.online';
 
 export default {
   fetch: (request: Request, env: Record<string, unknown>, ctx: ExecutionContext) => {
-    // www -> apex 301 (path + query preserved). Workers routes bypass Page
-    // Rules, so the redirect must live here. Staging host is exempt (its
-    // noindex header keeps it out of the index anyway).
+    // Host canonicalization (path + query preserved). Workers routes bypass
+    // Page Rules, so the redirect must live here.
     const url = new URL(request.url);
-    if (url.protocol === 'https:' && !CANONICAL_HOSTS.has(url.hostname)) {
+    // The apex and every *.workers.dev host (staging QA + Shipsite chg-*
+    // change previews) serve their own pages: no redirect.
+    if (url.hostname === APEX_HOST || url.hostname.endsWith('.workers.dev')) {
+      return handler.fetch(request, env, ctx);
+    }
+    // www (+ any other custom homework-kid.online host) -> apex 301. HTTPS
+    // only: as before, plain-HTTP requests are never redirected by the worker.
+    if (url.protocol === 'https:' && url.hostname.endsWith('.homework-kid.online')) {
       return Response.redirect(`${CANONICAL_ORIGIN}${url.pathname}${url.search}`, 301);
     }
     return handler.fetch(request, env, ctx);
