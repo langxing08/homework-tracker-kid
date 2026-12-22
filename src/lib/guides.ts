@@ -86,7 +86,6 @@ import kindergartenHomeworkRoutineRaw from '../../content/guides/kindergarten-ho
 import longTermProjectPlannerRaw from '../../content/guides/long-term-project-planner.mdx?raw';
 import makeupHomeworkRaw from '../../content/guides/makeup-homework.mdx?raw';
 import newSemesterHomeworkResetRaw from '../../content/guides/new-semester-homework-reset.mdx?raw';
-import newSemesterHomeworkScheduleRaw from '../../content/guides/new-semester-homework-schedule.mdx?raw';
 import printableHomeworkChartVsAppRaw from '../../content/guides/printable-homework-chart-vs-app.mdx?raw';
 import printableRewardChartRaw from '../../content/guides/printable-reward-chart.mdx?raw';
 import readingHomeworkRoutineRaw from '../../content/guides/reading-homework-routine.mdx?raw';
@@ -160,7 +159,6 @@ const RAW_GUIDE_FILES: Record<string, string> = {
   'long-term-project-planner': longTermProjectPlannerRaw,
   'makeup-homework': makeupHomeworkRaw,
   'new-semester-homework-reset': newSemesterHomeworkResetRaw,
-  'new-semester-homework-schedule': newSemesterHomeworkScheduleRaw,
   'printable-homework-chart-vs-app': printableHomeworkChartVsAppRaw,
   'printable-reward-chart': printableRewardChartRaw,
   'reading-homework-routine': readingHomeworkRoutineRaw,

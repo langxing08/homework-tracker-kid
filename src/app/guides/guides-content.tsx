@@ -56,7 +56,6 @@ export const GUIDE_GROUPS: { id: string; title: string; blurb: string; slugs: st
       'homework-folder-system',
       'homework-station-ideas',
       'new-semester-homework-reset',
-      'new-semester-homework-schedule',
       'winter-break-homework',
       'back-to-school-homework-routine',
       'summer-homework-plan',
@@ -126,7 +125,6 @@ export const SEASONAL_GROUP: { title: string; blurb: string; slugs: string[] } =
   slugs: [
     'winter-break-homework',
     'new-semester-homework-reset',
-    'new-semester-homework-schedule',
     'second-semester-goals-for-kids',
     'homework-routine-audit',
     'report-card-talk-rewards',
