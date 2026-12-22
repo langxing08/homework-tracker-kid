@@ -8,23 +8,31 @@
 // @ts-ignore `.open-next/worker.js` is generated at build time
 import handler from './.open-next/worker.js';
 
+const CANONICAL_REDIRECT_HOSTS = new Set(['www.homework-kid.online']);
+const CANONICAL_ORIGIN = 'https://homework-kid.online';
+
 interface ScheduledEnv {
   CRON_SECRET?: string;
   APP_ORIGIN?: string;
 }
 
-// Canonical hosts for SEO: apex (and staging preview host). www (+ any other
-// custom domain) 301s to apex so search engines index a single host.
-const CANONICAL_HOSTS = new Set(['homework-kid.online', 'staging-homework-tracker-for-kids.dennis-donght.workers.dev']);
-const CANONICAL_ORIGIN = 'https://homework-kid.online';
+// Canonical-host 301 for SEO: the www host 301s to the apex so search
+// engines index a single host. The allowlist (not "everything but the
+// apex") is what makes the redirect production-only: any other hostname —
+// staging, version previews, platform preview aliases — is served locally
+// instead of being redirected to production.
 
 export default {
   fetch: (request: Request, env: Record<string, unknown>, ctx: ExecutionContext) => {
-    // www -> apex 301 (path + query preserved). Workers routes bypass Page
-    // Rules, so the redirect must live here. Staging host is exempt (its
-    // noindex header keeps it out of the index anyway).
+    // www -> apex 301 (path + query preserved), production-only by design.
+    // The redirect fires ONLY for the www hostname; the apex, the staging
+    // host, wrangler version-preview aliases and platform preview
+    // deployments all fall through to the handler and serve their own
+    // responses — a preview version can never 301 its pages off-origin to
+    // production (report_deploy change_preview_redirect). Workers routes
+    // bypass Page Rules, so the redirect must live here.
     const url = new URL(request.url);
-    if (url.protocol === 'https:' && !CANONICAL_HOSTS.has(url.hostname)) {
+    if (url.protocol === 'https:' && CANONICAL_REDIRECT_HOSTS.has(url.hostname)) {
       return Response.redirect(`${CANONICAL_ORIGIN}${url.pathname}${url.search}`, 301);
     }
     return handler.fetch(request, env, ctx);
