@@ -771,6 +771,11 @@ export const TOOL_PAGES: ToolEntry[] = [
     name: 'Homework Chart Generator',
     tagline: 'Generate a printable weekly homework chart — task rows, points, daily and weekend rewards, with the grid scoring itself.',
   },
+  {
+    path: '/tools/screen-time-reward-chart',
+    name: 'Screen Time Reward Chart',
+    tagline: 'Kids earn screen time with points or minutes — edit the values, settle tonight on screen, or print it.',
+  },
 ];
 
 // ------------------------------------------- online homework tracker presets
