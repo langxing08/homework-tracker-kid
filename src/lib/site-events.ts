@@ -80,6 +80,61 @@ export function trackSiteEvent(name: string, props?: Record<string, unknown>): v
   }
 }
 
+/**
+ * page_view (owner-accounts.md "Events"): reported on every page view with
+ * entrance in its props — true only when it opens a visit: the first view
+ * of this document, whose referrer is empty or another host, and which was
+ * neither a reload nor a history back/forward. Every later page_view of
+ * the same document (client-side internal navigation), every reload and
+ * every back/forward is entrance:false, so only the landing is marked.
+ * Nothing is kept in the browser to decide this (no cookie, no session or
+ * local storage): the flag below lives in memory only and creates no
+ * identifier. The entrance also carries where the visit came from — the
+ * host of document.referrer when it is another site, and the page
+ * address's utm_source when it has one — each only when there is one.
+ */
+let pageViewEmitted = false;
+
+function entranceProps(): Record<string, unknown> {
+  const navigationEntry = performance.getEntriesByType('navigation')[0] as
+    | PerformanceNavigationTiming
+    | undefined;
+  let externalOrDirect = !document.referrer;
+  if (document.referrer) {
+    try {
+      externalOrDirect =
+        new URL(document.referrer).hostname !== window.location.hostname;
+    } catch {
+      externalOrDirect = false; // unparseable referrer: no entrance credit
+    }
+  }
+  const entrance =
+    externalOrDirect &&
+    navigationEntry?.type !== 'reload' &&
+    navigationEntry?.type !== 'back_forward';
+  const props: Record<string, unknown> = { entrance };
+  if (!entrance) return props;
+  if (document.referrer) {
+    try {
+      const host = new URL(document.referrer).hostname;
+      if (host !== window.location.hostname) props.referrer = host;
+    } catch {
+      /* unreachable here: an unparseable referrer never opens a visit */
+    }
+  }
+  const utmSource = new URLSearchParams(window.location.search).get(
+    'utm_source',
+  );
+  if (utmSource) props.utm_source = utmSource.slice(0, 64);
+  return props;
+}
+
 export function trackPageView(): void {
-  trackSiteEvent('page_view');
+  if (typeof window === 'undefined') return;
+  const firstViewOfDocument = !pageViewEmitted;
+  pageViewEmitted = true;
+  trackSiteEvent(
+    'page_view',
+    firstViewOfDocument ? entranceProps() : { entrance: false },
+  );
 }
