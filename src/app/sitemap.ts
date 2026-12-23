@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/tools/adhd-homework-checklist', 'monthly'],
     ['/tools/online-homework-tracker', 'monthly'],
     ['/tools/homework-chart-generator', 'monthly'],
+    ['/tools/screen-time-reward-chart', 'monthly'],
     ['/login', 'yearly'],
     ['/signup', 'yearly'],
     ['/privacy', 'yearly'],
