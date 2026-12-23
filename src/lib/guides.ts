@@ -66,6 +66,7 @@ import homeworkAssignmentTrackerRaw from '../../content/guides/homework-assignme
 import homeworkByAgeRaw from '../../content/guides/homework-by-age.mdx?raw';
 import homeworkChartRaw from '../../content/guides/homework-chart.mdx?raw';
 import homeworkContractRaw from '../../content/guides/homework-contract.mdx?raw';
+import homeworkContractTemplateRaw from '../../content/guides/homework-contract-template.mdx?raw';
 import homeworkFolderSystemRaw from '../../content/guides/homework-folder-system.mdx?raw';
 import homeworkIndependenceRaw from '../../content/guides/homework-independence.mdx?raw';
 import homeworkMeltdownRaw from '../../content/guides/homework-meltdown.mdx?raw';
@@ -139,6 +140,7 @@ const RAW_GUIDE_FILES: Record<string, string> = {
   'homework-by-age': homeworkByAgeRaw,
   'homework-chart': homeworkChartRaw,
   'homework-contract': homeworkContractRaw,
+  'homework-contract-template': homeworkContractTemplateRaw,
   'homework-folder-system': homeworkFolderSystemRaw,
   'homework-independence': homeworkIndependenceRaw,
   'homework-meltdown': homeworkMeltdownRaw,
