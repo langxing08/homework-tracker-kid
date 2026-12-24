@@ -1,19 +1,33 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/server/db';
-import { cancelSubscription, getSubscription, paypalConfigured, currentPaypalEnv } from '@/lib/server/paypal';
+import { LAPSED_PERIOD_GRACE_MS, recordSubHistory } from '@/lib/server/subscription';
 
 /**
- * GET /api/internal/switch-reconcile — daily guard for the cycle-switch flow (design/14).
- * Failure mode: annual approved (old monthly cancelled) but the annual charge on the
- * start date didn't complete (funding failure, PayPal suspension). Detect + heal:
- *   - pending_annual_subscription_id older than its start_time + 24h
- *   - query PayPal for the annual's live status:
- *       ACTIVE   -> heal local row (RENEWED webhook was missed): flip to annual
- *       otherwise -> clear the pending pointer (workspace reverts to monthly /
- *                   read-only path; support email is surfaced by the UI)
- * Also re-attempts cancelling the old monthly if it is still live (double-charge guard).
+ * GET /api/internal/switch-reconcile — daily subscription reconciliation guard,
+ * Waffo era (design/14, payment switch PayPal → Waffo).
+ *
+ * PayPal API polling is retired. Ground truth is the Waffo webhook event
+ * stream: processWaffoEvent writes waffo_order_id / waffo_subscription_id and
+ * the period columns into D1, so this job only heals LOCAL drift that missed
+ * deliveries would leave behind. It makes NO outbound provider call at all:
+ *
+ *   1. Stale switch pointer: pending_annual_subscription_id still set past the
+ *      row's period end + 24h means the replacement purchase (switch =
+ *      cancel + new purchase via the Waffo hosted checkout) never completed —
+ *      clear the pointer so the workspace lands on the normal
+ *      cancel_at_period_end / expired path and can re-subscribe.
+ *   2. Lapsed Waffo period: a provider='waffo' row still active more than
+ *      LAPSED_PERIOD_GRACE_MS past current_period_end with no renewal delivery
+ *      is expired (money-first: no confirmed money, no entitlement). A late
+ *      subscription.renewed / invoice.paid event re-activates the row through
+ *      the normal Waffo webhook path.
+ *
+ * Legacy provider='paypal' rows are left untouched (no PayPal calls any more).
  * Auth: Bearer CRON_SECRET. 404 without it (existence hidden).
  */
+
+const SWITCH_GRACE_MS = 24 * 3600_000;
+
 export async function GET(req: NextRequest) {
   const secret = process.env.CRON_SECRET;
   const auth = req.headers.get('authorization') ?? '';
@@ -22,55 +36,71 @@ export async function GET(req: NextRequest) {
   }
   const db = await getDb();
   if (!db) return NextResponse.json({ error: 'db_unavailable' }, { status: 500 });
-  if (!paypalConfigured()) return NextResponse.json({ skipped: true, reason: 'paypal_not_configured' });
-  // ops observability: which PayPal env this deployment/host resolves to
-  const paypal_env = await currentPaypalEnv();
 
-  const { results } = await db
+  const now = new Date().toISOString();
+  const acted: string[] = [];
+
+  // 1. Stale cycle-switch pointers: the replacement purchase never completed.
+  const { results: pending } = await db
     .prepare(
-      `SELECT parent_workspace_id AS ws, paypal_subscription_id AS active_id,
-              pending_annual_subscription_id AS pending_id, current_period_end AS period_end
+      `SELECT parent_workspace_id AS ws,
+              pending_annual_subscription_id AS pending_id,
+              current_period_end AS period_end
        FROM subscription
        WHERE pending_annual_subscription_id IS NOT NULL`,
     )
-    .all<{ ws: string; active_id: string | null; pending_id: string; period_end: string | null }>();
+    .all<{ ws: string; pending_id: string; period_end: string | null }>();
 
-  const acted: string[] = [];
-  for (const row of results ?? []) {
-    const deadline = row.period_end ? Date.parse(row.period_end) + 24 * 3600_000 : 0;
-    if (deadline && Date.now() < deadline) continue; // not due yet
-    if (!row.pending_id) continue;
-
-    const live = await getSubscription(row.pending_id).catch(() => null);
-    if (live?.ok && live.data?.status === 'ACTIVE') {
-      // annual live but local row never flipped — webhook was missed; heal from ground truth
-      const { planKeyOfId } = await import('@/lib/server/paypal');
-      const planKey = planKeyOfId(live.data.plan_id);
-      const tier = planKey?.startsWith('plus') ? 'plus' : 'basic';
-      await db
-        .prepare(`UPDATE subscription SET paypal_subscription_id=?2, plan='annual', tier=?3, status='active', pending_annual_subscription_id=NULL, current_period_end=COALESCE(?4, current_period_end), updated_at=?5 WHERE parent_workspace_id=?1`)
-        .bind(row.ws, row.pending_id, tier, live.data.billing_info?.next_billing_time ?? null, new Date().toISOString())
-        .run();
-      acted.push(`healed:${row.pending_id}`);
-    } else {
-      // annual not live past its start date — switch failed; clear the pointer so the
-      // user lands on the normal expired/read-only path and can re-subscribe.
-      await db
-        .prepare(`UPDATE subscription SET pending_annual_subscription_id=NULL, updated_at=?2 WHERE parent_workspace_id=?1`)
-        .bind(row.ws, new Date().toISOString())
-        .run();
-      acted.push(`cleared:${row.pending_id}`);
-    }
-
-    // double-charge guard: if the OLD subscription is still live at PayPal, cancel it
-    if (row.active_id && row.active_id !== row.pending_id) {
-      const old = await getSubscription(row.active_id).catch(() => null);
-      if (old?.ok && old.data?.status === 'ACTIVE') {
-        const c = await cancelSubscription(row.active_id, 'Cycle-switch reconciliation: duplicate active subscription').catch(() => ({ ok: false }));
-        if (c.ok) acted.push(`cancelled_old:${row.active_id}`);
-      }
-    }
+  for (const row of pending ?? []) {
+    const deadline = row.period_end ? Date.parse(row.period_end) + SWITCH_GRACE_MS : 0;
+    if (Date.now() < deadline) continue; // switch may still land — not due yet
+    await db
+      .prepare(`UPDATE subscription SET pending_annual_subscription_id=NULL, updated_at=?2 WHERE parent_workspace_id=?1`)
+      .bind(row.ws, now)
+      .run();
+    acted.push(`cleared_switch:${row.pending_id}`);
   }
 
-  return NextResponse.json({ checked: results?.length ?? 0, acted, paypal_env });
+  // 2. Lapsed Waffo periods: no renewal event within the grace window.
+  const cutoff = new Date(Date.now() - LAPSED_PERIOD_GRACE_MS).toISOString();
+  const { results: lapsed } = await db
+    .prepare(
+      `SELECT parent_workspace_id AS ws, waffo_subscription_id AS waffo_sub_id,
+              plan, tier, current_period_end AS period_end
+       FROM subscription
+       WHERE provider = 'waffo'
+         AND status IN ('active', 'cancel_at_period_end')
+         AND current_period_end IS NOT NULL
+         AND current_period_end < ?1`,
+    )
+    .bind(cutoff)
+    .all<{ ws: string; waffo_sub_id: string | null; plan: string | null; tier: string; period_end: string }>();
+
+  for (const row of lapsed ?? []) {
+    await db
+      .prepare(
+        `UPDATE subscription SET status='expired', pending_annual_subscription_id=NULL,
+           pending_upgrade_tier=NULL, pending_upgrade_expires=NULL, updated_at=?2
+         WHERE parent_workspace_id=?1`,
+      )
+      .bind(row.ws, now)
+      .run();
+    await recordSubHistory(db, row.ws, {
+      waffoSubscriptionId: row.waffo_sub_id,
+      tier: row.tier,
+      plan: row.plan,
+      status: 'expired',
+      periodEnd: row.period_end,
+      note: 'Subscription expired — renewal not received (reconciliation)',
+    });
+    acted.push(`expired_lapsed:${row.ws.slice(0, 8)}`);
+  }
+
+  return NextResponse.json({
+    checked: (pending?.length ?? 0) + (lapsed?.length ?? 0),
+    pendingSwitches: pending?.length ?? 0,
+    lapsedChecked: lapsed?.length ?? 0,
+    acted,
+    reconciledBy: 'waffo_events',
+  });
 }
