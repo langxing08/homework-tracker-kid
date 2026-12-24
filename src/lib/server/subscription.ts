@@ -1,6 +1,9 @@
 /**
  * Subscription service (design/12): entitlement derivation, upgrade math,
  * webhook state machine. All writes idempotent by PayPal event id.
+ * Migration 0013 adds nullable Waffo order/subscription id columns alongside
+ * the retained PayPal ones; Waffo webhook replay dedup uses the unique
+ * webhook_event.waffo_event_id index.
  */
 
 import { planKeyOfId, getSubscription, captureOrder, type PlanKey } from './paypal';
@@ -15,6 +18,8 @@ interface SubRow {
   status: string;
   tier: string;
   paypal_subscription_id: string | null;
+  waffo_order_id: string | null;
+  waffo_subscription_id: string | null;
   current_period_start: string | null;
   current_period_end: string | null;
   pending_upgrade_tier: string | null;
@@ -129,6 +134,29 @@ async function workspaceBySubscription(db: D1Database, subscriptionId: string): 
     .bind(subscriptionId)
     .first<{ parent_workspace_id: string }>();
   return row?.parent_workspace_id ?? null;
+}
+
+/** Resolve the workspace owning a Waffo subscription (migration 0013 column; Waffo webhook handler). */
+export async function workspaceByWaffoSubscription(db: D1Database, waffoSubscriptionId: string): Promise<string | null> {
+  const row = await db
+    .prepare(`SELECT parent_workspace_id FROM subscription WHERE waffo_subscription_id = ?1`)
+    .bind(waffoSubscriptionId)
+    .first<{ parent_workspace_id: string }>();
+  return row?.parent_workspace_id ?? null;
+}
+
+/**
+ * Waffo webhook replay dedup (migration 0013): webhook_event.waffo_event_id is
+ * UNIQUE, so redelivery of the same event fails the INSERT below and is
+ * reported as already-seen. Returns true when the event was seen before.
+ */
+export async function seenWaffoEvent(db: D1Database, waffoEventId: string): Promise<boolean> {
+  const res = await db
+    .prepare(`INSERT INTO webhook_event (id, received_at, waffo_event_id) VALUES (?1, ?2, ?3)`)
+    .bind(crypto.randomUUID(), new Date().toISOString(), waffoEventId)
+    .run()
+    .catch(() => null);
+  return res === null; // insert failed => unique index rejected a replay
 }
 
 async function clearPendingUpgrade(db: D1Database, workspaceId: string) {
