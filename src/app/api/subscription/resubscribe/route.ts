@@ -1,32 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/server/db';
 import { getWorkspaceContext } from '@/lib/server/workspace-context';
-import { getSubscriptionRow } from '@/lib/server/subscription';
-import { createSubscription, paypalConfigured } from '@/lib/server/paypal';
+import { getSubscriptionRow, recordSubHistory } from '@/lib/server/subscription';
+import { waffoResumeSubscription } from '@/lib/server/refund';
+import { waffoConfigured } from '@/lib/server/waffo';
 
 /**
- * POST /api/subscription/resubscribe — restore auto-renew for a cancelled
- * (cancel_at_period_end) subscription before it expires.
- *
- * Re-creates the SAME plan/tier with start_time = current_period_end, so:
- *   - approval page shows $0.00 (no charge today — remaining days are paid for)
- *   - first charge lands on the period end date, seamlessly continuing coverage
- * The new subscription id is stored in pending_annual_subscription_id (the
- * "pending future subscription" pointer); ACTIVATED keeps entitlements as-is
- * (already capd), and RENEWED (first charge) flips the row to the new sub.
- *
- * If the subscription already expired, this endpoint 409s — the normal
- * checkout flow (charge today, full amount) is the correct path there.
+ * POST /api/subscription/resubscribe — restore auto-renew on a Waffo
+ * subscription that was cancelled at period end, before it expires.\ *
+ * No charge today (remaining days are already paid); the next charge lands on
+ * the period end date, seamlessly continuing coverage. Waffo emits
+ * subscription.resumed, which is inert to entitlements (the row stays
+ * entitled); since a successful resume call verifiably turns auto-renew back
+ * on, the row is marked active right away and the renewal charge confirms the
+ * period money-first.
  */
 export async function POST(req: NextRequest) {
   const db = await getDb();
   if (!db) return NextResponse.json({ error: 'db_unavailable' }, { status: 500 });
   const ctx = await getWorkspaceContext(req.headers.get('cookie'));
   if (!ctx) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
-  if (!paypalConfigured()) return NextResponse.json({ error: 'paypal_not_configured' }, { status: 503 });
+  if (!waffoConfigured()) return NextResponse.json({ error: 'waffo_not_configured' }, { status: 503 });
 
   const row = await getSubscriptionRow(db, ctx.workspaceId);
-  if (!row?.paypal_subscription_id) {
+  if (!row?.waffo_subscription_id) {
     return NextResponse.json({ error: 'no_subscription', hint: 'use /api/subscription/checkout' }, { status: 409 });
   }
   if (row.status === 'active') {
@@ -35,33 +32,27 @@ export async function POST(req: NextRequest) {
   if (row.status !== 'cancel_at_period_end') {
     return NextResponse.json({ error: 'expired', hint: 'use /api/subscription/checkout' }, { status: 409 });
   }
-  if (row.pending_annual_subscription_id) {
-    return NextResponse.json({ error: 'switch_pending', hint: 'a future subscription is already pending' }, { status: 409 });
-  }
   const periodEnd = row.current_period_end;
   if (!periodEnd || Date.parse(periodEnd) <= Date.now() + 3_600_000) {
-    // under an hour left: deferred start is pointless, plain checkout is fine
+    // under an hour left: resuming is pointless, plain checkout is fine
     return NextResponse.json({ error: 'period_too_short', hint: 'use /api/subscription/checkout' }, { status: 409 });
   }
 
-  // same plan, same tier (owner decision: resubscribe restores exactly what was cancelled)
-  const planKey = row.plan === 'annual'
-    ? (`${row.tier}-annual` as 'basic-annual' | 'plus-annual')
-    : (`${row.tier}-monthly` as 'basic-monthly' | 'plus-monthly');
+  const r = await waffoResumeSubscription(row.waffo_subscription_id);
+  if (!r.ok) return NextResponse.json({ error: 'waffo_error' }, { status: 502 });
 
-  const r = await createSubscription(planKey, ctx.workspaceId, periodEnd);
-  if (!r.ok) return NextResponse.json({ error: r.error }, { status: 502 });
-  if (!r.approveUrl) return NextResponse.json({ error: 'paypal_error' }, { status: 502 });
-
-  // record intent; ACTIVATED will pick it up, RENEWED (first charge) flips the row
   await db
-    .prepare(`UPDATE subscription SET pending_annual_subscription_id=?2, updated_at=?3 WHERE parent_workspace_id=?1`)
-    .bind(ctx.workspaceId, r.subscriptionId, new Date().toISOString())
+    .prepare(`UPDATE subscription SET status='active', updated_at=?2 WHERE parent_workspace_id=?1`)
+    .bind(ctx.workspaceId, new Date().toISOString())
     .run();
-
-  return NextResponse.json({
-    approveUrl: r.approveUrl,
-    startsOn: periodEnd,
-    chargedToday: '0.00',
+  await recordSubHistory(db, ctx.workspaceId, {
+    waffoSubscriptionId: row.waffo_subscription_id,
+    tier: row.tier,
+    plan: row.plan,
+    status: 'active',
+    periodEnd,
+    note: 'Automatic payments back on — next charge ' + periodEnd,
   });
+
+  return NextResponse.json({ ok: true, approveUrl: null, resumesAt: periodEnd, startsOn: periodEnd, chargedToday: '0.00' });
 }
