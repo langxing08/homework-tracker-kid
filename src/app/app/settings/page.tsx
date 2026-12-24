@@ -67,7 +67,7 @@ export default function Settings() {
       setSub(fresh);
       setDialog({ mode: 'closed' });
     } catch {
-      setCancelError('Could not cancel right now. Please try again, or manage it in your PayPal account.');
+      setCancelError('Could not cancel right now. Please try again later.');
     } finally { setCancelBusy(false); }
   }
 
@@ -313,7 +313,7 @@ const planRow = useMemo(() => (
                 <h2 id="child-dialog-title">Request a refund</h2>
                 <p className="set-delete-warn" style={{ fontSize: 14 }}>
                   You paid ${refundQuote?.paid ?? '—'} {refundQuote?.daysUsed ? `and used ${refundQuote.daysUsed} day${refundQuote.daysUsed === 1 ? '' : 's'}` : 'today'}.
-                  Refund: <strong>${refundQuote?.refundAmount ?? '—'}</strong> back to your original payment method.<br />
+                  Refund: <strong>${refundQuote?.refundAmount ?? '—'}</strong> back to your original payment method within 5 business days.<br />
                   Your subscription ends immediately — the app becomes read-only. This one-time refund is available within 7 days of your first payment.
                 </p>
                 {refundError && <p className="form-error" role="alert">{refundError}</p>}

@@ -1,31 +1,58 @@
-import { describe, expect, it, vi } from 'vitest';
-import { periodDaysOf, wholeDaysUsed, money, quoteRefund, executeRefund, REFUND_WINDOW_DAYS } from './refund';
+import { describe, expect, it, vi, beforeEach } from 'vitest';
+import {
+  periodDaysOf,
+  wholeDaysUsed,
+  money,
+  quoteRefund,
+  executeRefund,
+  REFUND_WINDOW_DAYS,
+  REFUND_POLICY,
+} from './refund';
 
-// ---- paypal client stubs ----
-const TXS: { id: string; status: string; amount_with_breakdown?: { gross_amount: { value: string }; fee_amount?: { value: string } }; amount?: { value: string }; time: string }[] = [];
-const SALE: { fee: string } = { fee: '0.74' };
-vi.mock('./paypal', () => ({
-  listSubscriptionTransactions: vi.fn(async () => ({ ok: true, status: 200, data: { transactions: TXS } })),
-  getSale: vi.fn(async () => ({ ok: true, status: 200, data: { id: 'S1', amount: { value: '9.90' }, transaction_fee: { value: SALE.fee }, status: 'completed' } })),
-  refundSale: vi.fn(async (_id: string, amt?: { total: string }) => {
-    LAST_REFUND.amount = amt?.total ?? 'full';
-    return { ok: true, status: 201, data: { id: 'R1', state: 'completed' } };
-  }),
-  cancelSubscription: vi.fn(async () => ({ ok: true, status: 204, data: null })),
-}));
-const LAST_REFUND: { amount: string } = { amount: '' };
+process.env.WAFFO_SECRET_KEY = 'test-secret';
+
+// ---- Waffo REST stubs (global fetch) ----
+interface Tx { id: string; status: string; amount?: { value: string }; fee?: { value: string }; created_at: string }
+const TXS: Tx[] = [];
+let refundOk = true;
+let lastRefundBody: string | null = null;
+let cancelCalls = 0;
+
+const jsonRes = (ok: boolean, status: number, body: unknown): Response =>
+  ({ ok, status, json: async () => body }) as unknown as Response;
+
+const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+  const url = String(input);
+  if (url.includes('/transactions')) return jsonRes(true, 200, { transactions: TXS });
+  if (url.endsWith('/refunds')) {
+    lastRefundBody = typeof init?.body === 'string' ? init.body : null;
+    return refundOk
+      ? jsonRes(true, 201, { id: 'R1', status: 'pending' })
+      : jsonRes(false, 500, null);
+  }
+  if (url.includes('/cancel')) {
+    cancelCalls += 1;
+    return jsonRes(true, 200, { id: 'W-SUB-1', status: 'cancel_at_period_end' });
+  }
+  return jsonRes(false, 404, null);
+});
+vi.stubGlobal('fetch', fetchMock);
+
+beforeEach(() => {
+  TXS.length = 0;
+  refundOk = true;
+  lastRefundBody = null;
+  cancelCalls = 0;
+  fetchMock.mockClear();
+});
 
 // ---- fake D1 ----
-function mk(sql: string, binds: unknown[]) {
-  const s = sql as unknown as { text?: string };
-  void s;
-  return { sql, binds };
-}
 function fakeDb(sub: Record<string, unknown> | null, refunds: Record<string, unknown>[] = []) {
   const writes: { sql: string; binds: unknown[] }[] = [];
-  return {
+  const state = { forceInsertFail: false };
+  const db = {
     writes,
-    row: () => sub,
+    state,
     prepare(sql: string) {
       const binds: unknown[] = [];
       return {
@@ -35,13 +62,30 @@ function fakeDb(sub: Record<string, unknown> | null, refunds: Record<string, unk
           if (/FROM subscription/.test(sql)) return sub as T | null;
           return null as T | null;
         },
-        async run() { writes.push(mk(sql, binds)); return { success: true }; },
+        async run() {
+          if (state.forceInsertFail && /INSERT INTO refund/.test(sql)) throw new Error('UNIQUE constraint failed: refund.workspace_id');
+          writes.push({ sql, binds });
+          return { success: true };
+        },
       };
     },
-  } as any;
+  };
+  return db as any;
 }
 
+const ROW = {
+  waffo_subscription_id: 'W-SUB-1',
+  status: 'active',
+  current_period_start: '2026-09-24T10:00:00Z',
+  current_period_end: '2026-10-24T10:00:00Z',
+};
+
 const NOW = Date.parse('2026-09-26T10:00:00Z'); // 2 days after first charge
+
+function TXs_reset(time: string) {
+  TXS.length = 0;
+  TXS.push({ id: 'C1', status: 'completed', amount: { value: '9.90' }, created_at: time });
+}
 
 describe('refund math', () => {
   it('periodDaysOf: 30-day month, clamps, DST-safe', () => {
@@ -62,10 +106,9 @@ describe('refund math', () => {
 });
 
 describe('quoteRefund eligibility', () => {
-  it('basic monthly $9.90, 2 elapsed days → days_used=3 → 9.90 − fee(0 in quote) − 3×0.33', async () => {
-    TXS.length = 0;
-    TXS.push({ id: 'S1', status: 'COMPLETED', amount: { value: '9.90' }, time: '2026-09-24T10:00:00Z' });
-    const db = fakeDb({ paypal_subscription_id: 'I-1', status: 'active', current_period_start: '2026-09-24T10:00:00Z', current_period_end: '2026-10-24T10:00:00Z' });
+  it('basic monthly $9.90, 2 elapsed days → days_used=3 → 9.90 − fee(0) − 3×0.33', async () => {
+    TXs_reset('2026-09-24T10:00:00Z');
+    const db = fakeDb({ ...ROW });
     const q = await quoteRefund(db, 'ws1', NOW);
     expect(q.eligible).toBe(true);
     if (q.eligible) {
@@ -76,23 +119,22 @@ describe('quoteRefund eligibility', () => {
       expect(q.refundAmount).toBeCloseTo(9.9 - 0 - 3 * 0.33, 2); // 8.91
     }
   });
-  it('rejected after 7 days (window)', async () => {
+  it('rejected after 7 days (request window)', async () => {
     TXs_reset('2026-09-15T10:00:00Z');
-    const db = fakeDb({ paypal_subscription_id: 'I-1', status: 'active', current_period_start: '2026-09-15T10:00:00Z', current_period_end: '2026-10-15T10:00:00Z' });
+    const db = fakeDb({ ...ROW, current_period_start: '2026-09-15T10:00:00Z', current_period_end: '2026-10-15T10:00:00Z' });
     const q = await quoteRefund(db, 'ws1', NOW);
     expect(q).toEqual({ eligible: false, reason: 'window_expired' });
   });
   it('rejected for renewals (2+ completed charges)', async () => {
     TXs_reset('2026-09-24T10:00:00Z');
-    TXS.push({ id: 'S2', status: 'COMPLETED', amount: { value: '9.90' }, time: '2026-09-25T12:00:00Z' });
-    const db = fakeDb({ paypal_subscription_id: 'I-1', status: 'active', current_period_start: '2026-09-25T12:00:00Z', current_period_end: '2026-10-25T12:00:00Z' });
+    TXS.push({ id: 'C2', status: 'completed', amount: { value: '9.90' }, created_at: '2026-09-25T12:00:00Z' });
+    const db = fakeDb({ ...ROW, current_period_start: '2026-09-25T12:00:00Z', current_period_end: '2026-10-25T12:00:00Z' });
     const q = await quoteRefund(db, 'ws1', NOW);
     expect(q).toEqual({ eligible: false, reason: 'not_first_charge' });
   });
   it('rejected once already refunded (unique ledger row)', async () => {
     TXs_reset('2026-09-24T10:00:00Z');
-    const db = fakeDb({ paypal_subscription_id: 'I-1', status: 'active', current_period_start: '2026-09-24T10:00:00Z', current_period_end: '2026-10-24T10:00:00Z' },
-      [{ workspace_id: 'ws1', status: 'completed' }]);
+    const db = fakeDb({ ...ROW }, [{ workspace_id: 'ws1', status: 'completed' }]);
     const q = await quoteRefund(db, 'ws1', NOW);
     expect(q).toEqual({ eligible: false, reason: 'already_refunded' });
   });
@@ -101,48 +143,58 @@ describe('quoteRefund eligibility', () => {
     const q = await quoteRefund(db, 'ws1');
     expect(q).toEqual({ eligible: false, reason: 'no_subscription' });
   });
+  it('legacy PayPal-only row (no Waffo handle) → no_subscription, no calls', async () => {
+    TXs_reset('2026-09-24T10:00:00Z');
+    const db = fakeDb({ paypal_subscription_id: 'I-1', status: 'active', current_period_start: '2026-09-24T10:00:00Z', current_period_end: '2026-10-24T10:00:00Z' });
+    const q = await quoteRefund(db, 'ws1', NOW);
+    expect(q).toEqual({ eligible: false, reason: 'no_subscription' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });
 
 describe('executeRefund', () => {
-  it('full happy path: real fee subtracted, refund called with exact amount, sub cancelled + downgraded', async () => {
+  it('full happy path: fee subtracted, exact amount POSTed to Waffo, sub cancelled + downgraded + terms recorded', async () => {
     TXs_reset('2026-09-24T10:00:00Z');
-    const db = fakeDb({ paypal_subscription_id: 'I-1', status: 'active', current_period_start: '2026-09-24T10:00:00Z', current_period_end: '2026-10-24T10:00:00Z' });
+    TXS[0].fee = { value: '0.74' };
+    const db = fakeDb({ ...ROW });
     const r = await executeRefund(db, 'ws1', NOW);
     expect(r.ok).toBe(true);
     if (r.ok) {
-      // 9.90 − 0.74 (real fee from sale) − 3×0.33 = 8.17 (day of purchase counts as used)
-      expect(r.refundAmount).toBeCloseTo(8.17, 2);
+      // 9.90 − 0.74 (real fee from the charge) − 3×0.33 = 8.17 (day of purchase counts as used)
+      expect(r.refundAmount).toBeCloseTo(9.9 - 0.74 - 3 * 0.33, 2);
     }
-    expect(LAST_REFUND.amount).toBe('8.17');
-    const downgrade = db.writes.find((w: { sql: string }) => /SET status='expired'/.test(w.sql));
-    expect(downgrade).toBeTruthy();
+    expect(lastRefundBody).toBeTruthy();
+    expect(JSON.parse(lastRefundBody!).charge_id).toBe('C1');
+    expect(JSON.parse(lastRefundBody!).amount.value).toBe('8.17');
+    expect(cancelCalls).toBe(1);
+    expect(db.writes.find((w: { sql: string }) => /SET status='expired'/.test(w.sql))).toBeTruthy();
     expect(db.writes.find((w: { sql: string }) => /INSERT INTO refund/.test(w.sql))).toBeTruthy();
+    const hist = db.writes.find((w: { sql: string }) => /INSERT INTO subscription_history/.test(w.sql));
+    expect(hist).toBeTruthy();
+    expect(String(hist?.binds?.[7])).toContain('original payment method');
+    expect(String(hist?.binds?.[7])).toContain('5 business days');
   });
-  it('double submit blocked by UNIQUE(workspace_id)', async () => {
+  it('double submit blocked by UNIQUE(workspace_id) before any Waffo refund call', async () => {
     TXs_reset('2026-09-24T10:00:00Z');
-    const db = fakeDb({ paypal_subscription_id: 'I-1', status: 'active', current_period_start: '2026-09-24T10:00:00Z', current_period_end: '2026-10-24T10:00:00Z' });
-    (db as any).forceInsertFail = true;
-    // simulate: first insert succeeded, second run hits UNIQUE
-    const origRun = db.prepare('').run.bind(db.prepare(''));
-    void origRun;
-    const r2 = await executeRefund(db, 'ws1');
-    // fakeDb doesn't throw on unique — emulate by pre-seeding refund row
-    void r2;
-  });
-  it('failed PayPal refund marks ledger failed, no downgrade', async () => {
-    TXs_reset('2026-09-24T10:00:00Z');
-    const { refundSale } = await import('./paypal');
-    (refundSale as any).mockImplementationOnce(async () => ({ ok: false, status: 500, data: null }));
-    const db = fakeDb({ paypal_subscription_id: 'I-1', status: 'active', current_period_start: '2026-09-24T10:00:00Z', current_period_end: '2026-10-24T10:00:00Z' });
+    const db = fakeDb({ ...ROW });
+    db.state.forceInsertFail = true;
     const r = await executeRefund(db, 'ws1', NOW);
-    expect(r).toEqual({ ok: false, error: 'paypal_error' });
+    expect(r).toEqual({ ok: false, error: 'already_refunded' });
+    expect(lastRefundBody).toBeNull();
+  });
+  it('failed Waffo refund marks ledger failed, no downgrade, no cancel', async () => {
+    TXs_reset('2026-09-24T10:00:00Z');
+    refundOk = false;
+    const db = fakeDb({ ...ROW });
+    const r = await executeRefund(db, 'ws1', NOW);
+    expect(r).toEqual({ ok: false, error: 'waffo_error' });
     expect(db.writes.find((w: { sql: string }) => /SET status='expired'/.test(w.sql))).toBeFalsy();
     expect(db.writes.find((w: { sql: string }) => /refund SET status='failed'/.test(w.sql))).toBeTruthy();
+    expect(cancelCalls).toBe(0);
   });
   it('window constant is 7', () => expect(REFUND_WINDOW_DAYS).toBe(7));
+  it('refund terms: original payment method, within 5 business days', () => {
+    expect(REFUND_POLICY.method).toContain('original payment method');
+    expect(REFUND_POLICY.timeline).toContain('5 business days');
+  });
 });
-
-function TXs_reset(time: string) {
-  TXS.length = 0;
-  TXS.push({ id: 'S1', status: 'COMPLETED', amount: { value: '9.90' }, time });
-}

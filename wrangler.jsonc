@@ -37,6 +37,14 @@
 		// see https://opennext.js.org/cloudflare/howtos/image
 		"binding": "IMAGES"
 	},
+	// Waffo subscription payments (src/lib/server/waffo.ts, scripts/waffo-setup.mjs):
+	// WAFFO_SECRET_KEY / WAFFO_PUBLIC_KEY are platform-bound live secrets and the four
+	// product ids come from `npm run setup:waffo`. Declared by NAME ONLY — never as a
+	// plain-text `vars` block here, because a var sharing a name with a platform-bound
+	// secret would overwrite that secret at deploy:
+	//   WAFFO_SECRET_KEY, WAFFO_PUBLIC_KEY,
+	//   WAFFO_PRODUCT_BASIC, WAFFO_PRODUCT_BASIC_ANNUAL,
+	//   WAFFO_PRODUCT_PLUS, WAFFO_PRODUCT_PLUS_ANNUAL
 	"observability": {
 		// Workers Logs: retain invocation logs + console output for querying
 		// in the dashboard. Log discipline (mvp-launch-gate-checklist Gate0):
