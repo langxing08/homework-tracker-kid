@@ -17,6 +17,7 @@
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "og": "node scripts/generate-og.mjs",
     "indexnow": "node scripts/indexnow-submit.mjs",
+    "setup:waffo": "node scripts/waffo-setup.mjs",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
