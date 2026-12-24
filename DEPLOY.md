@@ -60,6 +60,7 @@ Owner: Dennis Dong。仓库：`/root/projects/homework-tracker-for-kids`，生�
 - 报找不到 `DB` 绑定 / 配置缺失：确认在仓库根目录执行，用的就是本仓库的 wrangler.jsonc（binding `DB` → 库 `homework-tracker-kids-db`）。
 - `d1_migrations` 已有记录但表/列仍缺失（历史手工建库或跳号应用造成）：迁移文件均为幂等写法（`CREATE TABLE IF NOT EXISTS` / `ADD COLUMN`）时可重跑 apply 补齐；不确定就新增一条幂等迁移文件，**绝不修改已应用的旧迁移**。
 - apply 中途失败：wrangler 按文件名顺序逐个应用，已成功的不会重跑；新增一条修复迁移后再执行 apply。
+- 幂等迁移可安全重跑：`migrations/0013-waffo-subscription.sql`（Waffo，rev 2）是守卫式幂等迁移——执行时用 `pragma_table_info` / `sqlite_master` 逐条探测列与索引，已存在的跳过（applied (skip)）、缺失的补上（not_applied (add)），不删不改任何数据。生产库曾因该迁移部分生效（duplicate column）挡发布；由于它从未写入 `d1_migrations` 记录，直接重跑第 1 步 `npx wrangler d1 migrations apply DB --remote` 即会执行改写后的 0013（wrangler.jsonc：binding `DB` → `homework-tracker-kids-db`，`migrations_dir: "migrations"`），无需任何额外操作。
 - 部署后线上仍 5xx：`npx wrangler tail` 看该接口报错，定位缺失的表/列，补迁移后重走第 1–3 步。
 - 迁移是对真实库的 DDL：只提交幂等、增量的迁移文件；破坏性 SQL 必须先经 Owner 同意（同规则 4）。
 
