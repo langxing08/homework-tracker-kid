@@ -95,11 +95,11 @@ export default function CheckoutClient({ plan, billing, topupDone }: { plan: str
           </label>
         )}
         <button className="btn btn-primary" type="button" disabled={busy} onClick={() => void pay()}>
-          {busy ? 'Connecting…' : isCycleSwitch ? (isUpgrade ? 'Upgrade to Plus' : 'Switch to annual') : isUpgrade ? 'Upgrade to Plus' : `Continue with PayPal — ${price}`}
+          {busy ? 'Connecting…' : isCycleSwitch ? (isUpgrade ? 'Upgrade to Plus' : 'Switch to annual') : isUpgrade ? 'Upgrade to Plus' : `Continue with Waffo — ${price}`}
         </button>
         {error && <p className="form-error" role="alert">{error}</p>}
       </div>
-      <p className="muted" style={{ marginTop: 16 }}>Secure payment via PayPal. Cancel anytime — you keep access until the end of your billing period.</p>
+      <p className="muted" style={{ marginTop: 16 }}>Secure payment via Waffo. Cancel anytime — you keep access until the end of your billing period.</p>
       <Link className="btn btn-outline" style={{ marginTop: 20 }} href="/#pricing">Back to plans</Link>
     </article></main>
   );
