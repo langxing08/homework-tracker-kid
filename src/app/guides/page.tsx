@@ -23,7 +23,9 @@ export default function GuidesPage() {
             your{' '}
             <Link href="/guides/child-refuses-to-do-homework">child refuses to do homework</Link>, and how a{' '}
             <Link href="/guides/printable-homework-chart-vs-app">printable homework chart</Link> compares with
-            the apps.
+            the apps. If both sides need to sign the deal, the{' '}
+            <Link href="/guides/homework-contract-template">homework contract template</Link> lays out every
+            clause on one printable page.
           </p>
         </article>
       </footer>
