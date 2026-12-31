@@ -91,6 +91,7 @@ import printableRewardChartRaw from '../../content/guides/printable-reward-chart
 import readingHomeworkRoutineRaw from '../../content/guides/reading-homework-routine.mdx?raw';
 import reportCardTalkRewardsRaw from '../../content/guides/report-card-talk-rewards.mdx?raw';
 import rewardChartForKidsRaw from '../../content/guides/reward-chart-for-kids.mdx?raw';
+import routineChecklistForKidsRaw from '../../content/guides/routine-checklist-for-kids.mdx?raw';
 import screenTimeRewardsRaw from '../../content/guides/screen-time-rewards.mdx?raw';
 import secondSemesterGoalsForKidsRaw from '../../content/guides/second-semester-goals-for-kids.mdx?raw';
 import summerHomeworkPlanRaw from '../../content/guides/summer-homework-plan.mdx?raw';
@@ -164,6 +165,7 @@ const RAW_GUIDE_FILES: Record<string, string> = {
   'reading-homework-routine': readingHomeworkRoutineRaw,
   'report-card-talk-rewards': reportCardTalkRewardsRaw,
   'reward-chart-for-kids': rewardChartForKidsRaw,
+  'routine-checklist-for-kids': routineChecklistForKidsRaw,
   'screen-time-rewards': screenTimeRewardsRaw,
   'second-semester-goals-for-kids': secondSemesterGoalsForKidsRaw,
   'summer-homework-plan': summerHomeworkPlanRaw,
