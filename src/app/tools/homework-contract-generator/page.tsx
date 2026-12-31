@@ -113,7 +113,8 @@ export default function Page() {
         </div>
         <p className="tool-body-more">
           Fill the blanks once in the <a href="#generator">homework contract generator</a> below and the same sheet comes out printed — your times, your task lines, your rewards and consequences, ready to sign tonight. For the clause-by-clause reasoning behind every line, the{' '}
-          <Link href="/guides/homework-contract-template">homework contract template</Link> guide walks through what belongs in each blank and what to leave out.
+          <Link href="/guides/homework-contract-template">homework contract template</Link> guide walks through what belongs in each blank and what to leave out. New to contracts altogether? The{' '}
+          <Link href="/guides/homework-contract">what is a homework contract</Link> guide covers the concept and how to draft the clauses with your child before anything gets printed.
         </p>
       </section>
 
