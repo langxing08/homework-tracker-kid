@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency']]> = [
     ['/', 'weekly'],
     ['/guides', 'weekly'],
+    ['/guides/homework-contract', 'monthly'],
     ['/tools', 'weekly'],
     ['/tools/reward-chart-generator', 'monthly'],
     ['/tools/homework-contract-generator', 'monthly'],
@@ -27,13 +28,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // source constant, never derived from build time. Pages without an entry
   // keep the build-time timestamp.
   const CONTENT_DATES: Record<string, string> = {
+    '/guides/homework-contract': '2026-12-31',
     '/tools/reward-chart-generator': '2026-11-30',
   };
   const staticPages = pages.map(([path, changeFrequency]) => ({
     url: `${PROD_ORIGIN}${path}`,
     lastModified: CONTENT_DATES[path] ? new Date(`${CONTENT_DATES[path]}T09:00:00Z`) : now,
     changeFrequency,
-    priority: path === '/' ? 1 : path === '/guides' ? 0.8 : 0.3,
+    priority: path === '/' ? 1 : path === '/guides' ? 0.8 : path === '/guides/homework-contract' ? 0.7 : 0.3,
   }));
   const guidePages = GUIDES.map((g) => ({
     url: `${PROD_ORIGIN}/guides/${g.slug}`,
