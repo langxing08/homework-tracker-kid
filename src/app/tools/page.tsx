@@ -109,7 +109,9 @@ export default function ToolsIndex() {
               The <Link href="/tools/homework-contract-generator">homework contract generator</Link> walks a
               four-step wizard — your child&rsquo;s clauses, your clauses, the time limit with rewards and
               consequences, then names and signatures — from a preset pack or a blank start, and prints the
-              finished contract on one page.
+              finished contract on one page. Not sure what belongs in a contract yet? The{' '}
+              <Link href="/guides/homework-contract">what is a homework contract</Link> guide covers the concept
+              and the drafting conversation to have with your child before anything gets printed and signed.
             </p>
           </section>
           <section className="section section-alt" id="tool-routine-checklist">
