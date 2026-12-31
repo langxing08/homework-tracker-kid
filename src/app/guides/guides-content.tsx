@@ -45,6 +45,7 @@ export const GUIDE_GROUPS: { id: string; title: string; blurb: string; slugs: st
     blurb: 'After-school schedules, weekly plans, folders, and homework stations — the structure that carries the year.',
     slugs: [
       'after-school-homework-routine',
+      'routine-checklist-for-kids',
       'weekly-homework-schedule-template',
       'weekly-homework-planner',
       'long-term-project-planner',
