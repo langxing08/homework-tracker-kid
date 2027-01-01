@@ -59,6 +59,7 @@ import childLiesAboutHomeworkRaw from '../../content/guides/child-lies-about-hom
 import childMissingAssignmentsRaw from '../../content/guides/child-missing-assignments.mdx?raw';
 import childRefusesToDoHomeworkRaw from '../../content/guides/child-refuses-to-do-homework.mdx?raw';
 import childStrugglesWithMathHomeworkRaw from '../../content/guides/child-struggles-with-math-homework.mdx?raw';
+import choreChartForKidsRaw from '../../content/guides/chore-chart-for-kids.mdx?raw';
 import choreChartVsHomeworkChartRaw from '../../content/guides/chore-chart-vs-homework-chart.mdx?raw';
 import googleSheetsHomeworkTrackerRaw from '../../content/guides/google-sheets-homework-tracker.mdx?raw';
 import homeworkAccommodationsRaw from '../../content/guides/homework-accommodations.mdx?raw';
@@ -133,6 +134,7 @@ const RAW_GUIDE_FILES: Record<string, string> = {
   'child-missing-assignments': childMissingAssignmentsRaw,
   'child-refuses-to-do-homework': childRefusesToDoHomeworkRaw,
   'child-struggles-with-math-homework': childStrugglesWithMathHomeworkRaw,
+  'chore-chart-for-kids': choreChartForKidsRaw,
   'chore-chart-vs-homework-chart': choreChartVsHomeworkChartRaw,
   'google-sheets-homework-tracker': googleSheetsHomeworkTrackerRaw,
   'homework-accommodations': homeworkAccommodationsRaw,
