@@ -395,7 +395,9 @@ export default function Page() {
           themselves. Brand new to reward charts? The <Link href="/guides/reward-chart-for-kids">reward
           chart for kids guide</Link> is the parent-friendly overview, and the{' '}
           <Link href="/guides/printable-reward-chart">printable reward chart guide</Link> covers the
-          print-at-home route.
+          print-at-home route. And if the chart is heading into the classroom instead of the kitchen, the{' '}
+          <Link href="/guides/school-reward-chart">school reward chart guide</Link> lays out grade-band examples for
+          lower and upper elementary.
         </p>
       </section>
 

@@ -98,7 +98,10 @@ export default function ToolsIndex() {
               The <Link href="/tools/reward-chart-generator">reward chart generator</Link> loads one of fifteen
               chart templates — star or point grids, first–then boards, coupon sheets, a punch card, a completion
               certificate — and lets you edit behaviors, points, days, and rewards in a live preview that prints on
-              one page.
+              one page. Using the chart for the school day rather than one behavior at home? The{' '}
+              <Link href="/guides/school-reward-chart">school reward chart guide</Link> covers classroom reward
+              charts by grade band — what a whole-class chart tracks and how classroom rewards pair with homework
+              rewards.
             </p>
           </section>
           <section className="section" id="tool-contract">
